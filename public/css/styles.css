@@ -331,12 +331,13 @@ address { font-style: normal; }
 [data-animate][data-delay="600"].animate-in { animation-delay: 600ms; }
 [data-animate][data-delay="700"].animate-in { animation-delay: 700ms; }
 
-[data-animate="fade-up"] { transform: translateY(30px); }
-[data-animate="fade-down"] { transform: translateY(-30px); }
-[data-animate="fade-left"] { transform: translateX(30px); }
-[data-animate="fade-right"] { transform: translateX(-30px); }
-[data-animate="scale-up"] { transform: scale(0.9); }
-[data-animate="scale-down"] { transform: scale(1.1); }
+/* Only apply initial transform when .animate-in is added (via JS) */
+[data-animate].animate-in[data-animate="fade-up"] { transform: translateY(30px); }
+[data-animate].animate-in[data-animate="fade-down"] { transform: translateY(-30px); }
+[data-animate].animate-in[data-animate="fade-left"] { transform: translateX(30px); }
+[data-animate].animate-in[data-animate="fade-right"] { transform: translateX(-30px); }
+[data-animate].animate-in[data-animate="scale-up"] { transform: scale(0.9); }
+[data-animate].animate-in[data-animate="scale-down"] { transform: scale(1.1); }
 
 /* Stagger delays */
 [data-delay="100"] { transition-delay: 100ms; }
@@ -635,6 +636,21 @@ address { font-style: normal; }
     color: var(--color-primary);
     background: rgba(5, 83, 241, 0.1);
     border-radius: var(--radius-full);
+}
+
+#hero-title {
+    font-family: var(--font-heading);
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--color-text);
+    margin-top: 1rem;
+}
+
+#hero-title .text-gradient {
+    display: inline-block;
+    margin-left: 0.15em;
 }
 
 .badge-dot {
