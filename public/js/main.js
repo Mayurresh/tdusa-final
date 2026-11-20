@@ -1,0 +1,2102 @@
+/**
+ * TDUSA - Main JavaScript Module
+ * Premium website functionality with modern ES6+ patterns
+ */
+
+// ============================================================================
+// Configuration & Constants
+// ============================================================================
+const CONFIG = {
+    api: {
+        pilotExamEndpoint: '/data/pilot-exam-results.json',
+        committeeEndpoint: '/data/committee.json',
+        monitoringCommitteeEndpoint: '/data/monitoring-committee.json',
+        eventsEndpoint: '/data/events.json',
+        galleryEndpoint: '/data/gallery.json',
+        contentEndpoint: '/data/content.json'
+    },
+    storage: {
+        theme: 'tdusa-theme',
+        cookieConsent: 'tdusa-cookie-consent',
+        pilotExamCache: 'tdusa-pilot-exam-cache'
+    },
+    selectors: {
+        header: '[data-header]',
+        navToggle: '[data-nav-toggle]',
+        navMenu: '#nav-menu',
+        navBackdrop: '[data-nav-backdrop]',
+        themeToggle: '[data-theme-toggle]',
+        hero: '[data-hero]',
+        committeeContainer: '[data-committee-container]',
+        eventsContainer: '[data-events-container]',
+        gallery: '[data-gallery]',
+        pilotExamForm: '#pilot-exam-form',
+        pilotExamResult: '#pilot-exam-result',
+        indexNumberInput: '#index-number',
+        checkResultsBtn: '#check-results-btn',
+        resultModal: '#result-modal',
+        modalBody: '#modal-body',
+        modalClose: '[data-modal-close]',
+        contactForm: '#contact-form',
+        toastContainer: '[data-toast-container]',
+        filterBtns: '.filter-btn'
+    },
+    animation: {
+        threshold: 0.1,
+        rootMargin: '0px 0px -50px 0px'
+    }
+};
+
+// ============================================================================
+// Utility Functions
+// ============================================================================
+const Utils = {
+    // Debounce function
+    debounce(fn, delay) {
+        let timeoutId;
+        return (...args) => {
+            clearTimeout(timeoutId);
+            timeoutId = setTimeout(() => fn.apply(this, args), delay);
+        };
+    },
+
+    // Throttle function
+    throttle(fn, limit) {
+        let inThrottle;
+        return (...args) => {
+            if (!inThrottle) {
+                fn.apply(this, args);
+                inThrottle = true;
+                setTimeout(() => inThrottle = false, limit);
+            }
+        };
+    },
+
+    // Format number with animation
+    animateNumber(element, target, duration = 2000) {
+        const start = 0;
+        const startTime = performance.now();
+
+        const update = (currentTime) => {
+            const elapsed = currentTime - startTime;
+            const progress = Math.min(elapsed / duration, 1);
+            const eased = 1 - Math.pow(1 - progress, 3); // easeOutCubic
+            const current = Math.floor(start + (target - start) * eased);
+
+            element.textContent = current.toLocaleString();
+
+            if (progress < 1) {
+                requestAnimationFrame(update);
+            }
+        };
+
+        requestAnimationFrame(update);
+    },
+
+    // Generate unique ID
+    generateId(prefix = 'tdusa') {
+        return `${prefix}-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`;
+    },
+
+    // Sanitize HTML
+    sanitizeHTML(str) {
+        const div = document.createElement('div');
+        div.textContent = str;
+        return div.innerHTML;
+    },
+
+    // Format date
+    formatDate(dateStr) {
+        const date = new Date(dateStr);
+        return date.toLocaleDateString('en-GB', {
+            day: 'numeric',
+            month: 'long',
+            year: 'numeric'
+        });
+    },
+
+    // Show toast notification
+    showToast(message, type = 'info', duration = 5000) {
+        const container = document.querySelector(CONFIG.selectors.toastContainer);
+        if (!container) return;
+
+        const icons = {
+            success: '<svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>',
+            error: '<svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>',
+            warning: '<svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg>',
+            info: '<svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>'
+        };
+
+        const toast = document.createElement('div');
+        toast.className = `toast ${type}`;
+        toast.innerHTML = `
+            <span class="toast-icon" aria-hidden="true">${icons[type]}</span>
+            <span class="toast-message">${Utils.sanitizeHTML(message)}</span>
+            <button class="toast-close" aria-label="Dismiss notification">
+                <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+            </button>
+        `;
+
+        container.appendChild(toast);
+
+        // Auto remove
+        const removeToast = () => {
+            toast.classList.add('removing');
+            toast.addEventListener('animationend', () => toast.remove());
+        };
+
+        toast.querySelector('.toast-close').addEventListener('click', removeToast);
+        setTimeout(removeToast, duration);
+    },
+
+    // Validate email
+    isValidEmail(email) {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    },
+
+    // Validate phone
+    isValidPhone(phone) {
+        return /^[\+]?[(]?[0-9]{1,3}[)]?[-\s\.]?[(]?[0-9]{1,3}[)]?[-\s\.]?[0-9]{4,6}$/.test(phone);
+    }
+};
+
+// ============================================================================
+// Theme Manager
+// ============================================================================
+class ThemeManager {
+    constructor() {
+        this.theme = localStorage.getItem(CONFIG.storage.theme) ||
+                     (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        this.init();
+    }
+
+    init() {
+        this.applyTheme(this.theme);
+        this.bindEvents();
+        this.watchSystemTheme();
+    }
+
+    applyTheme(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        localStorage.setItem(CONFIG.storage.theme, theme);
+        this.theme = theme;
+
+        // Trigger theme transition animation
+        const transition = document.querySelector('.theme-transition');
+        if (transition) {
+            transition.classList.add('active');
+            setTimeout(() => transition.classList.remove('active'), 600);
+        }
+    }
+
+    toggle() {
+        this.applyTheme(this.theme === 'light' ? 'dark' : 'light');
+    }
+
+    bindEvents() {
+        const toggle = document.querySelector(CONFIG.selectors.themeToggle);
+        if (toggle) {
+            toggle.addEventListener('click', () => this.toggle());
+        }
+    }
+
+    watchSystemTheme() {
+        const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+        mediaQuery.addEventListener('change', (e) => {
+            if (!localStorage.getItem(CONFIG.storage.theme)) {
+                this.applyTheme(e.matches ? 'dark' : 'light');
+            }
+        });
+    }
+}
+
+// ============================================================================
+// Navigation Manager
+// ============================================================================
+class NavigationManager {
+    constructor() {
+        this.header = document.querySelector(CONFIG.selectors.header);
+        this.navToggle = document.querySelector(CONFIG.selectors.navToggle);
+        this.navMenu = document.querySelector(CONFIG.selectors.navMenu);
+        this.navBackdrop = document.querySelector(CONFIG.selectors.navBackdrop);
+        this.isOpen = false;
+        this.lastScrollY = 0;
+        this.init();
+    }
+
+    init() {
+        this.bindEvents();
+        this.handleScroll();
+        this.setActiveLink();
+    }
+
+    bindEvents() {
+        // Nav toggle
+        if (this.navToggle && this.navMenu) {
+            this.navToggle.addEventListener('click', () => this.toggle());
+        }
+
+        // Close on backdrop click
+        if (this.navBackdrop) {
+            this.navBackdrop.addEventListener('click', () => this.close());
+        }
+
+        // Close on nav link click
+        if (this.navMenu) {
+            this.navMenu.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', () => this.close());
+            });
+        }
+
+        // Close on escape
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && this.isOpen) this.close();
+        });
+
+        // Scroll handling
+        window.addEventListener('scroll', Utils.throttle(() => this.handleScroll(), 16), { passive: true });
+    }
+
+    toggle() {
+        this.isOpen ? this.close() : this.open();
+    }
+
+    open() {
+        this.isOpen = true;
+        this.navToggle.setAttribute('aria-expanded', 'true');
+        this.navMenu.classList.add('open');
+        this.navBackdrop.classList.add('visible');
+        document.body.style.overflow = 'hidden';
+    }
+
+    close() {
+        this.isOpen = false;
+        this.navToggle.setAttribute('aria-expanded', 'false');
+        this.navMenu.classList.remove('open');
+        this.navBackdrop.classList.remove('visible');
+        document.body.style.overflow = '';
+    }
+
+    handleScroll() {
+        const scrollY = window.scrollY;
+
+        // Header scrolled state
+        if (this.header) {
+            this.header.classList.toggle('scrolled', scrollY > 20);
+        }
+
+        // Hide/show header on scroll
+        if (scrollY > this.lastScrollY && scrollY > 100) {
+            this.header.style.transform = 'translateY(-100%)';
+        } else {
+            this.header.style.transform = 'translateY(0)';
+        }
+
+        this.lastScrollY = scrollY;
+    }
+
+    setActiveLink() {
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = this.navMenu?.querySelectorAll('.nav-link');
+
+        if (!navLinks) return;
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const id = entry.target.id;
+                    navLinks.forEach(link => {
+                        link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
+                    });
+                }
+            });
+        }, { rootMargin: '-50% 0px -50% 0px' });
+
+        sections.forEach(section => observer.observe(section));
+    }
+}
+
+// ============================================================================
+// Smooth Scroll
+// ============================================================================
+class SmoothScroll {
+    constructor() {
+        this.init();
+    }
+
+    init() {
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', (e) => this.handleClick(e, anchor));
+        });
+    }
+
+    handleClick(e, anchor) {
+        const href = anchor.getAttribute('href');
+        if (href === '#') return;
+
+        const target = document.querySelector(href);
+        if (!target) return;
+
+        e.preventDefault();
+
+        const headerHeight = document.querySelector(CONFIG.selectors.header)?.offsetHeight || 72;
+        const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - headerHeight;
+
+        window.scrollTo({
+            top: targetPosition,
+            behavior: 'smooth'
+        });
+
+        // Update URL without scrolling
+        history.pushState(null, null, href);
+    }
+}
+
+// ============================================================================
+// Scroll Animations
+// ============================================================================
+class ScrollAnimations {
+    constructor() {
+        this.observer = null;
+        this.init();
+    }
+
+    init() {
+        this.observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-in');
+                    // Unobserve after animation to save resources
+                    this.observer.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: CONFIG.animation.threshold,
+            rootMargin: CONFIG.animation.rootMargin
+        });
+
+        document.querySelectorAll('[data-animate]').forEach(el => {
+            this.observer.observe(el);
+        });
+    }
+}
+
+// ============================================================================
+// Committee Manager
+// ============================================================================
+class CommitteeManager {
+    constructor() {
+        this.containers = document.querySelectorAll(CONFIG.selectors.committeeContainer);
+        this.currentYear = this.getCurrentYear();
+        this.data = null;
+        this.init();
+    }
+
+    getCurrentYear() {
+        // Read from localStorage (set by admin panel)
+        return localStorage.getItem('tdusa-committee-year') || '2026';
+    }
+
+    async init() {
+        await this.loadData();
+        this.renderCurrentYear();
+        // Listen for storage changes from admin panel (cross-tab sync)
+        window.addEventListener('storage', (e) => {
+            if (e.key === 'tdusa-committee' || e.key === 'tdusa-committee-year') {
+                this.loadData().then(() => this.renderCurrentYear());
+            }
+            if (e.key && e.key.startsWith('tdusa-visibility-')) {
+                this.renderCurrentYear();
+            }
+        });
+    }
+
+    async loadData() {
+        // 1. Check localStorage (admin panel data)
+        const stored = localStorage.getItem('tdusa-committee');
+        if (stored) {
+            try {
+                const rawData = JSON.parse(stored);
+                // Admin panel saves flat array; main website needs grouped by year
+                this.data = this.groupCommitteeByYear(rawData);
+                return;
+            } catch {
+                // Invalid data, continue to fallback
+            }
+        }
+
+        // 2. Try API
+        try {
+            const response = await fetch(CONFIG.api.committeeEndpoint);
+            if (response.ok) {
+                const rawData = await response.json();
+                this.data = this.groupCommitteeByYear(rawData);
+                return;
+            }
+        } catch {
+            // Network error, continue to fallback
+        }
+
+        // 3. Embedded fallback
+        this.data = this.getEmbeddedData();
+    }
+
+    groupCommitteeByYear(members) {
+        // Handle both formats: flat array or already grouped
+        if (!Array.isArray(members)) return members; // Already grouped
+
+        const currentYear = this.getCurrentYear();
+        const grouped = { [currentYear]: [] };
+        members.forEach(member => {
+            const year = member.year || currentYear;
+            if (grouped[year]) {
+                grouped[year].push(member);
+            } else {
+                grouped[currentYear].push(member);
+            }
+        });
+        return grouped;
+    }
+
+    getEmbeddedData() {
+        // Embedded committee data with actual photos from assets
+        // IDs must match admin panel default data for visibility controls to work
+        const currentYear = this.getCurrentYear();
+        const members2026 = [
+            { id: '1', name: 'Braveen Thuraisingam', position: 'President', photo: '/assets/images/committee/braveen.png', year: '2026' },
+            { id: '2', name: 'Divejikan Sivakumar', position: 'Vice President', photo: '/assets/images/committee/divejikan.png', year: '2026' },
+            { id: '3', name: 'Dusheepan Tharmalingam', position: 'Secretary', photo: '/assets/images/committee/dusheepan.png', year: '2026' },
+            { id: '4', name: 'Gohethan Rajaratnam', position: 'Treasurer', photo: '/assets/images/committee/gohethan.png', year: '2026' },
+            { id: '5', name: 'Lenin Prabhakaran', position: 'Academic Secretary', photo: '/assets/images/committee/lenin.png', year: '2026' },
+            { id: '6', name: 'Sangeetha Mahendran', position: 'Events Coordinator', photo: '/assets/images/committee/sangeetha.png', year: '2026' },
+            { id: '7', name: 'Santhosh Kumar', position: 'Sports Secretary', photo: '/assets/images/committee/santhosh.png', year: '2026' },
+            { id: '8', name: 'Sathurshan Kanesalingam', position: 'Media Secretary', photo: '/assets/images/committee/sathurshan.png', year: '2026' },
+            { id: '9', name: 'Sriyathurshan Navaratnam', position: 'Cultural Secretary', photo: '/assets/images/committee/sriyathurshan.png', year: '2026' },
+            { id: '10', name: 'Umasuthan Thavakumar', position: 'Welfare Secretary', photo: '/assets/images/committee/umasuthan.png', year: '2026' },
+            { id: '11', name: 'Vaikunthan Sivanesan', position: 'IT Secretary', photo: '/assets/images/committee/vaikunthan.png', year: '2026' },
+            { id: '12', name: 'Vishagan Tharmarajah', position: 'External Affairs', photo: '/assets/images/committee/vishagan.png', year: '2026' },
+            { id: '13', name: 'Harini Rajendran', position: 'Women\'s Representative', photo: '/assets/images/committee/harini.png', year: '2026' }
+        ];
+
+        return {
+            [currentYear]: members2026
+        };
+    }
+
+    renderCurrentYear() {
+        const year = this.getCurrentYear();
+        this.currentYear = year;
+
+        // Update year display elements if they exist
+        const yearDisplays = document.querySelectorAll('[data-committee-year], [data-committee-year-nav], [data-committee-year-footer]');
+        yearDisplays.forEach(el => {
+            el.textContent = year;
+        });
+
+        // Render committee members
+        this.containers.forEach(container => {
+            this.render(year, container);
+        });
+    }
+
+    render(year, container = null) {
+        const targetContainer = container || this.containers[0];
+        const members = this.data[year] || [];
+
+        // Get visibility settings from localStorage
+        const visibility = this.getVisibility('committee', {});
+
+        // Filter members based on visibility
+        const visibleMembers = members.filter(member => visibility[member.id] !== false);
+
+        if (visibleMembers.length === 0) {
+            targetContainer.innerHTML = `
+                <div class="committee-empty" style="grid-column: 1 / -1; text-align: center; padding: 3rem; color: var(--color-text-muted);">
+                    <svg viewBox="0 0 24 24" width="64" height="64" style="margin: 0 auto 1rem; opacity: 0.3;" aria-hidden="true"><path fill="currentColor" d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+                    <h3>No committee members for ${year}</h3>
+                    <p>Data will be available soon</p>
+                </div>
+            `;
+            return;
+        }
+
+        targetContainer.innerHTML = visibleMembers.map((member, index) => `
+            <article class="committee-member" style="animation-delay: ${index * 100}ms" data-animate="fade-up">
+                <div class="member-image">
+                    <img src="${Utils.sanitizeHTML(member.photo)}"
+                         alt="${Utils.sanitizeHTML(member.name)}"
+                         loading="lazy"
+                         onerror="this.src='/assets/images/committee/placeholder.svg'">
+                </div>
+                <div class="member-info">
+                    <h4 class="member-name">${Utils.sanitizeHTML(member.name)}</h4>
+                    <p class="member-position">${Utils.sanitizeHTML(member.position)}</p>
+                </div>
+            </article>
+        `).join('');
+    }
+
+    getVisibility(key, defaultValue = {}) {
+        const stored = localStorage.getItem(`tdusa-visibility-${key}`);
+        if (stored) {
+            try {
+                return JSON.parse(stored);
+            } catch {
+                return defaultValue;
+            }
+        }
+        return defaultValue;
+    }
+}
+
+// ============================================================================
+// Monitoring Committee Manager
+// ============================================================================
+class MonitoringCommitteeManager {
+    constructor() {
+        this.container = document.querySelector('[data-monitoring-committee-container]');
+        this.data = null;
+        this.init();
+    }
+
+    async init() {
+        await this.loadData();
+        this.render();
+        // Listen for storage changes from admin panel (cross-tab sync)
+        window.addEventListener('storage', (e) => {
+            if (e.key === 'tdusa-monitoring-committee') {
+                this.loadData().then(() => this.render());
+            }
+            if (e.key && e.key.startsWith('tdusa-visibility-')) {
+                this.render();
+            }
+        });
+    }
+
+    async loadData() {
+        // 1. Check localStorage (admin panel data)
+        const stored = localStorage.getItem('tdusa-monitoring-committee');
+        if (stored) {
+            try {
+                this.data = JSON.parse(stored);
+                return;
+            } catch {
+                // Invalid data, continue to fallback
+            }
+        }
+
+        // 2. Try API
+        try {
+            const response = await fetch(CONFIG.api.monitoringCommitteeEndpoint || '/data/monitoring-committee.json');
+            if (response.ok) {
+                this.data = await response.json();
+                return;
+            }
+        } catch {
+            // Network error, continue to fallback
+        }
+
+        // 3. Embedded fallback
+        this.data = this.getEmbeddedData();
+    }
+
+    getEmbeddedData() {
+        // Embedded monitoring committee data with actual photos from assets
+        // IDs must match admin panel default data for visibility controls to work
+        return [
+            { id: 'm1', name: 'Arun Tharmalingam', position: 'Chief Monitor', photo: '/assets/images/committee/placeholder.svg' },
+            { id: 'm2', name: 'Priya Sivakumar', position: 'Senior Monitor', photo: '/assets/images/committee/placeholder.svg' },
+            { id: 'm3', name: 'Kumar Rajaratnam', position: 'Monitor', photo: '/assets/images/committee/placeholder.svg' },
+            { id: 'm4', name: 'Devi Navaratnam', position: 'Monitor', photo: '/assets/images/committee/placeholder.svg' }
+        ];
+    }
+
+    render() {
+        if (!this.container) return;
+
+        const members = this.data || [];
+
+        // Get visibility settings from localStorage
+        const visibility = this.getVisibility('monitoringCommittee', {});
+
+        // Filter members based on visibility
+        const visibleMembers = members.filter(member => visibility[member.id] !== false);
+
+        if (visibleMembers.length === 0) {
+            this.container.innerHTML = `
+                <div class="committee-empty" style="grid-column: 1 / -1; text-align: center; padding: 3rem; color: var(--color-text-muted);">
+                    <svg viewBox="0 0 24 24" width="64" height="64" style="margin: 0 auto 1rem; opacity: 0.3;" aria-hidden="true"><path fill="currentColor" d="M12 4.5C7 4.5 2.73 7.61 1 11.5 2.73 15.39 7 18.5 12 18.5s9.27-3.11 11-7C21.27 7.61 17 4.5 12 4.5zM12 17c-3.86 0-7-2.34-7-7s3.14-7 7-7 7 2.34 7 7-3.14 7-7 7z"/></svg>
+                    <h3>No monitoring committee members</h3>
+                    <p>Data will be available soon</p>
+                </div>
+            `;
+            return;
+        }
+
+        this.container.innerHTML = visibleMembers.map((member, index) => `
+            <article class="committee-member" style="animation-delay: ${index * 100}ms" data-animate="fade-up">
+                <div class="member-image">
+                    <img src="${Utils.sanitizeHTML(member.photo)}"
+                         alt="${Utils.sanitizeHTML(member.name)}"
+                         loading="lazy"
+                         onerror="this.src='/assets/images/committee/placeholder.svg'">
+                </div>
+                <div class="member-info">
+                    <h4 class="member-name">${Utils.sanitizeHTML(member.name)}</h4>
+                    <p class="member-position">${Utils.sanitizeHTML(member.position)}</p>
+                </div>
+            </article>
+        `).join('');
+    }
+
+    getVisibility(key, defaultValue = {}) {
+        const stored = localStorage.getItem(`tdusa-visibility-${key}`);
+        if (stored) {
+            try {
+                return JSON.parse(stored);
+            } catch {
+                return defaultValue;
+            }
+        }
+        return defaultValue;
+    }
+}
+
+// ============================================================================
+// Events Manager
+// ============================================================================
+class EventsManager {
+    constructor() {
+        this.container = document.querySelector(CONFIG.selectors.eventsContainer);
+        this.filterBtns = document.querySelectorAll(CONFIG.selectors.filterBtns);
+        this.currentFilter = 'all';
+        this.data = null;
+        this.init();
+    }
+
+    async init() {
+        await this.loadData();
+        this.bindFilters();
+        this.render();
+        // Listen for storage changes from admin panel (cross-tab sync)
+        window.addEventListener('storage', (e) => {
+            if (e.key === 'tdusa-events') {
+                this.loadData().then(() => this.render());
+            }
+            if (e.key && e.key.startsWith('tdusa-visibility-')) {
+                this.render();
+            }
+        });
+    }
+
+    async loadData() {
+        // 1. Check localStorage (admin panel data)
+        const stored = localStorage.getItem('tdusa-events');
+        if (stored) {
+            try {
+                this.data = JSON.parse(stored);
+                return;
+            } catch {
+                // Invalid data, continue to fallback
+            }
+        }
+
+        // 2. Try API
+        try {
+            const response = await fetch(CONFIG.api.eventsEndpoint);
+            if (response.ok) {
+                this.data = await response.json();
+                return;
+            }
+        } catch {
+            // Network error, continue to fallback
+        }
+
+        // 3. Embedded fallback
+        this.data = this.getEmbeddedData();
+    }
+
+    getEmbeddedData() {
+        return [
+            {
+                id: 1,
+                title: 'TDUSA Pilot Exam 2025',
+                category: 'pilot',
+                date: '2025-08-15',
+                description: 'Annual pilot examination for A/L students across Trincomalee District',
+                image: '/assets/images/events/pilot-exam-2025.jpg',
+                gallery: [
+                    '/assets/images/events/pilot-1.jpg',
+                    '/assets/images/events/pilot-2.jpg',
+                    '/assets/images/events/pilot-3.jpg'
+                ]
+            },
+            {
+                id: 2,
+                title: 'Leadership Workshop 2025',
+                category: 'academic',
+                date: '2025-06-20',
+                description: 'Three-day leadership development workshop with industry experts',
+                image: '/assets/images/events/leadership-2025.jpg',
+                gallery: [
+                    '/assets/images/events/leadership-1.jpg',
+                    '/assets/images/events/leadership-2.jpg'
+                ]
+            },
+            {
+                id: 3,
+                title: 'Cultural Night 2025',
+                category: 'social',
+                date: '2025-04-12',
+                description: 'Celebration of Trincomalee heritage with music, dance, and food',
+                image: '/assets/images/events/cultural-2025.jpg',
+                gallery: [
+                    '/assets/images/events/cultural-1.jpg',
+                    '/assets/images/events/cultural-2.jpg',
+                    '/assets/images/events/cultural-3.jpg'
+                ]
+            },
+            {
+                id: 4,
+                title: 'Blood Donation Drive 2025',
+                category: 'service',
+                date: '2025-03-08',
+                description: 'Community service blood donation campaign at Trincomalee Hospital',
+                image: '/assets/images/events/blood-donation-2025.jpg',
+                gallery: [
+                    '/assets/images/events/blood-1.jpg',
+                    '/assets/images/events/blood-2.jpg'
+                ]
+            },
+            {
+                id: 5,
+                title: 'Career Guidance Fair 2024',
+                category: 'academic',
+                date: '2024-11-25',
+                description: 'University and career guidance fair with 20+ institutions',
+                image: '/assets/images/events/career-fair-2024.jpg',
+                gallery: []
+            },
+            {
+                id: 6,
+                title: 'Annual General Meeting 2024',
+                category: 'academic',
+                date: '2024-09-15',
+                description: 'AGM with election of new committee members for 2025',
+                image: '/assets/images/events/agm-2024.jpg',
+                gallery: []
+            },
+            {
+                id: 7,
+                title: 'TDUSA Sports Tournament 2024',
+                category: 'social',
+                date: '2024-07-20',
+                description: 'Inter-university sports tournament - cricket, football, volleyball',
+                image: '/assets/images/events/sports-2024.jpg',
+                gallery: [
+                    '/assets/images/events/sports-1.jpg',
+                    '/assets/images/events/sports-2.jpg'
+                ]
+            },
+            {
+                id: 8,
+                title: 'Environmental Cleanup 2024',
+                category: 'service',
+                date: '2024-05-05',
+                description: 'Beach cleanup at Nilaveli and Uppuveli beaches',
+                image: '/assets/images/events/cleanup-2024.jpg',
+                gallery: []
+            }
+        ];
+    }
+
+    bindFilters() {
+        this.filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const filter = btn.dataset.filter;
+                this.setFilter(filter);
+            });
+        });
+    }
+
+    setFilter(filter) {
+        this.currentFilter = filter;
+
+        this.filterBtns.forEach(btn => {
+            const isActive = btn.dataset.filter === filter;
+            btn.classList.toggle('active', isActive);
+            btn.setAttribute('aria-selected', isActive);
+        });
+
+        this.render();
+    }
+
+    render() {
+        if (!this.container) return;
+
+        // Get visibility settings from localStorage
+        const visibility = this.getVisibility('events', {});
+
+        const filtered = this.currentFilter === 'all'
+            ? this.data
+            : this.data.filter(event => event.category === this.currentFilter);
+
+        // Filter by visibility
+        const visibleEvents = filtered.filter(event => visibility[event.id] !== false);
+
+        if (visibleEvents.length === 0) {
+            this.container.innerHTML = `
+                <div class="events-empty" style="grid-column: 1 / -1; text-align: center; padding: 3rem; color: var(--color-text-muted);">
+                    <svg viewBox="0 0 24 24" width="64" height="64" style="margin: 0 auto 1rem; opacity: 0.3;" aria-hidden="true"><path fill="currentColor" d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11z"/></svg>
+                    <h3>No events found</h3>
+                    <p>No events match the selected category</p>
+                </div>
+            `;
+            return;
+        }
+
+        this.container.innerHTML = visibleEvents.map((event, index) => `
+            <article class="event-card" style="animation-delay: ${index * 100}ms" data-animate="fade-up">
+                <div class="event-image">
+                    <img src="${Utils.sanitizeHTML(event.image)}"
+                         alt="${Utils.sanitizeHTML(event.title)}"
+                         loading="lazy"
+                         onerror="this.src='/assets/images/events/placeholder.svg'">
+                    <span class="event-category">${this.formatCategory(event.category)}</span>
+                </div>
+                <div class="event-content">
+                    <h4 class="event-title">${Utils.sanitizeHTML(event.title)}</h4>
+                    <div class="event-date">
+                        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11z"/></svg>
+                        ${Utils.formatDate(event.date)}
+                    </div>
+                    <p style="margin-top: 0.75rem; font-size: 0.9375rem; color: var(--color-text-muted);">${Utils.sanitizeHTML(event.description)}</p>
+                </div>
+            </article>
+        `).join('');
+    }
+
+    getVisibility(key, defaultValue = {}) {
+        const stored = localStorage.getItem(`tdusa-visibility-${key}`);
+        if (stored) {
+            try {
+                return JSON.parse(stored);
+            } catch {
+                return defaultValue;
+            }
+        }
+        return defaultValue;
+    }
+
+    formatCategory(category) {
+        const categories = {
+            pilot: 'Pilot Exam',
+            academic: 'Academic',
+            social: 'Social & Cultural',
+            service: 'Community Service'
+        };
+        return categories[category] || category;
+    }
+}
+
+// ============================================================================
+// Gallery Manager
+// ============================================================================
+class GalleryManager {
+    constructor() {
+        this.container = document.querySelector(CONFIG.selectors.gallery);
+        this.data = null;
+        this.init();
+    }
+
+    async init() {
+        await this.loadData();
+        this.render();
+        // Listen for storage changes from admin panel (cross-tab sync)
+        window.addEventListener('storage', (e) => {
+            if (e.key === 'tdusa-gallery') {
+                this.loadData().then(() => this.render());
+            }
+            if (e.key && e.key.startsWith('tdusa-visibility-')) {
+                this.render();
+            }
+        });
+    }
+
+    async loadData() {
+        // 1. Check localStorage (admin panel data)
+        const stored = localStorage.getItem('tdusa-gallery');
+        if (stored) {
+            try {
+                this.data = JSON.parse(stored);
+                return;
+            } catch {
+                // Invalid data, continue to fallback
+            }
+        }
+
+        // 2. Try API
+        try {
+            const response = await fetch(CONFIG.api.galleryEndpoint);
+            if (response.ok) {
+                this.data = await response.json();
+                return;
+            }
+        } catch {
+            // Network error, continue to fallback
+        }
+
+        // 3. Embedded fallback
+        this.data = this.getEmbeddedData();
+    }
+
+    getEmbeddedData() {
+        // IDs must match admin panel default data for visibility controls to work
+        // Admin panel uses 'image' field, main website uses 'src' - handle both in render()
+        return [
+            { id: '1', src: '/assets/images/moments/moment-1.jpg', caption: 'TDUSA Annual Conference 2025' },
+            { id: '2', src: '/assets/images/moments/moment-2.jpg', caption: 'Leadership Workshop Participants' },
+            { id: '3', src: '/assets/images/moments/moment-3.jpg', caption: 'Cultural Night Performance' },
+            { id: '4', src: '/assets/images/moments/moment-4.jpg', caption: 'Blood Donation Drive' },
+            { id: '5', src: '/assets/images/moments/moment-5.jpg', caption: 'Sports Tournament Winners' },
+            { id: '6', src: '/assets/images/moments/moment-6.jpg', caption: 'Beach Cleanup Volunteers' },
+            { id: '7', src: '/assets/images/moments/moment-7.jpg', caption: 'Career Fair Networking' },
+            { id: '8', src: '/assets/images/moments/moment-8.jpg', caption: 'Committee Meeting 2025' },
+            { id: '9', src: '/assets/images/moments/moment-9.jpg', caption: 'Alumni Reunion 2024' },
+            { id: '10', src: '/assets/images/moments/moment-10.jpg', caption: 'Pilot Exam Preparation Session' },
+            { id: '11', src: '/assets/images/moments/moment-11.jpg', caption: 'Community Service Project' },
+            { id: '12', src: '/assets/images/moments/moment-12.jpg', caption: 'Graduation Celebration' }
+        ];
+    }
+
+    render() {
+        if (!this.container) return;
+
+        // Get visibility settings from localStorage
+        const visibility = this.getVisibility('gallery', {});
+
+        // Filter by visibility (using index as ID if no explicit ID)
+        const visibleItems = this.data.filter((item, index) => visibility[item.id || index] !== false);
+
+        if (visibleItems.length === 0) {
+            this.container.innerHTML = `
+                <div class="gallery-empty" style="grid-column: 1 / -1; text-align: center; padding: 3rem; color: var(--color-text-muted);">
+                    <svg viewBox="0 0 24 24" width="64" height="64" style="margin: 0 auto 1rem; opacity: 0.3;" aria-hidden="true"><path fill="currentColor" d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11z"/></svg>
+                    <h3>No gallery images</h3>
+                    <p>No images available</p>
+                </div>
+            `;
+            return;
+        }
+
+        // Handle both 'src' (embedded) and 'image' (admin panel) fields
+        this.container.innerHTML = visibleItems.map((item, index) => {
+            const imageSrc = item.src || item.image || '';
+            return `
+            <figure class="gallery-item" role="listitem" style="animation-delay: ${index * 50}ms" data-animate="fade-up">
+                <img src="${Utils.sanitizeHTML(imageSrc)}"
+                     alt="${Utils.sanitizeHTML(item.caption)}"
+                     loading="lazy"
+                     onerror="this.src='/assets/images/moments/placeholder.svg'">
+                <figcaption class="gallery-overlay">
+                    <span class="gallery-caption">${Utils.sanitizeHTML(item.caption)}</span>
+                </figcaption>
+            </figure>
+        `;
+        }).join('');
+
+        // Add click to view full size
+        this.container.querySelectorAll('.gallery-item').forEach(item => {
+            item.addEventListener('click', () => this.openLightbox(item));
+        });
+    }
+
+    getVisibility(key, defaultValue = {}) {
+        const stored = localStorage.getItem(`tdusa-visibility-${key}`);
+        if (stored) {
+            try {
+                return JSON.parse(stored);
+            } catch {
+                return defaultValue;
+            }
+        }
+        return defaultValue;
+    }
+
+    openLightbox(item) {
+        const img = item.querySelector('img');
+        const caption = item.querySelector('.gallery-caption')?.textContent || '';
+
+        const lightbox = document.createElement('div');
+        lightbox.className = 'lightbox';
+        lightbox.innerHTML = `
+            <div class="lightbox-backdrop" data-close></div>
+            <div class="lightbox-content" role="dialog" aria-modal="true" aria-label="${Utils.sanitizeHTML(caption)}">
+                <button class="lightbox-close" aria-label="Close" data-close>
+                    <svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+                </button>
+                <img src="${img.src}" alt="${Utils.sanitizeHTML(caption)}">
+                <figcaption class="lightbox-caption">${Utils.sanitizeHTML(caption)}</figcaption>
+            </div>
+        `;
+
+        // Add lightbox styles if not present
+        if (!document.getElementById('lightbox-styles')) {
+            const style = document.createElement('style');
+            style.id = 'lightbox-styles';
+            style.textContent = `
+                .lightbox {
+                    position: fixed;
+                    inset: 0;
+                    z-index: 1000;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    padding: 2rem;
+                    animation: fadeIn 0.3s ease-out;
+                }
+                .lightbox-backdrop {
+                    position: absolute;
+                    inset: 0;
+                    background: rgba(0,0,0,0.95);
+                }
+                .lightbox-content {
+                    position: relative;
+                    max-width: 90vw;
+                    max-height: 90vh;
+                    text-align: center;
+                }
+                .lightbox-content img {
+                    max-width: 100%;
+                    max-height: 80vh;
+                    border-radius: var(--radius-md);
+                    box-shadow: var(--shadow-xl);
+                }
+                .lightbox-close {
+                    position: absolute;
+                    top: -50px;
+                    right: 0;
+                    width: 44px;
+                    height: 44px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    color: white;
+                    background: rgba(255,255,255,0.1);
+                    border-radius: 50%;
+                    backdrop-filter: blur(10px);
+                }
+                .lightbox-close:hover { background: rgba(255,255,255,0.2); }
+                .lightbox-caption {
+                    margin-top: 1rem;
+                    color: white;
+                    font-size: 1rem;
+                }
+                @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+            `;
+            document.head.appendChild(style);
+        }
+
+        document.body.appendChild(lightbox);
+        document.body.style.overflow = 'hidden';
+
+        const closeLightbox = () => {
+            lightbox.style.animation = 'fadeIn 0.3s ease-out reverse';
+            setTimeout(() => {
+                lightbox.remove();
+                document.body.style.overflow = '';
+            }, 300);
+        };
+
+        lightbox.querySelectorAll('[data-close]').forEach(el => {
+            el.addEventListener('click', closeLightbox);
+        });
+
+        document.addEventListener('keydown', function handleKeydown(e) {
+            if (e.key === 'Escape') {
+                closeLightbox();
+                document.removeEventListener('keydown', handleKeydown);
+            }
+        });
+    }
+}
+
+// ============================================================================
+// Content Manager (reads dynamic content from admin panel)
+// ============================================================================
+class ContentManager {
+    constructor() {
+        this.init();
+    }
+
+    init() {
+        this.applyContent();
+        // Listen for storage changes from admin panel (cross-tab sync)
+        window.addEventListener('storage', (e) => {
+            if (e.key === 'tdusa-content') {
+                this.applyContent();
+            }
+        });
+    }
+
+    applyContent() {
+        const stored = localStorage.getItem('tdusa-content');
+        if (!stored) return;
+
+        try {
+            const content = JSON.parse(stored);
+
+            // Hero section
+            if (content.hero) {
+                this.updateHero(content.hero);
+            }
+
+            // Pilot exam year
+            if (content.pilotExam && content.pilotExam.year) {
+                this.updatePilotExamYear(content.pilotExam.year);
+            }
+        } catch (e) {
+            console.warn('Failed to apply content:', e);
+        }
+    }
+
+    updateHero(hero) {
+        const badge = document.querySelector('.hero-badge');
+        if (badge && hero.badge) {
+            badge.innerHTML = `<span class="badge-dot" aria-hidden="true"></span>${Utils.sanitizeHTML(hero.badge)}`;
+        }
+
+        const title = document.getElementById('hero-title');
+        if (title && hero.title) {
+            title.innerHTML = Utils.sanitizeHTML(hero.title).replace(/\n/g, '<br>');
+        }
+
+        const subtitle = document.querySelector('.hero-subtitle');
+        if (subtitle && hero.subtitle) {
+            subtitle.textContent = Utils.sanitizeHTML(hero.subtitle);
+        }
+
+        const btnPrimary = document.getElementById('check-results-btn');
+        if (btnPrimary && hero.btnPrimary) {
+            btnPrimary.innerHTML = `<span>${Utils.sanitizeHTML(hero.btnPrimary)}</span>`;
+        }
+
+        const btnSecondary = document.querySelector('.hero-actions .btn-outline');
+        if (btnSecondary && hero.btnSecondary) {
+            btnSecondary.innerHTML = `<span>${Utils.sanitizeHTML(hero.btnSecondary)}</span>`;
+        }
+    }
+
+    updatePilotExamYear(year) {
+        const yearDisplays = document.querySelectorAll('[data-pilot-exam-year]');
+        yearDisplays.forEach(el => {
+            el.textContent = year;
+        });
+    }
+}
+
+// ============================================================================
+// Section Visibility Manager
+// ============================================================================
+class SectionVisibilityManager {
+    constructor() {
+        this.init();
+    }
+
+    init() {
+        this.applySectionVisibility();
+        // Listen for storage changes from admin panel (cross-tab sync)
+        window.addEventListener('storage', (e) => {
+            if (e.key && e.key.startsWith('tdusa-visibility-')) {
+                this.applySectionVisibility();
+            }
+        });
+    }
+
+    getVisibility(key, defaultValue = {}) {
+        const stored = localStorage.getItem(`tdusa-visibility-${key}`);
+        if (stored) {
+            try {
+                return JSON.parse(stored);
+            } catch {
+                return defaultValue;
+            }
+        }
+        return defaultValue;
+    }
+
+    applySectionVisibility() {
+        const visibility = this.getVisibility('sections', {});
+
+        // Map section keys to section IDs
+        const sectionMap = {
+            'hero': 'hero',
+            'about': 'about',
+            'advantages': 'advantages',
+            'committee': 'committee',
+            'monitoring-committee': 'monitoring-committee',
+            'events': 'events',
+            'pilot-exam': 'pilot-exam',
+            'contact': 'contact'
+        };
+
+        Object.entries(sectionMap).forEach(([key, sectionId]) => {
+            const section = document.getElementById(sectionId);
+            if (section) {
+                const isVisible = visibility[key] !== false;
+                section.hidden = !isVisible;
+                section.style.display = isVisible ? '' : 'none';
+            }
+        });
+
+        // Also handle pilot exam section visibility from pilotExam visibility
+        const pilotExamVisibility = this.getVisibility('pilotExam', {});
+        const pilotExamSection = document.getElementById('pilot-exam');
+        if (pilotExamSection) {
+            const isVisible = pilotExamVisibility.section !== false;
+            pilotExamSection.hidden = !isVisible;
+            pilotExamSection.style.display = isVisible ? '' : 'none';
+        }
+    }
+}
+
+// ============================================================================
+// Pilot Exam Results Manager
+// ============================================================================
+class PilotExamManager {
+    constructor() {
+        this.form = document.querySelector(CONFIG.selectors.pilotExamForm);
+        this.resultContainer = document.querySelector(CONFIG.selectors.pilotExamResult);
+        this.indexInput = document.querySelector(CONFIG.selectors.indexNumberInput);
+        this.checkBtn = document.querySelector(CONFIG.selectors.checkResultsBtn);
+        this.resultModal = document.querySelector(CONFIG.selectors.resultModal);
+        this.modalBody = document.querySelector(CONFIG.selectors.modalBody);
+        this.modalCloseBtns = document.querySelectorAll(CONFIG.selectors.modalClose);
+        this.data = null;
+        this.cache = new Map();
+        this.init();
+    }
+
+    async init() {
+        await this.loadData();
+        this.updateExamYearDisplay();
+        this.bindEvents();
+        this.checkSectionVisibility();
+        // Listen for storage changes from admin panel (cross-tab sync)
+        window.addEventListener('storage', (e) => {
+            if (e.key === 'tdusa-pilot-exam' || e.key === 'tdusa-pilot-exam-year') {
+                this.loadData().then(() => {
+                    this.updateExamYearDisplay();
+                    this.checkSectionVisibility();
+                });
+            }
+            if (e.key && e.key.startsWith('tdusa-visibility-')) {
+                this.checkSectionVisibility();
+            }
+        });
+    }
+
+    checkSectionVisibility() {
+        const pilotExamSection = document.getElementById('pilot-exam');
+        if (pilotExamSection) {
+            const visibility = this.getVisibility('pilotExam', {});
+            const isVisible = visibility.section !== false;
+            pilotExamSection.hidden = !isVisible;
+            pilotExamSection.style.display = isVisible ? '' : 'none';
+        }
+    }
+
+    getVisibility(key, defaultValue = {}) {
+        const stored = localStorage.getItem(`tdusa-visibility-${key}`);
+        if (stored) {
+            try {
+                return JSON.parse(stored);
+            } catch {
+                return defaultValue;
+            }
+        }
+        return defaultValue;
+    }
+
+    updateExamYearDisplay() {
+        // Read exam year from localStorage (set by admin panel)
+        // Default to latest exam year in data or current year
+        let examYear = localStorage.getItem('tdusa-pilot-exam-year');
+
+        if (!examYear && this.data) {
+            // Try to get year from data (examYear field)
+            const entries = Object.values(this.data);
+            if (entries.length > 0 && entries[0].examYear) {
+                examYear = entries[0].examYear;
+            } else {
+                examYear = new Date().getFullYear().toString();
+            }
+        } else if (!examYear) {
+            examYear = new Date().getFullYear().toString();
+        }
+
+        const yearDisplays = document.querySelectorAll('[data-pilot-exam-year]');
+        yearDisplays.forEach(el => {
+            el.textContent = examYear;
+        });
+    }
+
+    async loadData() {
+        // 1. Check localStorage (admin panel data) - primary source
+        const stored = localStorage.getItem('tdusa-pilot-exam');
+        if (stored) {
+            try {
+                this.data = JSON.parse(stored);
+                // Update cache
+                localStorage.setItem(CONFIG.storage.pilotExamCache, JSON.stringify({
+                    data: this.data,
+                    timestamp: Date.now()
+                }));
+                return;
+            } catch {
+                // Invalid data, continue to fallback
+            }
+        }
+
+        // 2. Check cache
+        try {
+            const cached = localStorage.getItem(CONFIG.storage.pilotExamCache);
+            if (cached) {
+                const { data, timestamp } = JSON.parse(cached);
+                if (Date.now() - timestamp < 24 * 60 * 60 * 1000) {
+                    this.data = data;
+                    return;
+                }
+            }
+        } catch {
+            // Invalid cache, continue
+        }
+
+        // 3. Try API
+        try {
+            const response = await fetch(CONFIG.api.pilotExamEndpoint);
+            if (response.ok) {
+                this.data = await response.json();
+                localStorage.setItem(CONFIG.storage.pilotExamCache, JSON.stringify({
+                    data: this.data,
+                    timestamp: Date.now()
+                }));
+                return;
+            }
+        } catch {
+            // Network error, continue to fallback
+        }
+
+        // 4. Embedded fallback
+        this.data = this.getEmbeddedData();
+    }
+
+    getEmbeddedData() {
+        // Sample pilot exam results data
+        // In production, this would come from an Excel sheet uploaded via admin panel
+        return {
+            "20251234": { maths: 85, physics: 78, chemistry: 92, zscore: 1.847, rank: 12 },
+            "20251235": { maths: 92, physics: 88, chemistry: 85, zscore: 2.103, rank: 5 },
+            "20251236": { maths: 78, physics: 82, chemistry: 75, zscore: 0.923, rank: 45 },
+            "20251237": { maths: 88, physics: 91, chemistry: 89, zscore: 2.341, rank: 3 },
+            "20251238": { maths: 72, physics: 68, chemistry: 70, zscore: 0.456, rank: 78 },
+            "20251239": { maths: 95, physics: 94, chemistry: 96, zscore: 2.876, rank: 1 },
+            "20251240": { maths: 81, physics: 79, chemistry: 83, zscore: 1.234, rank: 28 },
+            "20251241": { maths: 69, physics: 71, chemistry: 65, zscore: 0.123, rank: 112 },
+            "20251242": { maths: 87, physics: 85, chemistry: 90, zscore: 2.012, rank: 8 },
+            "20251243": { maths: 76, physics: 74, chemistry: 78, zscore: 0.678, rank: 62 }
+        };
+    }
+
+    bindEvents() {
+        // Form submission
+        if (this.form) {
+            this.form.addEventListener('submit', (e) => this.handleSubmit(e));
+        }
+
+        // Check results button in hero
+        if (this.checkBtn) {
+            this.checkBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                document.querySelector('#pilot-exam')?.scrollIntoView({ behavior: 'smooth' });
+                setTimeout(() => this.indexInput?.focus(), 500);
+            });
+        }
+
+        // Modal close
+        this.modalCloseBtns.forEach(btn => {
+            btn.addEventListener('click', () => this.closeModal());
+        });
+
+        // Close on backdrop click
+        if (this.resultModal) {
+            this.resultModal.querySelector('.modal-backdrop')?.addEventListener('click', () => this.closeModal());
+        }
+
+        // Close on escape
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && this.resultModal && !this.resultModal.hidden) {
+                this.closeModal();
+            }
+        });
+    }
+
+    handleSubmit(e) {
+        e.preventDefault();
+
+        const indexNumber = this.indexInput?.value?.trim();
+        if (!indexNumber) {
+            this.showError(this.indexInput, 'Please enter your index number');
+            return;
+        }
+
+        this.clearError(this.indexInput);
+        this.lookupResult(indexNumber);
+    }
+
+    lookupResult(indexNumber) {
+        // Show loading state
+        const submitBtn = this.form.querySelector('button[type="submit"]');
+        const originalText = submitBtn.innerHTML;
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = `
+            <span class="spinner" style="width: 20px; height: 20px; border: 2px solid rgba(255,255,255,0.3); border-top-color: white; border-radius: 50%; animation: spin 1s linear infinite;"></span>
+            <span>Checking...</span>
+        `;
+
+        // Simulate API delay
+        setTimeout(() => {
+            const result = this.data[indexNumber];
+
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = originalText;
+
+            if (result) {
+                this.showResult(result, indexNumber);
+            } else {
+                this.showError(this.indexInput, 'No results found for this index number. Please verify and try again.');
+                Utils.showToast('No results found for this index number', 'error');
+            }
+        }, 800);
+    }
+
+    showResult(result, indexNumber) {
+        // Determine pass/fail (example: average > 60)
+        const average = (result.maths + result.physics + result.chemistry) / 3;
+        const isPass = average >= 60;
+
+        // Show inline result
+        if (this.resultContainer) {
+            this.resultContainer.hidden = false;
+            this.resultContainer.innerHTML = `
+                <div class="result-header">
+                    <h4>Results for Index: ${Utils.sanitizeHTML(indexNumber)}</h4>
+                    <span class="result-badge ${isPass ? 'pass' : 'fail'}">${isPass ? 'Pass' : 'Needs Improvement'}</span>
+                </div>
+                <div class="result-grid">
+                    <div class="result-item">
+                        <span class="result-label">Mathematics</span>
+                        <span class="result-value">${result.maths}</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Physics</span>
+                        <span class="result-value">${result.physics}</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Chemistry</span>
+                        <span class="result-value">${result.chemistry}</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Average</span>
+                        <span class="result-value">${average.toFixed(1)}</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Z-Score</span>
+                        <span class="result-value zscore">${result.zscore.toFixed(3)}</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">District Rank</span>
+                        <span class="result-value rank">${result.rank}</span>
+                    </div>
+                </div>
+                <div class="result-actions">
+                    <button type="button" class="btn btn-outline" onclick="this.closest('.pilot-exam-result').hidden=true; document.getElementById('index-number').value=''">
+                        Check Another
+                    </button>
+                    <button type="button" class="btn btn-primary" data-print-result>
+                        <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M19 8H5c-1.66 0-3 1.34-3 3v6h4v4h12v-4h4v-6c0-1.66-1.34-3-3-3zm-6 12c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm0-4c-.55 0-1-.45-1-1V7c0-.55.45-1 1-1s1 .45 1 1v8c0 .55-.45 1-1 1z"/></svg>
+                        Print Result
+                    </button>
+                </div>
+            `;
+
+            // Add print functionality
+            this.resultContainer.querySelector('[data-print-result]')?.addEventListener('click', () => {
+                this.printResult(result, indexNumber, isPass, average);
+            });
+        }
+
+        // Also show in modal
+        this.showModalResult(result, indexNumber, isPass, average);
+
+        Utils.showToast('Results found!', 'success');
+    }
+
+    showModalResult(result, indexNumber, isPass, average) {
+        if (!this.modalBody || !this.resultModal) return;
+
+        // Get exam year from localStorage
+        let examYear = localStorage.getItem('tdusa-pilot-exam-year');
+        if (!examYear && this.data) {
+            const entries = Object.values(this.data);
+            if (entries.length > 0 && entries[0].examYear) {
+                examYear = entries[0].examYear;
+            } else {
+                examYear = new Date().getFullYear().toString();
+            }
+        } else if (!examYear) {
+            examYear = new Date().getFullYear().toString();
+        }
+
+        this.modalBody.innerHTML = `
+            <div class="modal-result">
+                <div class="modal-result-header">
+                    <h4>TDUSA Pilot Exam ${examYear}</h4>
+                    <p>Index Number: ${Utils.sanitizeHTML(indexNumber)}</p>
+                    <span class="result-badge ${isPass ? 'pass' : 'fail'}">${isPass ? 'Pass' : 'Needs Improvement'}</span>
+                </div>
+                <div class="modal-result-grid">
+                    <div class="result-item">
+                        <span class="result-label">Mathematics</span>
+                        <span class="result-value">${result.maths}</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Physics</span>
+                        <span class="result-value">${result.physics}</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Chemistry</span>
+                        <span class="result-value">${result.chemistry}</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Average</span>
+                        <span class="result-value">${average.toFixed(1)}</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Z-Score</span>
+                        <span class="result-value zscore">${result.zscore.toFixed(3)}</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">District Rank</span>
+                        <span class="result-value rank">${result.rank}</span>
+                    </div>
+                </div>
+                <div class="modal-result-actions">
+                    <button type="button" class="btn btn-outline" data-print-modal>
+                        <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M19 8H5c-1.66 0-3 1.34-3 3v6h4v4h12v-4h4v-6c0-1.66-1.34-3-3-3zm-6 12c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm0-4c-.55 0-1-.45-1-1V7c0-.55.45-1 1-1s1 .45 1 1v8c0 .55-.45 1-1 1z"/></svg>
+                        Print
+                    </button>
+                    <button type="button" class="btn btn-primary" data-close-modal>Close</button>
+                </div>
+            </div>
+        `;
+
+        this.resultModal.hidden = false;
+        document.body.style.overflow = 'hidden';
+
+        // Bind modal actions
+        this.modalBody.querySelector('[data-print-modal]')?.addEventListener('click', () => {
+            this.printResult(result, indexNumber, isPass, average);
+        });
+        this.modalBody.querySelector('[data-close-modal]')?.addEventListener('click', () => this.closeModal());
+    }
+
+    printResult(result, indexNumber, isPass, average) {
+        const printWindow = window.open('', '_blank');
+        printWindow.document.write(`
+            <!DOCTYPE html>
+            <html>
+            <head>
+                <title>TDUSA Pilot Exam Result - ${indexNumber}</title>
+                <style>
+                    body { font-family: Arial, sans-serif; padding: 2rem; max-width: 600px; margin: 0 auto; }
+                    .header { text-align: center; border-bottom: 2px solid #0553f1; padding-bottom: 1rem; margin-bottom: 2rem; }
+                    .logo { color: #0553f1; font-size: 2rem; font-weight: bold; }
+                    .tagline { color: #666; font-size: 0.9rem; }
+                    .result-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+                    .result-item { padding: 1rem; background: #f5f5f5; border-radius: 8px; text-align: center; }
+                    .result-label { display: block; font-size: 0.8rem; color: #666; text-transform: uppercase; }
+                    .result-value { font-size: 1.5rem; font-weight: bold; color: #333; }
+                    .zscore { color: #0553f1 !important; }
+                    .rank { color: #ff6b35 !important; }
+                    .badge { display: inline-block; padding: 0.5rem 1rem; border-radius: 20px; font-weight: bold; }
+                    .pass { background: #d4edda; color: #155724; }
+                    .fail { background: #f8d7da; color: #721c24; }
+                    .footer { margin-top: 2rem; text-align: center; color: #666; font-size: 0.8rem; }
+                    @media print { body { padding: 0; } .no-print { display: none; } }
+                </style>
+            </head>
+            <body onload="window.print()">
+                <div class="header">
+                    <div class="logo">TDUSA</div>
+                    <div class="tagline">Studies Determine Future</div>
+                    <h2>Pilot Exam Result 2025</h2>
+                </div>
+                <p><strong>Index Number:</strong> ${indexNumber}</p>
+                <span class="badge ${isPass ? 'pass' : 'fail'}">${isPass ? 'Pass' : 'Needs Improvement'}</span>
+                <div class="result-grid">
+                    <div class="result-item"><span class="result-label">Mathematics</span><span class="result-value">${result.maths}</span></div>
+                    <div class="result-item"><span class="result-label">Physics</span><span class="result-value">${result.physics}</span></div>
+                    <div class="result-item"><span class="result-label">Chemistry</span><span class="result-value">${result.chemistry}</span></div>
+                    <div class="result-item"><span class="result-label">Average</span><span class="result-value">${average.toFixed(1)}</span></div>
+                    <div class="result-item"><span class="result-label">Z-Score</span><span class="result-value zscore">${result.zscore.toFixed(3)}</span></div>
+                    <div class="result-item"><span class="result-label">District Rank</span><span class="result-value rank">${result.rank}</span></div>
+                </div>
+                <div class="footer">
+                    <p>Trincomalee District University Students' Association</p>
+                    <p>This is an official TDUSA pilot exam result document.</p>
+                </div>
+            </body>
+            </html>
+        `);
+        printWindow.document.close();
+    }
+
+    closeModal() {
+        if (this.resultModal) {
+            this.resultModal.hidden = true;
+            document.body.style.overflow = '';
+        }
+    }
+
+    showError(input, message) {
+        if (!input) return;
+        input.style.borderColor = 'var(--color-error)';
+        const errorEl = input.parentElement?.querySelector('.form-error');
+        if (errorEl) errorEl.textContent = message;
+    }
+
+    clearError(input) {
+        if (!input) return;
+        input.style.borderColor = '';
+        const errorEl = input.parentElement?.querySelector('.form-error');
+        if (errorEl) errorEl.textContent = '';
+    }
+}
+
+// ============================================================================
+// Contact Form Manager
+// ============================================================================
+class ContactFormManager {
+    constructor() {
+        this.form = document.querySelector(CONFIG.selectors.contactForm);
+        this.init();
+    }
+
+    init() {
+        if (this.form) {
+            this.form.addEventListener('submit', (e) => this.handleSubmit(e));
+
+            // Real-time validation
+            this.form.querySelectorAll('input, select, textarea').forEach(input => {
+                input.addEventListener('blur', () => this.validateField(input));
+                input.addEventListener('input', () => this.clearError(input));
+            });
+        }
+    }
+
+    validateField(input) {
+        const value = input.value.trim();
+        let isValid = true;
+        let message = '';
+
+        if (input.required && !value) {
+            isValid = false;
+            message = `${input.labels[0]?.textContent?.replace('*', '') || 'This field'} is required`;
+        } else if (input.type === 'email' && value && !Utils.isValidEmail(value)) {
+            isValid = false;
+            message = 'Please enter a valid email address';
+        } else if (input.type === 'tel' && value && !Utils.isValidPhone(value)) {
+            isValid = false;
+            message = 'Please enter a valid phone number';
+        }
+
+        if (!isValid) {
+            this.showError(input, message);
+        } else {
+            this.clearError(input);
+        }
+
+        return isValid;
+    }
+
+    handleSubmit(e) {
+        e.preventDefault();
+
+        let isValid = true;
+        this.form.querySelectorAll('input, select, textarea').forEach(input => {
+            if (!this.validateField(input)) isValid = false;
+        });
+
+        if (!isValid) {
+            Utils.showToast('Please fix the errors above', 'error');
+            return;
+        }
+
+        // Simulate form submission
+        const submitBtn = this.form.querySelector('button[type="submit"]');
+        const originalText = submitBtn.innerHTML;
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = `
+            <span class="spinner" style="width: 20px; height: 20px; border: 2px solid rgba(255,255,255,0.3); border-top-color: white; border-radius: 50%; animation: spin 1s linear infinite;"></span>
+            <span>Sending...</span>
+        `;
+
+        setTimeout(() => {
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = originalText;
+            this.form.reset();
+            Utils.showToast('Message sent successfully! We\'ll get back to you soon.', 'success');
+        }, 1500);
+    }
+
+    showError(input, message) {
+        input.style.borderColor = 'var(--color-error)';
+        const errorEl = input.parentElement?.querySelector('.form-error');
+        if (errorEl) errorEl.textContent = message;
+    }
+
+    clearError(input) {
+        input.style.borderColor = '';
+        const errorEl = input.parentElement?.querySelector('.form-error');
+        if (errorEl) errorEl.textContent = '';
+    }
+}
+
+// ============================================================================
+// Hero Stats Counter
+// ============================================================================
+class HeroStatsCounter {
+    constructor() {
+        this.stats = document.querySelectorAll('.stat-value[data-count]');
+        this.observer = null;
+        this.init();
+    }
+
+    init() {
+        this.observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const target = parseInt(entry.target.dataset.count, 10);
+                    Utils.animateNumber(entry.target, target);
+                    this.observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        this.stats.forEach(stat => this.observer.observe(stat));
+    }
+}
+
+// ============================================================================
+// Cookie Consent Manager
+// ============================================================================
+class CookieConsentManager {
+    constructor() {
+        this.banner = null;
+        this.init();
+    }
+
+    init() {
+        const consent = localStorage.getItem(CONFIG.storage.cookieConsent);
+        if (!consent) {
+            this.showBanner();
+        }
+    }
+
+    showBanner() {
+        this.banner = document.createElement('div');
+        this.banner.className = 'cookie-banner';
+        this.banner.setAttribute('role', 'dialog');
+        this.banner.setAttribute('aria-label', 'Cookie consent');
+        this.banner.innerHTML = `
+            <div class="cookie-content">
+                <p>We use cookies to enhance your experience. By continuing to visit this site you agree to our use of cookies.</p>
+                <div class="cookie-actions">
+                    <button class="btn btn-primary btn-sm" data-accept>Accept All</button>
+                    <button class="btn btn-outline btn-sm" data-decline>Decline</button>
+                    <a href="/privacy" class="btn btn-outline btn-sm">Learn More</a>
+                </div>
+            </div>
+        `;
+
+        // Add styles
+        if (!document.getElementById('cookie-styles')) {
+            const style = document.createElement('style');
+            style.id = 'cookie-styles';
+            style.textContent = `
+                .cookie-banner {
+                    position: fixed;
+                    bottom: 0;
+                    left: 0;
+                    right: 0;
+                    background: var(--color-bg-elevated);
+                    border-top: 1px solid var(--color-border);
+                    padding: 1rem var(--container-padding);
+                    box-shadow: var(--shadow-xl);
+                    z-index: 999;
+                    animation: slideUp 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+                }
+                @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+                .cookie-content { max-width: var(--container-max); margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
+                .cookie-content p { margin: 0; font-size: 0.9375rem; color: var(--color-text); max-width: none; }
+                .cookie-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+                @media (max-width: 600px) { .cookie-content { flex-direction: column; text-align: center; } .cookie-actions { width: 100%; justify-content: center; } }
+            `;
+            document.head.appendChild(style);
+        }
+
+        document.body.appendChild(this.banner);
+
+        this.banner.querySelector('[data-accept]')?.addEventListener('click', () => this.accept());
+        this.banner.querySelector('[data-decline]')?.addEventListener('click', () => this.decline());
+    }
+
+    accept() {
+        localStorage.setItem(CONFIG.storage.cookieConsent, 'accepted');
+        this.hideBanner();
+    }
+
+    decline() {
+        localStorage.setItem(CONFIG.storage.cookieConsent, 'declined');
+        this.hideBanner();
+    }
+
+    hideBanner() {
+        if (this.banner) {
+            this.banner.style.animation = 'slideUp 0.3s ease-in reverse';
+            setTimeout(() => this.banner.remove(), 300);
+        }
+    }
+}
+
+// ============================================================================
+// Visual Effects
+// ============================================================================
+class VisualEffects {
+    constructor() {
+        this.init();
+    }
+
+    init() {
+        this.initParallax();
+        this.initMouseGlow();
+    }
+
+    initParallax() {
+        const orbs = document.querySelectorAll('.orb');
+        if (orbs.length === 0) return;
+
+        let ticking = false;
+        window.addEventListener('mousemove', (e) => {
+            if (!ticking) {
+                requestAnimationFrame(() => {
+                    const x = (e.clientX / window.innerWidth - 0.5) * 2;
+                    const y = (e.clientY / window.innerHeight - 0.5) * 2;
+
+                    orbs.forEach((orb, index) => {
+                        const factor = (index + 1) * 15;
+                        orb.style.transform = `translate(${x * factor}px, ${y * factor}px)`;
+                    });
+                    ticking = false;
+                });
+                ticking = true;
+            }
+        }, { passive: true });
+    }
+
+    initMouseGlow() {
+        const cards = document.querySelectorAll('.hero-card, .benefit-card, .committee-member, .event-card, .value-card');
+
+        cards.forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+
+                card.style.setProperty('--mouse-x', `${x}px`);
+                card.style.setProperty('--mouse-y', `${y}px`);
+            });
+        });
+    }
+}
+
+// ============================================================================
+// Performance Monitor
+// ============================================================================
+class PerformanceMonitor {
+    constructor() {
+        this.metrics = {};
+        this.init();
+    }
+
+    init() {
+        // Measure page load performance
+        window.addEventListener('load', () => {
+            setTimeout(() => this.reportMetrics(), 0);
+        });
+
+        // Monitor long tasks
+        if ('PerformanceObserver' in window) {
+            try {
+                const observer = new PerformanceObserver((list) => {
+                    list.getEntries().forEach(entry => {
+                        if (entry.duration > 50) {
+                            console.warn(`Long task detected: ${entry.name} took ${entry.duration.toFixed(2)}ms`);
+                        }
+                    });
+                });
+                observer.observe({ entryTypes: ['longtask'] });
+            } catch (e) {
+                // Not supported
+            }
+        }
+    }
+
+    reportMetrics() {
+        const navigation = performance.getEntriesByType('navigation')[0];
+        if (navigation) {
+            this.metrics = {
+                dns: navigation.domainLookupEnd - navigation.domainLookupStart,
+                tcp: navigation.connectEnd - navigation.connectStart,
+                ttfb: navigation.responseStart - navigation.requestStart,
+                download: navigation.responseEnd - navigation.responseStart,
+                domParse: navigation.domInteractive - navigation.responseEnd,
+                domReady: navigation.domContentLoadedEventEnd - navigation.domContentLoadedEventStart,
+                load: navigation.loadEventEnd - navigation.loadEventStart,
+                total: navigation.loadEventEnd - navigation.fetchStart
+            };
+
+            // Log in development
+            if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
+                console.group('🚀 TDUSA Performance Metrics');
+                console.table(this.metrics);
+                console.groupEnd();
+            }
+        }
+    }
+}
+
+// ============================================================================
+// Service Worker Registration
+// ============================================================================
+class ServiceWorkerManager {
+    constructor() {
+        this.init();
+    }
+
+    async init() {
+        if ('serviceWorker' in navigator) {
+            try {
+                const registration = await navigator.serviceWorker.register('/sw.js');
+                console.log('SW registered:', registration.scope);
+
+                // Check for updates
+                registration.addEventListener('updatefound', () => {
+                    const newWorker = registration.installing;
+                    newWorker.addEventListener('statechange', () => {
+                        if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+                            Utils.showToast('New version available! Refresh to update.', 'info', 10000);
+                        }
+                    });
+                });
+            } catch (error) {
+                console.warn('SW registration failed:', error);
+            }
+        }
+    }
+}
+
+// ============================================================================
+// Main Application Initialization
+// ============================================================================
+class TDUSAApp {
+    constructor() {
+        this.modules = {};
+        this.init();
+    }
+
+    init() {
+        // Wait for DOM to be ready
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', () => this.boot());
+        } else {
+            this.boot();
+        }
+    }
+
+    boot() {
+        console.log('🚀 TDUSA App initializing...');
+
+        // Core modules
+        this.modules.theme = new ThemeManager();
+        this.modules.navigation = new NavigationManager();
+        this.modules.smoothScroll = new SmoothScroll();
+        this.modules.scrollAnimations = new ScrollAnimations();
+        this.modules.heroStats = new HeroStatsCounter();
+        this.modules.visualEffects = new VisualEffects();
+        this.modules.performance = new PerformanceMonitor();
+        this.modules.serviceWorker = new ServiceWorkerManager();
+
+        // Feature modules
+        this.modules.content = new ContentManager();
+        this.modules.committee = new CommitteeManager();
+        this.modules.monitoringCommittee = new MonitoringCommitteeManager();
+        this.modules.events = new EventsManager();
+        this.modules.gallery = new GalleryManager();
+        this.modules.pilotExam = new PilotExamManager();
+        this.modules.sectionVisibility = new SectionVisibilityManager();
+        this.modules.contactForm = new ContactFormManager();
+        this.modules.cookieConsent = new CookieConsentManager();
+
+        // Update footer year
+        this.updateFooterYear();
+
+        // Add spinner animation styles
+        this.addGlobalStyles();
+
+        console.log('✅ TDUSA App initialized successfully');
+    }
+
+    updateFooterYear() {
+        const footerYear = document.querySelector('[data-footer-year]');
+        if (footerYear) {
+            footerYear.textContent = new Date().getFullYear();
+        }
+    }
+
+    addGlobalStyles() {
+        if (!document.getElementById('global-dynamic-styles')) {
+            const style = document.createElement('style');
+            style.id = 'global-dynamic-styles';
+            style.textContent = `
+                @keyframes spin {
+                    from { transform: rotate(0deg); }
+                    to { transform: rotate(360deg); }
+                }
+                .spinner { display: inline-block; }
+            `;
+            document.head.appendChild(style);
+        }
+    }
+}
+
+// Initialize the app
+const app = new TDUSAApp();
+
+// Export for debugging
+window.TDUSA = {
+    app,
+    modules: app.modules,
+    Utils
+};

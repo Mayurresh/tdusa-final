@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+    <title>TDUSA Admin Panel — AUTO-RELOAD TEST</title>
+    <meta name="description" content="TDUSA Admin Panel - Manage website content, committee members, events, gallery, and pilot exam results">
+    <meta name="robots" content="noindex, nofollow">
+
+    <link rel="icon" type="image/svg+xml" href="/assets/logo-icon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap"></noscript>
+
+    <!-- SheetJS for Excel parsing -->
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.0/package/dist/xlsx.full.min.js"></script>
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="/css/admin.css">
+
+    <style>
+        :root {
+            --color-primary: #0553f1;
+            --color-primary-dark: #043db8;
+            --color-primary-light: #3d7cff;
+            --color-primary-glow: rgba(5, 83, 241, 0.4);
+            --color-secondary: #00d4aa;
+            --color-accent: #ff6b35;
+            --color-bg: #f5f5f7;
+            --color-bg-elevated: #ffffff;
+            --color-bg-card: rgba(255, 255, 255, 0.95);
+            --color-text: #1a1a2e;
+            --color-text-muted: #6b6b80;
+            --color-text-light: #9a9ab0;
+            --color-border: rgba(26, 26, 46, 0.08);
+            --color-border-strong: rgba(26, 26, 46, 0.15);
+            --color-focus: #0553f1;
+            --color-error: #dc2626;
+            --color-success: #16a34a;
+            --color-warning: #f59e0b;
+            --shadow-sm: 0 1px 2px rgba(26, 26, 46, 0.04), 0 1px 3px rgba(26, 26, 46, 0.06);
+            --shadow-md: 0 4px 6px -1px rgba(26, 26, 46, 0.07), 0 2px 4px -1px rgba(26, 26, 46, 0.04);
+            --shadow-lg: 0 10px 15px -3px rgba(26, 26, 46, 0.08), 0 4px 6px -2px rgba(26, 26, 46, 0.05);
+            --shadow-xl: 0 20px 25px -5px rgba(26, 26, 46, 0.1), 0 10px 10px -5px rgba(26, 26, 46, 0.04);
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 24px;
+            --radius-full: 9999px;
+            --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-base: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+            --font-heading: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            --container-max: 1400px;
+            --container-padding: clamp(1rem, 3vw, 2rem);
+            --sidebar-width: 280px;
+            --header-height: 64px;
+        }
+        [data-theme="dark"] {
+            --color-bg: #0a0a14;
+            --color-bg-elevated: #12121f;
+            --color-bg-card: rgba(18, 18, 31, 0.95);
+            --color-text: #f0f0f5;
+            --color-text-muted: #9a9ab0;
+            --color-text-light: #6b6b80;
+            --color-border: rgba(240, 240, 245, 0.08);
+            --color-border-strong: rgba(240, 240, 245, 0.15);
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3), 0 1px 3px rgba(0, 0, 0, 0.4);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.4), 0 2px 4px -1px rgba(0, 0, 0, 0.3);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.4), 0 4px 6px -2px rgba(0, 0, 0, 0.3);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 10px 10px -5px rgba(0, 0, 0, 0.3);
+        }
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { font-size: 16px; }
+        @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; } }
+        body { font-family: var(--font-body); font-size: 0.9375rem; line-height: 1.6; color: var(--color-text); background: var(--color-bg); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+        h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading); font-weight: 700; line-height: 1.2; color: var(--color-text); }
+        a { color: var(--color-primary); text-decoration: none; transition: color var(--transition-fast); }
+        a:hover { color: var(--color-primary-dark); }
+        a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; border-radius: var(--radius-sm); }
+        button { font-family: inherit; font-size: inherit; cursor: pointer; border: none; background: none; }
+        input, select, textarea { font-family: inherit; font-size: inherit; }
+        .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Admin App (Always visible - no login required) -->
+    <div class="admin-app" id="admin-app">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar" role="navigation" aria-label="Admin navigation">
+            <div class="sidebar-header">
+                <a href="/" class="sidebar-logo" target="_blank" rel="noopener noreferrer">
+                    <svg viewBox="0 0 244 307" width="36" height="45" aria-hidden="true">
+                        <path fill="currentColor" d="M20,15 a15,15 0 0 0 -13,8 h13 v0 a7,7 0 0 1 6,4 h9 a15,15 0 0 0 -14,-12 z m -14,10 a15,15 0 0 0 -1,4 15,15 0 0 0 1,4 h9 a7,7 0 0 1 -2,-4 7,7 0 0 1 2,-4 z m 20,6 a7,7 0 0 1 -6,4 7,7 0 0 1 0,0 h -13 a15,15 0 0 0 13,8 15,15 0 0 0 14,-12 z"/>
+                        <path fill="currentColor" d="M65,15 a15,15 0 0 0 -13,8 h13 v0 a7,7 0 0 1 6,4 h9 a15,15 0 0 0 -14,-12 z m -14,10 a15,15 0 0 0 -1,4 15,15 0 0 0 1,4 h9 a7,7 0 0 1 -2,-4 7,7 0 0 1 2,-4 z m 20,6 a7,7 0 0 1 -6,4 7,7 0 0 1 0,0 h -13 a15,15 0 0 0 13,8 15,15 0 0 0 14,-12 z"/>
+                        <path fill="currentColor" d="M110,15 a15,15 0 0 0 -13,8 h13 v0 a7,7 0 0 1 6,4 h9 a15,15 0 0 0 -14,-12 z m -14,10 a15,15 0 0 0 -1,4 15,15 0 0 0 1,4 h9 a7,7 0 0 1 -2,-4 7,7 0 0 1 2,-4 z m 20,6 a7,7 0 0 1 -6,4 7,7 0 0 1 0,0 h -13 a15,15 0 0 0 13,8 15,15 0 0 0 14,-12 z"/>
+                    </svg>
+                    <span>TDUSA Admin</span>
+                </a>
+            </div>
+
+            <nav class="sidebar-nav" aria-label="Main admin sections">
+                <ul role="list">
+                    <li>
+                        <a href="#dashboard" class="nav-item active" data-section="dashboard">
+                            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/></svg>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#content" class="nav-item" data-section="content">
+                            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline fill="none" stroke="currentColor" stroke-width="2" points="14 2 14 8 20 8"/><line fill="none" stroke="currentColor" stroke-width="2" x1="16" y1="13" x2="8" y2="13"/><line fill="none" stroke="currentColor" stroke-width="2" x1="16" y1="17" x2="8" y2="17"/></svg>
+                            <span>Page Content</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#committee" class="nav-item" data-section="committee">
+                            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+                            <span>Committee Members</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#events" class="nav-item" data-section="events">
+                            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11z"/></svg>
+                            <span>Events & Gallery</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#pilot-exam" class="nav-item" data-section="pilot-exam">
+                            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline fill="none" stroke="currentColor" stroke-width="2" points="14 2 14 8 20 8"/><line fill="none" stroke="currentColor" stroke-width="2" x1="16" y1="13" x2="8" y2="13"/><line fill="none" stroke="currentColor" stroke-width="2" x1="16" y1="17" x2="8" y2="17"/></svg>
+                            <span>Pilot Exam Results</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#monitoring-committee" class="nav-item" data-section="monitoring-committee">
+                            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 4.5C7 4.5 2.73 7.61 1 11.5 2.73 15.39 7 18.5 12 18.5s9.27-3.11 11-7C21.27 7.61 17 4.5 12 4.5zM12 17c-3.86 0-7-2.34-7-7s3.14-7 7-7 7 2.34 7 7-3.14 7-7 7z"/></svg>
+                            <span>Monitoring Committee</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#visibility" class="nav-item" data-section="visibility">
+                            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 4.5C7 4.5 2.73 7.61 1 11.5 2.73 15.39 7 18.5 12 18.5s9.27-3.11 11-7C21.27 7.61 17 4.5 12 4.5zM12 17c-3.86 0-7-2.34-7-7s3.14-7 7-7 7 2.34 7 7-3.14 7-7 7z"/></svg>
+                            <span>Visibility Controls</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#settings" class="nav-item" data-section="settings">
+                            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path fill="currentColor" d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                            <span>Settings</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="admin-user">
+                    <div class="user-avatar">TD</div>
+                    <div class="user-info">
+                        <span class="user-name">TDUSA Admin</span>
+                        <span class="user-role">Administrator</span>
+                    </div>
+                </div>
+                <button class="btn btn-outline btn-sm btn-full" id="logout-btn">
+                    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"/></svg>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Mobile Sidebar Backdrop -->
+        <div class="sidebar-backdrop" id="sidebar-backdrop" aria-hidden="true"></div>
+
+        <!-- Main Content -->
+        <main class="admin-main" id="main-content" role="main">
+            <!-- Top Bar -->
+            <header class="admin-header" role="banner">
+                <div class="header-left">
+                    <button class="sidebar-toggle" id="sidebar-toggle" aria-label="Toggle sidebar" aria-expanded="false">
+                        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M3 12h18M3 6h18M3 18h18"/></svg>
+                    </button>
+                    <h1 class="page-title" id="page-title">Dashboard</h1>
+                </div>
+                <div class="header-right">
+                    <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">
+                        <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="5"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></g></svg>
+                        <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+                    </button>
+                    <a href="/" class="btn btn-outline btn-sm" target="_blank" rel="noopener noreferrer">
+                        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline fill="none" stroke="currentColor" stroke-width="2" points="15 3 21 3 21 9"/><line fill="none" stroke="currentColor" stroke-width="2" x1="10" y1="14" x2="21" y2="3"/></svg>
+                        <span>View Site</span>
+                    </a>
+                </div>
+            </header>
+
+            <!-- Page Content -->
+            <div class="admin-content">
+                <!-- Dashboard Section -->
+                <section class="admin-section active" id="dashboard" role="region" aria-labelledby="dashboard-title">
+                    <header class="section-header">
+                        <h2 id="dashboard-title">Dashboard</h2>
+                        <p>Overview of your TDUSA website</p>
+                    </header>
+
+                    <div class="stats-grid">
+                        <article class="stat-card">
+                            <div class="stat-icon primary">
+                                <svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+                            </div>
+                            <div class="stat-info">
+                                <span class="stat-value" id="stat-committee">13</span>
+                                <span class="stat-label">Committee Members</span>
+                            </div>
+                        </article>
+                        <article class="stat-card">
+                            <div class="stat-icon accent">
+                                <svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M12 4.5C7 4.5 2.73 7.61 1 11.5 2.73 15.39 7 18.5 12 18.5s9.27-3.11 11-7C21.27 7.61 17 4.5 12 4.5zM12 17c-3.86 0-7-2.34-7-7s3.14-7 7-7 7 2.34 7 7-3.14 7-7 7z"/></svg>
+                            </div>
+                            <div class="stat-info">
+                                <span class="stat-value" id="stat-monitoring-committee">4</span>
+                                <span class="stat-label">Monitoring Committee</span>
+                            </div>
+                        </article>
+                        <article class="stat-card">
+                            <div class="stat-icon secondary">
+                                <svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11z"/></svg>
+                            </div>
+                            <div class="stat-info">
+                                <span class="stat-value" id="stat-events">8</span>
+                                <span class="stat-label">Events</span>
+                            </div>
+                        </article>
+                        <article class="stat-card">
+                            <div class="stat-icon accent">
+                                <svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>
+                            </div>
+                            <div class="stat-info">
+                                <span class="stat-value" id="stat-gallery">12</span>
+                                <span class="stat-label">Gallery Images</span>
+                            </div>
+                        </article>
+                        <article class="stat-card">
+                            <div class="stat-icon warning">
+                                <svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline fill="none" stroke="currentColor" stroke-width="2" points="14 2 14 8 20 8"/><line fill="none" stroke="currentColor" stroke-width="2" x1="16" y1="13" x2="8" y2="13"/><line fill="none" stroke="currentColor" stroke-width="2" x1="16" y1="17" x2="8" y2="17"/></svg>
+                            </div>
+                            <div class="stat-info">
+                                <span class="stat-value" id="stat-results">10</span>
+                                <span class="stat-label">Exam Results</span>
+                            </div>
+                        </article>
+                    </div>
+
+                    <div class="dashboard-grid">
+                        <article class="card">
+                            <header class="card-header">
+                                <h3>Quick Actions</h3>
+                            </header>
+                            <div class="card-body">
+                                <div class="quick-actions">
+                                    <a href="#committee" class="quick-action" data-section="committee">
+                                        <svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M15 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm-9-2V7H4v3H1v2h3v3h2v-3h3v-2H6zm9 4c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+                                        <span>Add Committee Member</span>
+                                    </a>
+                                    <a href="#monitoring-committee" class="quick-action" data-section="monitoring-committee">
+                                        <svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M12 4.5C7 4.5 2.73 7.61 1 11.5 2.73 15.39 7 18.5 12 18.5s9.27-3.11 11-7C21.27 7.61 17 4.5 12 4.5zM12 17c-3.86 0-7-2.34-7-7s3.14-7 7-7 7 2.34 7 7-3.14 7-7 7z"/></svg>
+                                        <span>Add Monitoring Member</span>
+                                    </a>
+                                    <a href="#events" class="quick-action" data-section="events">
+                                        <svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11z"/></svg>
+                                        <span>Create Event</span>
+                                    </a>
+                                    <a href="#pilot-exam" class="quick-action" data-section="pilot-exam">
+                                        <svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline fill="none" stroke="currentColor" stroke-width="2" points="14 2 14 8 20 8"/></svg>
+                                        <span>Upload Exam Results</span>
+                                    </a>
+                                    <a href="#content" class="quick-action" data-section="content">
+                                        <svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path fill="currentColor" d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                                        <span>Edit Page Content</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="card">
+                            <header class="card-header">
+                                <h3>Recent Activity</h3>
+                            </header>
+                            <div class="card-body">
+                                <div class="activity-list" id="activity-list">
+                                    <div class="activity-item">
+                                        <div class="activity-icon primary"><svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M15 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4z"/></svg></div>
+                                        <div class="activity-content">
+                                            <p><strong>Committee updated</strong> - 2026 members loaded</p>
+                                            <span class="activity-time">Just now</span>
+                                        </div>
+                                    </div>
+                                    <div class="activity-item">
+                                        <div class="activity-icon secondary"><svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"/></svg></div>
+                                        <div class="activity-content">
+                                            <p><strong>Events loaded</strong> - 8 events from database</p>
+                                            <span class="activity-time">2 min ago</span>
+                                        </div>
+                                    </div>
+                                    <div class="activity-item">
+                                        <div class="activity-icon accent"><svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg></div>
+                                        <div class="activity-content">
+                                            <p><strong>Pilot exam results</strong> - 10 records imported</p>
+                                            <span class="activity-time">5 min ago</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                </section>
+
+                <!-- Page Content Section -->
+                <section class="admin-section" id="content" role="region" aria-labelledby="content-title" hidden>
+                    <header class="section-header">
+                        <h2 id="content-title">Page Content Management</h2>
+                        <p>Edit the main page text content, hero section, about, advantages, and more</p>
+                    </header>
+
+                    <div class="content-tabs" role="tablist" aria-label="Content sections">
+                        <button class="content-tab active" role="tab" aria-selected="true" aria-controls="panel-hero" data-panel="hero">Hero Section</button>
+                        <button class="content-tab" role="tab" aria-selected="false" aria-controls="panel-about" data-panel="about">About TDUSA</button>
+                        <button class="content-tab" role="tab" aria-selected="false" aria-controls="panel-advantages" data-panel="advantages">Advantages</button>
+                        <button class="content-tab" role="tab" aria-selected="false" aria-controls="panel-contact" data-panel="contact">Contact Info</button>
+                    </div>
+
+                    <div class="tab-panels">
+                        <div class="tab-panel active" role="tabpanel" id="panel-hero" aria-labelledby="hero-tab">
+                            <form class="content-form" id="hero-form">
+                                <div class="form-section">
+                                    <h4>Hero Section</h4>
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label for="hero-badge">Badge Text</label>
+                                            <input type="text" id="hero-badge" name="heroBadge" value="Non-Profit Organization · Est. 2015 · Trincomalee District">
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="hero-title">Main Title</label>
+                                        <textarea id="hero-title" name="heroTitle" rows="3">Trincomalee District<br>University Students'<br>Association</textarea>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="hero-subtitle">Subtitle</label>
+                                        <textarea id="hero-subtitle" name="heroSubtitle" rows="3">Empowering youth from Trincomalee through education, leadership development, community engagement, and pilot exam preparation. Building bridges between university students and opportunities.</textarea>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label for="hero-btn-primary">Primary Button Text</label>
+                                            <input type="text" id="hero-btn-primary" name="heroBtnPrimary" value="Check Pilot Exam Results">
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="hero-btn-secondary">Secondary Button Text</label>
+                                            <input type="text" id="hero-btn-secondary" name="heroBtnSecondary" value="Why Join TDUSA">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-actions">
+                                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                                    <button type="button" class="btn btn-outline" id="hero-reset">Reset to Default</button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <div class="tab-panel" role="tabpanel" id="panel-about" aria-labelledby="about-tab" hidden>
+                            <form class="content-form" id="about-form">
+                                <div class="form-section">
+                                    <h4>About Section</h4>
+                                    <div class="form-group">
+                                        <label for="about-title">Section Title</label>
+                                        <input type="text" id="about-title" name="aboutTitle" value="Empowering Trincomalee's University Students">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="about-description">Description</label>
+                                        <textarea id="about-description" name="aboutDescription" rows="3">TDUSA is a non-profit organization dedicated to uniting and empowering university students from Trincomalee District, Sri Lanka. Since our establishment in 2015, we've been bridging gaps and creating opportunities.</textarea>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="about-mission">Mission Statement</label>
+                                        <textarea id="about-mission" name="aboutMission" rows="4">To create a vibrant community where every university student from Trincomalee District can access quality education resources, leadership opportunities, and a supportive network that extends beyond graduation.</textarea>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>What We Do (one per line)</label>
+                                        <textarea id="about-activities" name="aboutActivities" rows="8">Pilot Exam Support: Conduct pilot exams and publish results for A/L students
+Leadership Development: Workshops, seminars, and mentorship programs
+Career Guidance: Job fairs, CV workshops, and alumni networking
+Community Service: Blood donations, environmental drives, social services
+Cultural Preservation: Events celebrating Trincomalee's heritage
+Academic Excellence: Study groups, resource sharing, exam preparation</textarea>
+                                    </div>
+                                </div>
+                                <div class="form-section">
+                                    <h4>Core Values</h4>
+                                    <div class="values-editor" id="values-editor">
+                                        <!-- Values will be rendered here -->
+                                    </div>
+                                    <button type="button" class="btn btn-outline btn-sm" id="add-value">Add Value</button>
+                                </div>
+                                <div class="form-actions">
+                                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                                    <button type="button" class="btn btn-outline" id="about-reset">Reset to Default</button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <div class="tab-panel" role="tabpanel" id="panel-advantages" aria-labelledby="advantages-tab" hidden>
+                            <form class="content-form" id="advantages-form">
+                                <div class="form-section">
+                                    <h4>Why Join Section</h4>
+                                    <div class="form-group">
+                                        <label for="advantages-title">Section Title</label>
+                                        <input type="text" id="advantages-title" name="advantagesTitle" value="Advantages of Being a TDUSA Member">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="advantages-description">Description</label>
+                                        <textarea id="advantages-description" name="advantagesDescription" rows="3">Join a network of 500+ university students from Trincomalee District. Access exclusive events, mentorship, career resources, and lifelong connections.</textarea>
+                                    </div>
+                                </div>
+                                <div class="form-section">
+                                    <h4>Benefits</h4>
+                                    <div class="benefits-editor" id="benefits-editor">
+                                        <!-- Benefits will be rendered here -->
+                                    </div>
+                                    <button type="button" class="btn btn-outline btn-sm" id="add-benefit">Add Benefit</button>
+                                </div>
+                                <div class="form-actions">
+                                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                                    <button type="button" class="btn btn-outline" id="advantages-reset">Reset to Default</button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <div class="tab-panel" role="tabpanel" id="panel-contact" aria-labelledby="contact-tab" hidden>
+                            <form class="content-form" id="contact-form-admin">
+                                <div class="form-section">
+                                    <h4>Contact Information</h4>
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label for="contact-address">Office Address</label>
+                                            <textarea id="contact-address" name="contactAddress" rows="4">TDUSA Office
+Trincomalee District Secretariat
+Inner Harbour Road
+Trincomalee 31000, Sri Lanka</textarea>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="contact-phones">Phone Numbers (one per line)</label>
+                                            <textarea id="contact-phones" name="contactPhones" rows="4">+94 77 123 4567
++94 26 222 3344</textarea>
+                                        </div>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label for="contact-emails">Email Addresses (one per line)</label>
+                                            <textarea id="contact-emails" name="contactEmails" rows="4">info@tdusasl.com
+pilotexam@tdusasl.com</textarea>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="contact-map">Google Maps Embed URL</label>
+                                            <input type="url" id="contact-map" name="contactMap" value="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3960.5!2d81.23!3d8.57!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ae5e8b8b8b8b8b%3A0x123456789!2sTrincomalee%20District%20Secretariat!5e0!3m2!1sen!2slk!4v123456789">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-actions">
+                                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                                    <button type="button" class="btn btn-outline" id="contact-reset">Reset to Default</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Committee Management Section -->
+                <section class="admin-section" id="committee" role="region" aria-labelledby="committee-admin-title" hidden>
+                    <header class="section-header">
+                        <div>
+                            <h2 id="committee-admin-title">Committee Members Management</h2>
+                            <p>Manage committee members for the current year</p>
+                        </div>
+                        <div class="section-header-actions">
+                            <label class="current-year-selector">
+                                <span>Current Committee Year:</span>
+                                <select id="current-committee-year" aria-label="Select current committee year">
+                                    <option value="2026">2026</option>
+                                    <option value="2027">2027</option>
+                                    <option value="2028">2028</option>
+                                    <option value="2029">2029</option>
+                                    <option value="2030">2030</option>
+                                    <option value="2031">2031</option>
+                                    <option value="2032">2032</option>
+                                    <option value="2033">2033</option>
+                                    <option value="2034">2034</option>
+                                    <option value="2035">2035</option>
+                                    <option value="2036">2036</option>
+                                    <option value="2037">2037</option>
+                                    <option value="2038">2038</option>
+                                    <option value="2039">2039</option>
+                                    <option value="2040">2040</option>
+                                </select>
+                            </label>
+                            <button class="btn btn-primary" id="add-member-btn">
+                                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+                                <span>Add Member</span>
+                            </button>
+                        </div>
+                    </header>
+
+                    <div class="table-container">
+                        <table class="admin-table" id="committee-table">
+                            <thead>
+                                <tr>
+                                    <th>Photo</th>
+                                    <th>Name</th>
+                                    <th>Position</th>
+                                    <th>Visible</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="committee-tbody">
+                                <!-- Rows rendered by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Events & Gallery Section -->
+                <section class="admin-section" id="events" role="region" aria-labelledby="events-admin-title" hidden>
+                    <header class="section-header">
+                        <div>
+                            <h2 id="events-admin-title">Events & Gallery Management</h2>
+                            <p>Manage events and gallery images</p>
+                        </div>
+                        <button class="btn btn-primary" id="add-event-btn">
+                            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+                            <span>Add Event</span>
+                        </button>
+                    </header>
+
+                    <div class="events-admin-tabs" role="tablist" aria-label="Events or Gallery">
+                        <button class="events-tab active" role="tab" aria-selected="true" data-panel="events-list">Events</button>
+                        <button class="events-tab" role="tab" aria-selected="false" data-panel="gallery-list">Gallery</button>
+                    </div>
+
+                    <div class="tab-panels">
+                        <div class="tab-panel active" id="events-list" role="tabpanel">
+                            <div class="table-container">
+                                <table class="admin-table" id="events-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Image</th>
+                                            <th>Title</th>
+                                            <th>Category</th>
+                                            <th>Date</th>
+                                            <th>Visible</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="events-tbody">
+                                        <!-- Rows rendered by JS -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="tab-panel" id="gallery-list" role="tabpanel" hidden>
+                            <div class="gallery-admin-grid" id="gallery-grid">
+                                <!-- Gallery items rendered by JS -->
+                            </div>
+                            <button class="btn btn-primary" id="add-gallery-btn">
+                                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+                                <span>Add Gallery Image</span>
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Pilot Exam Results Section -->
+                <section class="admin-section" id="pilot-exam" role="region" aria-labelledby="pilot-admin-title" hidden>
+                    <header class="section-header">
+                        <div>
+                            <h2 id="pilot-admin-title">Pilot Exam Results Management</h2>
+                            <p>Upload Excel sheet with exam results or manage manually</p>
+                        </div>
+                        <div class="pilot-exam-year-selector" style="display: flex; align-items: center; gap: 0.5rem;">
+                            <label for="pilot-exam-year-select" style="font-size: 0.875rem; color: var(--color-text-muted);">Exam Year:</label>
+                            <select id="pilot-exam-year-select" class="form-select" style="width: auto; padding: 0.5rem 2rem 0.5rem 0.75rem;"></select>
+                        </div>
+                    </header>
+
+                    <div class="pilot-exam-upload">
+                        <div class="upload-area" id="upload-area">
+                            <svg viewBox="0 0 24 24" width="48" height="48" aria-hidden="true"><path fill="currentColor" d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline fill="none" stroke="currentColor" stroke-width="2" points="14 2 14 8 20 8"/></svg>
+                            <h3>Upload Excel File</h3>
+                            <p>Drag and drop or click to select an .xlsx or .xls file</p>
+                            <input type="file" id="excel-file" accept=".xlsx,.xls" hidden>
+                            <button class="btn btn-outline" id="browse-files">Browse Files</button>
+                            <p class="upload-hint">Expected columns: Index Number, Mathematics, Physics, Chemistry, Z-Score, Rank</p>
+                        </div>
+
+                        <div class="upload-preview" id="upload-preview" hidden>
+                            <h4>Preview - <span id="preview-count">0</span> Records</h4>
+                            <div class="table-container">
+                                <table class="admin-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Index Number</th>
+                                            <th>Mathematics</th>
+                                            <th>Physics</th>
+                                            <th>Chemistry</th>
+                                            <th>Z-Score</th>
+                                            <th>Rank</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="preview-tbody">
+                                        <!-- Preview rows -->
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="form-actions">
+                                <button type="button" class="btn btn-primary" id="confirm-upload">Confirm & Save</button>
+                                <button type="button" class="btn btn-outline" id="cancel-upload">Cancel</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pilot-results-manage">
+                        <div class="results-header">
+                            <h3>Current Results (<span id="results-count">0</span> records)</h3>
+                            <div class="results-actions">
+                                <label class="select-all-wrapper">
+                                    <input type="checkbox" id="select-all-results" aria-label="Select all results">
+                                    <span class="select-all-label">Select All</span>
+                                </label>
+                                <button class="btn btn-error" id="delete-selected-results" disabled>
+                                    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12z"/></svg>
+                                    <span>Delete Selected</span>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="table-container">
+                            <table class="admin-table" id="results-table">
+                                <thead>
+                                    <tr>
+                                        <th><input type="checkbox" id="select-all-results-header" aria-label="Select all"></th>
+                                        <th>Index Number</th>
+                                        <th>Mathematics</th>
+                                        <th>Physics</th>
+                                        <th>Chemistry</th>
+                                        <th>Z-Score</th>
+                                        <th>Rank</th>
+                                        <th>Exam Year</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="results-tbody">
+                                    <!-- Results rows -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Monitoring Committee Section -->
+                <section class="admin-section" id="monitoring-committee" role="region" aria-labelledby="monitoring-committee-title" hidden>
+                    <header class="section-header">
+                        <div>
+                            <h2 id="monitoring-committee-title">Monitoring Committee Management</h2>
+                            <p>Manage monitoring committee members with their photos and names</p>
+                        </div>
+                        <button class="btn btn-primary" id="add-monitoring-member-btn">
+                            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+                            <span>Add Member</span>
+                        </button>
+                    </header>
+
+                    <div class="table-container">
+                        <table class="admin-table" id="monitoring-committee-table">
+                            <thead>
+                                <tr>
+                                    <th>Photo</th>
+                                    <th>Name</th>
+                                    <th>Position</th>
+                                    <th>Visible</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="monitoring-committee-tbody">
+                                <!-- Rows rendered by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Visibility Controls Section -->
+                <section class="admin-section" id="visibility" role="region" aria-labelledby="visibility-title" hidden>
+                    <header class="section-header">
+                        <h2 id="visibility-title">Visibility Controls</h2>
+                        <p>Toggle visibility of sections and individual items on the main website</p>
+                    </header>
+
+                    <div class="visibility-grid">
+                        <!-- Page Sections Visibility -->
+                        <article class="card">
+                            <header class="card-header">
+                                <h3>Page Sections</h3>
+                                <p class="card-subtitle">Show/hide entire sections on the main website</p>
+                            </header>
+                            <div class="card-body">
+                                <div class="visibility-list" id="section-visibility-list">
+                                    <!-- Rendered by JS -->
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- Committee Members Visibility -->
+                        <article class="card">
+                            <header class="card-header">
+                                <h3>Committee Members (<span data-committee-year-visibility>2026</span>)</h3>
+                                <p class="card-subtitle">Toggle individual committee member visibility</p>
+                            </header>
+                            <div class="card-body">
+                                <div class="visibility-list" id="committee-visibility-list">
+                                    <!-- Rendered by JS -->
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- Monitoring Committee Members Visibility -->
+                        <article class="card">
+                            <header class="card-header">
+                                <h3>Monitoring Committee Members</h3>
+                                <p class="card-subtitle">Toggle individual monitoring committee member visibility</p>
+                            </header>
+                            <div class="card-body">
+                                <div class="visibility-list" id="monitoring-committee-visibility-list">
+                                    <!-- Rendered by JS -->
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- Events Visibility -->
+                        <article class="card">
+                            <header class="card-header">
+                                <h3>Events</h3>
+                                <p class="card-subtitle">Toggle individual event visibility</p>
+                            </header>
+                            <div class="card-body">
+                                <div class="visibility-list" id="events-visibility-list">
+                                    <!-- Rendered by JS -->
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- Gallery Visibility -->
+                        <article class="card">
+                            <header class="card-header">
+                                <h3>Gallery Images</h3>
+                                <p class="card-subtitle">Toggle individual gallery image visibility</p>
+                            </header>
+                            <div class="card-body">
+                                <div class="visibility-list" id="gallery-visibility-list">
+                                    <!-- Rendered by JS -->
+                                </div>
+                            </div>
+                        </article>
+
+                        <!-- Pilot Exam Results Visibility -->
+                        <article class="card">
+                            <header class="card-header">
+                                <h3>Pilot Exam Results</h3>
+                                <p class="card-subtitle">Toggle pilot exam results section visibility</p>
+                            </header>
+                            <div class="card-body">
+                                <div class="visibility-list" id="pilot-exam-visibility-list">
+                                    <!-- Rendered by JS -->
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                </section>
+
+                <!-- Settings Section -->
+                <section class="admin-section" id="settings" role="region" aria-labelledby="settings-title" hidden>
+                    <header class="section-header">
+                        <h2 id="settings-title">Settings</h2>
+                        <p>Configure admin panel and website settings</p>
+                    </header>
+
+                    <div class="settings-grid">
+                        <article class="card">
+                            <header class="card-header">
+                                <h3>Admin Credentials</h3>
+                            </header>
+                            <div class="card-body">
+                                <form id="credentials-form">
+                                    <div class="form-group">
+                                        <label for="current-password">Current Password</label>
+                                        <input type="password" id="current-password" name="currentPassword" required>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label for="new-username">New Username</label>
+                                            <input type="text" id="new-username" name="newUsername" value="TDUSA">
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="new-password">New Password</label>
+                                            <input type="password" id="new-password" name="newPassword" placeholder="Leave blank to keep current">
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="confirm-password">Confirm New Password</label>
+                                        <input type="password" id="confirm-password" name="confirmPassword">
+                                    </div>
+                                    <button type="submit" class="btn btn-primary">Update Credentials</button>
+                                </form>
+                            </div>
+                        </article>
+
+                        <article class="card">
+                            <header class="card-header">
+                                <h3>Data Management</h3>
+                            </header>
+                            <div class="card-body">
+                                <div class="data-actions">
+                                    <button class="btn btn-outline" id="export-data">
+                                        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+                                        <span>Export All Data</span>
+                                    </button>
+                                    <button class="btn btn-outline" id="import-data">
+                                        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M9 16h6v-6h4l-7-7-7 7h4v6zm-4 2h14v2H5z"/></svg>
+                                        <span>Import Data</span>
+                                    </button>
+                                    <button class="btn btn-error" id="clear-cache">
+                                        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
+                                        <span>Clear Cache</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </article>
+
+                        <article class="card">
+                            <header class="card-header">
+                                <h3>Website Settings</h3>
+                            </header>
+                            <div class="card-body">
+                                <form id="website-settings-form">
+                                    <div class="form-group">
+                                        <label>Site Name</label>
+                                        <input type="text" value="TDUSA" disabled>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Tagline</label>
+                                        <input type="text" value="Studies Determine Future" disabled>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Primary Color</label>
+                                        <input type="color" value="#0553f1" disabled>
+                                    </div>
+                                </form>
+                            </div>
+                        </article>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <div class="modal" id="member-modal" role="dialog" aria-modal="true" aria-labelledby="member-modal-title" hidden>
+        <div class="modal-backdrop" data-close></div>
+        <div class="modal-content modal-lg">
+            <header class="modal-header">
+                <h3 id="member-modal-title">Add Committee Member</h3>
+                <button class="modal-close" aria-label="Close" data-close><svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button>
+            </header>
+            <form class="modal-body" id="member-form">
+                <input type="hidden" name="id" id="member-id">
+                <input type="hidden" name="year" id="member-year" value="2026">
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="member-name">Full Name *</label>
+                        <input type="text" id="member-name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="member-position">Position *</label>
+                        <input type="text" id="member-position" name="position" required placeholder="e.g., President, Secretary">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="member-year-select">Year *</label>
+                        <select id="member-year-select" name="yearSelect" required>
+                            <!-- Populated dynamically from current committee year setting -->
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="member-photo">Photo</label>
+                    <div class="photo-upload">
+                        <input type="file" id="member-photo" name="photo" accept="image/*" hidden>
+                        <button type="button" class="btn btn-outline" id="member-photo-btn">
+                            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>
+                            <span>Choose Photo</span>
+                        </button>
+                        <span class="photo-preview" id="member-photo-preview"></span>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-outline" data-close>Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Member</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Monitoring Committee Modal -->
+    <div class="modal" id="monitoring-member-modal" role="dialog" aria-modal="true" aria-labelledby="monitoring-member-modal-title" hidden>
+        <div class="modal-backdrop" data-close></div>
+        <div class="modal-content modal-lg">
+            <header class="modal-header">
+                <h3 id="monitoring-member-modal-title">Add Monitoring Committee Member</h3>
+                <button class="modal-close" aria-label="Close" data-close><svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button>
+            </header>
+            <form class="modal-body" id="monitoring-member-form">
+                <input type="hidden" name="id" id="monitoring-member-id">
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="monitoring-member-name">Full Name *</label>
+                        <input type="text" id="monitoring-member-name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="monitoring-member-position">Position *</label>
+                        <input type="text" id="monitoring-member-position" name="position" required placeholder="e.g., Chief Monitor, Monitor">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="monitoring-member-photo">Photo</label>
+                    <div class="photo-upload">
+                        <input type="file" id="monitoring-member-photo" name="photo" accept="image/*" hidden>
+                        <button type="button" class="btn btn-outline" id="monitoring-member-photo-btn">
+                            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>
+                            <span>Choose Photo</span>
+                        </button>
+                        <span class="photo-preview" id="monitoring-member-photo-preview"></span>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-outline" data-close>Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Member</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal" id="event-modal" role="dialog" aria-modal="true" aria-labelledby="event-modal-title" hidden>
+        <div class="modal-backdrop" data-close></div>
+        <div class="modal-content modal-lg">
+            <header class="modal-header">
+                <h3 id="event-modal-title">Add Event</h3>
+                <button class="modal-close" aria-label="Close" data-close><svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button>
+            </header>
+            <form class="modal-body" id="event-form">
+                <input type="hidden" name="id" id="event-id">
+
+                <div class="form-group">
+                    <label for="event-title">Event Title *</label>
+                    <input type="text" id="event-title" name="title" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="event-category">Category *</label>
+                        <select id="event-category" name="category" required>
+                            <option value="">Select Category</option>
+                            <option value="pilot">Pilot Exam</option>
+                            <option value="academic">Academic</option>
+                            <option value="social">Social & Cultural</option>
+                            <option value="service">Community Service</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="event-date">Date *</label>
+                        <input type="date" id="event-date" name="date" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="event-description">Description</label>
+                    <textarea id="event-description" name="description" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="event-image">Main Image</label>
+                    <div class="photo-upload">
+                        <input type="file" id="event-image" name="image" accept="image/*" hidden>
+                        <button type="button" class="btn btn-outline" id="event-image-btn">
+                            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2z"/></svg>
+                            <span>Choose Image</span>
+                        </button>
+                        <span class="photo-preview" id="event-image-preview"></span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Gallery Images</label>
+                    <div class="gallery-upload">
+                        <input type="file" id="event-gallery" name="gallery" accept="image/*" multiple hidden>
+                        <button type="button" class="btn btn-outline btn-sm" id="event-gallery-btn">
+                            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2z"/></svg>
+                            <span>Add Gallery Images</span>
+                        </button>
+                        <div class="gallery-preview" id="event-gallery-preview"></div>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-outline" data-close>Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Event</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal" id="gallery-modal" role="dialog" aria-modal="true" aria-labelledby="gallery-modal-title" hidden>
+        <div class="modal-backdrop" data-close></div>
+        <div class="modal-content">
+            <header class="modal-header">
+                <h3 id="gallery-modal-title">Add Gallery Image</h3>
+                <button class="modal-close" aria-label="Close" data-close><svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button>
+            </header>
+            <form class="modal-body" id="gallery-form">
+                <input type="hidden" name="id" id="gallery-id">
+
+                <div class="form-group">
+                    <label for="gallery-caption">Caption</label>
+                    <input type="text" id="gallery-caption" name="caption" placeholder="Image description">
+                </div>
+                <div class="form-group">
+                    <label for="gallery-image">Image *</label>
+                    <div class="photo-upload">
+                        <input type="file" id="gallery-image" name="image" accept="image/*" required hidden>
+                        <button type="button" class="btn btn-outline" id="gallery-image-btn">
+                            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2z"/></svg>
+                            <span>Choose Image</span>
+                        </button>
+                        <span class="photo-preview" id="gallery-image-preview"></span>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-outline" data-close>Cancel</button>
+                    <button type="submit" class="btn btn-primary">Add Image</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal" id="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title" hidden>
+        <div class="modal-backdrop" data-close></div>
+        <div class="modal-content modal-sm">
+            <header class="modal-header">
+                <h3 id="confirm-modal-title">Confirm Action</h3>
+            </header>
+            <div class="modal-body">
+                <p id="confirm-message">Are you sure you want to proceed?</p>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-outline" data-close>Cancel</button>
+                    <button type="button" class="btn btn-error" id="confirm-action">Confirm</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" role="region" aria-label="Notifications" aria-live="polite" id="toast-container"></div>
+
+    <!-- Admin JS -->
+    <script type="module" src="/js/admin.js"></script>
+</body>
+</html>

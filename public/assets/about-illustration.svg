@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" aria-hidden="true">
+    <defs>
+        <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#0553f1;stop-opacity:0.1" />
+            <stop offset="100%" style="stop-color:#00d4aa;stop-opacity:0.1" />
+        </linearGradient>
+        <linearGradient id="grad2" x1="0%" y1="100%" x2="100%" y2="0%">
+            <stop offset="0%" style="stop-color:#0553f1;stop-opacity:0.05" />
+            <stop offset="100%" style="stop-color:#ff6b35;stop-opacity:0.05" />
+        </linearGradient>
+    </defs>
+
+    <!-- Background shapes -->
+    <circle cx="80" cy="60" r="120" fill="url(#grad1)" />
+    <circle cx="320" cy="240" r="150" fill="url(#grad2)" />
+    <rect x="50" y="100" width="180" height="120" rx="16" fill="#0553f1" opacity="0.08" transform="rotate(-5 140 160)" />
+    <rect x="180" y="140" width="200" height="100" rx="16" fill="#00d4aa" opacity="0.08" transform="rotate(8 280 190)" />
+
+    <!-- People icons -->
+    <g fill="#0553f1" opacity="0.6">
+        <!-- Person 1 -->
+        <circle cx="120" cy="130" r="18" />
+        <ellipse cx="120" cy="185" rx="30" ry="40" />
+
+        <!-- Person 2 -->
+        <circle cx="180" cy="125" r="18" />
+        <ellipse cx="180" cy="180" rx="28" ry="38" />
+
+        <!-- Person 3 -->
+        <circle cx="240" cy="135" r="18" />
+        <ellipse cx="240" cy="190" rx="32" ry="42" />
+
+        <!-- Person 4 -->
+        <circle cx="300" cy="170" r="18" />
+        <ellipse cx="300" cy="225" rx="30" ry="40" />
+
+        <!-- Person 5 -->
+        <circle cx="150" cy="210" r="18" />
+        <ellipse cx="150" cy="265" rx="28" ry="38" />
+
+        <!-- Person 6 -->
+        <circle cx="270" cy="220" r="18" />
+        <ellipse cx="270" cy="275" rx="30" ry="40" />
+    </g>
+
+    <!-- Connection lines -->
+    <g stroke="#0553f1" stroke-width="2" opacity="0.3" stroke-dasharray="5,5">
+        <line x1="120" y1="185" x2="180" y2="180" />
+        <line x1="180" y1="180" x2="240" y2="190" />
+        <line x1="240" y1="190" x2="300" y2="225" />
+        <line x1="150" y1="265" x2="180" y2="180" />
+        <line x1="270" y1="275" x2="240" y2="190" />
+        <line x1="270" y1="275" x2="300" y2="225" />
+    </g>
+
+    <!-- Floating icons -->
+    <g font-size="24" fill="#0553f1" opacity="0.4">
+        <text x="60" y="280">🎓</text>
+        <text x="340" y="80">📚</text>
+        <text x="380" y="200">🤝</text>
+        <text x="20" y="200">🌟</text>
+    </g>
+</svg>
