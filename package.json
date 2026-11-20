@@ -1,0 +1,9 @@
+{
+  "name": "tdusa-final",
+  "version": "1.0.0",
+  "description": "TDUSA Website with Admin Panel",
+  "scripts": {
+    "dev": "netlify dev",
+    "build": "echo 'Static site - no build needed'"
+  }
+}

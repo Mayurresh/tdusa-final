@@ -1,16 +1,12 @@
 /**
  * TDUSA - Admin Panel JavaScript
- * Complete admin functionality with data persistence
+ * Complete admin functionality with OTP authentication
  */
 
 // ============================================================================
 // Configuration & Constants
 // ============================================================================
 const ADMIN_CONFIG = {
-    credentials: {
-        username: 'TDUSA',
-        password: '123'
-    },
     storage: {
         auth: 'tdusa-admin-auth',
         theme: 'tdusa-theme',
@@ -20,12 +16,36 @@ const ADMIN_CONFIG = {
         events: 'tdusa-events',
         gallery: 'tdusa-gallery',
         pilotExam: 'tdusa-pilot-exam',
-        activity: 'tdusa-activity'
+        activity: 'tdusa-activity',
+        adminEmails: 'tdusa-admin-emails'
     },
+    // Fixed admin email - cannot be removed
+    FIXED_ADMIN_EMAIL: 'smayurresh@gmail.com',
+    // API endpoint for OTP functions - configurable for local testing
+    apiBaseUrl: window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
+        ? 'http://localhost:3001'  // Local test server
+        : '',  // Production uses relative URLs
     selectors: {
-        authScreen: '#auth-screen',
-        authForm: '#auth-form',
+        loginScreen: '#login-screen',
         adminApp: '#admin-app',
+        // Login form selectors
+        emailForm: '#email-form',
+        adminEmailInput: '#admin-email',
+        sendOtpBtn: '#send-otp-btn',
+        emailError: '#email-error',
+        emailSuccess: '#email-success',
+        // OTP form selectors
+        otpForm: '#otp-form',
+        otpInputs: '.otp-input',
+        otpEmailDisplay: '#otp-email-display',
+        verifyOtpBtn: '#verify-otp-btn',
+        otpError: '#otp-error',
+        resendOtpBtn: '#resend-otp-btn',
+        resendTimer: '#resend-timer',
+        backToEmailBtn: '#back-to-email',
+        // Auth screen elements
+        stepEmail: '#step-email',
+        stepOtp: '#step-otp',
         sidebar: '.admin-sidebar',
         sidebarToggle: '#sidebar-toggle',
         sidebarBackdrop: '#sidebar-backdrop',
@@ -33,7 +53,9 @@ const ADMIN_CONFIG = {
         sections: '.admin-section',
         logoutBtn: '#logout-btn',
         themeToggle: '#theme-toggle',
-        toastContainer: '#toast-container'
+        toastContainer: '#toast-container',
+        userName: '#user-name',
+        userAvatar: '#user-avatar'
     },
     defaultData: {
         content: {
@@ -130,16 +152,16 @@ const ADMIN_CONFIG = {
             { id: '12', caption: 'Graduation Celebration', image: '/assets/images/moments/moment-12.jpg' }
         ],
         pilotExam: {
-            "20251234": { maths: 85, physics: 78, chemistry: 92, zscore: 1.847, rank: 12 },
-            "20251235": { maths: 92, physics: 88, chemistry: 85, zscore: 2.103, rank: 5 },
-            "20251236": { maths: 78, physics: 82, chemistry: 75, zscore: 0.923, rank: 45 },
-            "20251237": { maths: 88, physics: 91, chemistry: 89, zscore: 2.341, rank: 3 },
-            "20251238": { maths: 72, physics: 68, chemistry: 70, zscore: 0.456, rank: 78 },
-            "20251239": { maths: 95, physics: 94, chemistry: 96, zscore: 2.876, rank: 1 },
-            "20251240": { maths: 81, physics: 79, chemistry: 83, zscore: 1.234, rank: 28 },
-            "20251241": { maths: 69, physics: 71, chemistry: 65, zscore: 0.123, rank: 112 },
-            "20251242": { maths: 87, physics: 85, chemistry: 90, zscore: 2.012, rank: 8 },
-            "20251243": { maths: 76, physics: 74, chemistry: 78, zscore: 0.678, rank: 62 }
+            "20251234": { maths: 85, physics: 78, chemistry: 92, zscore: 1.847, rank: 12, examYear: '2025' },
+            "20251235": { maths: 92, physics: 88, chemistry: 85, zscore: 2.103, rank: 5, examYear: '2025' },
+            "20251236": { maths: 78, physics: 82, chemistry: 75, zscore: 0.923, rank: 45, examYear: '2025' },
+            "20251237": { maths: 88, physics: 91, chemistry: 89, zscore: 2.341, rank: 3, examYear: '2025' },
+            "20251238": { maths: 72, physics: 68, chemistry: 70, zscore: 0.456, rank: 78, examYear: '2025' },
+            "20251239": { maths: 95, physics: 94, chemistry: 96, zscore: 2.876, rank: 1, examYear: '2025' },
+            "20251240": { maths: 81, physics: 79, chemistry: 83, zscore: 1.234, rank: 28, examYear: '2025' },
+            "20251241": { maths: 69, physics: 71, chemistry: 65, zscore: 0.123, rank: 112, examYear: '2025' },
+            "20251242": { maths: 87, physics: 85, chemistry: 90, zscore: 2.012, rank: 8, examYear: '2025' },
+            "20251243": { maths: 76, physics: 74, chemistry: 78, zscore: 0.678, rank: 62, examYear: '2025' }
         }
     }
 };
@@ -161,26 +183,6 @@ const AdminUtils = {
     formatDate(dateStr) {
         const date = new Date(dateStr);
         return date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
-    },
-
-    getUniversityName(value) {
-        const universities = {
-            eastern: 'Eastern University, Sri Lanka',
-            ruhuna: 'University of Ruhuna',
-            peradeniya: 'University of Peradeniya',
-            colombo: 'University of Colombo',
-            moratuwa: 'University of Moratuwa',
-            jayewardenepura: 'University of Sri Jayewardenepura',
-            kelaniya: 'University of Kelaniya',
-            sabaragamuwa: 'Sabaragamuwa University',
-            wayamba: 'Wayamba University',
-            rajrata: 'Rajarata University',
-            uvawellassa: 'Uva Wellassa University',
-            visual: 'University of the Visual & Performing Arts',
-            jaffna: 'University of Jaffna',
-            other: 'Other'
-        };
-        return universities[value] || value;
     },
 
     getCategoryBadge(category) {
@@ -292,6 +294,11 @@ const AdminUtils = {
             clearTimeout(timeoutId);
             timeoutId = setTimeout(() => fn.apply(this, args), delay);
         };
+    },
+
+    // Get initials from name for avatar
+    getInitials(name) {
+        return name.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2);
     }
 };
 
@@ -307,7 +314,7 @@ class DataStore {
     async init() {
         // Load all data from localStorage
         for (const [key, storageKey] of Object.entries(ADMIN_CONFIG.storage)) {
-            if (key === 'auth' || key === 'theme') continue;
+            if (key === 'auth' || key === 'theme' || key === 'adminEmails') continue;
 
             try {
                 const stored = localStorage.getItem(storageKey);
@@ -358,36 +365,444 @@ class DataStore {
 }
 
 // ============================================================================
-// Auth Manager (Simplified - No login screen)
+// Auth Manager - OTP Authentication Flow
 // ============================================================================
 class AuthManager {
     constructor(dataStore) {
         this.dataStore = dataStore;
-        this.adminApp = document.querySelector(ADMIN_CONFIG.selectors.adminApp);
-        this.logoutBtn = document.querySelector(ADMIN_CONFIG.selectors.logoutBtn);
-        this.isAuthenticated = true; // Always authenticated
+        this.isAuthenticated = false;
+        this.currentUserEmail = null;
         this.init();
     }
 
     init() {
-        // Admin app is always visible (no login screen in HTML)
-        if (this.adminApp) {
-            this.adminApp.hidden = false;
-            this.adminApp.classList.remove('is-hidden');
-        }
-        this.bindEvents();
-        console.log('✅ AuthManager initialized - no login required');
+        // Check for existing session
+        this.checkSession();
+
+        // Bind login form events
+        this.bindLoginEvents();
+
+        // Bind logout
+        document.querySelector(ADMIN_CONFIG.selectors.logoutBtn)?.addEventListener('click', () => this.logout());
+
+        console.log('✅ AuthManager initialized');
     }
 
-    bindEvents() {
-        this.logoutBtn?.addEventListener('click', () => this.logout());
+    checkSession() {
+        try {
+            const authData = localStorage.getItem(ADMIN_CONFIG.storage.auth);
+            if (authData) {
+                const session = JSON.parse(authData);
+                // Check if session is still valid (24 hours)
+                if (session.expiresAt > Date.now()) {
+                    this.isAuthenticated = true;
+                    this.currentUserEmail = session.email;
+                    this.showAdminApp();
+                    this.updateUserDisplay();
+                    return;
+                }
+            }
+        } catch (e) {
+            console.warn('Session check failed:', e);
+        }
+        // No valid session - show login screen
+        this.showLoginScreen();
+    }
+
+    async bindLoginEvents() {
+        // Email form submission
+        const emailForm = document.querySelector(ADMIN_CONFIG.selectors.emailForm);
+        emailForm?.addEventListener('submit', (e) => this.handleEmailSubmit(e));
+
+        // OTP form submission
+        const otpForm = document.querySelector(ADMIN_CONFIG.selectors.otpForm);
+        otpForm?.addEventListener('submit', (e) => this.handleOtpSubmit(e));
+
+        // OTP inputs - auto-focus next
+        const otpInputs = document.querySelectorAll(ADMIN_CONFIG.selectors.otpInputs);
+        otpInputs.forEach((input, index) => {
+            input.addEventListener('input', (e) => {
+                if (e.target.value.length === 1 && index < otpInputs.length - 1) {
+                    otpInputs[index + 1].focus();
+                }
+                // Add filled class
+                e.target.classList.toggle('filled', e.target.value.length === 1);
+            });
+            input.addEventListener('keydown', (e) => {
+                if (e.key === 'Backspace' && !e.target.value && index > 0) {
+                    otpInputs[index - 1].focus();
+                }
+            });
+        });
+
+        // Resend OTP
+        document.querySelector(ADMIN_CONFIG.selectors.resendOtpBtn)?.addEventListener('click', () => this.resendOtp());
+
+        // Back to email
+        document.querySelector(ADMIN_CONFIG.selectors.backToEmailBtn)?.addEventListener('click', () => this.showEmailStep());
+    }
+
+    async handleEmailSubmit(e) {
+        e.preventDefault();
+
+        const emailInput = document.querySelector(ADMIN_CONFIG.selectors.adminEmailInput);
+        const email = emailInput.value.trim().toLowerCase();
+        const sendBtn = document.querySelector(ADMIN_CONFIG.selectors.sendOtpBtn);
+        const errorEl = document.querySelector(ADMIN_CONFIG.selectors.emailError);
+        const successEl = document.querySelector(ADMIN_CONFIG.selectors.emailSuccess);
+
+        // Clear previous messages
+        this.hideError(errorEl);
+        this.hideError(successEl);
+
+        // Validate email
+        if (!email || !email.includes('@')) {
+            this.showError(errorEl, 'Please enter a valid email address');
+            return;
+        }
+
+        // Check if email is authorized
+        if (!this.isAuthorizedEmail(email)) {
+            this.showError(errorEl, 'This email is not authorized to access the admin panel. Only 3 authorized emails can access.');
+            return;
+        }
+
+        // Show loading state
+        this.setButtonLoading(sendBtn, true);
+
+        try {
+            // Call OTP API (Netlify Function in production, local test server in development)
+            const apiUrl = `${ADMIN_CONFIG.apiBaseUrl}/.netlify/functions/send-otp`;
+            const response = await fetch(apiUrl, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email, action: 'send' })
+            });
+
+            const result = await response.json();
+
+            this.setButtonLoading(sendBtn, false);
+
+            if (!response.ok) {
+                throw new Error(result.error || 'Failed to send OTP');
+            }
+
+            // Store email for OTP verification
+            this.pendingEmail = email;
+
+            // Show success and switch to OTP step
+            this.showError(successEl, 'OTP sent successfully! Check your email.');
+            setTimeout(() => this.showOtpStep(email), 1000);
+
+            // Start resend timer
+            this.startResendTimer();
+
+        } catch (error) {
+            console.error('Send OTP error:', error);
+            this.setButtonLoading(sendBtn, false);
+            this.showError(errorEl, error.message || 'Failed to send OTP. Please try again.');
+        }
+    }
+
+    async handleOtpSubmit(e) {
+        e.preventDefault();
+
+        const otpInputs = document.querySelectorAll(ADMIN_CONFIG.selectors.otpInputs);
+        const otp = Array.from(otpInputs).map(input => input.value).join('');
+        const verifyBtn = document.querySelector(ADMIN_CONFIG.selectors.verifyOtpBtn);
+        const errorEl = document.querySelector(ADMIN_CONFIG.selectors.otpError);
+
+        this.hideError(errorEl);
+
+        if (otp.length !== 6) {
+            this.showError(errorEl, 'Please enter all 6 digits');
+            return;
+        }
+
+        this.setButtonLoading(verifyBtn, true);
+
+        try {
+            const apiUrl = `${ADMIN_CONFIG.apiBaseUrl}/.netlify/functions/send-otp`;
+            const response = await fetch(apiUrl, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    email: this.pendingEmail,
+                    action: 'verify',
+                    otp
+                })
+            });
+
+            const result = await response.json();
+
+            this.setButtonLoading(verifyBtn, false);
+
+            if (!response.ok || !result.valid) {
+                throw new Error(result.reason || 'Invalid OTP');
+            }
+
+            // OTP verified - create session
+            this.createSession(this.pendingEmail);
+
+            // Show admin app
+            this.showAdminApp();
+            this.updateUserDisplay();
+
+            AdminUtils.showToast('Welcome to TDUSA Admin Panel!', 'success');
+
+        } catch (error) {
+            console.error('Verify OTP error:', error);
+            this.setButtonLoading(verifyBtn, false);
+            this.showError(errorEl, error.message || 'Invalid OTP. Please try again.');
+
+            // Clear OTP inputs
+            otpInputs.forEach(input => {
+                input.value = '';
+                input.classList.remove('filled');
+            });
+            otpInputs[0].focus();
+        }
+    }
+
+    isAuthorizedEmail(email) {
+        const adminEmails = this.getAdminEmails();
+        return adminEmails.includes(email.toLowerCase());
+    }
+
+    getAdminEmails() {
+        try {
+            const stored = localStorage.getItem(ADMIN_CONFIG.storage.adminEmails);
+            const emails = stored ? JSON.parse(stored) : [];
+            // Ensure fixed email is always included
+            const allEmails = [ADMIN_CONFIG.FIXED_ADMIN_EMAIL, ...emails];
+            return [...new Set(allEmails.map(e => e.toLowerCase()))].slice(0, 3);
+        } catch {
+            return [ADMIN_CONFIG.FIXED_ADMIN_EMAIL];
+        }
+    }
+
+    setAdminEmails(emails) {
+        // Filter out fixed email from the configurable list
+        const configurable = emails.filter(e => e.toLowerCase() !== ADMIN_CONFIG.FIXED_ADMIN_EMAIL.toLowerCase());
+        // Keep only first 2 configurable emails
+        const toStore = configurable.slice(0, 2);
+        localStorage.setItem(ADMIN_CONFIG.storage.adminEmails, JSON.stringify(toStore));
+    }
+
+    addAdminEmail(email) {
+        const emails = this.getAdminEmails();
+        const normalized = email.toLowerCase().trim();
+
+        if (emails.includes(normalized)) {
+            throw new Error('Email already authorized');
+        }
+
+        if (emails.length >= 3) {
+            throw new Error('Maximum 3 admin emails allowed');
+        }
+
+        // Add to configurable emails (fixed email is handled separately)
+        const configurable = emails.filter(e => e !== ADMIN_CONFIG.FIXED_ADMIN_EMAIL.toLowerCase());
+        configurable.push(normalized);
+        this.setAdminEmails(configurable);
+    }
+
+    removeAdminEmail(email) {
+        const normalized = email.toLowerCase().trim();
+
+        // Cannot remove fixed email
+        if (normalized === ADMIN_CONFIG.FIXED_ADMIN_EMAIL.toLowerCase()) {
+            throw new Error('Cannot remove the fixed admin email');
+        }
+
+        const emails = this.getAdminEmails();
+        const configurable = emails.filter(e => e !== ADMIN_CONFIG.FIXED_ADMIN_EMAIL.toLowerCase() && e !== normalized);
+        this.setAdminEmails(configurable);
+    }
+
+    createSession(email) {
+        const session = {
+            email: email.toLowerCase(),
+            createdAt: Date.now(),
+            expiresAt: Date.now() + 24 * 60 * 60 * 1000 // 24 hours
+        };
+        localStorage.setItem(ADMIN_CONFIG.storage.auth, JSON.stringify(session));
+        this.isAuthenticated = true;
+        this.currentUserEmail = email.toLowerCase();
+    }
+
+    destroySession() {
+        localStorage.removeItem(ADMIN_CONFIG.storage.auth);
+        this.isAuthenticated = false;
+        this.currentUserEmail = null;
+        this.pendingEmail = null;
     }
 
     logout() {
-        localStorage.removeItem(ADMIN_CONFIG.storage.auth);
+        this.destroySession();
         AdminUtils.showToast('Logged out successfully', 'info');
-        // Page reload to reset state (since no login screen exists)
-        window.location.reload();
+        this.showLoginScreen();
+        this.resetLoginForms();
+    }
+
+    showLoginScreen() {
+        const loginScreen = document.querySelector(ADMIN_CONFIG.selectors.loginScreen);
+        const adminApp = document.querySelector(ADMIN_CONFIG.selectors.adminApp);
+
+        if (loginScreen) loginScreen.hidden = false;
+        if (adminApp) adminApp.classList.remove('authenticated');
+    }
+
+    showAdminApp() {
+        const loginScreen = document.querySelector(ADMIN_CONFIG.selectors.loginScreen);
+        const adminApp = document.querySelector(ADMIN_CONFIG.selectors.adminApp);
+
+        if (loginScreen) loginScreen.hidden = true;
+        if (adminApp) adminApp.classList.add('authenticated');
+    }
+
+    showEmailStep() {
+        document.querySelector(ADMIN_CONFIG.selectors.stepEmail)?.classList.add('active');
+        document.querySelector(ADMIN_CONFIG.selectors.stepOtp)?.classList.remove('active');
+        document.querySelector(ADMIN_CONFIG.selectors.adminEmailInput)?.focus();
+    }
+
+    showOtpStep(email) {
+        document.querySelector(ADMIN_CONFIG.selectors.stepEmail)?.classList.remove('active');
+        document.querySelector(ADMIN_CONFIG.selectors.stepOtp)?.classList.add('active');
+        document.querySelector(ADMIN_CONFIG.selectors.otpEmailDisplay).textContent = email;
+        document.querySelectorAll(ADMIN_CONFIG.selectors.otpInputs)[0]?.focus();
+    }
+
+    resetLoginForms() {
+        // Reset email form
+        const emailForm = document.querySelector(ADMIN_CONFIG.selectors.emailForm);
+        emailForm?.reset();
+        this.hideError(document.querySelector(ADMIN_CONFIG.selectors.emailError));
+        this.hideError(document.querySelector(ADMIN_CONFIG.selectors.emailSuccess));
+
+        // Reset OTP form
+        const otpForm = document.querySelector(ADMIN_CONFIG.selectors.otpForm);
+        otpForm?.reset();
+        document.querySelectorAll(ADMIN_CONFIG.selectors.otpInputs).forEach(input => {
+            input.value = '';
+            input.classList.remove('filled');
+        });
+        this.hideError(document.querySelector(ADMIN_CONFIG.selectors.otpError));
+
+        // Show email step
+        this.showEmailStep();
+
+        // Clear resend timer
+        this.clearResendTimer();
+    }
+
+    startResendTimer() {
+        let seconds = 60;
+        const timerEl = document.querySelector(ADMIN_CONFIG.selectors.resendTimer);
+        const resendBtn = document.querySelector(ADMIN_CONFIG.selectors.resendOtpBtn);
+
+        resendBtn.disabled = true;
+        timerEl.style.display = 'inline';
+        timerEl.textContent = `Resend in ${seconds}s`;
+
+        this.resendTimer = setInterval(() => {
+            seconds--;
+            if (seconds > 0) {
+                timerEl.textContent = `Resend in ${seconds}s`;
+            } else {
+                this.clearResendTimer();
+                resendBtn.disabled = false;
+                timerEl.style.display = 'none';
+            }
+        }, 1000);
+    }
+
+    clearResendTimer() {
+        if (this.resendTimer) {
+            clearInterval(this.resendTimer);
+            this.resendTimer = null;
+        }
+        const timerEl = document.querySelector(ADMIN_CONFIG.selectors.resendTimer);
+        const resendBtn = document.querySelector(ADMIN_CONFIG.selectors.resendOtpBtn);
+        if (timerEl) timerEl.style.display = 'none';
+        if (resendBtn) resendBtn.disabled = false;
+    }
+
+    async resendOtp() {
+        if (!this.pendingEmail) return;
+
+        const resendBtn = document.querySelector(ADMIN_CONFIG.selectors.resendOtpBtn);
+        const errorEl = document.querySelector(ADMIN_CONFIG.selectors.otpError);
+        this.hideError(errorEl);
+
+        this.setButtonLoading(resendBtn, true);
+
+        try {
+            const apiUrl = `${ADMIN_CONFIG.apiBaseUrl}/.netlify/functions/send-otp`;
+            const response = await fetch(apiUrl, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email: this.pendingEmail, action: 'send' })
+            });
+
+            const result = await response.json();
+
+            this.setButtonLoading(resendBtn, false);
+
+            if (!response.ok) {
+                throw new Error(result.error || 'Failed to resend OTP');
+            }
+
+            AdminUtils.showToast('OTP resent successfully!', 'success');
+            this.startResendTimer();
+
+        } catch (error) {
+            console.error('Resend OTP error:', error);
+            this.setButtonLoading(resendBtn, false);
+            this.showError(errorEl, error.message || 'Failed to resend OTP');
+        }
+    }
+
+    updateUserDisplay() {
+        const nameEl = document.querySelector(ADMIN_CONFIG.selectors.userName);
+        const avatarEl = document.querySelector(ADMIN_CONFIG.selectors.userAvatar);
+
+        if (nameEl && this.currentUserEmail) {
+            nameEl.textContent = this.currentUserEmail;
+        }
+
+        if (avatarEl && this.currentUserEmail) {
+            avatarEl.textContent = AdminUtils.getInitials(this.currentUserEmail);
+        }
+    }
+
+    setButtonLoading(btn, loading) {
+        if (!btn) return;
+        const text = btn.querySelector('.btn-text');
+        const loadingEl = btn.querySelector('.btn-loading');
+        if (loading) {
+            btn.disabled = true;
+            if (text) text.style.display = 'none';
+            if (loadingEl) loadingEl.style.display = 'inline-flex';
+        } else {
+            btn.disabled = false;
+            if (text) text.style.display = 'inline';
+            if (loadingEl) loadingEl.style.display = 'none';
+        }
+    }
+
+    showError(el, message) {
+        if (el) {
+            el.textContent = message;
+            el.classList.add('visible');
+        }
+    }
+
+    hideError(el) {
+        if (el) {
+            el.classList.remove('visible');
+        }
     }
 }
 
@@ -443,11 +858,9 @@ class SidebarManager {
     }
 
     bindEvents() {
-        // Sidebar toggle
         this.toggle?.addEventListener('click', () => this.toggleSidebar());
         this.backdrop?.addEventListener('click', () => this.closeSidebar());
 
-        // Navigation items
         this.navItems.forEach(item => {
             item.addEventListener('click', (e) => {
                 e.preventDefault();
@@ -457,7 +870,6 @@ class SidebarManager {
             });
         });
 
-        // Quick action buttons
         document.querySelectorAll('[data-section]').forEach(btn => {
             btn.addEventListener('click', (e) => {
                 e.preventDefault();
@@ -480,27 +892,26 @@ class SidebarManager {
     }
 
     showSection(sectionId) {
-        // Update nav items
         this.navItems.forEach(item => {
             const isActive = item.dataset.section === sectionId;
             item.classList.toggle('active', isActive);
             item.setAttribute('aria-selected', isActive);
         });
 
-        // Update sections
         this.sections.forEach(section => {
             const isActive = section.id === sectionId;
             section.hidden = !isActive;
             section.setAttribute('aria-hidden', !isActive);
         });
 
-        // Update page title
         const titles = {
             dashboard: 'Dashboard',
             content: 'Page Content',
             committee: 'Committee Members',
+            'monitoring-committee': 'Monitoring Committee',
             events: 'Events & Gallery',
             'pilot-exam': 'Pilot Exam Results',
+            visibility: 'Visibility Controls',
             settings: 'Settings'
         };
         this.pageTitle.textContent = titles[sectionId] || 'Dashboard';
@@ -522,50 +933,54 @@ class ContentManager {
         this.bindTabs();
         this.bindForms();
         this.loadData();
-        this.renderValuesEditor();
-        this.renderBenefitsEditor();
     }
 
     bindTabs() {
         document.querySelectorAll('.content-tab').forEach(tab => {
-            tab.addEventListener('click', () => this.switchTab(tab.dataset.panel));
+            tab.addEventListener('click', () => this.switchTab(tab.dataset.tab));
         });
     }
 
-    switchTab(panel) {
-        document.querySelectorAll('.content-tab').forEach(tab => {
-            const isActive = tab.dataset.panel === panel;
-            tab.classList.toggle('active', isActive);
-            tab.setAttribute('aria-selected', isActive);
+    switchTab(tab) {
+        document.querySelectorAll('.content-tab').forEach(t => {
+            const isActive = t.dataset.tab === tab;
+            t.classList.toggle('active', isActive);
+            t.setAttribute('aria-selected', isActive);
         });
 
         document.querySelectorAll('.tab-panel').forEach(p => {
-            const isActive = p.id === `panel-${panel}`;
+            const isActive = p.id === `panel-${tab}`;
             p.hidden = !isActive;
             p.setAttribute('aria-hidden', !isActive);
         });
 
-        this.currentPanel = panel;
+        this.currentPanel = tab;
     }
 
     bindForms() {
         // Hero form
         document.getElementById('hero-form')?.addEventListener('submit', (e) => this.saveHero(e));
-        document.getElementById('hero-reset')?.addEventListener('click', () => this.resetHero());
+        document.getElementById('reset-hero-btn')?.addEventListener('click', () => this.resetHero());
 
         // About form
         document.getElementById('about-form')?.addEventListener('submit', (e) => this.saveAbout(e));
-        document.getElementById('about-reset')?.addEventListener('click', () => this.resetAbout());
-        document.getElementById('add-value')?.addEventListener('click', () => this.addValue());
+        document.getElementById('reset-about-btn')?.addEventListener('click', () => this.resetAbout());
+        document.getElementById('add-activity-btn')?.addEventListener('click', () => this.addActivityItem());
+        document.getElementById('add-value-btn')?.addEventListener('click', () => this.addValue());
 
         // Advantages form
         document.getElementById('advantages-form')?.addEventListener('submit', (e) => this.saveAdvantages(e));
-        document.getElementById('advantages-reset')?.addEventListener('click', () => this.resetAdvantages());
-        document.getElementById('add-benefit')?.addEventListener('click', () => this.addBenefit());
+        document.getElementById('reset-advantages-btn')?.addEventListener('click', () => this.resetAdvantages());
+        document.getElementById('add-benefit-btn')?.addEventListener('click', () => this.addBenefit());
 
         // Contact form
-        document.getElementById('contact-form-admin')?.addEventListener('submit', (e) => this.saveContact(e));
-        document.getElementById('contact-reset')?.addEventListener('click', () => this.resetContact());
+        document.getElementById('contact-form')?.addEventListener('submit', (e) => this.saveContact(e));
+        document.getElementById('reset-contact-btn')?.addEventListener('click', () => this.resetContact());
+
+        // Initialize editors
+        this.renderActivitiesEditor();
+        this.renderValuesEditor();
+        this.renderBenefitsEditor();
     }
 
     loadData() {
@@ -585,6 +1000,65 @@ class ContentManager {
         document.getElementById('hero-subtitle').value = hero.subtitle;
         document.getElementById('hero-btn-primary').value = hero.btnPrimary;
         document.getElementById('hero-btn-secondary').value = hero.btnSecondary;
+        this.renderStatsEditor(hero.stats);
+    }
+
+    renderStatsEditor(stats = null) {
+        const container = document.getElementById('hero-stats-editor');
+        const defaultStats = [
+            { label: 'Years of Service', value: '32+' },
+            { label: 'Active Members', value: '500+' },
+            { label: 'Events Organized', value: '150+' },
+            { label: 'Districts Covered', value: '1' }
+        ];
+        const data = stats || defaultStats;
+
+        container.innerHTML = data.map((stat, index) => `
+            <div class="stat-editor-item" data-index="${index}">
+                <input type="text" class="stat-label" placeholder="Label" value="${AdminUtils.sanitizeHTML(stat.label)}">
+                <input type="text" class="stat-value" placeholder="Value" value="${AdminUtils.sanitizeHTML(stat.value)}">
+                <button type="button" class="btn-icon" data-delete="${index}" aria-label="Delete stat"><svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12z"/></svg></button>
+            </div>
+        `).join('');
+
+        container.querySelectorAll('[data-delete]').forEach(btn => {
+            btn.addEventListener('click', () => this.deleteStat(parseInt(btn.dataset.delete)));
+        });
+    }
+
+    getStatsFromEditor() {
+        const items = document.querySelectorAll('#hero-stats-editor .stat-editor-item');
+        return Array.from(items).map(item => ({
+            label: item.querySelector('.stat-label').value || 'Label',
+            value: item.querySelector('.stat-value').value || 'Value'
+        }));
+    }
+
+    addStat() {
+        const container = document.getElementById('hero-stats-editor');
+        const index = container.children.length;
+        const div = document.createElement('div');
+        div.className = 'stat-editor-item';
+        div.dataset.index = index;
+        div.innerHTML = `
+            <input type="text" class="stat-label" placeholder="Label" value="New Stat">
+            <input type="text" class="stat-value" placeholder="Value" value="0">
+            <button type="button" class="btn-icon" data-delete="${index}" aria-label="Delete"><svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12z"/></svg></button>
+        `;
+        container.appendChild(div);
+        div.querySelector('[data-delete]').addEventListener('click', () => this.deleteStat(index));
+    }
+
+    deleteStat(index) {
+        const container = document.getElementById('hero-stats-editor');
+        const item = container.querySelector(`[data-index="${index}"]`);
+        if (item) {
+            item.remove();
+            container.querySelectorAll('.stat-editor-item').forEach((el, i) => {
+                el.dataset.index = i;
+                el.querySelector('[data-delete]')?.setAttribute('data-delete', i);
+            });
+        }
     }
 
     saveHero(e) {
@@ -595,7 +1069,8 @@ class ContentManager {
             title: document.getElementById('hero-title').value,
             subtitle: document.getElementById('hero-subtitle').value,
             btnPrimary: document.getElementById('hero-btn-primary').value,
-            btnSecondary: document.getElementById('hero-btn-secondary').value
+            btnSecondary: document.getElementById('hero-btn-secondary').value,
+            stats: this.getStatsFromEditor()
         };
         this.dataStore.set('content', content);
         this.addActivity('Hero section updated');
@@ -612,41 +1087,68 @@ class ContentManager {
         document.getElementById('about-title').value = about.title;
         document.getElementById('about-description').value = about.description;
         document.getElementById('about-mission').value = about.mission;
-        document.getElementById('about-activities').value = about.activities.join('\n');
+        document.getElementById('about-activities').value = about.activities?.join('\n') || '';
+        this.renderActivitiesEditor(about.activities);
+        this.renderValuesEditor(about.values);
     }
 
-    saveAbout(e) {
-        e.preventDefault();
-        const content = this.dataStore.get('content');
-        content.about = {
-            title: document.getElementById('about-title').value,
-            description: document.getElementById('about-description').value,
-            mission: document.getElementById('about-mission').value,
-            activities: document.getElementById('about-activities').value.split('\n').filter(a => a.trim()),
-            values: this.getValuesFromEditor()
-        };
-        this.dataStore.set('content', content);
-        this.addActivity('About section updated');
-        AdminUtils.showToast('About section saved successfully', 'success');
+    renderActivitiesEditor(activities = null) {
+        const container = document.getElementById('about-activities-editor');
+        const data = activities || ADMIN_CONFIG.defaultData.content.about.activities;
+
+        container.innerHTML = data.map((activity, index) => `
+            <div class="list-editor-item" data-index="${index}">
+                <textarea class="list-item-text" rows="2" placeholder="Activity">${AdminUtils.sanitizeHTML(activity)}</textarea>
+                <button type="button" class="btn-icon" data-delete="${index}" aria-label="Delete"><svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12z"/></svg></button>
+            </div>
+        `).join('');
+
+        container.querySelectorAll('[data-delete]').forEach(btn => {
+            btn.addEventListener('click', () => this.deleteActivityItem(parseInt(btn.dataset.delete)));
+        });
     }
 
-    resetAbout() {
-        const defaults = ADMIN_CONFIG.defaultData.content.about;
-        this.populateAbout(defaults);
-        this.renderValuesEditor(defaults.values);
+    getActivitiesFromEditor() {
+        const items = document.querySelectorAll('#about-activities-editor .list-editor-item');
+        return Array.from(items).map(item => item.querySelector('.list-item-text').value.trim()).filter(v => v);
     }
 
-    // Values Editor
+    addActivityItem() {
+        const container = document.getElementById('about-activities-editor');
+        const index = container.children.length;
+        const div = document.createElement('div');
+        div.className = 'list-editor-item';
+        div.dataset.index = index;
+        div.innerHTML = `
+            <textarea class="list-item-text" rows="2" placeholder="New Activity"></textarea>
+            <button type="button" class="btn-icon" data-delete="${index}" aria-label="Delete"><svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12z"/></svg></button>
+        `;
+        container.appendChild(div);
+        div.querySelector('[data-delete]').addEventListener('click', () => this.deleteActivityItem(index));
+    }
+
+    deleteActivityItem(index) {
+        const container = document.getElementById('about-activities-editor');
+        const item = container.querySelector(`[data-index="${index}"]`);
+        if (item) {
+            item.remove();
+            container.querySelectorAll('.list-editor-item').forEach((el, i) => {
+                el.dataset.index = i;
+                el.querySelector('[data-delete]')?.setAttribute('data-delete', i);
+            });
+        }
+    }
+
     renderValuesEditor(values = null) {
-        const container = document.getElementById('values-editor');
-        const data = values || this.dataStore.get('content')?.about?.values || ADMIN_CONFIG.defaultData.content.about.values;
+        const container = document.getElementById('about-values-editor');
+        const data = values || ADMIN_CONFIG.defaultData.content.about.values;
 
         container.innerHTML = data.map((value, index) => `
             <div class="value-item" data-index="${index}">
                 <input type="text" class="value-icon" placeholder="Icon (heart, award, users, zap)" value="${AdminUtils.sanitizeHTML(value.icon)}">
                 <input type="text" class="value-title" placeholder="Title" value="${AdminUtils.sanitizeHTML(value.title)}">
                 <textarea class="value-desc" placeholder="Description" rows="2">${AdminUtils.sanitizeHTML(value.description)}</textarea>
-                <button type="button" class="btn-icon" data-delete="${index}" aria-label="Delete value"><svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg></button>
+                <button type="button" class="btn-icon" data-delete="${index}" aria-label="Delete value"><svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12z"/></svg></button>
             </div>
         `).join('');
 
@@ -656,7 +1158,7 @@ class ContentManager {
     }
 
     getValuesFromEditor() {
-        const items = document.querySelectorAll('#values-editor .value-item');
+        const items = document.querySelectorAll('#about-values-editor .value-item');
         return Array.from(items).map(item => ({
             icon: item.querySelector('.value-icon').value || 'heart',
             title: item.querySelector('.value-title').value || 'Value',
@@ -665,7 +1167,7 @@ class ContentManager {
     }
 
     addValue() {
-        const container = document.getElementById('values-editor');
+        const container = document.getElementById('about-values-editor');
         const index = container.children.length;
         const div = document.createElement('div');
         div.className = 'value-item';
@@ -681,11 +1183,10 @@ class ContentManager {
     }
 
     deleteValue(index) {
-        const container = document.getElementById('values-editor');
+        const container = document.getElementById('about-values-editor');
         const item = container.querySelector(`[data-index="${index}"]`);
         if (item) {
             item.remove();
-            // Re-index remaining items
             container.querySelectorAll('.value-item').forEach((el, i) => {
                 el.dataset.index = i;
                 el.querySelector('[data-delete]')?.setAttribute('data-delete', i);
@@ -697,6 +1198,62 @@ class ContentManager {
     populateAdvantages(adv) {
         document.getElementById('advantages-title').value = adv.title;
         document.getElementById('advantages-description').value = adv.description;
+        this.renderBenefitsEditor(adv.benefits);
+    }
+
+    renderBenefitsEditor(benefits = null) {
+        const container = document.getElementById('advantages-benefits-editor');
+        const data = benefits || ADMIN_CONFIG.defaultData.content.advantages.benefits;
+
+        container.innerHTML = data.map((benefit, index) => `
+            <div class="benefit-item" data-index="${index}">
+                <input type="text" class="benefit-icon" placeholder="Icon" value="${AdminUtils.sanitizeHTML(benefit.icon)}">
+                <input type="text" class="benefit-title" placeholder="Title" value="${AdminUtils.sanitizeHTML(benefit.title)}">
+                <textarea class="benefit-desc" placeholder="Description" rows="2">${AdminUtils.sanitizeHTML(benefit.description)}</textarea>
+                <button type="button" class="btn-icon" data-delete="${index}" aria-label="Delete"><svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12z"/></svg></button>
+            </div>
+        `).join('');
+
+        container.querySelectorAll('[data-delete]').forEach(btn => {
+            btn.addEventListener('click', () => this.deleteBenefit(parseInt(btn.dataset.delete)));
+        });
+    }
+
+    getBenefitsFromEditor() {
+        const items = document.querySelectorAll('#advantages-benefits-editor .benefit-item');
+        return Array.from(items).map(item => ({
+            icon: item.querySelector('.benefit-icon').value || 'check-circle',
+            title: item.querySelector('.benefit-title').value || 'Benefit',
+            description: item.querySelector('.benefit-desc').value || ''
+        }));
+    }
+
+    addBenefit() {
+        const container = document.getElementById('advantages-benefits-editor');
+        const index = container.children.length;
+        const div = document.createElement('div');
+        div.className = 'benefit-item';
+        div.dataset.index = index;
+        div.innerHTML = `
+            <input type="text" class="benefit-icon" placeholder="Icon" value="check-circle">
+            <input type="text" class="benefit-title" placeholder="Title" value="New Benefit">
+            <textarea class="benefit-desc" placeholder="Description" rows="2"></textarea>
+            <button type="button" class="btn-icon" data-delete="${index}" aria-label="Delete"><svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12z"/></svg></button>
+        `;
+        container.appendChild(div);
+        div.querySelector('[data-delete]').addEventListener('click', () => this.deleteBenefit(index));
+    }
+
+    deleteBenefit(index) {
+        const container = document.getElementById('advantages-benefits-editor');
+        const item = container.querySelector(`[data-index="${index}"]`);
+        if (item) {
+            item.remove();
+            container.querySelectorAll('.benefit-item').forEach((el, i) => {
+                el.dataset.index = i;
+                el.querySelector('[data-delete]')?.setAttribute('data-delete', i);
+            });
+        }
     }
 
     saveAdvantages(e) {
@@ -715,62 +1272,6 @@ class ContentManager {
     resetAdvantages() {
         const defaults = ADMIN_CONFIG.defaultData.content.advantages;
         this.populateAdvantages(defaults);
-        this.renderBenefitsEditor(defaults.benefits);
-    }
-
-    renderBenefitsEditor(benefits = null) {
-        const container = document.getElementById('benefits-editor');
-        const data = benefits || this.dataStore.get('content')?.advantages?.benefits || ADMIN_CONFIG.defaultData.content.advantages.benefits;
-
-        container.innerHTML = data.map((benefit, index) => `
-            <div class="benefit-item" data-index="${index}">
-                <input type="text" class="benefit-icon" placeholder="Icon" value="${AdminUtils.sanitizeHTML(benefit.icon)}">
-                <input type="text" class="benefit-title" placeholder="Title" value="${AdminUtils.sanitizeHTML(benefit.title)}">
-                <textarea class="benefit-desc" placeholder="Description" rows="2">${AdminUtils.sanitizeHTML(benefit.description)}</textarea>
-                <button type="button" class="btn-icon" data-delete="${index}" aria-label="Delete"><svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12z"/></svg></button>
-            </div>
-        `).join('');
-
-        container.querySelectorAll('[data-delete]').forEach(btn => {
-            btn.addEventListener('click', () => this.deleteBenefit(parseInt(btn.dataset.delete)));
-        });
-    }
-
-    getBenefitsFromEditor() {
-        const items = document.querySelectorAll('#benefits-editor .benefit-item');
-        return Array.from(items).map(item => ({
-            icon: item.querySelector('.benefit-icon').value || 'check-circle',
-            title: item.querySelector('.benefit-title').value || 'Benefit',
-            description: item.querySelector('.benefit-desc').value || ''
-        }));
-    }
-
-    addBenefit() {
-        const container = document.getElementById('benefits-editor');
-        const index = container.children.length;
-        const div = document.createElement('div');
-        div.className = 'benefit-item';
-        div.dataset.index = index;
-        div.innerHTML = `
-            <input type="text" class="benefit-icon" placeholder="Icon" value="check-circle">
-            <input type="text" class="benefit-title" placeholder="Title" value="New Benefit">
-            <textarea class="benefit-desc" placeholder="Description" rows="2"></textarea>
-            <button type="button" class="btn-icon" data-delete="${index}" aria-label="Delete"><svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12z"/></svg></button>
-        `;
-        container.appendChild(div);
-        div.querySelector('[data-delete]').addEventListener('click', () => this.deleteBenefit(index));
-    }
-
-    deleteBenefit(index) {
-        const container = document.getElementById('benefits-editor');
-        const item = container.querySelector(`[data-index="${index}"]`);
-        if (item) {
-            item.remove();
-            container.querySelectorAll('.benefit-item').forEach((el, i) => {
-                el.dataset.index = i;
-                el.querySelector('[data-delete]')?.setAttribute('data-delete', i);
-            });
-        }
     }
 
     // Contact
@@ -778,7 +1279,7 @@ class ContentManager {
         document.getElementById('contact-address').value = contact.address;
         document.getElementById('contact-phones').value = contact.phones.join('\n');
         document.getElementById('contact-emails').value = contact.emails.join('\n');
-        document.getElementById('contact-map').value = contact.mapUrl;
+        document.getElementById('contact-map-url').value = contact.mapUrl;
     }
 
     saveContact(e) {
@@ -788,7 +1289,7 @@ class ContentManager {
             address: document.getElementById('contact-address').value,
             phones: document.getElementById('contact-phones').value.split('\n').filter(p => p.trim()),
             emails: document.getElementById('contact-emails').value.split('\n').filter(e => e.trim()),
-            mapUrl: document.getElementById('contact-map').value
+            mapUrl: document.getElementById('contact-map-url').value
         };
         this.dataStore.set('content', content);
         this.addActivity('Contact information updated');
@@ -826,23 +1327,18 @@ class CommitteeManager {
     }
 
     bindEvents() {
-        // Current year selector
         const yearSelector = document.getElementById('current-committee-year');
         yearSelector?.addEventListener('change', (e) => this.onYearChange(e.target.value));
 
-        // Add member button
         document.getElementById('add-member-btn')?.addEventListener('click', () => this.openModal());
 
-        // Member form
         document.getElementById('member-form')?.addEventListener('submit', (e) => this.saveMember(e));
 
-        // Photo upload
         document.getElementById('member-photo-btn')?.addEventListener('click', () => {
             document.getElementById('member-photo')?.click();
         });
         document.getElementById('member-photo')?.addEventListener('change', (e) => this.handlePhotoPreview(e, 'member-photo-preview'));
 
-        // Modal close
         document.querySelectorAll('#member-modal [data-close]').forEach(btn => {
             btn.addEventListener('click', () => AdminUtils.hideModal('member-modal'));
         });
@@ -852,9 +1348,7 @@ class CommitteeManager {
         const savedYear = localStorage.getItem('tdusa-committee-year') || '2026';
         this.currentYear = savedYear;
         const yearSelector = document.getElementById('current-committee-year');
-        if (yearSelector) {
-            yearSelector.value = savedYear;
-        }
+        if (yearSelector) yearSelector.value = savedYear;
         this.updateYearSelectOptions(savedYear);
     }
 
@@ -863,30 +1357,20 @@ class CommitteeManager {
         localStorage.setItem('tdusa-committee-year', year);
         this.updateYearSelectOptions(year);
         this.renderTable();
-        // Update visibility controls year display
         this.updateVisibilityControlsYearDisplay(year);
         AdminUtils.showToast(`Committee year changed to ${year}`, 'success');
     }
 
     updateVisibilityControlsYearDisplay(year) {
-        const yearDisplays = document.querySelectorAll('[data-committee-year-visibility]');
-        yearDisplays.forEach(el => {
-            el.textContent = year;
-        });
+        document.querySelectorAll('[data-committee-year-visibility]').forEach(el => el.textContent = year);
     }
 
     updateYearSelectOptions(year) {
         const select = document.getElementById('member-year-select');
         if (!select) return;
-
-        // Only show the current committee year in the dropdown
         select.innerHTML = `<option value="${year}" selected>${year}</option>`;
         select.value = year;
         document.getElementById('member-year').value = year;
-    }
-
-    getCurrentYear() {
-        return this.currentYear;
     }
 
     renderTable() {
@@ -897,7 +1381,7 @@ class CommitteeManager {
         if (filtered.length === 0) {
             tbody.innerHTML = `
                 <tr>
-                    <td colspan="5" style="text-align: center; padding: 3rem; color: var(--color-text-muted);">
+                    <td colspan="6" style="text-align: center; padding: 3rem; color: var(--color-text-muted);">
                         No committee members for ${this.currentYear}
                     </td>
                 </tr>
@@ -912,6 +1396,7 @@ class CommitteeManager {
                 </td>
                 <td>${AdminUtils.sanitizeHTML(member.name)}</td>
                 <td>${AdminUtils.sanitizeHTML(member.position)}</td>
+                <td>${AdminUtils.sanitizeHTML(member.year)}</td>
                 <td>
                     <label class="toggle-switch" title="Toggle visibility on website">
                         <input type="checkbox" class="visibility-toggle" data-id="${member.id}" data-type="committee" ${member.visible !== false ? 'checked' : ''} aria-label="Show ${AdminUtils.sanitizeHTML(member.name)} on website">
@@ -927,7 +1412,6 @@ class CommitteeManager {
             </tr>
         `).join('');
 
-        // Bind edit/delete buttons
         tbody.querySelectorAll('[data-edit]').forEach(btn => {
             btn.addEventListener('click', () => this.openModal(btn.dataset.edit));
         });
@@ -935,7 +1419,6 @@ class CommitteeManager {
             btn.addEventListener('click', () => this.deleteMember(btn.dataset.delete));
         });
 
-        // Bind visibility toggles
         tbody.querySelectorAll('.visibility-toggle').forEach(toggle => {
             toggle.addEventListener('change', (e) => this.toggleVisibility(e.target));
         });
@@ -948,18 +1431,10 @@ class CommitteeManager {
 
         let storageKey;
         switch (type) {
-            case 'committee':
-                storageKey = 'committee';
-                break;
-            case 'monitoringCommittee':
-                storageKey = 'monitoringCommittee';
-                break;
-            case 'events':
-                storageKey = 'events';
-                break;
-            case 'gallery':
-                storageKey = 'gallery';
-                break;
+            case 'committee': storageKey = 'committee'; break;
+            case 'monitoringCommittee': storageKey = 'monitoringCommittee'; break;
+            case 'events': storageKey = 'events'; break;
+            case 'gallery': storageKey = 'gallery'; break;
         }
 
         if (storageKey) {
@@ -977,7 +1452,6 @@ class CommitteeManager {
         const form = document.getElementById('member-form');
         form.reset();
         document.getElementById('member-id').value = '';
-        // Set year to current committee year
         document.getElementById('member-year-select').value = this.currentYear;
         document.getElementById('member-year').value = this.currentYear;
         document.getElementById('member-photo-preview').innerHTML = '';
@@ -991,7 +1465,6 @@ class CommitteeManager {
                 document.getElementById('member-id').value = member.id;
                 document.getElementById('member-name').value = member.name;
                 document.getElementById('member-position').value = member.position;
-                // Year is already set to current year
                 if (member.photo) {
                     document.getElementById('member-photo-preview').innerHTML = `
                         <img src="${AdminUtils.sanitizeHTML(member.photo)}" alt="Preview" style="width: 48px; height: 48px; border-radius: var(--radius-md); object-fit: cover;">
@@ -1015,12 +1488,10 @@ class CommitteeManager {
         if (photoInput.files[0]) {
             photo = await AdminUtils.readFileAsDataURL(photoInput.files[0]);
         } else if (id) {
-            // Keep existing photo
             const existing = (this.dataStore.get('committee') || []).find(m => m.id === id);
             photo = existing?.photo || '';
         }
 
-        // Preserve visibility when editing
         let visible = true;
         if (id) {
             const existing = (this.dataStore.get('committee') || []).find(m => m.id === id);
@@ -1031,7 +1502,7 @@ class CommitteeManager {
             id: id || AdminUtils.generateId(),
             name: document.getElementById('member-name').value,
             position: document.getElementById('member-position').value,
-            year: this.currentYear, // Always use current committee year
+            year: this.currentYear,
             photo,
             visible
         };
@@ -1086,19 +1557,15 @@ class MonitoringCommitteeManager {
     }
 
     bindEvents() {
-        // Add member button
         document.getElementById('add-monitoring-member-btn')?.addEventListener('click', () => this.openModal());
 
-        // Member form
         document.getElementById('monitoring-member-form')?.addEventListener('submit', (e) => this.saveMember(e));
 
-        // Photo upload
         document.getElementById('monitoring-member-photo-btn')?.addEventListener('click', () => {
             document.getElementById('monitoring-member-photo')?.click();
         });
         document.getElementById('monitoring-member-photo')?.addEventListener('change', (e) => this.handlePhotoPreview(e, 'monitoring-member-photo-preview'));
 
-        // Modal close
         document.querySelectorAll('#monitoring-member-modal [data-close]').forEach(btn => {
             btn.addEventListener('click', () => AdminUtils.hideModal('monitoring-member-modal'));
         });
@@ -1141,7 +1608,6 @@ class MonitoringCommitteeManager {
             </tr>
         `).join('');
 
-        // Bind edit/delete buttons
         tbody.querySelectorAll('[data-edit]').forEach(btn => {
             btn.addEventListener('click', () => this.openModal(btn.dataset.edit));
         });
@@ -1149,10 +1615,33 @@ class MonitoringCommitteeManager {
             btn.addEventListener('click', () => this.deleteMember(btn.dataset.delete));
         });
 
-        // Bind visibility toggles
         tbody.querySelectorAll('.visibility-toggle').forEach(toggle => {
             toggle.addEventListener('change', (e) => this.toggleVisibility(e.target));
         });
+    }
+
+    toggleVisibility(toggle) {
+        const id = toggle.dataset.id;
+        const type = toggle.dataset.type;
+        const visible = toggle.checked;
+
+        let storageKey;
+        switch (type) {
+            case 'monitoringCommittee': storageKey = 'monitoringCommittee'; break;
+            case 'committee': storageKey = 'committee'; break;
+            case 'events': storageKey = 'events'; break;
+            case 'gallery': storageKey = 'gallery'; break;
+        }
+
+        if (storageKey) {
+            const items = this.dataStore.get(storageKey) || [];
+            const item = items.find(m => m.id === id);
+            if (item) {
+                item.visible = visible;
+                this.dataStore.set(storageKey, items);
+                AdminUtils.showToast(`${type} visibility updated`, 'success');
+            }
+        }
     }
 
     openModal(id = null) {
@@ -1193,11 +1682,9 @@ class MonitoringCommitteeManager {
         if (photoInput.files[0]) {
             photo = await AdminUtils.readFileAsDataURL(photoInput.files[0]);
         } else if (id) {
-            // Keep existing photo
             const existing = (this.dataStore.get('monitoringCommittee') || []).find(m => m.id === id);
             photo = existing?.photo || '';
         } else {
-            // Default placeholder for monitoring committee members
             photo = '/assets/images/committee/placeholder.svg';
         }
 
@@ -1249,7 +1736,7 @@ class MonitoringCommitteeManager {
 class EventsManager {
     constructor(dataStore) {
         this.dataStore = dataStore;
-        this.currentPanel = 'events-list';
+        this.currentPanel = 'events';
         this.init();
     }
 
@@ -1257,50 +1744,42 @@ class EventsManager {
         this.bindTabs();
         this.bindEvents();
         this.renderEventsTable();
-        this.renderGallery();
+        this.renderGalleryTable();
     }
 
     bindTabs() {
         document.querySelectorAll('.events-tab').forEach(tab => {
-            tab.addEventListener('click', () => this.switchTab(tab.dataset.panel));
+            tab.addEventListener('click', () => this.switchTab(tab.dataset.tab));
         });
     }
 
-    switchTab(panel) {
-        this.currentPanel = panel;
+    switchTab(tab) {
+        this.currentPanel = tab;
 
-        document.querySelectorAll('.events-tab').forEach(tab => {
-            const isActive = tab.dataset.panel === panel;
-            tab.classList.toggle('active', isActive);
-            tab.setAttribute('aria-selected', isActive);
+        document.querySelectorAll('.events-tab').forEach(t => {
+            const isActive = t.dataset.tab === tab;
+            t.classList.toggle('active', isActive);
+            t.setAttribute('aria-selected', isActive);
         });
 
         document.querySelectorAll('#events .tab-panel').forEach(p => {
-            const isActive = p.id === panel;
+            const isActive = p.id === `panel-${tab}`;
             p.hidden = !isActive;
             p.setAttribute('aria-hidden', !isActive);
         });
     }
 
     bindEvents() {
-        // Add event
         document.getElementById('add-event-btn')?.addEventListener('click', () => this.openEventModal());
-
-        // Add gallery
         document.getElementById('add-gallery-btn')?.addEventListener('click', () => this.openGalleryModal());
 
-        // Event form
         document.getElementById('event-form')?.addEventListener('submit', (e) => this.saveEvent(e));
-
-        // Gallery form
         document.getElementById('gallery-form')?.addEventListener('submit', (e) => this.saveGallery(e));
 
-        // Photo uploads
         this.bindPhotoUpload('event-image-btn', 'event-image', 'event-image-preview', false);
         this.bindPhotoUpload('event-gallery-btn', 'event-gallery', 'event-gallery-preview', true);
         this.bindPhotoUpload('gallery-image-btn', 'gallery-image', 'gallery-image-preview', false);
 
-        // Modal close
         document.querySelectorAll('#event-modal [data-close], #gallery-modal [data-close]').forEach(btn => {
             btn.addEventListener('click', () => {
                 AdminUtils.hideModal('event-modal');
@@ -1357,7 +1836,12 @@ class EventsManager {
                 <td>${AdminUtils.sanitizeHTML(event.title)}</td>
                 <td><span class="category-badge ${event.category}">${AdminUtils.getCategoryBadge(event.category)}</span></td>
                 <td>${AdminUtils.formatDate(event.date)}</td>
-                <td>${event.gallery?.length || 0} images</td>
+                <td>
+                    <label class="toggle-switch" title="Toggle visibility on website">
+                        <input type="checkbox" class="visibility-toggle" data-id="${event.id}" data-type="events" ${event.visible !== false ? 'checked' : ''} aria-label="Show ${AdminUtils.sanitizeHTML(event.title)} on website">
+                        <span class="toggle-slider"></span>
+                    </label>
+                </td>
                 <td>
                     <div class="table-actions">
                         <button class="btn-icon" data-edit="${event.id}" aria-label="Edit"><svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/></svg></button>
@@ -1373,36 +1857,78 @@ class EventsManager {
         tbody.querySelectorAll('[data-delete]').forEach(btn => {
             btn.addEventListener('click', () => this.deleteEvent(btn.dataset.delete));
         });
+
+        tbody.querySelectorAll('.visibility-toggle').forEach(toggle => {
+            toggle.addEventListener('change', (e) => this.toggleVisibility(e.target));
+        });
     }
 
-    renderGallery() {
+    renderGalleryTable() {
         const gallery = this.dataStore.get('gallery') || [];
-        const container = document.getElementById('gallery-grid');
+        const tbody = document.getElementById('gallery-tbody');
 
         if (gallery.length === 0) {
-            container.innerHTML = '<p style="grid-column: 1/-1; text-align: center; color: var(--color-text-muted); padding: 2rem;">No gallery images</p>';
+            tbody.innerHTML = `
+                <tr>
+                    <td colspan="4" style="text-align: center; padding: 3rem; color: var(--color-text-muted);">No gallery images</td>
+                </tr>
+            `;
             return;
         }
 
-        container.innerHTML = gallery.map(item => `
-            <div class="gallery-admin-item" data-id="${item.id}">
-                <img src="${AdminUtils.sanitizeHTML(item.image)}" alt="${AdminUtils.sanitizeHTML(item.caption)}" onerror="this.src='/assets/images/moments/placeholder.svg'">
-                <div class="gallery-admin-overlay">
-                    <span class="gallery-admin-caption">${AdminUtils.sanitizeHTML(item.caption) || 'No caption'}</span>
-                    <div class="gallery-admin-actions">
+        tbody.innerHTML = gallery.map(item => `
+            <tr data-id="${item.id}">
+                <td><img src="${AdminUtils.sanitizeHTML(item.image)}" alt="${AdminUtils.sanitizeHTML(item.caption)}" class="gallery-thumb" onerror="this.src='/assets/images/moments/placeholder.svg'"></td>
+                <td>${AdminUtils.sanitizeHTML(item.caption)}</td>
+                <td>
+                    <label class="toggle-switch" title="Toggle visibility on website">
+                        <input type="checkbox" class="visibility-toggle" data-id="${item.id}" data-type="gallery" ${item.visible !== false ? 'checked' : ''} aria-label="Show ${AdminUtils.sanitizeHTML(item.caption)} on website">
+                        <span class="toggle-slider"></span>
+                    </label>
+                </td>
+                <td>
+                    <div class="table-actions">
                         <button class="btn-icon" data-edit="${item.id}" aria-label="Edit"><svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/></svg></button>
                         <button class="btn-icon delete" data-delete="${item.id}" aria-label="Delete"><svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12z"/></svg></button>
                     </div>
-                </div>
-            </div>
+                </td>
+            </tr>
         `).join('');
 
-        container.querySelectorAll('[data-edit]').forEach(btn => {
+        tbody.querySelectorAll('[data-edit]').forEach(btn => {
             btn.addEventListener('click', () => this.openGalleryModal(btn.dataset.edit));
         });
-        container.querySelectorAll('[data-delete]').forEach(btn => {
+        tbody.querySelectorAll('[data-delete]').forEach(btn => {
             btn.addEventListener('click', () => this.deleteGallery(btn.dataset.delete));
         });
+
+        tbody.querySelectorAll('.visibility-toggle').forEach(toggle => {
+            toggle.addEventListener('change', (e) => this.toggleVisibility(e.target));
+        });
+    }
+
+    toggleVisibility(toggle) {
+        const id = toggle.dataset.id;
+        const type = toggle.dataset.type;
+        const visible = toggle.checked;
+
+        let storageKey;
+        switch (type) {
+            case 'events': storageKey = 'events'; break;
+            case 'gallery': storageKey = 'gallery'; break;
+            case 'committee': storageKey = 'committee'; break;
+            case 'monitoringCommittee': storageKey = 'monitoringCommittee'; break;
+        }
+
+        if (storageKey) {
+            const items = this.dataStore.get(storageKey) || [];
+            const item = items.find(m => m.id === id);
+            if (item) {
+                item.visible = visible;
+                this.dataStore.set(storageKey, items);
+                AdminUtils.showToast(`${type} visibility updated`, 'success');
+            }
+        }
     }
 
     openEventModal(id = null) {
@@ -1493,7 +2019,6 @@ class EventsManager {
             gallery.push(img.src);
         });
 
-        // Also include newly selected files
         if (galleryInput.files.length > 0) {
             for (const file of galleryInput.files) {
                 gallery.push(await AdminUtils.readFileAsDataURL(file));
@@ -1570,7 +2095,7 @@ class EventsManager {
         }
 
         this.dataStore.set('gallery', gallery);
-        this.renderGallery();
+        this.renderGalleryTable();
         AdminUtils.hideModal('gallery-modal');
         AdminUtils.showToast(id ? 'Gallery image updated' : 'Gallery image added', 'success');
     }
@@ -1581,7 +2106,7 @@ class EventsManager {
 
         const gallery = (this.dataStore.get('gallery') || []).filter(g => g.id !== id);
         this.dataStore.set('gallery', gallery);
-        this.renderGallery();
+        this.renderGalleryTable();
         AdminUtils.showToast('Gallery image deleted', 'success');
     }
 }
@@ -1607,7 +2132,6 @@ class PilotExamManager {
         const selector = document.getElementById('pilot-exam-year-select');
         if (!selector) return;
 
-        // Populate years 2026-2040
         const currentYear = new Date().getFullYear();
         const startYear = 2026;
         const endYear = 2040;
@@ -1620,12 +2144,10 @@ class PilotExamManager {
             selector.appendChild(option);
         }
 
-        // Load saved year
         const savedYear = localStorage.getItem('tdusa-pilot-exam-year') || currentYear.toString();
         selector.value = savedYear;
         this.currentPilotExamYear = savedYear;
 
-        // Listen for changes
         selector.addEventListener('change', (e) => this.onPilotExamYearChange(e.target.value));
     }
 
@@ -1638,7 +2160,6 @@ class PilotExamManager {
     }
 
     bindEvents() {
-        // Upload area
         const uploadArea = document.getElementById('upload-area');
         const fileInput = document.getElementById('excel-file');
         const browseBtn = document.getElementById('browse-files');
@@ -1657,7 +2178,6 @@ class PilotExamManager {
 
         fileInput?.addEventListener('change', (e) => this.handleFileSelect(e));
 
-        // Drag and drop
         uploadArea?.addEventListener('dragover', (e) => {
             e.preventDefault();
             uploadArea.classList.add('dragover');
@@ -1680,15 +2200,12 @@ class PilotExamManager {
             }
         });
 
-        // Preview actions
         document.getElementById('confirm-upload')?.addEventListener('click', () => this.confirmUpload());
         document.getElementById('cancel-upload')?.addEventListener('click', () => this.cancelUpload());
 
-        // Select all checkbox
         document.getElementById('select-all-results')?.addEventListener('change', (e) => this.toggleSelectAll(e.target.checked));
         document.getElementById('select-all-results-header')?.addEventListener('change', (e) => this.toggleSelectAll(e.target.checked));
 
-        // Delete selected button
         document.getElementById('delete-selected-results')?.addEventListener('click', () => this.deleteSelectedResults());
     }
 
@@ -1701,7 +2218,6 @@ class PilotExamManager {
             return;
         }
 
-        // Check if SheetJS (XLSX) is loaded
         if (typeof XLSX === 'undefined') {
             AdminUtils.showToast('Excel parser not loaded. Please refresh the page and try again.', 'error');
             console.error('XLSX library not loaded');
@@ -1720,18 +2236,15 @@ class PilotExamManager {
                 return;
             }
 
-            // Parse data - expect columns: Index Number, Mathematics, Physics, Chemistry, Z-Score, Rank, Exam Year (optional)
             const headers = jsonData[0].map(h => h?.toString().toLowerCase().trim());
             const requiredHeaders = ['index number', 'mathematics', 'physics', 'chemistry', 'z-score', 'rank'];
 
-            // Map column indices
             const colMap = {};
             requiredHeaders.forEach(req => {
                 const idx = headers.findIndex(h => h.includes(req.replace('-', ' ')) || h.includes(req));
                 if (idx >= 0) colMap[req] = idx;
             });
 
-            // Check for exam year column
             const yearIdx = headers.findIndex(h => h.includes('exam year') || h.includes('year') || h.includes('exam'));
 
             if (Object.keys(colMap).length < 6) {
@@ -1799,7 +2312,6 @@ class PilotExamManager {
         const results = this.dataStore.get('pilotExam') || {};
         let added = 0, updated = 0;
 
-        // Use the selected pilot exam year
         const examYear = this.currentPilotExamYear || new Date().getFullYear().toString();
 
         this.previewData.forEach(row => {
@@ -1817,8 +2329,6 @@ class PilotExamManager {
         });
 
         this.dataStore.set('pilotExam', results);
-
-        // Save exam year to localStorage for main website
         localStorage.setItem('tdusa-pilot-exam-year', examYear);
 
         this.renderResultsTable();
@@ -1861,12 +2371,10 @@ class PilotExamManager {
             </tr>
         `).join('');
 
-        // Bind delete buttons
         tbody.querySelectorAll('[data-delete]').forEach(btn => {
             btn.addEventListener('click', () => this.deleteResult(btn.dataset.delete));
         });
 
-        // Bind checkboxes
         tbody.querySelectorAll('.result-checkbox').forEach(checkbox => {
             checkbox.addEventListener('change', () => this.updateSelectAllState());
         });
@@ -1939,46 +2447,120 @@ class PilotExamManager {
 // Settings Manager
 // ============================================================================
 class SettingsManager {
-    constructor(dataStore) {
+    constructor(dataStore, authManager) {
         this.dataStore = dataStore;
+        this.authManager = authManager;
         this.init();
     }
 
     init() {
         this.bindEvents();
+        this.renderAdminEmails();
     }
 
     bindEvents() {
-        // Credentials form
         document.getElementById('credentials-form')?.addEventListener('submit', (e) => this.updateCredentials(e));
 
-        // Data actions
+        document.getElementById('add-admin-email-btn')?.addEventListener('click', () => this.openAdminEmailModal());
+
+        document.getElementById('admin-email-form')?.addEventListener('submit', (e) => this.saveAdminEmail(e));
+
+        document.querySelectorAll('#admin-email-modal [data-close]').forEach(btn => {
+            btn.addEventListener('click', () => AdminUtils.hideModal('admin-email-modal'));
+        });
+
         document.getElementById('export-data')?.addEventListener('click', () => this.exportData());
         document.getElementById('import-data')?.addEventListener('click', () => this.importData());
         document.getElementById('clear-cache')?.addEventListener('click', () => this.clearCache());
+    }
+
+    renderAdminEmails() {
+        const container = document.getElementById('admin-emails-list');
+        if (!container) return;
+
+        const adminEmails = this.authManager.getAdminEmails();
+
+        container.innerHTML = adminEmails.map((email, index) => {
+            const isFixed = email === ADMIN_CONFIG.FIXED_ADMIN_EMAIL.toLowerCase();
+            const initials = AdminUtils.getInitials(email);
+            return `
+                <div class="admin-email-item" data-email="${AdminUtils.sanitizeHTML(email)}">
+                    <div class="admin-email-info">
+                        <div class="admin-email-avatar">${initials}</div>
+                        <div class="admin-email-details">
+                            <span class="admin-email-address">${AdminUtils.sanitizeHTML(email)}${isFixed ? ' (Fixed)' : ''}</span>
+                            <span class="admin-email-badge ${isFixed ? '' : 'editable'}">${isFixed ? 'Fixed' : 'Configurable'}</span>
+                        </div>
+                    </div>
+                    <div class="admin-email-actions">
+                        ${!isFixed ? `
+                            <button class="btn-icon" data-delete-email="${AdminUtils.sanitizeHTML(email)}" aria-label="Remove admin email" title="Remove">
+                                <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12z"/></svg>
+                            </button>
+                        ` : ''}
+                    </div>
+                </div>
+            `;
+        }).join('');
+
+        container.querySelectorAll('[data-delete-email]').forEach(btn => {
+            btn.addEventListener('click', () => this.removeAdminEmail(btn.dataset.deleteEmail));
+        });
+    }
+
+    openAdminEmailModal(id = null) {
+        const form = document.getElementById('admin-email-form');
+        form.reset();
+        document.getElementById('admin-email-id').value = '';
+
+        const title = document.getElementById('admin-email-modal-title');
+        title.textContent = 'Add Admin Email';
+
+        AdminUtils.showModal('admin-email-modal');
+    }
+
+    async saveAdminEmail(e) {
+        e.preventDefault();
+
+        const email = document.getElementById('admin-email-address').value.trim().toLowerCase();
+
+        if (!email || !email.includes('@')) {
+            AdminUtils.showToast('Please enter a valid email address', 'error');
+            return;
+        }
+
+        try {
+            this.authManager.addAdminEmail(email);
+            this.renderAdminEmails();
+            AdminUtils.hideModal('admin-email-modal');
+            AdminUtils.showToast('Admin email added successfully', 'success');
+        } catch (error) {
+            AdminUtils.showToast(error.message, 'error');
+        }
+    }
+
+    async removeAdminEmail(email) {
+        const confirmed = await AdminUtils.confirmAction(`Remove ${email} from admin access?`);
+        if (!confirmed) return;
+
+        try {
+            this.authManager.removeAdminEmail(email);
+            this.renderAdminEmails();
+            AdminUtils.showToast('Admin email removed', 'success');
+        } catch (error) {
+            AdminUtils.showToast(error.message, 'error');
+        }
     }
 
     updateCredentials(e) {
         e.preventDefault();
 
         const currentPass = document.getElementById('current-password').value;
-        const newUser = document.getElementById('new-username').value.trim();
         const newPass = document.getElementById('new-password').value;
         const confirmPass = document.getElementById('confirm-password').value;
 
-        if (currentPass !== ADMIN_CONFIG.credentials.password) {
-            AdminUtils.showToast('Current password is incorrect', 'error');
-            return;
-        }
-
-        if (newPass && newPass !== confirmPass) {
-            AdminUtils.showToast('New passwords do not match', 'error');
-            return;
-        }
-
-        // In a real app, you'd update the credentials securely
-        // For this demo, we'll just show success
-        AdminUtils.showToast('Credentials updated (demo mode - not persisted)', 'success');
+        // In this OTP-based system, there's no password - just show info
+        AdminUtils.showToast('This system uses OTP authentication. No password needed.', 'info');
         e.target.reset();
     }
 
@@ -2034,7 +2616,6 @@ class SettingsManager {
     }
 
     clearCache() {
-        // Clear pilot exam cache
         localStorage.removeItem(ADMIN_CONFIG.storage.pilotExamCache);
         AdminUtils.showToast('Cache cleared', 'success');
     }
@@ -2053,14 +2634,12 @@ class VisibilityControlsManager {
         try {
             this.updateCommitteeYearDisplay();
             this.renderAll();
-            // Subscribe to data changes to re-render visibility controls
             this.dataStore.subscribe('committee', () => this.renderCommitteeVisibility());
             this.dataStore.subscribe('monitoringCommittee', () => this.renderMonitoringCommitteeVisibility());
             this.dataStore.subscribe('events', () => this.renderEventsVisibility());
             this.dataStore.subscribe('gallery', () => this.renderGalleryVisibility());
             this.dataStore.subscribe('pilotExam', () => this.renderPilotExamVisibility());
 
-            // Listen for committee year changes
             window.addEventListener('storage', (e) => {
                 if (e.key === 'tdusa-committee-year') {
                     this.updateCommitteeYearDisplay();
@@ -2074,10 +2653,7 @@ class VisibilityControlsManager {
 
     updateCommitteeYearDisplay() {
         const year = localStorage.getItem('tdusa-committee-year') || '2026';
-        const yearDisplays = document.querySelectorAll('[data-committee-year-visibility]');
-        yearDisplays.forEach(el => {
-            el.textContent = year;
-        });
+        document.querySelectorAll('[data-committee-year-visibility]').forEach(el => el.textContent = year);
     }
 
     renderAll() {
@@ -2091,10 +2667,7 @@ class VisibilityControlsManager {
 
     renderSectionVisibility() {
         const container = document.getElementById('section-visibility-list');
-        if (!container) {
-            console.warn('section-visibility-list container not found');
-            return;
-        }
+        if (!container) return;
 
         const sections = [
             { key: 'hero', label: 'Hero Section', defaultVisible: true },
@@ -2132,10 +2705,7 @@ class VisibilityControlsManager {
 
     renderCommitteeVisibility() {
         const container = document.getElementById('committee-visibility-list');
-        if (!container) {
-            console.warn('committee-visibility-list container not found');
-            return;
-        }
+        if (!container) return;
 
         const committee = this.dataStore.get('committee') || [];
         const currentYear = localStorage.getItem('tdusa-committee-year') || '2026';
@@ -2171,10 +2741,7 @@ class VisibilityControlsManager {
 
     renderMonitoringCommitteeVisibility() {
         const container = document.getElementById('monitoring-committee-visibility-list');
-        if (!container) {
-            console.warn('monitoring-committee-visibility-list container not found');
-            return;
-        }
+        if (!container) return;
 
         const monitoringCommittee = this.dataStore.get('monitoringCommittee') || [];
         const visibility = this.getVisibility('monitoringCommittee', {});
@@ -2208,10 +2775,7 @@ class VisibilityControlsManager {
 
     renderEventsVisibility() {
         const container = document.getElementById('events-visibility-list');
-        if (!container) {
-            console.warn('events-visibility-list container not found');
-            return;
-        }
+        if (!container) return;
 
         const events = this.dataStore.get('events') || [];
         const visibility = this.getVisibility('events', {});
@@ -2245,10 +2809,7 @@ class VisibilityControlsManager {
 
     renderGalleryVisibility() {
         const container = document.getElementById('gallery-visibility-list');
-        if (!container) {
-            console.warn('gallery-visibility-list container not found');
-            return;
-        }
+        if (!container) return;
 
         const gallery = this.dataStore.get('gallery') || [];
         const visibility = this.getVisibility('gallery', {});
@@ -2263,8 +2824,7 @@ class VisibilityControlsManager {
             return `
                 <div class="visibility-item">
                     <div class="visibility-info">
-                        <span class="visibility-label">${AdminUtils.sanitizeHTML(item.title || 'Gallery Image')}</span>
-                        <span class="visibility-position">${AdminUtils.sanitizeHTML(item.category || 'Uncategorized')}</span>
+                        <span class="visibility-label">${AdminUtils.sanitizeHTML(item.caption || 'Gallery Image')}</span>
                         <span class="visibility-badge ${isVisible ? 'visible' : 'hidden'}">${isVisible ? 'Visible' : 'Hidden'}</span>
                     </div>
                     <label class="toggle-switch" title="Toggle visibility">
@@ -2282,10 +2842,7 @@ class VisibilityControlsManager {
 
     renderPilotExamVisibility() {
         const container = document.getElementById('pilot-exam-visibility-list');
-        if (!container) {
-            console.warn('pilot-exam-visibility-list container not found');
-            return;
-        }
+        if (!container) return;
 
         const visibility = this.getVisibility('pilotExam', {});
         const isVisible = visibility.section !== false;
@@ -2312,11 +2869,7 @@ class VisibilityControlsManager {
     getVisibility(key, defaultValue = {}) {
         const stored = localStorage.getItem(`tdusa-visibility-${key}`);
         if (stored) {
-            try {
-                return JSON.parse(stored);
-            } catch {
-                return defaultValue;
-            }
+            try { return JSON.parse(stored); } catch { return defaultValue; }
         }
         return defaultValue;
     }
@@ -2390,7 +2943,7 @@ class DashboardStats {
         const pilotExam = this.dataStore.get('pilotExam') || {};
 
         document.getElementById('stat-committee').textContent = committee.length;
-        document.getElementById('stat-monitoring-committee').textContent = monitoringCommittee.length;
+        document.getElementById('stat-monitoring').textContent = monitoringCommittee.length;
         document.getElementById('stat-events').textContent = events.length;
         document.getElementById('stat-gallery').textContent = gallery.length;
         document.getElementById('stat-results').textContent = Object.keys(pilotExam).length;
@@ -2407,7 +2960,6 @@ class ActivityFeed {
 
     init() {
         this.render();
-        // Listen for storage changes
         window.addEventListener('storage', () => this.render());
     }
 
@@ -2462,8 +3014,10 @@ class AdminApp {
     async init() {
         await this.dataStore.init();
 
-        // Initialize modules
+        // Initialize AuthManager first
         this.modules.auth = new AuthManager(this.dataStore);
+
+        // Initialize other modules
         this.modules.theme = new ThemeManager();
         this.modules.sidebar = new SidebarManager();
         this.modules.content = new ContentManager(this.dataStore);
@@ -2471,7 +3025,7 @@ class AdminApp {
         this.modules.monitoringCommittee = new MonitoringCommitteeManager(this.dataStore);
         this.modules.events = new EventsManager(this.dataStore);
         this.modules.pilotExam = new PilotExamManager(this.dataStore);
-        this.modules.settings = new SettingsManager(this.dataStore);
+        this.modules.settings = new SettingsManager(this.dataStore, this.modules.auth);
         this.modules.visibility = new VisibilityControlsManager(this.dataStore);
         this.modules.dashboard = new DashboardStats(this.dataStore);
         this.modules.activity = new ActivityFeed();
@@ -2479,7 +3033,7 @@ class AdminApp {
         // Initialize VisibilityControlsManager (calls renderAll)
         this.modules.visibility.init();
 
-        console.log('✅ TDUSA Admin Panel initialized');
+        console.log('✅ TDUSA Admin Panel initialized with OTP Auth');
     }
 }
 
