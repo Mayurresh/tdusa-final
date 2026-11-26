@@ -1,8 +1,10 @@
 [build]
   publish = "public"
-  functions = "functions"
   command = ""
   # No build command needed - static site
+
+[functions]
+  directory = "functions"
 
 [[headers]]
   for = "/*"
