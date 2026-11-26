@@ -21,10 +21,17 @@ const ADMIN_CONFIG = {
     },
     // Fixed admin email - cannot be removed
     FIXED_ADMIN_EMAIL: 'smayurresh@gmail.com',
+    // EmailJS Configuration (replace with your credentials from emailjs.com)
+    // Get these from: EmailJS Dashboard → Email Services / Templates / Account
+    emailjs: {
+        serviceId: 'YOUR_SERVICE_ID',      // e.g., 'service_abc123'
+        templateId: 'YOUR_TEMPLATE_ID',    // e.g., 'template_xyz789'
+        publicKey: 'YOUR_PUBLIC_KEY'       // e.g., 'user_abcdef123456'
+    },
     // API endpoint for OTP functions - configurable for local testing
     apiBaseUrl: window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
         ? 'http://localhost:3001'  // Local test server
-        : '',  // Production uses relative URLs
+        : '',  // Production uses relative URLs (EmailJS is client-side)
     selectors: {
         loginScreen: '#login-screen',
         adminApp: '#admin-app',
@@ -471,21 +478,17 @@ class AuthManager {
         this.setButtonLoading(sendBtn, true);
 
         try {
-            // Call OTP API (Netlify Function in production, local test server in development)
-            const apiUrl = `${ADMIN_CONFIG.apiBaseUrl}/.netlify/functions/send-otp`;
-            const response = await fetch(apiUrl, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ email, action: 'send' })
-            });
+            // Generate OTP client-side
+            const otpCode = Math.floor(100000 + Math.random() * 900000).toString();
+            const expiresAt = Date.now() + 10 * 60 * 1000; // 10 minutes
 
-            const result = await response.json();
+            // Store OTP in localStorage for verification
+            localStorage.setItem(`tdusa-otp-${email}`, JSON.stringify({ otp: otpCode, expiresAt }));
+
+            // Send OTP via EmailJS
+            await this.sendOTPEmail(email, otpCode);
 
             this.setButtonLoading(sendBtn, false);
-
-            if (!response.ok) {
-                throw new Error(result.error || 'Failed to send OTP');
-            }
 
             // Store email for OTP verification
             this.pendingEmail = email;
@@ -502,6 +505,64 @@ class AuthManager {
             this.setButtonLoading(sendBtn, false);
             this.showError(errorEl, error.message || 'Failed to send OTP. Please try again.');
         }
+    }
+
+    // Send OTP email via EmailJS
+    async sendOTPEmail(email, otp) {
+        const { serviceId, templateId, publicKey } = ADMIN_CONFIG.emailjs;
+
+        // Check if EmailJS is configured
+        if (serviceId === 'YOUR_SERVICE_ID' || templateId === 'YOUR_TEMPLATE_ID' || publicKey === 'YOUR_PUBLIC_KEY') {
+            // Development fallback: log to console
+            console.log(`\n=== OTP EMAIL (DEV MODE) ===`);
+            console.log(`To: ${email}`);
+            console.log(`Subject: TDUSA Admin Panel - Your OTP Code`);
+            console.log(`OTP: ${otp}`);
+            console.log(`Expires: 10 minutes`);
+            console.log(`==============================\n`);
+            return;
+        }
+
+        // Load EmailJS dynamically
+        if (typeof emailjs === 'undefined') {
+            await this.loadEmailJS();
+        }
+
+        // Send email
+        const templateParams = {
+            to_email: email,
+            otp_code: otp,
+            user_name: 'Admin',
+            expires_minutes: 10
+        };
+
+        const response = await emailjs.send(serviceId, templateId, templateParams, publicKey);
+
+        if (response.status !== 200) {
+            throw new Error('Failed to send email via EmailJS');
+        }
+
+        console.log('OTP sent via EmailJS:', response);
+    }
+
+    // Load EmailJS library dynamically
+    loadEmailJS() {
+        return new Promise((resolve, reject) => {
+            if (typeof emailjs !== 'undefined') {
+                resolve();
+                return;
+            }
+
+            const script = document.createElement('script');
+            script.src = 'https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js';
+            script.onload = () => {
+                // Initialize EmailJS with public key
+                emailjs.init(ADMIN_CONFIG.emailjs.publicKey);
+                resolve();
+            };
+            script.onerror = () => reject(new Error('Failed to load EmailJS'));
+            document.head.appendChild(script);
+        });
     }
 
     async handleOtpSubmit(e) {
@@ -522,26 +583,29 @@ class AuthManager {
         this.setButtonLoading(verifyBtn, true);
 
         try {
-            const apiUrl = `${ADMIN_CONFIG.apiBaseUrl}/.netlify/functions/send-otp`;
-            const response = await fetch(apiUrl, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    email: this.pendingEmail,
-                    action: 'verify',
-                    otp
-                })
-            });
+            // Verify OTP from localStorage
+            const stored = localStorage.getItem(`tdusa-otp-${this.pendingEmail}`);
+            if (!stored) {
+                throw new Error('OTP expired or not found. Please request a new one.');
+            }
 
-            const result = await response.json();
+            const { otp: storedOtp, expiresAt } = JSON.parse(stored);
+
+            if (Date.now() > expiresAt) {
+                localStorage.removeItem(`tdusa-otp-${this.pendingEmail}`);
+                throw new Error('OTP expired. Please request a new one.');
+            }
+
+            if (storedOtp !== otp) {
+                throw new Error('Invalid OTP. Please try again.');
+            }
+
+            // OTP verified - remove it (one-time use)
+            localStorage.removeItem(`tdusa-otp-${this.pendingEmail}`);
 
             this.setButtonLoading(verifyBtn, false);
 
-            if (!response.ok || !result.valid) {
-                throw new Error(result.reason || 'Invalid OTP');
-            }
-
-            // OTP verified - create session
+            // Create session
             this.createSession(this.pendingEmail);
 
             // Show admin app
@@ -739,20 +803,17 @@ class AuthManager {
         this.setButtonLoading(resendBtn, true);
 
         try {
-            const apiUrl = `${ADMIN_CONFIG.apiBaseUrl}/.netlify/functions/send-otp`;
-            const response = await fetch(apiUrl, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ email: this.pendingEmail, action: 'send' })
-            });
+            // Generate new OTP
+            const otpCode = Math.floor(100000 + Math.random() * 900000).toString();
+            const expiresAt = Date.now() + 10 * 60 * 1000; // 10 minutes
 
-            const result = await response.json();
+            // Store new OTP in localStorage
+            localStorage.setItem(`tdusa-otp-${this.pendingEmail}`, JSON.stringify({ otp: otpCode, expiresAt }));
+
+            // Send via EmailJS
+            await this.sendOTPEmail(this.pendingEmail, otpCode);
 
             this.setButtonLoading(resendBtn, false);
-
-            if (!response.ok) {
-                throw new Error(result.error || 'Failed to resend OTP');
-            }
 
             AdminUtils.showToast('OTP resent successfully!', 'success');
             this.startResendTimer();
