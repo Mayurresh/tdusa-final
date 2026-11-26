@@ -1,9 +1,8 @@
 /**
  * Netlify Function: Send OTP Email
  *
- * This function sends a 6-digit OTP to the provided email.
- * In production, configure with a real email service (SendGrid, Mailgun, etc.)
- * For now, it logs the OTP to console for testing.
+ * Uses Resend for email delivery (configure RESEND_API_KEY in Netlify env vars)
+ * OTP stored in-memory (use Redis/database in production)
  */
 
 const crypto = require('crypto');
@@ -41,51 +40,66 @@ function verifyOTP(email, otp) {
     return { valid: true };
 }
 
-// Send email (mock - replace with real email service)
+// Send email via Resend
 async function sendEmail(email, otp) {
-    // TODO: Replace with real email service (SendGrid, Mailgun, etc.)
-    // Example with SendGrid:
-    /*
-    const sgMail = require('@sendgrid/mail');
-    sgMail.setApiKey(process.env.SENDGRID_API_KEY);
+    const apiKey = process.env.RESEND_API_KEY;
 
-    const msg = {
-        to: email,
-        from: 'noreply@tdusasl.com',
-        subject: 'TDUSA Admin Panel - Your OTP Code',
-        html: `
-            <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px;">
-                <div style="background: linear-gradient(135deg, #0553f1, #00d4aa); padding: 30px; border-radius: 12px 12px 0 0; text-align: center;">
-                    <h1 style="color: white; margin: 0;">TDUSA Admin Panel</h1>
-                </div>
-                <div style="background: #f8f9fa; padding: 30px; border-radius: 0 0 12px 12px;">
-                    <p style="font-size: 16px; color: #333;">Your One-Time Password (OTP) for admin access:</p>
-                    <div style="background: white; border: 2px solid #0553f1; border-radius: 8px; padding: 20px; text-align: center; margin: 20px 0;">
-                        <span style="font-size: 32px; font-weight: bold; color: #0553f1; letter-spacing: 8px;">${otp}</span>
+    if (!apiKey) {
+        console.error('RESEND_API_KEY not configured');
+        // Fallback: log to console for testing
+        console.log(`\n=== OTP EMAIL (DEV MODE) ===`);
+        console.log(`To: ${email}`);
+        console.log(`Subject: TDUSA Admin Panel - Your OTP Code`);
+        console.log(`OTP: ${otp}`);
+        console.log(`Expires: 10 minutes`);
+        console.log(`==============================\n`);
+        return { success: true, dev: true };
+    }
+
+    try {
+        const response = await fetch('https://api.resend.com/emails', {
+            method: 'POST',
+            headers: {
+                'Authorization': `Bearer ${apiKey}`,
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+                from: 'TDUSA Admin <onboarding@resend.dev>', // Use Resend's test domain
+                to: email,
+                subject: 'TDUSA Admin Panel - Your OTP Code',
+                html: `
+                    <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px;">
+                        <div style="background: linear-gradient(135deg, #0553f1, #00d4aa); padding: 30px; border-radius: 12px 12px 0 0; text-align: center;">
+                            <h1 style="color: white; margin: 0;">TDUSA Admin Panel</h1>
+                        </div>
+                        <div style="background: #f8f9fa; padding: 30px; border-radius: 0 0 12px 12px;">
+                            <p style="font-size: 16px; color: #333;">Your One-Time Password (OTP) for admin access:</p>
+                            <div style="background: white; border: 2px solid #0553f1; border-radius: 8px; padding: 20px; text-align: center; margin: 20px 0;">
+                                <span style="font-size: 32px; font-weight: bold; color: #0553f1; letter-spacing: 8px;">${otp}</span>
+                            </div>
+                            <p style="font-size: 14px; color: #666;">This OTP is valid for 10 minutes. Do not share it with anyone.</p>
+                            <hr style="border: none; border-top: 1px solid #ddd; margin: 20px 0;">
+                            <p style="font-size: 12px; color: #999;">If you didn't request this, please ignore this email.</p>
+                        </div>
                     </div>
-                    <p style="font-size: 14px; color: #666;">This OTP is valid for 10 minutes. Do not share it with anyone.</p>
-                    <hr style="border: none; border-top: 1px solid #ddd; margin: 20px 0;">
-                    <p style="font-size: 12px; color: #999;">If you didn't request this, please ignore this email.</p>
-                </div>
-            </div>
-        `
-    };
+                `
+            })
+        });
 
-    await sgMail.send(msg);
-    */
+        const result = await response.json();
 
-    // MOCK: Log to console for testing
-    console.log(`\n=== OTP EMAIL ===`);
-    console.log(`To: ${email}`);
-    console.log(`Subject: TDUSA Admin Panel - Your OTP Code`);
-    console.log(`OTP: ${otp}`);
-    console.log(`Expires: 10 minutes`);
-    console.log(`==================\n`);
+        if (!response.ok) {
+            console.error('Resend error:', result);
+            throw new Error(result.message || 'Failed to send email');
+        }
 
-    // Simulate email sending delay
-    await new Promise(resolve => setTimeout(resolve, 500));
+        console.log(`OTP sent to ${email} via Resend:`, result.id);
+        return { success: true, id: result.id };
 
-    return { success: true };
+    } catch (error) {
+        console.error('Email send error:', error);
+        throw error;
+    }
 }
 
 exports.handler = async (event, context) => {
