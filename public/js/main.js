@@ -1054,6 +1054,7 @@ class GalleryManager {
                     justify-content: center;
                     padding: 2rem;
                     animation: fadeIn 0.3s ease-out;
+                    touch-action: pan-y; /* Allow vertical scroll on mobile */
                 }
                 .lightbox-backdrop {
                     position: absolute;
@@ -1100,11 +1101,15 @@ class GalleryManager {
         document.body.appendChild(lightbox);
         document.body.style.overflow = 'hidden';
 
+        // Track current lightbox for touch swipe support
+        window.currentGalleryLightbox = lightbox;
+
         const closeLightbox = () => {
             lightbox.style.animation = 'fadeIn 0.3s ease-out reverse';
             setTimeout(() => {
                 lightbox.remove();
                 document.body.style.overflow = '';
+                window.currentGalleryLightbox = null;
             }, 300);
         };
 
@@ -1118,6 +1123,11 @@ class GalleryManager {
                 document.removeEventListener('keydown', handleKeydown);
             }
         });
+
+        // Prevent touch events on lightbox content from bubbling to gallery
+        lightbox.querySelector('.lightbox-content')?.addEventListener('touchstart', (e) => {
+            e.stopPropagation();
+        }, { passive: true });
     }
 }
 
@@ -1168,7 +1178,9 @@ class ContentManager {
 
         const title = document.getElementById('hero-title');
         if (title && hero.title) {
-            title.innerHTML = Utils.sanitizeHTML(hero.title).replace(/\n/g, '<br>');
+            // Safely render title with line breaks: split by \n, sanitize each line, join with <br>
+            const lines = hero.title.split('\n');
+            title.innerHTML = lines.map(line => Utils.sanitizeHTML(line)).join('<br>');
         }
 
         const subtitle = document.querySelector('.hero-subtitle');
@@ -1885,12 +1897,19 @@ class CookieConsentManager {
 // ============================================================================
 class VisualEffects {
     constructor() {
+        this.isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+        this.prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         this.init();
     }
 
     init() {
-        this.initParallax();
-        this.initMouseGlow();
+        // Skip heavy visual effects on touch devices or if reduced motion
+        if (!this.isTouchDevice && !this.prefersReducedMotion) {
+            this.initParallax();
+            this.initMouseGlow();
+        }
+        // Always init touch-friendly gallery
+        this.initTouchGallery();
     }
 
     initParallax() {
@@ -1916,7 +1935,8 @@ class VisualEffects {
     }
 
     initMouseGlow() {
-        const cards = document.querySelectorAll('.hero-card, .benefit-card, .committee-member, .event-card, .value-card');
+        // Use correct selectors from actual HTML
+        const cards = document.querySelectorAll('.illustration-card, .benefit-card, .committee-member, .event-card, .value-card');
 
         cards.forEach(card => {
             card.addEventListener('mousemove', (e) => {
@@ -1927,7 +1947,39 @@ class VisualEffects {
                 card.style.setProperty('--mouse-x', `${x}px`);
                 card.style.setProperty('--mouse-y', `${y}px`);
             });
+
+            // Reset on mouse leave
+            card.addEventListener('mouseleave', () => {
+                card.style.removeProperty('--mouse-x');
+                card.style.removeProperty('--mouse-y');
+            });
         });
+    }
+
+    initTouchGallery() {
+        // Add touch swipe support for gallery lightbox
+        const gallery = document.querySelector('[data-gallery]');
+        if (!gallery) return;
+
+        let touchStartX = 0;
+        let currentLightbox = null;
+
+        gallery.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].clientX;
+        }, { passive: true });
+
+        gallery.addEventListener('touchend', (e) => {
+            if (!currentLightbox) return;
+            const touchEndX = e.changedTouches[0].clientX;
+            const diff = touchStartX - touchEndX;
+            if (Math.abs(diff) > 50) {
+                // Swipe detected - could navigate between images
+                // For now, just close on swipe
+                currentLightbox.remove();
+                document.body.style.overflow = '';
+                currentLightbox = null;
+            }
+        }, { passive: true });
     }
 }
 
