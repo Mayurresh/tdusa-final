@@ -21,6 +21,8 @@ const ADMIN_CONFIG = {
     },
     // Fixed admin email - cannot be removed
     FIXED_ADMIN_EMAIL: 'smayurresh@gmail.com',
+    // Maximum total admin emails (1 fixed + configurable)
+    MAX_ADMIN_EMAILS: 6,
     // EmailJS Configuration (replace with your credentials from emailjs.com)
     // Get these from: EmailJS Dashboard → Email Services / Templates / Account
     emailjs: {
@@ -478,8 +480,8 @@ class AuthManager {
         this.setButtonLoading(sendBtn, true);
 
         try {
-            // Generate OTP client-side
-            const otpCode = Math.floor(100000 + Math.random() * 900000).toString();
+            // Generate OTP client-side (cryptographically secure)
+            const otpCode = this.generateSecureOTP();
             const expiresAt = Date.now() + 10 * 60 * 1000; // 10 minutes
 
             // Store OTP in localStorage for verification
@@ -639,7 +641,8 @@ class AuthManager {
             const emails = stored ? JSON.parse(stored) : [];
             // Ensure fixed email is always included
             const allEmails = [ADMIN_CONFIG.FIXED_ADMIN_EMAIL, ...emails];
-            return [...new Set(allEmails.map(e => e.toLowerCase()))].slice(0, 3);
+            const maxTotal = ADMIN_CONFIG.MAX_ADMIN_EMAILS || 6;
+            return [...new Set(allEmails.map(e => e.toLowerCase()))].slice(0, maxTotal);
         } catch {
             return [ADMIN_CONFIG.FIXED_ADMIN_EMAIL];
         }
@@ -648,8 +651,9 @@ class AuthManager {
     setAdminEmails(emails) {
         // Filter out fixed email from the configurable list
         const configurable = emails.filter(e => e.toLowerCase() !== ADMIN_CONFIG.FIXED_ADMIN_EMAIL.toLowerCase());
-        // Keep only first 2 configurable emails
-        const toStore = configurable.slice(0, 2);
+        // Keep only first (MAX_ADMIN_EMAILS - 1) configurable emails
+        const maxConfigurable = (ADMIN_CONFIG.MAX_ADMIN_EMAILS || 6) - 1;
+        const toStore = configurable.slice(0, maxConfigurable);
         localStorage.setItem(ADMIN_CONFIG.storage.adminEmails, JSON.stringify(toStore));
     }
 
@@ -657,18 +661,30 @@ class AuthManager {
         const emails = this.getAdminEmails();
         const normalized = email.toLowerCase().trim();
 
+        // Validate email format
+        if (!this.isValidEmail(normalized)) {
+            throw new Error('Please enter a valid email address');
+        }
+
         if (emails.includes(normalized)) {
             throw new Error('Email already authorized');
         }
 
-        if (emails.length >= 3) {
-            throw new Error('Maximum 3 admin emails allowed');
+        const maxTotal = ADMIN_CONFIG.MAX_ADMIN_EMAILS || 6;
+        if (emails.length >= maxTotal) {
+            throw new Error(`Maximum ${maxTotal} admin emails allowed`);
         }
 
         // Add to configurable emails (fixed email is handled separately)
         const configurable = emails.filter(e => e !== ADMIN_CONFIG.FIXED_ADMIN_EMAIL.toLowerCase());
         configurable.push(normalized);
         this.setAdminEmails(configurable);
+    }
+
+    // Email validation helper
+    isValidEmail(email) {
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        return emailRegex.test(email);
     }
 
     removeAdminEmail(email) {
@@ -680,6 +696,12 @@ class AuthManager {
         }
 
         const emails = this.getAdminEmails();
+
+        // Check if email exists in authorized list
+        if (!emails.includes(normalized)) {
+            throw new Error('Email not found in admin list');
+        }
+
         const configurable = emails.filter(e => e !== ADMIN_CONFIG.FIXED_ADMIN_EMAIL.toLowerCase() && e !== normalized);
         this.setAdminEmails(configurable);
     }
@@ -803,8 +825,8 @@ class AuthManager {
         this.setButtonLoading(resendBtn, true);
 
         try {
-            // Generate new OTP
-            const otpCode = Math.floor(100000 + Math.random() * 900000).toString();
+            // Generate new OTP (cryptographically secure)
+            const otpCode = this.generateSecureOTP();
             const expiresAt = Date.now() + 10 * 60 * 1000; // 10 minutes
 
             // Store new OTP in localStorage
@@ -864,6 +886,14 @@ class AuthManager {
         if (el) {
             el.classList.remove('visible');
         }
+    }
+
+    // Generate cryptographically secure 6-digit OTP
+    generateSecureOTP() {
+        const array = new Uint32Array(1);
+        crypto.getRandomValues(array);
+        // Use modulo to get 6 digits, pad with leading zeros
+        return (array[0] % 1000000).toString().padStart(6, '0');
     }
 }
 
@@ -2540,6 +2570,18 @@ class SettingsManager {
         if (!container) return;
 
         const adminEmails = this.authManager.getAdminEmails();
+        const maxTotal = ADMIN_CONFIG.MAX_ADMIN_EMAILS || 6;
+        const currentCount = adminEmails.length;
+        const remaining = maxTotal - currentCount;
+
+        // Update header with count
+        const headerEl = document.getElementById('admin-emails-header');
+        if (headerEl) {
+            headerEl.innerHTML = `
+                <h3>Admin Emails</h3>
+                <span class="email-count-badge">${currentCount} / ${maxTotal} used</span>
+            `;
+        }
 
         container.innerHTML = adminEmails.map((email, index) => {
             const isFixed = email === ADMIN_CONFIG.FIXED_ADMIN_EMAIL.toLowerCase();
@@ -2564,6 +2606,13 @@ class SettingsManager {
             `;
         }).join('');
 
+        // Show/hide add button based on remaining slots
+        const addBtn = document.getElementById('add-admin-email-btn');
+        if (addBtn) {
+            addBtn.style.display = remaining > 0 ? 'inline-flex' : 'none';
+            addBtn.title = remaining > 0 ? `Add admin email (${remaining} slot${remaining > 1 ? 's' : ''} remaining)` : 'Maximum admin emails reached';
+        }
+
         container.querySelectorAll('[data-delete-email]').forEach(btn => {
             btn.addEventListener('click', () => this.removeAdminEmail(btn.dataset.deleteEmail));
         });
@@ -2574,8 +2623,21 @@ class SettingsManager {
         form.reset();
         document.getElementById('admin-email-id').value = '';
 
+        const maxTotal = ADMIN_CONFIG.MAX_ADMIN_EMAILS || 6;
+        const currentCount = this.authManager.getAdminEmails().length;
+        const remaining = maxTotal - currentCount;
+
         const title = document.getElementById('admin-email-modal-title');
-        title.textContent = 'Add Admin Email';
+        title.textContent = remaining > 0 ? `Add Admin Email (${remaining} slot${remaining > 1 ? 's' : ''} left)` : 'Add Admin Email';
+
+        // Update helper text
+        const helperEl = document.getElementById('admin-email-helper');
+        if (helperEl) {
+            helperEl.textContent = remaining > 0
+                ? `You can add up to ${remaining} more admin email${remaining > 1 ? 's' : ''}.`
+                : 'Maximum admin emails reached. Remove an email to add a new one.';
+            helperEl.style.color = remaining > 0 ? 'var(--color-text-muted)' : 'var(--color-error)';
+        }
 
         AdminUtils.showModal('admin-email-modal');
     }

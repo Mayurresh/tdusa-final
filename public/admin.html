@@ -990,15 +990,15 @@
 
                 <!-- Admin Emails Management -->
                 <article class="card">
-                    <header class="card-header">
+                    <header class="card-header" id="admin-emails-header">
                         <h3>Admin Email Access</h3>
-                        <p class="card-subtitle">Manage the 3 authorized admin emails. Only these emails can access the admin panel.</p>
+                        <p class="card-subtitle">Manage the 6 authorized admin emails. Only these emails can access the admin panel.</p>
                     </header>
                     <div class="card-body">
                         <div class="admin-emails-info">
-                            <strong>Policy:</strong> Maximum 3 admin emails.
+                            <strong>Policy:</strong> Maximum 6 admin emails (1 fixed + 5 configurable).
                             <span class="fixed-email">smayurresh@gmail.com</span> is fixed and cannot be removed.
-                            Two additional emails can be added/edited below.
+                            Five additional emails can be added/edited below.
                         </div>
                         <div class="admin-emails-list" id="admin-emails-list">
                             <!-- Rendered by JS -->
@@ -1279,6 +1279,7 @@
                 <div class="form-group">
                     <label for="admin-email-address" class="form-label">Email Address *</label>
                     <input type="email" id="admin-email-address" name="email" class="form-input" required autocomplete="email" placeholder="admin@tdusasl.com">
+                    <p class="form-helper" id="admin-email-helper">You can add up to 5 admin emails.</p>
                 </div>
             </form>
             <footer class="modal-footer">
