@@ -324,8 +324,9 @@
         .login-version { font-size: 0.6875rem; color: var(--color-text-light); text-transform: uppercase; letter-spacing: 0.1em; }
 
         /* Admin Panel Hidden Initially */
-        .admin-app { display: none; }
-        .admin-app.authenticated { display: flex; }
+        .admin-app { display: grid; grid-template-columns: var(--sidebar-width) 1fr; min-height: 100vh; }
+        .admin-app[hidden] { display: none !important; }
+        .admin-app.authenticated { display: grid; }
 
         /* Admin emails management in settings */
         .admin-emails-list { display: flex; flex-direction: column; gap: 0.75rem; margin-top: 1rem; }
@@ -444,7 +445,7 @@
     </div>
 
     <!-- Admin App (Hidden until authenticated) -->
-    <div class="admin-app" id="admin-app" role="main">
+    <div class="admin-app" id="admin-app" role="main" hidden>
         <!-- Sidebar -->
         <aside class="admin-sidebar" role="navigation" aria-label="Admin navigation">
             <div class="sidebar-header">

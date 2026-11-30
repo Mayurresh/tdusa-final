@@ -733,7 +733,10 @@ class AuthManager {
         const adminApp = document.querySelector(ADMIN_CONFIG.selectors.adminApp);
 
         if (loginScreen) loginScreen.hidden = false;
-        if (adminApp) adminApp.classList.remove('authenticated');
+        if (adminApp) {
+            adminApp.hidden = true;
+            adminApp.classList.remove('authenticated');
+        }
     }
 
     showAdminApp() {
@@ -741,7 +744,10 @@ class AuthManager {
         const adminApp = document.querySelector(ADMIN_CONFIG.selectors.adminApp);
 
         if (loginScreen) loginScreen.hidden = true;
-        if (adminApp) adminApp.classList.add('authenticated');
+        if (adminApp) {
+            adminApp.hidden = false;
+            adminApp.classList.add('authenticated');
+        }
     }
 
     resetLoginForm() {

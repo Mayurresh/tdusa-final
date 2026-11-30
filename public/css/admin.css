@@ -123,6 +123,10 @@
     min-height: 100vh;
 }
 
+.admin-app[hidden] {
+    display: none !important;
+}
+
 /* --- Sidebar --- */
 .admin-sidebar {
     position: fixed;
