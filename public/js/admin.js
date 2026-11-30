@@ -1384,6 +1384,21 @@ class CommitteeManager {
         this.currentYear = year;
         localStorage.setItem('tdusa-committee-year', year);
         this.updateYearSelectOptions(year);
+
+        // Check if there's data for the new year; if not, generate default data
+        const committee = this.dataStore.get('committee') || [];
+        const hasDataForYear = committee.some(m => m.year === year);
+        if (!hasDataForYear) {
+            // Generate default committee data for the new year
+            const defaultMembers = ADMIN_CONFIG.defaultData.committee.map(member => ({
+                ...member,
+                id: `${member.id}-${year}`, // Unique ID per year
+                year: year
+            }));
+            // Merge with existing data (keep other years' data)
+            const otherYears = committee.filter(m => m.year !== year);
+            this.dataStore.set('committee', [...otherYears, ...defaultMembers]);
+        }
         this.renderTable();
         this.updateVisibilityControlsYearDisplay(year);
         AdminUtils.showToast(`Committee year changed to ${year}`, 'success');
