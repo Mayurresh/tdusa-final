@@ -308,7 +308,8 @@ class DataStore {
     async init() {
         // Load all data from localStorage
         for (const [key, storageKey] of Object.entries(ADMIN_CONFIG.storage)) {
-            if (key === 'auth' || key === 'theme' || key === 'adminEmails') continue;
+            // Skip keys that are handled separately (auth, theme, adminUsers)
+            if (key === 'auth' || key === 'theme' || key === 'adminUsers') continue;
 
             try {
                 const stored = localStorage.getItem(storageKey);
@@ -318,11 +319,13 @@ class DataStore {
                     this.data[key] = ADMIN_CONFIG.defaultData[key] || [];
                     await this.save(key);
                 }
+                console.log(`✅ DataStore: Loaded ${key} (${storageKey})`);
             } catch (e) {
-                console.warn(`Failed to load ${key}, using defaults:`, e);
+                console.warn(`⚠️ DataStore: Failed to load ${key}, using defaults:`, e);
                 this.data[key] = ADMIN_CONFIG.defaultData[key] || [];
             }
         }
+        console.log('✅ DataStore initialization complete');
     }
 
     get(key) {

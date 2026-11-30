@@ -20,6 +20,68 @@ const CONFIG = {
         cookieConsent: 'tdusa-cookie-consent',
         pilotExamCache: 'tdusa-pilot-exam-cache'
     },
+    defaultData: {
+        content: {
+            hero: {
+                badge: 'Non-Profit Organization · Est. 1994 · Trincomalee District',
+                title: 'Trincomalee District<br>University Students\'<br>Association',
+                subtitle: 'Empowering youth from Trincomalee through education, leadership development, community engagement, and pilot exam preparation. Building bridges between university students and opportunities.',
+                btnPrimary: 'Check Pilot Exam Results',
+                btnSecondary: 'Why Join TDUSA'
+            },
+            pilotExam: {
+                year: '2025'
+            }
+        },
+        committee: [
+            { id: '1', name: 'Braveen Thuraisingam', position: 'President', photo: '/assets/images/committee/braveen.png', year: '2026' },
+            { id: '2', name: 'Divejikan Sivakumar', position: 'Vice President', photo: '/assets/images/committee/divejikan.png', year: '2026' },
+            { id: '3', name: 'Dusheepan Tharmalingam', position: 'Secretary', photo: '/assets/images/committee/dusheepan.png', year: '2026' },
+            { id: '4', name: 'Gohethan Rajaratnam', position: 'Treasurer', photo: '/assets/images/committee/gohethan.png', year: '2026' },
+            { id: '5', name: 'Lenin Prabhakaran', position: 'Academic Secretary', photo: '/assets/images/committee/lenin.png', year: '2026' },
+            { id: '6', name: 'Sangeetha Mahendran', position: 'Events Coordinator', photo: '/assets/images/committee/sangeetha.png', year: '2026' },
+            { id: '7', name: 'Santhosh Kumar', position: 'Sports Secretary', photo: '/assets/images/committee/santhosh.png', year: '2026' },
+            { id: '8', name: 'Sathurshan Kanesalingam', position: 'Media Secretary', photo: '/assets/images/committee/sathurshan.png', year: '2026' },
+            { id: '9', name: 'Sriyathurshan Navaratnam', position: 'Cultural Secretary', photo: '/assets/images/committee/sriyathurshan.png', year: '2026' },
+            { id: '10', name: 'Umasuthan Thavakumar', position: 'Welfare Secretary', photo: '/assets/images/committee/umasuthan.png', year: '2026' },
+            { id: '11', name: 'Vaikunthan Sivanesan', position: 'IT Secretary', photo: '/assets/images/committee/vaikunthan.png', year: '2026' },
+            { id: '12', name: 'Vishagan Tharmarajah', position: 'External Affairs', photo: '/assets/images/committee/vishagan.png', year: '2026' },
+            { id: '13', name: 'Harini Rajendran', position: 'Women\'s Representative', photo: '/assets/images/committee/harini.png', year: '2026' }
+        ],
+        monitoringCommittee: [
+            { id: 'm1', name: 'Arun Tharmalingam', position: 'Chief Monitor', photo: '/assets/images/committee/placeholder.svg' },
+            { id: 'm2', name: 'Priya Sivakumar', position: 'Senior Monitor', photo: '/assets/images/committee/placeholder.svg' },
+            { id: 'm3', name: 'Kumar Rajaratnam', position: 'Monitor', photo: '/assets/images/committee/placeholder.svg' },
+            { id: 'm4', name: 'Devi Navaratnam', position: 'Monitor', photo: '/assets/images/committee/placeholder.svg' }
+        ],
+        events: [
+            { id: '1', title: 'TDUSA Pilot Exam 2025', category: 'pilot', date: '2025-08-15', description: 'Annual pilot examination for A/L students across Trincomalee District', image: '/assets/images/events/pilot-exam-2025.jpg', gallery: ['/assets/images/events/pilot-1.jpg', '/assets/images/events/pilot-2.jpg', '/assets/images/events/pilot-3.jpg'] },
+            { id: '2', title: 'Leadership Workshop 2025', category: 'academic', date: '2025-06-20', description: 'Three-day leadership development workshop with industry experts', image: '/assets/images/events/leadership-2025.jpg', gallery: ['/assets/images/events/leadership-1.jpg', '/assets/images/events/leadership-2.jpg'] },
+            { id: '3', title: 'Cultural Night 2025', category: 'social', date: '2025-04-12', description: 'Celebration of Trincomalee heritage with music, dance, and food', image: '/assets/images/events/cultural-2025.jpg', gallery: ['/assets/images/events/cultural-1.jpg', '/assets/images/events/cultural-2.jpg', '/assets/images/events/cultural-3.jpg'] },
+            { id: '4', title: 'Blood Donation Drive 2025', category: 'service', date: '2025-03-08', description: 'Community service blood donation campaign at Trincomalee Hospital', image: '/assets/images/events/blood-donation-2025.jpg', gallery: ['/assets/images/events/blood-1.jpg', '/assets/images/events/blood-2.jpg'] },
+            { id: '5', title: 'Career Guidance Fair 2024', category: 'academic', date: '2024-11-25', description: 'University and career guidance fair with 20+ institutions', image: '/assets/images/events/career-fair-2024.jpg', gallery: [] },
+            { id: '6', title: 'Annual General Meeting 2024', category: 'academic', date: '2024-09-15', description: 'AGM with election of new committee members for 2025', image: '/assets/images/events/agm-2024.jpg', gallery: [] },
+            { id: '7', title: 'TDUSA Sports Tournament 2024', category: 'social', date: '2024-07-20', description: 'Inter-university sports tournament - cricket, football, volleyball', image: '/assets/images/events/sports-2024.jpg', gallery: ['/assets/images/events/sports-1.jpg', '/assets/images/events/sports-2.jpg'] },
+            { id: '8', title: 'Environmental Cleanup 2024', category: 'service', date: '2024-05-05', description: 'Beach cleanup at Nilaveli and Uppuveli beaches', image: '/assets/images/events/cleanup-2024.jpg', gallery: [] }
+        ],
+        gallery: [
+            { id: '1', caption: 'TDUSA Annual Conference 2025', image: '/assets/images/moments/moment-1.jpg' },
+            { id: '2', caption: 'Leadership Workshop Participants', image: '/assets/images/moments/moment-2.jpg' },
+            { id: '3', caption: 'Cultural Night Performance', image: '/assets/images/moments/moment-3.jpg' },
+            { id: '4', caption: 'Blood Donation Drive', image: '/assets/images/moments/moment-4.jpg' },
+            { id: '5', caption: 'Sports Tournament Winners', image: '/assets/images/moments/moment-5.jpg' },
+            { id: '6', caption: 'Beach Cleanup Volunteers', image: '/assets/images/moments/moment-6.jpg' },
+            { id: '7', caption: 'Career Fair Networking', image: '/assets/images/moments/moment-7.jpg' },
+            { id: '8', caption: 'Committee Meeting 2025', image: '/assets/images/moments/moment-8.jpg' },
+            { id: '9', caption: 'Alumni Reunion 2024', image: '/assets/images/moments/moment-9.jpg' },
+            { id: '10', caption: 'Pilot Exam Preparation Session', image: '/assets/images/moments/moment-10.jpg' },
+            { id: '11', caption: 'Community Service Project', image: '/assets/images/moments/moment-11.jpg' },
+            { id: '12', caption: 'Graduation Celebration', image: '/assets/images/moments/moment-12.jpg' }
+        ],
+        pilotExam: {
+            "20251234": { maths: 85, physics: 78, chemistry: 92, zscore: 1.847, rank: 12, examYear: '2025' }
+        }
+    },
     selectors: {
         header: '[data-header]',
         navToggle: '[data-nav-toggle]',
@@ -1150,23 +1212,29 @@ class ContentManager {
     }
 
     applyContent() {
+        let content;
         const stored = localStorage.getItem('tdusa-content');
-        if (!stored) return;
 
-        try {
-            const content = JSON.parse(stored);
-
-            // Hero section
-            if (content.hero) {
-                this.updateHero(content.hero);
+        if (stored) {
+            try {
+                content = JSON.parse(stored);
+            } catch (e) {
+                console.warn('Failed to parse stored content, using defaults:', e);
+                content = CONFIG.defaultData.content;
             }
+        } else {
+            // Use default data if nothing in localStorage
+            content = CONFIG.defaultData.content;
+        }
 
-            // Pilot exam year
-            if (content.pilotExam && content.pilotExam.year) {
-                this.updatePilotExamYear(content.pilotExam.year);
-            }
-        } catch (e) {
-            console.warn('Failed to apply content:', e);
+        // Hero section
+        if (content.hero) {
+            this.updateHero(content.hero);
+        }
+
+        // Pilot exam year
+        if (content.pilotExam && content.pilotExam.year) {
+            this.updatePilotExamYear(content.pilotExam.year);
         }
     }
 
