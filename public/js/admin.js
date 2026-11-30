@@ -732,9 +732,13 @@ class AuthManager {
         const loginScreen = document.querySelector(ADMIN_CONFIG.selectors.loginScreen);
         const adminApp = document.querySelector(ADMIN_CONFIG.selectors.adminApp);
 
-        if (loginScreen) loginScreen.hidden = false;
+        if (loginScreen) {
+            loginScreen.hidden = false;
+            loginScreen.style.display = 'flex';
+        }
         if (adminApp) {
             adminApp.hidden = true;
+            adminApp.style.display = 'none';
             adminApp.classList.remove('authenticated');
         }
     }
@@ -743,9 +747,13 @@ class AuthManager {
         const loginScreen = document.querySelector(ADMIN_CONFIG.selectors.loginScreen);
         const adminApp = document.querySelector(ADMIN_CONFIG.selectors.adminApp);
 
-        if (loginScreen) loginScreen.hidden = true;
+        if (loginScreen) {
+            loginScreen.hidden = true;
+            loginScreen.style.display = 'none';
+        }
         if (adminApp) {
             adminApp.hidden = false;
+            adminApp.style.display = 'grid';
             adminApp.classList.add('authenticated');
         }
     }
