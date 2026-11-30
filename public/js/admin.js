@@ -1,6 +1,6 @@
 /**
  * TDUSA - Admin Panel JavaScript
- * Complete admin functionality with OTP authentication
+ * Complete admin functionality with Credentials Authentication
  */
 
 // ============================================================================
@@ -17,44 +17,29 @@ const ADMIN_CONFIG = {
         gallery: 'tdusa-gallery',
         pilotExam: 'tdusa-pilot-exam',
         activity: 'tdusa-activity',
-        adminEmails: 'tdusa-admin-emails'
+        adminUsers: 'tdusa-admin-users'
     },
     // Fixed admin email - cannot be removed
     FIXED_ADMIN_EMAIL: 'smayurresh@gmail.com',
-    // Maximum total admin emails (1 fixed + configurable)
-    MAX_ADMIN_EMAILS: 6,
-    // EmailJS Configuration (replace with your credentials from emailjs.com)
-    // Get these from: EmailJS Dashboard → Email Services / Templates / Account
-    emailjs: {
-        serviceId: 'YOUR_SERVICE_ID',      // e.g., 'service_abc123'
-        templateId: 'YOUR_TEMPLATE_ID',    // e.g., 'template_xyz789'
-        publicKey: 'YOUR_PUBLIC_KEY'       // e.g., 'user_abcdef123456'
-    },
-    // API endpoint for OTP functions - configurable for local testing
-    apiBaseUrl: window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
-        ? 'http://localhost:3001'  // Local test server
-        : '',  // Production uses relative URLs (EmailJS is client-side)
+    // Default admin password (should be changed on first login)
+    DEFAULT_ADMIN_PASSWORD: 'tdusa2024',
+    // Maximum total admin users (1 fixed + configurable)
+    MAX_ADMIN_USERS: 6,
+    // Password requirements
+    PASSWORD_MIN_LENGTH: 8,
+    // Session duration (24 hours)
+    SESSION_DURATION: 24 * 60 * 60 * 1000,
+    // Selectors for new credentials-based login
     selectors: {
         loginScreen: '#login-screen',
         adminApp: '#admin-app',
-        // Login form selectors
-        emailForm: '#email-form',
-        adminEmailInput: '#admin-email',
-        sendOtpBtn: '#send-otp-btn',
-        emailError: '#email-error',
-        emailSuccess: '#email-success',
-        // OTP form selectors
-        otpForm: '#otp-form',
-        otpInputs: '.otp-input',
-        otpEmailDisplay: '#otp-email-display',
-        verifyOtpBtn: '#verify-otp-btn',
-        otpError: '#otp-error',
-        resendOtpBtn: '#resend-otp-btn',
-        resendTimer: '#resend-timer',
-        backToEmailBtn: '#back-to-email',
-        // Auth screen elements
-        stepEmail: '#step-email',
-        stepOtp: '#step-otp',
+        loginForm: '#login-form',
+        loginEmail: '#login-email',
+        loginPassword: '#login-password',
+        loginBtn: '#login-btn',
+        loginError: '#login-error',
+        togglePassword: '#toggle-password',
+        rememberMe: '#remember-me',
         sidebar: '.admin-sidebar',
         sidebarToggle: '#sidebar-toggle',
         sidebarBackdrop: '#sidebar-backdrop',
@@ -374,7 +359,7 @@ class DataStore {
 }
 
 // ============================================================================
-// Auth Manager - OTP Authentication Flow
+// Auth Manager - Credentials Authentication (Email/Password)
 // ============================================================================
 class AuthManager {
     constructor(dataStore) {
@@ -394,7 +379,10 @@ class AuthManager {
         // Bind logout
         document.querySelector(ADMIN_CONFIG.selectors.logoutBtn)?.addEventListener('click', () => this.logout());
 
-        console.log('✅ AuthManager initialized');
+        // Bind password toggle
+        document.querySelector(ADMIN_CONFIG.selectors.togglePassword)?.addEventListener('click', (e) => this.togglePasswordVisibility(e));
+
+        console.log('✅ AuthManager initialized (Credentials-based)');
     }
 
     checkSession() {
@@ -409,6 +397,9 @@ class AuthManager {
                     this.showAdminApp();
                     this.updateUserDisplay();
                     return;
+                } else {
+                    // Session expired
+                    localStorage.removeItem(ADMIN_CONFIG.storage.auth);
                 }
             }
         } catch (e) {
@@ -419,196 +410,82 @@ class AuthManager {
     }
 
     async bindLoginEvents() {
-        // Email form submission
-        const emailForm = document.querySelector(ADMIN_CONFIG.selectors.emailForm);
-        emailForm?.addEventListener('submit', (e) => this.handleEmailSubmit(e));
-
-        // OTP form submission
-        const otpForm = document.querySelector(ADMIN_CONFIG.selectors.otpForm);
-        otpForm?.addEventListener('submit', (e) => this.handleOtpSubmit(e));
-
-        // OTP inputs - auto-focus next
-        const otpInputs = document.querySelectorAll(ADMIN_CONFIG.selectors.otpInputs);
-        otpInputs.forEach((input, index) => {
-            input.addEventListener('input', (e) => {
-                if (e.target.value.length === 1 && index < otpInputs.length - 1) {
-                    otpInputs[index + 1].focus();
-                }
-                // Add filled class
-                e.target.classList.toggle('filled', e.target.value.length === 1);
-            });
-            input.addEventListener('keydown', (e) => {
-                if (e.key === 'Backspace' && !e.target.value && index > 0) {
-                    otpInputs[index - 1].focus();
-                }
-            });
-        });
-
-        // Resend OTP
-        document.querySelector(ADMIN_CONFIG.selectors.resendOtpBtn)?.addEventListener('click', () => this.resendOtp());
-
-        // Back to email
-        document.querySelector(ADMIN_CONFIG.selectors.backToEmailBtn)?.addEventListener('click', () => this.showEmailStep());
+        // Login form submission
+        const loginForm = document.querySelector(ADMIN_CONFIG.selectors.loginForm);
+        loginForm?.addEventListener('submit', (e) => this.handleLogin(e));
     }
 
-    async handleEmailSubmit(e) {
+    // Toggle password visibility
+    togglePasswordVisibility(e) {
+        const btn = e.currentTarget;
+        const input = document.querySelector(ADMIN_CONFIG.selectors.loginPassword);
+        const isVisible = btn.getAttribute('aria-pressed') === 'true';
+
+        if (isVisible) {
+            input.type = 'password';
+            btn.setAttribute('aria-pressed', 'false');
+            btn.querySelector('.icon-eye').style.display = 'block';
+            btn.querySelector('.icon-eye-off').style.display = 'none';
+        } else {
+            input.type = 'text';
+            btn.setAttribute('aria-pressed', 'true');
+            btn.querySelector('.icon-eye').style.display = 'none';
+            btn.querySelector('.icon-eye-off').style.display = 'block';
+        }
+    }
+
+    async handleLogin(e) {
         e.preventDefault();
 
-        const emailInput = document.querySelector(ADMIN_CONFIG.selectors.adminEmailInput);
+        const emailInput = document.querySelector(ADMIN_CONFIG.selectors.loginEmail);
+        const passwordInput = document.querySelector(ADMIN_CONFIG.selectors.loginPassword);
+        const loginBtn = document.querySelector(ADMIN_CONFIG.selectors.loginBtn);
+        const errorEl = document.querySelector(ADMIN_CONFIG.selectors.loginError);
+
         const email = emailInput.value.trim().toLowerCase();
-        const sendBtn = document.querySelector(ADMIN_CONFIG.selectors.sendOtpBtn);
-        const errorEl = document.querySelector(ADMIN_CONFIG.selectors.emailError);
-        const successEl = document.querySelector(ADMIN_CONFIG.selectors.emailSuccess);
+        const password = passwordInput.value;
 
-        // Clear previous messages
+        // Clear previous errors
         this.hideError(errorEl);
-        this.hideError(successEl);
 
-        // Validate email
-        if (!email || !email.includes('@')) {
+        // Validate inputs
+        if (!email || !password) {
+            this.showError(errorEl, 'Please enter both email and password');
+            return;
+        }
+
+        if (!this.isValidEmail(email)) {
             this.showError(errorEl, 'Please enter a valid email address');
             return;
         }
 
-        // Check if email is authorized
-        if (!this.isAuthorizedEmail(email)) {
-            this.showError(errorEl, 'This email is not authorized to access the admin panel. Only 3 authorized emails can access.');
-            return;
-        }
-
         // Show loading state
-        this.setButtonLoading(sendBtn, true);
+        this.setButtonLoading(loginBtn, true);
 
         try {
-            // Generate OTP client-side (cryptographically secure)
-            const otpCode = this.generateSecureOTP();
-            const expiresAt = Date.now() + 10 * 60 * 1000; // 10 minutes
+            // Verify credentials
+            const users = this.getAdminUsers();
+            const user = users.find(u => u.email.toLowerCase() === email);
 
-            // Store OTP in localStorage for verification
-            localStorage.setItem(`tdusa-otp-${email}`, JSON.stringify({ otp: otpCode, expiresAt }));
-
-            // Send OTP via EmailJS
-            await this.sendOTPEmail(email, otpCode);
-
-            this.setButtonLoading(sendBtn, false);
-
-            // Store email for OTP verification
-            this.pendingEmail = email;
-
-            // Show success and switch to OTP step
-            this.showError(successEl, 'OTP sent successfully! Check your email.');
-            setTimeout(() => this.showOtpStep(email), 1000);
-
-            // Start resend timer
-            this.startResendTimer();
-
-        } catch (error) {
-            console.error('Send OTP error:', error);
-            this.setButtonLoading(sendBtn, false);
-            this.showError(errorEl, error.message || 'Failed to send OTP. Please try again.');
-        }
-    }
-
-    // Send OTP email via EmailJS
-    async sendOTPEmail(email, otp) {
-        const { serviceId, templateId, publicKey } = ADMIN_CONFIG.emailjs;
-
-        // Check if EmailJS is configured
-        if (serviceId === 'YOUR_SERVICE_ID' || templateId === 'YOUR_TEMPLATE_ID' || publicKey === 'YOUR_PUBLIC_KEY') {
-            // Development fallback: log to console
-            console.log(`\n=== OTP EMAIL (DEV MODE) ===`);
-            console.log(`To: ${email}`);
-            console.log(`Subject: TDUSA Admin Panel - Your OTP Code`);
-            console.log(`OTP: ${otp}`);
-            console.log(`Expires: 10 minutes`);
-            console.log(`==============================\n`);
-            return;
-        }
-
-        // Load EmailJS dynamically
-        if (typeof emailjs === 'undefined') {
-            await this.loadEmailJS();
-        }
-
-        // Send email
-        const templateParams = {
-            to_email: email,
-            otp_code: otp,
-            user_name: 'Admin',
-            expires_minutes: 10
-        };
-
-        const response = await emailjs.send(serviceId, templateId, templateParams, publicKey);
-
-        if (response.status !== 200) {
-            throw new Error('Failed to send email via EmailJS');
-        }
-
-        console.log('OTP sent via EmailJS:', response);
-    }
-
-    // Load EmailJS library dynamically
-    loadEmailJS() {
-        return new Promise((resolve, reject) => {
-            if (typeof emailjs !== 'undefined') {
-                resolve();
-                return;
+            if (!user) {
+                throw new Error('Invalid email or password');
             }
 
-            const script = document.createElement('script');
-            script.src = 'https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js';
-            script.onload = () => {
-                // Initialize EmailJS with public key
-                emailjs.init(ADMIN_CONFIG.emailjs.publicKey);
-                resolve();
-            };
-            script.onerror = () => reject(new Error('Failed to load EmailJS'));
-            document.head.appendChild(script);
-        });
-    }
-
-    async handleOtpSubmit(e) {
-        e.preventDefault();
-
-        const otpInputs = document.querySelectorAll(ADMIN_CONFIG.selectors.otpInputs);
-        const otp = Array.from(otpInputs).map(input => input.value).join('');
-        const verifyBtn = document.querySelector(ADMIN_CONFIG.selectors.verifyOtpBtn);
-        const errorEl = document.querySelector(ADMIN_CONFIG.selectors.otpError);
-
-        this.hideError(errorEl);
-
-        if (otp.length !== 6) {
-            this.showError(errorEl, 'Please enter all 6 digits');
-            return;
-        }
-
-        this.setButtonLoading(verifyBtn, true);
-
-        try {
-            // Verify OTP from localStorage
-            const stored = localStorage.getItem(`tdusa-otp-${this.pendingEmail}`);
-            if (!stored) {
-                throw new Error('OTP expired or not found. Please request a new one.');
+            // Verify password
+            const isValid = await this.verifyPassword(password, user.passwordHash, user.salt);
+            if (!isValid) {
+                throw new Error('Invalid email or password');
             }
 
-            const { otp: storedOtp, expiresAt } = JSON.parse(stored);
-
-            if (Date.now() > expiresAt) {
-                localStorage.removeItem(`tdusa-otp-${this.pendingEmail}`);
-                throw new Error('OTP expired. Please request a new one.');
+            // Check if user is active
+            if (user.active === false) {
+                throw new Error('This account has been deactivated. Contact the administrator.');
             }
 
-            if (storedOtp !== otp) {
-                throw new Error('Invalid OTP. Please try again.');
-            }
-
-            // OTP verified - remove it (one-time use)
-            localStorage.removeItem(`tdusa-otp-${this.pendingEmail}`);
-
-            this.setButtonLoading(verifyBtn, false);
+            this.setButtonLoading(loginBtn, false);
 
             // Create session
-            this.createSession(this.pendingEmail);
+            this.createSession(email, document.querySelector(ADMIN_CONFIG.selectors.rememberMe)?.checked);
 
             // Show admin app
             this.showAdminApp();
@@ -617,68 +494,65 @@ class AuthManager {
             AdminUtils.showToast('Welcome to TDUSA Admin Panel!', 'success');
 
         } catch (error) {
-            console.error('Verify OTP error:', error);
-            this.setButtonLoading(verifyBtn, false);
-            this.showError(errorEl, error.message || 'Invalid OTP. Please try again.');
+            console.error('Login error:', error);
+            this.setButtonLoading(loginBtn, false);
+            this.showError(errorEl, error.message || 'Login failed. Please try again.');
 
-            // Clear OTP inputs
-            otpInputs.forEach(input => {
-                input.value = '';
-                input.classList.remove('filled');
-            });
-            otpInputs[0].focus();
+            // Clear password field on error
+            passwordInput.value = '';
+            passwordInput.focus();
         }
     }
 
-    isAuthorizedEmail(email) {
-        const adminEmails = this.getAdminEmails();
-        return adminEmails.includes(email.toLowerCase());
+    // Password hashing using PBKDF2 (Web Crypto API)
+    async hashPassword(password) {
+        const encoder = new TextEncoder();
+        const salt = crypto.getRandomValues(new Uint8Array(16));
+        const keyMaterial = await crypto.subtle.importKey(
+            'raw',
+            encoder.encode(password),
+            'PBKDF2',
+            false,
+            ['deriveBits']
+        );
+        const hash = await crypto.subtle.deriveBits(
+            {
+                name: 'PBKDF2',
+                salt: salt,
+                iterations: 100000,
+                hash: 'SHA-256'
+            },
+            keyMaterial,
+            256
+        );
+        return {
+            hash: Array.from(new Uint8Array(hash)).map(b => b.toString(16).padStart(2, '0')).join(''),
+            salt: Array.from(salt).map(b => b.toString(16).padStart(2, '0')).join('')
+        };
     }
 
-    getAdminEmails() {
-        try {
-            const stored = localStorage.getItem(ADMIN_CONFIG.storage.adminEmails);
-            const emails = stored ? JSON.parse(stored) : [];
-            // Ensure fixed email is always included
-            const allEmails = [ADMIN_CONFIG.FIXED_ADMIN_EMAIL, ...emails];
-            const maxTotal = ADMIN_CONFIG.MAX_ADMIN_EMAILS || 6;
-            return [...new Set(allEmails.map(e => e.toLowerCase()))].slice(0, maxTotal);
-        } catch {
-            return [ADMIN_CONFIG.FIXED_ADMIN_EMAIL];
-        }
-    }
-
-    setAdminEmails(emails) {
-        // Filter out fixed email from the configurable list
-        const configurable = emails.filter(e => e.toLowerCase() !== ADMIN_CONFIG.FIXED_ADMIN_EMAIL.toLowerCase());
-        // Keep only first (MAX_ADMIN_EMAILS - 1) configurable emails
-        const maxConfigurable = (ADMIN_CONFIG.MAX_ADMIN_EMAILS || 6) - 1;
-        const toStore = configurable.slice(0, maxConfigurable);
-        localStorage.setItem(ADMIN_CONFIG.storage.adminEmails, JSON.stringify(toStore));
-    }
-
-    addAdminEmail(email) {
-        const emails = this.getAdminEmails();
-        const normalized = email.toLowerCase().trim();
-
-        // Validate email format
-        if (!this.isValidEmail(normalized)) {
-            throw new Error('Please enter a valid email address');
-        }
-
-        if (emails.includes(normalized)) {
-            throw new Error('Email already authorized');
-        }
-
-        const maxTotal = ADMIN_CONFIG.MAX_ADMIN_EMAILS || 6;
-        if (emails.length >= maxTotal) {
-            throw new Error(`Maximum ${maxTotal} admin emails allowed`);
-        }
-
-        // Add to configurable emails (fixed email is handled separately)
-        const configurable = emails.filter(e => e !== ADMIN_CONFIG.FIXED_ADMIN_EMAIL.toLowerCase());
-        configurable.push(normalized);
-        this.setAdminEmails(configurable);
+    async verifyPassword(password, storedHash, storedSalt) {
+        const encoder = new TextEncoder();
+        const salt = new Uint8Array(storedSalt.match(/.{1,2}/g).map(byte => parseInt(byte, 16)));
+        const keyMaterial = await crypto.subtle.importKey(
+            'raw',
+            encoder.encode(password),
+            'PBKDF2',
+            false,
+            ['deriveBits']
+        );
+        const hash = await crypto.subtle.deriveBits(
+            {
+                name: 'PBKDF2',
+                salt: salt,
+                iterations: 100000,
+                hash: 'SHA-256'
+            },
+            keyMaterial,
+            256
+        );
+        const computedHash = Array.from(new Uint8Array(hash)).map(b => b.toString(16).padStart(2, '0')).join('');
+        return computedHash === storedHash;
     }
 
     // Email validation helper
@@ -687,30 +561,154 @@ class AuthManager {
         return emailRegex.test(email);
     }
 
-    removeAdminEmail(email) {
-        const normalized = email.toLowerCase().trim();
-
-        // Cannot remove fixed email
-        if (normalized === ADMIN_CONFIG.FIXED_ADMIN_EMAIL.toLowerCase()) {
-            throw new Error('Cannot remove the fixed admin email');
+    // Get all admin users from localStorage
+    getAdminUsers() {
+        try {
+            const stored = localStorage.getItem(ADMIN_CONFIG.storage.adminUsers);
+            if (stored) {
+                return JSON.parse(stored);
+            }
+        } catch (e) {
+            console.warn('Failed to load admin users:', e);
         }
-
-        const emails = this.getAdminEmails();
-
-        // Check if email exists in authorized list
-        if (!emails.includes(normalized)) {
-            throw new Error('Email not found in admin list');
-        }
-
-        const configurable = emails.filter(e => e !== ADMIN_CONFIG.FIXED_ADMIN_EMAIL.toLowerCase() && e !== normalized);
-        this.setAdminEmails(configurable);
+        return [];
     }
 
-    createSession(email) {
+    // Save admin users to localStorage
+    saveAdminUsers(users) {
+        localStorage.setItem(ADMIN_CONFIG.storage.adminUsers, JSON.stringify(users));
+    }
+
+    // Initialize default admin user if none exist
+    async initializeDefaultAdmin() {
+        const users = this.getAdminUsers();
+        if (users.length === 0) {
+            const { hash, salt } = await this.hashPassword(ADMIN_CONFIG.DEFAULT_ADMIN_PASSWORD);
+            const defaultUser = {
+                id: 'admin-001',
+                email: ADMIN_CONFIG.FIXED_ADMIN_EMAIL.toLowerCase(),
+                passwordHash: hash,
+                salt: salt,
+                name: 'TDUSA Admin',
+                role: 'superadmin',
+                active: true,
+                createdAt: Date.now(),
+                lastLogin: null,
+                isFixed: true
+            };
+            this.saveAdminUsers([defaultUser]);
+            console.log('Default admin user created. Default password:', ADMIN_CONFIG.DEFAULT_ADMIN_PASSWORD);
+        }
+    }
+
+    // Add new admin user
+    async addAdminUser(userData) {
+        const users = this.getAdminUsers();
+
+        // Validate email
+        if (!this.isValidEmail(userData.email)) {
+            throw new Error('Please enter a valid email address');
+        }
+
+        // Check if email already exists
+        if (users.some(u => u.email.toLowerCase() === userData.email.toLowerCase())) {
+            throw new Error('This email is already registered');
+        }
+
+        const maxTotal = ADMIN_CONFIG.MAX_ADMIN_USERS || 6;
+        if (users.length >= maxTotal) {
+            throw new Error(`Maximum ${maxTotal} admin users allowed`);
+        }
+
+        // Validate password
+        if (userData.password.length < ADMIN_CONFIG.PASSWORD_MIN_LENGTH) {
+            throw new Error(`Password must be at least ${ADMIN_CONFIG.PASSWORD_MIN_LENGTH} characters`);
+        }
+
+        // Hash password
+        const { hash, salt } = await this.hashPassword(userData.password);
+
+        const newUser = {
+            id: 'admin-' + Date.now().toString(36),
+            email: userData.email.toLowerCase(),
+            passwordHash: hash,
+            salt: salt,
+            name: userData.name || userData.email.split('@')[0],
+            role: 'admin',
+            active: true,
+            createdAt: Date.now(),
+            lastLogin: null,
+            isFixed: false
+        };
+
+        users.push(newUser);
+        this.saveAdminUsers(users);
+        return newUser;
+    }
+
+    // Update admin user
+    async updateAdminUser(userId, updates) {
+        const users = this.getAdminUsers();
+        const index = users.findIndex(u => u.id === userId);
+
+        if (index === -1) {
+            throw new Error('User not found');
+        }
+
+        const user = users[index];
+
+        // Cannot modify fixed admin
+        if (user.isFixed) {
+            throw new Error('Cannot modify the fixed admin user');
+        }
+
+        // Update fields
+        if (updates.name) user.name = updates.name;
+        if (updates.email && this.isValidEmail(updates.email)) {
+            if (users.some(u => u.id !== userId && u.email.toLowerCase() === updates.email.toLowerCase())) {
+                throw new Error('Email already in use');
+            }
+            user.email = updates.email.toLowerCase();
+        }
+        if (updates.password) {
+            if (updates.password.length < ADMIN_CONFIG.PASSWORD_MIN_LENGTH) {
+                throw new Error(`Password must be at least ${ADMIN_CONFIG.PASSWORD_MIN_LENGTH} characters`);
+            }
+            const { hash, salt } = await this.hashPassword(updates.password);
+            user.passwordHash = hash;
+            user.salt = salt;
+        }
+        if (updates.active !== undefined) user.active = updates.active;
+        if (updates.role) user.role = updates.role;
+
+        user.updatedAt = Date.now();
+        this.saveAdminUsers(users);
+        return user;
+    }
+
+    // Remove admin user
+    removeAdminUser(userId) {
+        const users = this.getAdminUsers();
+        const user = users.find(u => u.id === userId);
+
+        if (!user) {
+            throw new Error('User not found');
+        }
+
+        if (user.isFixed) {
+            throw new Error('Cannot remove the fixed admin user');
+        }
+
+        const filtered = users.filter(u => u.id !== userId);
+        this.saveAdminUsers(filtered);
+    }
+
+    createSession(email, rememberMe = false) {
         const session = {
             email: email.toLowerCase(),
             createdAt: Date.now(),
-            expiresAt: Date.now() + 24 * 60 * 60 * 1000 // 24 hours
+            expiresAt: Date.now() + ADMIN_CONFIG.SESSION_DURATION,
+            rememberMe
         };
         localStorage.setItem(ADMIN_CONFIG.storage.auth, JSON.stringify(session));
         this.isAuthenticated = true;
@@ -721,14 +719,13 @@ class AuthManager {
         localStorage.removeItem(ADMIN_CONFIG.storage.auth);
         this.isAuthenticated = false;
         this.currentUserEmail = null;
-        this.pendingEmail = null;
     }
 
     logout() {
         this.destroySession();
         AdminUtils.showToast('Logged out successfully', 'info');
         this.showLoginScreen();
-        this.resetLoginForms();
+        this.resetLoginForm();
     }
 
     showLoginScreen() {
@@ -747,104 +744,22 @@ class AuthManager {
         if (adminApp) adminApp.classList.add('authenticated');
     }
 
-    showEmailStep() {
-        document.querySelector(ADMIN_CONFIG.selectors.stepEmail)?.classList.add('active');
-        document.querySelector(ADMIN_CONFIG.selectors.stepOtp)?.classList.remove('active');
-        document.querySelector(ADMIN_CONFIG.selectors.adminEmailInput)?.focus();
-    }
+    resetLoginForm() {
+        const loginForm = document.querySelector(ADMIN_CONFIG.selectors.loginForm);
+        loginForm?.reset();
+        this.hideError(document.querySelector(ADMIN_CONFIG.selectors.loginError));
 
-    showOtpStep(email) {
-        document.querySelector(ADMIN_CONFIG.selectors.stepEmail)?.classList.remove('active');
-        document.querySelector(ADMIN_CONFIG.selectors.stepOtp)?.classList.add('active');
-        document.querySelector(ADMIN_CONFIG.selectors.otpEmailDisplay).textContent = email;
-        document.querySelectorAll(ADMIN_CONFIG.selectors.otpInputs)[0]?.focus();
-    }
-
-    resetLoginForms() {
-        // Reset email form
-        const emailForm = document.querySelector(ADMIN_CONFIG.selectors.emailForm);
-        emailForm?.reset();
-        this.hideError(document.querySelector(ADMIN_CONFIG.selectors.emailError));
-        this.hideError(document.querySelector(ADMIN_CONFIG.selectors.emailSuccess));
-
-        // Reset OTP form
-        const otpForm = document.querySelector(ADMIN_CONFIG.selectors.otpForm);
-        otpForm?.reset();
-        document.querySelectorAll(ADMIN_CONFIG.selectors.otpInputs).forEach(input => {
-            input.value = '';
-            input.classList.remove('filled');
-        });
-        this.hideError(document.querySelector(ADMIN_CONFIG.selectors.otpError));
-
-        // Show email step
-        this.showEmailStep();
-
-        // Clear resend timer
-        this.clearResendTimer();
-    }
-
-    startResendTimer() {
-        let seconds = 60;
-        const timerEl = document.querySelector(ADMIN_CONFIG.selectors.resendTimer);
-        const resendBtn = document.querySelector(ADMIN_CONFIG.selectors.resendOtpBtn);
-
-        resendBtn.disabled = true;
-        timerEl.style.display = 'inline';
-        timerEl.textContent = `Resend in ${seconds}s`;
-
-        this.resendTimer = setInterval(() => {
-            seconds--;
-            if (seconds > 0) {
-                timerEl.textContent = `Resend in ${seconds}s`;
-            } else {
-                this.clearResendTimer();
-                resendBtn.disabled = false;
-                timerEl.style.display = 'none';
-            }
-        }, 1000);
-    }
-
-    clearResendTimer() {
-        if (this.resendTimer) {
-            clearInterval(this.resendTimer);
-            this.resendTimer = null;
+        // Reset password toggle
+        const toggleBtn = document.querySelector(ADMIN_CONFIG.selectors.togglePassword);
+        const passwordInput = document.querySelector(ADMIN_CONFIG.selectors.loginPassword);
+        if (toggleBtn && passwordInput) {
+            passwordInput.type = 'password';
+            toggleBtn.setAttribute('aria-pressed', 'false');
+            toggleBtn.querySelector('.icon-eye').style.display = 'block';
+            toggleBtn.querySelector('.icon-eye-off').style.display = 'none';
         }
-        const timerEl = document.querySelector(ADMIN_CONFIG.selectors.resendTimer);
-        const resendBtn = document.querySelector(ADMIN_CONFIG.selectors.resendOtpBtn);
-        if (timerEl) timerEl.style.display = 'none';
-        if (resendBtn) resendBtn.disabled = false;
-    }
 
-    async resendOtp() {
-        if (!this.pendingEmail) return;
-
-        const resendBtn = document.querySelector(ADMIN_CONFIG.selectors.resendOtpBtn);
-        const errorEl = document.querySelector(ADMIN_CONFIG.selectors.otpError);
-        this.hideError(errorEl);
-
-        this.setButtonLoading(resendBtn, true);
-
-        try {
-            // Generate new OTP (cryptographically secure)
-            const otpCode = this.generateSecureOTP();
-            const expiresAt = Date.now() + 10 * 60 * 1000; // 10 minutes
-
-            // Store new OTP in localStorage
-            localStorage.setItem(`tdusa-otp-${this.pendingEmail}`, JSON.stringify({ otp: otpCode, expiresAt }));
-
-            // Send via EmailJS
-            await this.sendOTPEmail(this.pendingEmail, otpCode);
-
-            this.setButtonLoading(resendBtn, false);
-
-            AdminUtils.showToast('OTP resent successfully!', 'success');
-            this.startResendTimer();
-
-        } catch (error) {
-            console.error('Resend OTP error:', error);
-            this.setButtonLoading(resendBtn, false);
-            this.showError(errorEl, error.message || 'Failed to resend OTP');
-        }
+        document.querySelector(ADMIN_CONFIG.selectors.loginEmail)?.focus();
     }
 
     updateUserDisplay() {
@@ -852,11 +767,15 @@ class AuthManager {
         const avatarEl = document.querySelector(ADMIN_CONFIG.selectors.userAvatar);
 
         if (nameEl && this.currentUserEmail) {
-            nameEl.textContent = this.currentUserEmail;
+            const users = this.getAdminUsers();
+            const user = users.find(u => u.email.toLowerCase() === this.currentUserEmail.toLowerCase());
+            nameEl.textContent = user?.name || this.currentUserEmail;
         }
 
         if (avatarEl && this.currentUserEmail) {
-            avatarEl.textContent = AdminUtils.getInitials(this.currentUserEmail);
+            const users = this.getAdminUsers();
+            const user = users.find(u => u.email.toLowerCase() === this.currentUserEmail.toLowerCase());
+            avatarEl.textContent = AdminUtils.getInitials(user?.name || this.currentUserEmail);
         }
     }
 
@@ -886,14 +805,6 @@ class AuthManager {
         if (el) {
             el.classList.remove('visible');
         }
-    }
-
-    // Generate cryptographically secure 6-digit OTP
-    generateSecureOTP() {
-        const array = new Uint32Array(1);
-        crypto.getRandomValues(array);
-        // Use modulo to get 6 digits, pad with leading zeros
-        return (array[0] % 1000000).toString().padStart(6, '0');
     }
 }
 
@@ -2569,35 +2480,39 @@ class SettingsManager {
         const container = document.getElementById('admin-emails-list');
         if (!container) return;
 
-        const adminEmails = this.authManager.getAdminEmails();
-        const maxTotal = ADMIN_CONFIG.MAX_ADMIN_EMAILS || 6;
-        const currentCount = adminEmails.length;
+        const users = this.authManager.getAdminUsers();
+        const maxTotal = ADMIN_CONFIG.MAX_ADMIN_USERS || 6;
+        const currentCount = users.length;
         const remaining = maxTotal - currentCount;
 
         // Update header with count
         const headerEl = document.getElementById('admin-emails-header');
         if (headerEl) {
             headerEl.innerHTML = `
-                <h3>Admin Emails</h3>
+                <h3>Admin Users</h3>
                 <span class="email-count-badge">${currentCount} / ${maxTotal} used</span>
             `;
         }
 
-        container.innerHTML = adminEmails.map((email, index) => {
-            const isFixed = email === ADMIN_CONFIG.FIXED_ADMIN_EMAIL.toLowerCase();
-            const initials = AdminUtils.getInitials(email);
+        container.innerHTML = users.map((user) => {
+            const isFixed = user.isFixed;
+            const initials = AdminUtils.getInitials(user.name || user.email);
             return `
-                <div class="admin-email-item" data-email="${AdminUtils.sanitizeHTML(email)}">
+                <div class="admin-email-item" data-id="${user.id}">
                     <div class="admin-email-info">
                         <div class="admin-email-avatar">${initials}</div>
                         <div class="admin-email-details">
-                            <span class="admin-email-address">${AdminUtils.sanitizeHTML(email)}${isFixed ? ' (Fixed)' : ''}</span>
-                            <span class="admin-email-badge ${isFixed ? '' : 'editable'}">${isFixed ? 'Fixed' : 'Configurable'}</span>
+                            <span class="admin-email-address">${AdminUtils.sanitizeHTML(user.name || user.email)}</span>
+                            <span class="admin-email-email">${AdminUtils.sanitizeHTML(user.email)}</span>
+                            <span class="admin-email-badge ${isFixed ? '' : 'editable'}">${isFixed ? 'Fixed' : user.role || 'Admin'}</span>
                         </div>
                     </div>
                     <div class="admin-email-actions">
                         ${!isFixed ? `
-                            <button class="btn-icon" data-delete-email="${AdminUtils.sanitizeHTML(email)}" aria-label="Remove admin email" title="Remove">
+                            <button class="btn-icon" data-edit-user="${user.id}" aria-label="Edit admin user" title="Edit">
+                                <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a.996.996 0 000-1.41l-2.34-2.34a.996.996 0 00-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
+                            </button>
+                            <button class="btn-icon" data-delete-user="${user.id}" aria-label="Remove admin user" title="Remove">
                                 <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12z"/></svg>
                             </button>
                         ` : ''}
@@ -2610,33 +2525,62 @@ class SettingsManager {
         const addBtn = document.getElementById('add-admin-email-btn');
         if (addBtn) {
             addBtn.style.display = remaining > 0 ? 'inline-flex' : 'none';
-            addBtn.title = remaining > 0 ? `Add admin email (${remaining} slot${remaining > 1 ? 's' : ''} remaining)` : 'Maximum admin emails reached';
+            addBtn.title = remaining > 0 ? `Add admin user (${remaining} slot${remaining > 1 ? 's' : ''} remaining)` : 'Maximum admin users reached';
         }
 
-        container.querySelectorAll('[data-delete-email]').forEach(btn => {
-            btn.addEventListener('click', () => this.removeAdminEmail(btn.dataset.deleteEmail));
+        container.querySelectorAll('[data-edit-user]').forEach(btn => {
+            btn.addEventListener('click', () => this.openAdminEmailModal(btn.dataset.editUser));
+        });
+
+        container.querySelectorAll('[data-delete-user]').forEach(btn => {
+            btn.addEventListener('click', () => this.removeAdminUser(btn.dataset.deleteUser));
         });
     }
 
-    openAdminEmailModal(id = null) {
+    openAdminEmailModal(userId = null) {
         const form = document.getElementById('admin-email-form');
         form.reset();
-        document.getElementById('admin-email-id').value = '';
+        document.getElementById('admin-email-id').value = userId || '';
+        document.getElementById('admin-email-password').required = !userId;
 
-        const maxTotal = ADMIN_CONFIG.MAX_ADMIN_EMAILS || 6;
-        const currentCount = this.authManager.getAdminEmails().length;
+        const users = this.authManager.getAdminUsers();
+        const maxTotal = ADMIN_CONFIG.MAX_ADMIN_USERS || 6;
+        const currentCount = users.length;
         const remaining = maxTotal - currentCount;
+        const isEdit = !!userId;
 
         const title = document.getElementById('admin-email-modal-title');
-        title.textContent = remaining > 0 ? `Add Admin Email (${remaining} slot${remaining > 1 ? 's' : ''} left)` : 'Add Admin Email';
+        title.textContent = isEdit ? 'Edit Admin User' : (remaining > 0 ? `Add Admin User (${remaining} slot${remaining > 1 ? 's' : ''} left)` : 'Add Admin User');
+
+        // Update submit button text
+        const submitBtn = document.getElementById('save-admin-email-btn');
+        if (submitBtn) {
+            submitBtn.textContent = isEdit ? 'Save Changes' : 'Add User';
+        }
 
         // Update helper text
         const helperEl = document.getElementById('admin-email-helper');
         if (helperEl) {
-            helperEl.textContent = remaining > 0
-                ? `You can add up to ${remaining} more admin email${remaining > 1 ? 's' : ''}.`
-                : 'Maximum admin emails reached. Remove an email to add a new one.';
-            helperEl.style.color = remaining > 0 ? 'var(--color-text-muted)' : 'var(--color-error)';
+            if (isEdit) {
+                helperEl.textContent = 'Leave password blank to keep current password.';
+                helperEl.style.color = 'var(--color-text-muted)';
+            } else {
+                helperEl.textContent = remaining > 0
+                    ? `You can add up to ${remaining} more admin user${remaining > 1 ? 's' : ''}.`
+                    : 'Maximum admin users reached. Remove a user to add a new one.';
+                helperEl.style.color = remaining > 0 ? 'var(--color-text-muted)' : 'var(--color-error)';
+            }
+        }
+
+        // Pre-fill form if editing
+        if (isEdit) {
+            const user = users.find(u => u.id === userId);
+            if (user) {
+                document.getElementById('admin-email-name').value = user.name || '';
+                document.getElementById('admin-email-address').value = user.email;
+                document.getElementById('admin-email-role').value = user.role || 'admin';
+                document.getElementById('admin-email-active').checked = user.active !== false;
+            }
         }
 
         AdminUtils.showModal('admin-email-modal');
@@ -2645,46 +2589,97 @@ class SettingsManager {
     async saveAdminEmail(e) {
         e.preventDefault();
 
+        const userId = document.getElementById('admin-email-id').value;
+        const name = document.getElementById('admin-email-name').value.trim();
         const email = document.getElementById('admin-email-address').value.trim().toLowerCase();
+        const password = document.getElementById('admin-email-password').value;
+        const role = document.getElementById('admin-email-role').value;
+        const active = document.getElementById('admin-email-active').checked;
 
-        if (!email || !email.includes('@')) {
+        if (!email || !this.authManager.isValidEmail(email)) {
             AdminUtils.showToast('Please enter a valid email address', 'error');
             return;
         }
 
+        if (!userId && (!password || password.length < ADMIN_CONFIG.PASSWORD_MIN_LENGTH)) {
+            AdminUtils.showToast(`Password must be at least ${ADMIN_CONFIG.PASSWORD_MIN_LENGTH} characters`, 'error');
+            return;
+        }
+
         try {
-            this.authManager.addAdminEmail(email);
+            if (userId) {
+                // Update existing user
+                const updates = { name, email, role, active };
+                if (password) updates.password = password;
+                await this.authManager.updateAdminUser(userId, updates);
+                AdminUtils.showToast('Admin user updated successfully', 'success');
+            } else {
+                // Add new user
+                await this.authManager.addAdminUser({ name, email, password, role });
+                AdminUtils.showToast('Admin user added successfully', 'success');
+            }
+
             this.renderAdminEmails();
             AdminUtils.hideModal('admin-email-modal');
-            AdminUtils.showToast('Admin email added successfully', 'success');
         } catch (error) {
             AdminUtils.showToast(error.message, 'error');
         }
     }
 
-    async removeAdminEmail(email) {
-        const confirmed = await AdminUtils.confirmAction(`Remove ${email} from admin access?`);
+    async removeAdminUser(userId) {
+        const confirmed = await AdminUtils.confirmAction('Remove this admin user? This action cannot be undone.');
         if (!confirmed) return;
 
         try {
-            this.authManager.removeAdminEmail(email);
+            this.authManager.removeAdminUser(userId);
             this.renderAdminEmails();
-            AdminUtils.showToast('Admin email removed', 'success');
+            AdminUtils.showToast('Admin user removed', 'success');
         } catch (error) {
             AdminUtils.showToast(error.message, 'error');
         }
     }
 
-    updateCredentials(e) {
+    async updateCredentials(e) {
         e.preventDefault();
 
         const currentPass = document.getElementById('current-password').value;
         const newPass = document.getElementById('new-password').value;
         const confirmPass = document.getElementById('confirm-password').value;
 
-        // In this OTP-based system, there's no password - just show info
-        AdminUtils.showToast('This system uses OTP authentication. No password needed.', 'info');
-        e.target.reset();
+        if (newPass !== confirmPass) {
+            AdminUtils.showToast('New passwords do not match', 'error');
+            return;
+        }
+
+        if (newPass.length < ADMIN_CONFIG.PASSWORD_MIN_LENGTH) {
+            AdminUtils.showToast(`Password must be at least ${ADMIN_CONFIG.PASSWORD_MIN_LENGTH} characters`, 'error');
+            return;
+        }
+
+        try {
+            // Get current user
+            const users = this.authManager.getAdminUsers();
+            const user = users.find(u => u.email.toLowerCase() === this.authManager.currentUserEmail);
+
+            if (!user) {
+                AdminUtils.showToast('User not found', 'error');
+                return;
+            }
+
+            // Verify current password
+            const isValid = await this.authManager.verifyPassword(currentPass, user.passwordHash, user.salt);
+            if (!isValid) {
+                AdminUtils.showToast('Current password is incorrect', 'error');
+                return;
+            }
+
+            // Update password
+            await this.authManager.updateAdminUser(user.id, { password: newPass });
+            AdminUtils.showToast('Password updated successfully', 'success');
+            e.target.reset();
+        } catch (error) {
+            AdminUtils.showToast(error.message || 'Failed to update password', 'error');
+        }
     }
 
     exportData() {
@@ -3140,6 +3135,9 @@ class AdminApp {
         // Initialize AuthManager first
         this.modules.auth = new AuthManager(this.dataStore);
 
+        // Initialize default admin user if none exist
+        await this.modules.auth.initializeDefaultAdmin();
+
         // Initialize other modules
         this.modules.theme = new ThemeManager();
         this.modules.sidebar = new SidebarManager();
@@ -3156,7 +3154,7 @@ class AdminApp {
         // Initialize VisibilityControlsManager (calls renderAll)
         this.modules.visibility.init();
 
-        console.log('✅ TDUSA Admin Panel initialized with OTP Auth');
+        console.log('✅ TDUSA Admin Panel initialized with Credentials Auth');
     }
 }
 
