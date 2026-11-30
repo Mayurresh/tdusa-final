@@ -316,7 +316,16 @@ class DataStore {
                 if (stored) {
                     this.data[key] = JSON.parse(stored);
                 } else {
-                    this.data[key] = ADMIN_CONFIG.defaultData[key] || [];
+                    // Special handling for committee: use current year from localStorage
+                    let defaultData = ADMIN_CONFIG.defaultData[key] || [];
+                    if (key === 'committee') {
+                        const currentYear = localStorage.getItem('tdusa-committee-year') || '2026';
+                        defaultData = defaultData.map(member => ({
+                            ...member,
+                            year: currentYear
+                        }));
+                    }
+                    this.data[key] = defaultData;
                     await this.save(key);
                 }
                 console.log(`✅ DataStore: Loaded ${key} (${storageKey})`);
