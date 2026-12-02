@@ -13,6 +13,13 @@ const ADMIN_CONFIG = {
         content: 'tdusa-content',
         committee: 'tdusa-committee',
         monitoringCommittee: 'tdusa-monitoring-committee',
+        monitoringCommittee1: 'tdusa-monitoring-committee-1',
+        monitoringCommittee2: 'tdusa-monitoring-committee-2',
+        patrons: 'tdusa-patrons',
+        auditor: 'tdusa-auditor',
+        vizhuthuhal: 'tdusa-vizhuthuhal',
+        eventSlide: 'tdusa-event-slide',
+        pastPapers: 'tdusa-past-papers',
         events: 'tdusa-events',
         gallery: 'tdusa-gallery',
         pilotExam: 'tdusa-pilot-exam',
@@ -77,20 +84,6 @@ const ADMIN_CONFIG = {
                     { icon: 'award', title: 'Excellence', description: 'Striving for the highest standards in everything we do' },
                     { icon: 'users', title: 'Community', description: 'Building lasting connections that span generations' },
                     { icon: 'zap', title: 'Innovation', description: 'Embracing new ideas to solve old challenges' }
-                ]
-            },
-            advantages: {
-                title: 'Advantages of Being a TDUSA Member',
-                description: 'Join a network of 500+ university students from Trincomalee District. Access exclusive events, mentorship, career resources, and lifelong connections.',
-                benefits: [
-                    { icon: 'users', title: 'Networking Events', description: 'Exclusive access to mixers, alumni meetups, and industry networking sessions' },
-                    { icon: 'zap', title: 'Skill Workshops', description: 'Regular workshops on leadership, communication, technical skills, and career development' },
-                    { icon: 'check-circle', title: 'Mentorship Program', description: 'Connect with successful alumni mentors from your field of study' },
-                    { icon: 'briefcase', title: 'Career Resources', description: 'Job boards, internship opportunities, CV reviews, and interview preparation' },
-                    { icon: 'file-text', title: 'Certificate & Recognition', description: 'Official membership certificate and recognition for active participation' },
-                    { icon: 'clock', title: 'Lifetime Access', description: 'Alumni network access continues after graduation with exclusive benefits' },
-                    { icon: 'shield', title: 'Pilot Exam Access', description: 'Priority access to pilot exams, past papers, and result notifications' },
-                    { icon: 'book', title: 'Resource Library', description: 'Access to past papers, study materials, and exclusive educational content' }
                 ]
             },
             contact: {
@@ -185,6 +178,70 @@ const ADMIN_CONFIG = {
             "20251241": { maths: 69, physics: 71, chemistry: 65, zscore: 0.123, rank: 112, examYear: '2025' },
             "20251242": { maths: 87, physics: 85, chemistry: 90, zscore: 2.012, rank: 8, examYear: '2025' },
             "20251243": { maths: 76, physics: 74, chemistry: 78, zscore: 0.678, rank: 62, examYear: '2025' }
+        },
+        patrons: [
+            { id: 'p1', name: 'Prof. S. Srisatkunarajah', position: 'Vice Chancellor, Eastern University', photo: '/assets/images/patrons/patron-1.jpg' },
+            { id: 'p2', name: 'Prof. V. Kanagasingam', position: 'Dean, Faculty of Science', photo: '/assets/images/patrons/patron-2.jpg' },
+            { id: 'p3', name: 'Prof. T. Mugunthan', position: 'Dean, Faculty of Commerce', photo: '/assets/images/patrons/patron-3.jpg' },
+            { id: 'p4', name: 'Dr. S. Tharmalingam', position: 'Senior Lecturer, Dept. of Physics', photo: '/assets/images/patrons/patron-4.jpg' }
+        ],
+        monitoringCommittee1: [
+            { id: 'mc1-1', name: 'Arun Tharmalingam', position: 'Chief Monitor', photo: '/assets/images/committee/placeholder.svg' },
+            { id: 'mc1-2', name: 'Priya Sivakumar', position: 'Senior Monitor', photo: '/assets/images/committee/placeholder.svg' },
+            { id: 'mc1-3', name: 'Kumar Rajaratnam', position: 'Monitor', photo: '/assets/images/committee/placeholder.svg' },
+            { id: 'mc1-4', name: 'Devi Navaratnam', position: 'Monitor', photo: '/assets/images/committee/placeholder.svg' }
+        ],
+        monitoringCommittee2: [
+            { id: 'mc2-1', name: 'Rajesh Kanesalingam', position: 'Chief Monitor', photo: '/assets/images/committee/placeholder.svg' },
+            { id: 'mc2-2', name: 'Anjali Mahendran', position: 'Senior Monitor', photo: '/assets/images/committee/placeholder.svg' },
+            { id: 'mc2-3', name: 'Suresh Kumar', position: 'Monitor', photo: '/assets/images/committee/placeholder.svg' },
+            { id: 'mc2-4', name: 'Meera Kanesalingam', position: 'Monitor', photo: '/assets/images/committee/placeholder.svg' }
+        ],
+        auditor: {
+            id: 'aud-1',
+            name: 'Mr. S. Thavakumar',
+            position: 'Auditor',
+            photo: '/assets/images/committee/placeholder.svg'
+        },
+        vizhuthuhal: {
+            title: 'THIGAZHOZHI',
+            subtitle: 'TDUSA\'s Annual Magazine - A collection of memories, achievements, and student voices',
+            coverImage: 'https://tdusaimages.blob.core.windows.net/eventimgs/book.gif',
+            downloadUrl: 'https://drive.google.com/drive/folders/1M9Naha--CE4kdcpD_5UbjW8R2kJRGe3W?usp=sharing',
+            downloadText: 'GET YOUR E-BOOK HERE'
+        },
+        eventSlide: {
+            title: 'Upcoming Event',
+            description: 'Stay tuned for our next major event. We\'re planning something exciting for the TDUSA community!',
+            image: '/assets/images/events/event-slide.jpg',
+            ctaText: 'View All Events',
+            ctaLink: '#events'
+        },
+        pastPapers: {
+            bio: [
+                { id: 'bio-1', title: 'Biology Pilot Exam 2024', year: '2024', fileUrl: '/assets/papers/bio-2024.pdf', fileType: 'pdf' },
+                { id: 'bio-2', title: 'Biology Pilot Exam 2023', year: '2023', fileUrl: '/assets/papers/bio-2023.pdf', fileType: 'pdf' }
+            ],
+            maths: [
+                { id: 'maths-1', title: 'Physical Science Pilot Exam 2024', year: '2024', fileUrl: '/assets/papers/maths-2024.pdf', fileType: 'pdf' },
+                { id: 'maths-2', title: 'Physical Science Pilot Exam 2023', year: '2023', fileUrl: '/assets/papers/maths-2023.pdf', fileType: 'pdf' }
+            ],
+            commerce: [
+                { id: 'commerce-1', title: 'Commerce Pilot Exam 2024', year: '2024', fileUrl: '/assets/papers/commerce-2024.pdf', fileType: 'pdf' },
+                { id: 'commerce-2', title: 'Commerce Pilot Exam 2023', year: '2023', fileUrl: '/assets/papers/commerce-2023.pdf', fileType: 'pdf' }
+            ],
+            biotech: [
+                { id: 'biotech-1', title: 'Bio Technology Pilot Exam 2024', year: '2024', fileUrl: '/assets/papers/biotech-2024.pdf', fileType: 'pdf' },
+                { id: 'biotech-2', title: 'Bio Technology Pilot Exam 2023', year: '2023', fileUrl: '/assets/papers/biotech-2023.pdf', fileType: 'pdf' }
+            ],
+            etech: [
+                { id: 'etech-1', title: 'Engineering Technology Pilot Exam 2024', year: '2024', fileUrl: '/assets/papers/etech-2024.pdf', fileType: 'pdf' },
+                { id: 'etech-2', title: 'Engineering Technology Pilot Exam 2023', year: '2023', fileUrl: '/assets/papers/etech-2023.pdf', fileType: 'pdf' }
+            ],
+            arts: [
+                { id: 'arts-1', title: 'Arts Pilot Exam 2024', year: '2024', fileUrl: '/assets/papers/arts-2024.pdf', fileType: 'pdf' },
+                { id: 'arts-2', title: 'Arts Pilot Exam 2023', year: '2023', fileUrl: '/assets/papers/arts-2023.pdf', fileType: 'pdf' }
+            ]
         }
     }
 };
@@ -1074,11 +1131,6 @@ class ContentManager {
         document.getElementById('add-activity-btn')?.addEventListener('click', () => this.addActivityItem());
         document.getElementById('add-value-btn')?.addEventListener('click', () => this.addValue());
 
-        // Advantages form
-        document.getElementById('advantages-form')?.addEventListener('submit', (e) => this.saveAdvantages(e));
-        document.getElementById('reset-advantages-btn')?.addEventListener('click', () => this.resetAdvantages());
-        document.getElementById('add-benefit-btn')?.addEventListener('click', () => this.addBenefit());
-
         // Contact form
         document.getElementById('contact-form')?.addEventListener('submit', (e) => this.saveContact(e));
         document.getElementById('reset-contact-btn')?.addEventListener('click', () => this.resetContact());
@@ -1086,7 +1138,6 @@ class ContentManager {
         // Initialize editors
         this.renderActivitiesEditor();
         this.renderValuesEditor();
-        this.renderBenefitsEditor();
     }
 
     loadData() {
@@ -1094,7 +1145,6 @@ class ContentManager {
         if (content) {
             this.populateHero(content.hero);
             this.populateAbout(content.about);
-            this.populateAdvantages(content.advantages);
             this.populateContact(content.contact);
         }
     }
@@ -1298,86 +1348,6 @@ class ContentManager {
                 el.querySelector('[data-delete]')?.setAttribute('data-delete', i);
             });
         }
-    }
-
-    // Advantages
-    populateAdvantages(adv) {
-        document.getElementById('advantages-title').value = adv.title;
-        document.getElementById('advantages-description').value = adv.description;
-        this.renderBenefitsEditor(adv.benefits);
-    }
-
-    renderBenefitsEditor(benefits = null) {
-        const container = document.getElementById('advantages-benefits-editor');
-        const data = benefits || ADMIN_CONFIG.defaultData.content.advantages.benefits;
-
-        container.innerHTML = data.map((benefit, index) => `
-            <div class="benefit-item" data-index="${index}">
-                <input type="text" class="benefit-icon" placeholder="Icon" value="${AdminUtils.sanitizeHTML(benefit.icon)}">
-                <input type="text" class="benefit-title" placeholder="Title" value="${AdminUtils.sanitizeHTML(benefit.title)}">
-                <textarea class="benefit-desc" placeholder="Description" rows="2">${AdminUtils.sanitizeHTML(benefit.description)}</textarea>
-                <button type="button" class="btn-icon" data-delete="${index}" aria-label="Delete"><svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12z"/></svg></button>
-            </div>
-        `).join('');
-
-        container.querySelectorAll('[data-delete]').forEach(btn => {
-            btn.addEventListener('click', () => this.deleteBenefit(parseInt(btn.dataset.delete)));
-        });
-    }
-
-    getBenefitsFromEditor() {
-        const items = document.querySelectorAll('#advantages-benefits-editor .benefit-item');
-        return Array.from(items).map(item => ({
-            icon: item.querySelector('.benefit-icon').value || 'check-circle',
-            title: item.querySelector('.benefit-title').value || 'Benefit',
-            description: item.querySelector('.benefit-desc').value || ''
-        }));
-    }
-
-    addBenefit() {
-        const container = document.getElementById('advantages-benefits-editor');
-        const index = container.children.length;
-        const div = document.createElement('div');
-        div.className = 'benefit-item';
-        div.dataset.index = index;
-        div.innerHTML = `
-            <input type="text" class="benefit-icon" placeholder="Icon" value="check-circle">
-            <input type="text" class="benefit-title" placeholder="Title" value="New Benefit">
-            <textarea class="benefit-desc" placeholder="Description" rows="2"></textarea>
-            <button type="button" class="btn-icon" data-delete="${index}" aria-label="Delete"><svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12z"/></svg></button>
-        `;
-        container.appendChild(div);
-        div.querySelector('[data-delete]').addEventListener('click', () => this.deleteBenefit(index));
-    }
-
-    deleteBenefit(index) {
-        const container = document.getElementById('advantages-benefits-editor');
-        const item = container.querySelector(`[data-index="${index}"]`);
-        if (item) {
-            item.remove();
-            container.querySelectorAll('.benefit-item').forEach((el, i) => {
-                el.dataset.index = i;
-                el.querySelector('[data-delete]')?.setAttribute('data-delete', i);
-            });
-        }
-    }
-
-    saveAdvantages(e) {
-        e.preventDefault();
-        const content = this.dataStore.get('content');
-        content.advantages = {
-            title: document.getElementById('advantages-title').value,
-            description: document.getElementById('advantages-description').value,
-            benefits: this.getBenefitsFromEditor()
-        };
-        this.dataStore.set('content', content);
-        this.addActivity('Advantages section updated');
-        AdminUtils.showToast('Advantages saved successfully', 'success');
-    }
-
-    resetAdvantages() {
-        const defaults = ADMIN_CONFIG.defaultData.content.advantages;
-        this.populateAdvantages(defaults);
     }
 
     // Contact
@@ -2915,7 +2885,6 @@ class VisibilityControlsManager {
         const sections = [
             { key: 'hero', label: 'Hero Section', defaultVisible: true },
             { key: 'about', label: 'About TDUSA', defaultVisible: true },
-            { key: 'advantages', label: 'Why Join TDUSA', defaultVisible: true },
             { key: 'committee', label: 'Committee Members', defaultVisible: true },
             { key: 'monitoring-committee', label: 'Monitoring Committee', defaultVisible: true },
             { key: 'events', label: 'Events & Gallery', defaultVisible: true },
@@ -3172,24 +3141,45 @@ class DashboardStats {
     init() {
         this.dataStore.subscribe('committee', () => this.updateStats());
         this.dataStore.subscribe('monitoringCommittee', () => this.updateStats());
+        this.dataStore.subscribe('monitoringCommittee1', () => this.updateStats());
+        this.dataStore.subscribe('monitoringCommittee2', () => this.updateStats());
+        this.dataStore.subscribe('patrons', () => this.updateStats());
         this.dataStore.subscribe('events', () => this.updateStats());
         this.dataStore.subscribe('gallery', () => this.updateStats());
         this.dataStore.subscribe('pilotExam', () => this.updateStats());
+        this.dataStore.subscribe('pastPapers', () => this.updateStats());
         this.updateStats();
     }
 
     updateStats() {
         const committee = this.dataStore.get('committee') || [];
         const monitoringCommittee = this.dataStore.get('monitoringCommittee') || [];
+        const monitoringCommittee1 = this.dataStore.get('monitoringCommittee1') || [];
+        const monitoringCommittee2 = this.dataStore.get('monitoringCommittee2') || [];
+        const patrons = this.dataStore.get('patrons') || [];
         const events = this.dataStore.get('events') || [];
         const gallery = this.dataStore.get('gallery') || [];
         const pilotExam = this.dataStore.get('pilotExam') || {};
+        const pastPapers = this.dataStore.get('pastPapers') || {};
+
+        // Count total past papers across all categories
+        let totalPapers = 0;
+        for (const category of Object.values(pastPapers)) {
+            if (Array.isArray(category)) {
+                totalPapers += category.length;
+            }
+        }
 
         document.getElementById('stat-committee').textContent = committee.length;
-        document.getElementById('stat-monitoring').textContent = monitoringCommittee.length;
+        document.getElementById('stat-monitoring').textContent = monitoringCommittee.length + monitoringCommittee1.length + monitoringCommittee2.length;
         document.getElementById('stat-events').textContent = events.length;
         document.getElementById('stat-gallery').textContent = gallery.length;
         document.getElementById('stat-results').textContent = Object.keys(pilotExam).length;
+        // Add patron and past papers stats if elements exist
+        const statPatrons = document.getElementById('stat-patrons');
+        const statPapers = document.getElementById('stat-papers');
+        if (statPatrons) statPatrons.textContent = patrons.length;
+        if (statPapers) statPapers.textContent = totalPapers;
     }
 }
 
@@ -3245,6 +3235,699 @@ class ActivityFeed {
 }
 
 // ============================================================================
+// Patrons Manager (Admin)
+// ============================================================================
+class PatronsManagerAdmin {
+    constructor(dataStore) {
+        this.dataStore = dataStore;
+        this.init();
+    }
+
+    init() {
+        this.bindEvents();
+        this.loadData();
+        this.dataStore.subscribe('patrons', () => this.loadData());
+    }
+
+    bindEvents() {
+        document.getElementById('add-patron-btn')?.addEventListener('click', () => this.openModal());
+        document.getElementById('patron-form')?.addEventListener('submit', (e) => this.savePatron(e));
+    }
+
+    loadData() {
+        const patrons = this.dataStore.get('patrons') || [];
+        this.renderPatrons(patrons);
+    }
+
+    renderPatrons(patrons) {
+        const container = document.getElementById('patrons-list');
+        if (!container) return;
+
+        if (patrons.length === 0) {
+            container.innerHTML = '<p class="empty-state">No patrons added yet. Click "Add Patron" to add one.</p>';
+            return;
+        }
+
+        container.innerHTML = patrons.map(patron => `
+            <div class="admin-list-item" data-id="${patron.id}">
+                <div class="item-preview">
+                    <div class="avatar avatar-sm" style="background-image: url('${AdminUtils.sanitizeHTML(patron.photo)}');">${patron.photo.includes('placeholder') ? patron.name.charAt(0) : ''}</div>
+                </div>
+                <div class="item-info">
+                    <span class="item-name">${AdminUtils.sanitizeHTML(patron.name)}</span>
+                    <span class="item-position">${AdminUtils.sanitizeHTML(patron.position)}</span>
+                </div>
+                <div class="item-actions">
+                    <button class="btn-icon edit-btn" data-id="${patron.id}" aria-label="Edit ${AdminUtils.sanitizeHTML(patron.name)}"><svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a.996.996 0 0 0 0-1.41l-2.34-2.34a.996.996 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg></button>
+                    <button class="btn-icon delete-btn" data-id="${patron.id}" aria-label="Delete ${AdminUtils.sanitizeHTML(patron.name)}"><svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12z"/></svg></button>
+                </div>
+            </div>
+        `).join('');
+
+        // Bind edit/delete events
+        container.querySelectorAll('.edit-btn').forEach(btn => {
+            btn.addEventListener('click', () => this.openModal(btn.dataset.id));
+        });
+        container.querySelectorAll('.delete-btn').forEach(btn => {
+            btn.addEventListener('click', () => this.deletePatron(btn.dataset.id));
+        });
+    }
+
+    openModal(editId = null) {
+        const modal = document.getElementById('patron-modal');
+        const form = document.getElementById('patron-form');
+        form.reset();
+        document.getElementById('patron-id').value = '';
+        document.getElementById('patron-preview').style.backgroundImage = '';
+
+        if (editId) {
+            const patrons = this.dataStore.get('patrons') || [];
+            const patron = patrons.find(p => p.id === editId);
+            if (patron) {
+                document.getElementById('patron-id').value = patron.id;
+                document.getElementById('patron-name').value = patron.name;
+                document.getElementById('patron-position').value = patron.position;
+                document.getElementById('patron-photo').value = patron.photo;
+                document.getElementById('patron-preview').style.backgroundImage = `url('${patron.photo}')`;
+                document.getElementById('patron-modal-title').textContent = 'Edit Patron';
+            }
+        } else {
+            document.getElementById('patron-modal-title').textContent = 'Add Patron';
+        }
+
+        AdminUtils.showModal('patron-modal');
+    }
+
+    async savePatron(e) {
+        e.preventDefault();
+        const id = document.getElementById('patron-id').value;
+        const name = document.getElementById('patron-name').value.trim();
+        const position = document.getElementById('patron-position').value.trim();
+        const photo = document.getElementById('patron-photo').value.trim() || '/assets/images/patrons/placeholder.svg';
+
+        if (!name || !position) {
+            AdminUtils.showToast('Please fill in all required fields', 'error');
+            return;
+        }
+
+        const patrons = this.dataStore.get('patrons') || [];
+
+        if (id) {
+            // Edit existing
+            const index = patrons.findIndex(p => p.id === id);
+            if (index !== -1) {
+                patrons[index] = { ...patrons[index], name, position, photo };
+            }
+        } else {
+            // Add new
+            const newPatron = {
+                id: AdminUtils.generateId(),
+                name,
+                position,
+                photo
+            };
+            patrons.push(newPatron);
+        }
+
+        await this.dataStore.save('patrons', patrons);
+        AdminUtils.hideModal('patron-modal');
+        AdminUtils.showToast(id ? 'Patron updated' : 'Patron added', 'success');
+    }
+
+    async deletePatron(id) {
+        const confirmed = await AdminUtils.confirmAction('Are you sure you want to delete this patron?');
+        if (!confirmed) return;
+
+        const patrons = (this.dataStore.get('patrons') || []).filter(p => p.id !== id);
+        await this.dataStore.save('patrons', patrons);
+        AdminUtils.showToast('Patron deleted', 'success');
+    }
+}
+
+// ============================================================================
+// Monitoring Committee 1 Manager (Admin)
+// ============================================================================
+class MonitoringCommittee1ManagerAdmin {
+    constructor(dataStore) {
+        this.dataStore = dataStore;
+        this.init();
+    }
+
+    init() {
+        this.bindEvents();
+        this.loadData();
+        this.dataStore.subscribe('monitoringCommittee1', () => this.loadData());
+    }
+
+    bindEvents() {
+        document.getElementById('add-mc1-btn')?.addEventListener('click', () => this.openModal());
+        document.getElementById('mc1-form')?.addEventListener('submit', (e) => this.saveMember(e));
+    }
+
+    loadData() {
+        const members = this.dataStore.get('monitoringCommittee1') || [];
+        this.renderMembers(members);
+    }
+
+    renderMembers(members) {
+        const container = document.getElementById('mc1-list');
+        if (!container) return;
+
+        if (members.length === 0) {
+            container.innerHTML = '<p class="empty-state">No members added yet. Click "Add Member" to add one.</p>';
+            return;
+        }
+
+        container.innerHTML = members.map(member => `
+            <div class="admin-list-item" data-id="${member.id}">
+                <div class="item-preview">
+                    <div class="avatar avatar-sm" style="background-image: url('${AdminUtils.sanitizeHTML(member.photo)}');">${member.photo.includes('placeholder') ? member.name.charAt(0) : ''}</div>
+                </div>
+                <div class="item-info">
+                    <span class="item-name">${AdminUtils.sanitizeHTML(member.name)}</span>
+                    <span class="item-position">${AdminUtils.sanitizeHTML(member.position)}</span>
+                </div>
+                <div class="item-actions">
+                    <button class="btn-icon edit-btn" data-id="${member.id}" aria-label="Edit ${AdminUtils.sanitizeHTML(member.name)}"><svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a.996.996 0 0 0 0-1.41l-2.34-2.34a.996.996 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg></button>
+                    <button class="btn-icon delete-btn" data-id="${member.id}" aria-label="Delete ${AdminUtils.sanitizeHTML(member.name)}"><svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12z"/></svg></button>
+                </div>
+            </div>
+        `).join('');
+
+        container.querySelectorAll('.edit-btn').forEach(btn => {
+            btn.addEventListener('click', () => this.openModal(btn.dataset.id));
+        });
+        container.querySelectorAll('.delete-btn').forEach(btn => {
+            btn.addEventListener('click', () => this.deleteMember(btn.dataset.id));
+        });
+    }
+
+    openModal(editId = null) {
+        const modal = document.getElementById('mc1-modal');
+        const form = document.getElementById('mc1-form');
+        form.reset();
+        document.getElementById('mc1-id').value = '';
+        document.getElementById('mc1-preview').style.backgroundImage = '';
+
+        if (editId) {
+            const members = this.dataStore.get('monitoringCommittee1') || [];
+            const member = members.find(m => m.id === editId);
+            if (member) {
+                document.getElementById('mc1-id').value = member.id;
+                document.getElementById('mc1-name').value = member.name;
+                document.getElementById('mc1-position').value = member.position;
+                document.getElementById('mc1-photo').value = member.photo;
+                document.getElementById('mc1-preview').style.backgroundImage = `url('${member.photo}')`;
+                document.getElementById('mc1-modal-title').textContent = 'Edit Member';
+            }
+        } else {
+            document.getElementById('mc1-modal-title').textContent = 'Add Member';
+        }
+
+        AdminUtils.showModal('mc1-modal');
+    }
+
+    async saveMember(e) {
+        e.preventDefault();
+        const id = document.getElementById('mc1-id').value;
+        const name = document.getElementById('mc1-name').value.trim();
+        const position = document.getElementById('mc1-position').value.trim();
+        const photo = document.getElementById('mc1-photo').value.trim() || '/assets/images/committee/placeholder.svg';
+
+        if (!name || !position) {
+            AdminUtils.showToast('Please fill in all required fields', 'error');
+            return;
+        }
+
+        const members = this.dataStore.get('monitoringCommittee1') || [];
+
+        if (id) {
+            const index = members.findIndex(m => m.id === id);
+            if (index !== -1) {
+                members[index] = { ...members[index], name, position, photo };
+            }
+        } else {
+            members.push({ id: AdminUtils.generateId(), name, position, photo });
+        }
+
+        await this.dataStore.save('monitoringCommittee1', members);
+        AdminUtils.hideModal('mc1-modal');
+        AdminUtils.showToast(id ? 'Member updated' : 'Member added', 'success');
+    }
+
+    async deleteMember(id) {
+        const confirmed = await AdminUtils.confirmAction('Are you sure you want to delete this member?');
+        if (!confirmed) return;
+
+        const members = (this.dataStore.get('monitoringCommittee1') || []).filter(m => m.id !== id);
+        await this.dataStore.save('monitoringCommittee1', members);
+        AdminUtils.showToast('Member deleted', 'success');
+    }
+}
+
+// ============================================================================
+// Monitoring Committee 2 Manager (Admin)
+// ============================================================================
+class MonitoringCommittee2ManagerAdmin {
+    constructor(dataStore) {
+        this.dataStore = dataStore;
+        this.init();
+    }
+
+    init() {
+        this.bindEvents();
+        this.loadData();
+        this.dataStore.subscribe('monitoringCommittee2', () => this.loadData());
+    }
+
+    bindEvents() {
+        document.getElementById('add-mc2-btn')?.addEventListener('click', () => this.openModal());
+        document.getElementById('mc2-form')?.addEventListener('submit', (e) => this.saveMember(e));
+    }
+
+    loadData() {
+        const members = this.dataStore.get('monitoringCommittee2') || [];
+        this.renderMembers(members);
+    }
+
+    renderMembers(members) {
+        const container = document.getElementById('mc2-list');
+        if (!container) return;
+
+        if (members.length === 0) {
+            container.innerHTML = '<p class="empty-state">No members added yet. Click "Add Member" to add one.</p>';
+            return;
+        }
+
+        container.innerHTML = members.map(member => `
+            <div class="admin-list-item" data-id="${member.id}">
+                <div class="item-preview">
+                    <div class="avatar avatar-sm" style="background-image: url('${AdminUtils.sanitizeHTML(member.photo)}');">${member.photo.includes('placeholder') ? member.name.charAt(0) : ''}</div>
+                </div>
+                <div class="item-info">
+                    <span class="item-name">${AdminUtils.sanitizeHTML(member.name)}</span>
+                    <span class="item-position">${AdminUtils.sanitizeHTML(member.position)}</span>
+                </div>
+                <div class="item-actions">
+                    <button class="btn-icon edit-btn" data-id="${member.id}" aria-label="Edit ${AdminUtils.sanitizeHTML(member.name)}"><svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a.996.996 0 0 0 0-1.41l-2.34-2.34a.996.996 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg></button>
+                    <button class="btn-icon delete-btn" data-id="${member.id}" aria-label="Delete ${AdminUtils.sanitizeHTML(member.name)}"><svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12z"/></svg></button>
+                </div>
+            </div>
+        `).join('');
+
+        container.querySelectorAll('.edit-btn').forEach(btn => {
+            btn.addEventListener('click', () => this.openModal(btn.dataset.id));
+        });
+        container.querySelectorAll('.delete-btn').forEach(btn => {
+            btn.addEventListener('click', () => this.deleteMember(btn.dataset.id));
+        });
+    }
+
+    openModal(editId = null) {
+        const modal = document.getElementById('mc2-modal');
+        const form = document.getElementById('mc2-form');
+        form.reset();
+        document.getElementById('mc2-id').value = '';
+        document.getElementById('mc2-preview').style.backgroundImage = '';
+
+        if (editId) {
+            const members = this.dataStore.get('monitoringCommittee2') || [];
+            const member = members.find(m => m.id === editId);
+            if (member) {
+                document.getElementById('mc2-id').value = member.id;
+                document.getElementById('mc2-name').value = member.name;
+                document.getElementById('mc2-position').value = member.position;
+                document.getElementById('mc2-photo').value = member.photo;
+                document.getElementById('mc2-preview').style.backgroundImage = `url('${member.photo}')`;
+                document.getElementById('mc2-modal-title').textContent = 'Edit Member';
+            }
+        } else {
+            document.getElementById('mc2-modal-title').textContent = 'Add Member';
+        }
+
+        AdminUtils.showModal('mc2-modal');
+    }
+
+    async saveMember(e) {
+        e.preventDefault();
+        const id = document.getElementById('mc2-id').value;
+        const name = document.getElementById('mc2-name').value.trim();
+        const position = document.getElementById('mc2-position').value.trim();
+        const photo = document.getElementById('mc2-photo').value.trim() || '/assets/images/committee/placeholder.svg';
+
+        if (!name || !position) {
+            AdminUtils.showToast('Please fill in all required fields', 'error');
+            return;
+        }
+
+        const members = this.dataStore.get('monitoringCommittee2') || [];
+
+        if (id) {
+            const index = members.findIndex(m => m.id === id);
+            if (index !== -1) {
+                members[index] = { ...members[index], name, position, photo };
+            }
+        } else {
+            members.push({ id: AdminUtils.generateId(), name, position, photo });
+        }
+
+        await this.dataStore.save('monitoringCommittee2', members);
+        AdminUtils.hideModal('mc2-modal');
+        AdminUtils.showToast(id ? 'Member updated' : 'Member added', 'success');
+    }
+
+    async deleteMember(id) {
+        const confirmed = await AdminUtils.confirmAction('Are you sure you want to delete this member?');
+        if (!confirmed) return;
+
+        const members = (this.dataStore.get('monitoringCommittee2') || []).filter(m => m.id !== id);
+        await this.dataStore.save('monitoringCommittee2', members);
+        AdminUtils.showToast('Member deleted', 'success');
+    }
+}
+
+// ============================================================================
+// Auditor Manager (Admin)
+// ============================================================================
+class AuditorManagerAdmin {
+    constructor(dataStore) {
+        this.dataStore = dataStore;
+        this.init();
+    }
+
+    init() {
+        this.bindEvents();
+        this.loadData();
+        this.dataStore.subscribe('auditor', () => this.loadData());
+    }
+
+    bindEvents() {
+        document.getElementById('auditor-form')?.addEventListener('submit', (e) => this.saveAuditor(e));
+    }
+
+    loadData() {
+        const auditor = this.dataStore.get('auditor');
+        if (auditor) {
+            document.getElementById('auditor-name').value = auditor.name || '';
+            document.getElementById('auditor-position').value = auditor.position || '';
+            document.getElementById('auditor-photo').value = auditor.photo || '';
+            document.getElementById('auditor-preview').style.backgroundImage = `url('${auditor.photo}')`;
+        }
+    }
+
+    async saveAuditor(e) {
+        e.preventDefault();
+        const name = document.getElementById('auditor-name').value.trim();
+        const position = document.getElementById('auditor-position').value.trim();
+        const photo = document.getElementById('auditor-photo').value.trim() || '/assets/images/committee/placeholder.svg';
+
+        if (!name || !position) {
+            AdminUtils.showToast('Please fill in all required fields', 'error');
+            return;
+        }
+
+        const auditor = {
+            id: 'aud-1',
+            name,
+            position,
+            photo
+        };
+
+        await this.dataStore.save('auditor', auditor);
+        AdminUtils.showToast('Auditor updated', 'success');
+    }
+}
+
+// ============================================================================
+// Vizhuthuhal Manager (Admin)
+// ============================================================================
+class VizhuthuhalManagerAdmin {
+    constructor(dataStore) {
+        this.dataStore = dataStore;
+        this.init();
+    }
+
+    init() {
+        this.bindEvents();
+        this.loadData();
+        this.dataStore.subscribe('vizhuthuhal', () => this.loadData());
+    }
+
+    bindEvents() {
+        document.getElementById('vizhuthuhal-form')?.addEventListener('submit', (e) => this.saveVizhuthuhal(e));
+    }
+
+    loadData() {
+        const data = this.dataStore.get('vizhuthuhal');
+        if (data) {
+            document.getElementById('vizhuthuhal-title').value = data.title || '';
+            document.getElementById('vizhuthuhal-subtitle').value = data.subtitle || '';
+            document.getElementById('vizhuthuhal-cover').value = data.coverImage || '';
+            document.getElementById('vizhuthuhal-download-url').value = data.downloadUrl || '';
+            document.getElementById('vizhuthuhal-download-text').value = data.downloadText || '';
+        }
+    }
+
+    async saveVizhuthuhal(e) {
+        e.preventDefault();
+        const title = document.getElementById('vizhuthuhal-title').value.trim();
+        const subtitle = document.getElementById('vizhuthuhal-subtitle').value.trim();
+        const coverImage = document.getElementById('vizhuthuhal-cover').value.trim();
+        const downloadUrl = document.getElementById('vizhuthuhal-download-url').value.trim();
+        const downloadText = document.getElementById('vizhuthuhal-download-text').value.trim();
+
+        if (!title) {
+            AdminUtils.showToast('Please enter a title', 'error');
+            return;
+        }
+
+        const data = {
+            title,
+            subtitle,
+            coverImage: coverImage || 'https://tdusaimages.blob.core.windows.net/eventimgs/book.gif',
+            downloadUrl: downloadUrl || 'https://drive.google.com/drive/folders/1M9Naha--CE4kdcpD_5UbjW8R2kJRGe3W?usp=sharing',
+            downloadText: downloadText || 'GET YOUR E-BOOK HERE'
+        };
+
+        await this.dataStore.save('vizhuthuhal', data);
+        AdminUtils.showToast('Magazine settings updated', 'success');
+    }
+}
+
+// ============================================================================
+// Event Slide Manager (Admin)
+// ============================================================================
+class EventSlideManagerAdmin {
+    constructor(dataStore) {
+        this.dataStore = dataStore;
+        this.init();
+    }
+
+    init() {
+        this.bindEvents();
+        this.loadData();
+        this.dataStore.subscribe('eventSlide', () => this.loadData());
+    }
+
+    bindEvents() {
+        document.getElementById('event-slide-form')?.addEventListener('submit', (e) => this.saveEventSlide(e));
+    }
+
+    loadData() {
+        const data = this.dataStore.get('eventSlide');
+        if (data) {
+            document.getElementById('event-slide-title').value = data.title || '';
+            document.getElementById('event-slide-description').value = data.description || '';
+            document.getElementById('event-slide-image').value = data.image || '';
+            document.getElementById('event-slide-cta-text').value = data.ctaText || '';
+            document.getElementById('event-slide-cta-link').value = data.ctaLink || '';
+            document.getElementById('event-slide-preview').style.backgroundImage = `url('${data.image}')`;
+        }
+    }
+
+    async saveEventSlide(e) {
+        e.preventDefault();
+        const title = document.getElementById('event-slide-title').value.trim();
+        const description = document.getElementById('event-slide-description').value.trim();
+        const image = document.getElementById('event-slide-image').value.trim();
+        const ctaText = document.getElementById('event-slide-cta-text').value.trim();
+        const ctaLink = document.getElementById('event-slide-cta-link').value.trim();
+
+        if (!title) {
+            AdminUtils.showToast('Please enter a title', 'error');
+            return;
+        }
+
+        const data = {
+            title,
+            description,
+            image: image || '/assets/images/events/event-slide.jpg',
+            ctaText: ctaText || 'View All Events',
+            ctaLink: ctaLink || '#events'
+        };
+
+        await this.dataStore.save('eventSlide', data);
+        AdminUtils.showToast('Event slide updated', 'success');
+    }
+}
+
+// ============================================================================
+// Past Papers Manager (Admin)
+// ============================================================================
+class PastPapersManagerAdmin {
+    constructor(dataStore) {
+        this.dataStore = dataStore;
+        this.currentCategory = 'bio';
+        this.init();
+    }
+
+    init() {
+        this.bindTabs();
+        this.bindEvents();
+        this.loadData();
+        this.dataStore.subscribe('pastPapers', () => this.loadData());
+    }
+
+    bindTabs() {
+        document.querySelectorAll('.past-papers-admin-tab').forEach(tab => {
+            tab.addEventListener('click', () => this.switchCategory(tab.dataset.category));
+        });
+    }
+
+    switchCategory(category) {
+        this.currentCategory = category;
+        document.querySelectorAll('.past-papers-admin-tab').forEach(tab => {
+            const isActive = tab.dataset.category === category;
+            tab.classList.toggle('active', isActive);
+            tab.setAttribute('aria-selected', isActive);
+        });
+        document.querySelectorAll('.past-papers-admin-panel').forEach(panel => {
+            const isActive = panel.id === `panel-admin-${category}`;
+            panel.hidden = !isActive;
+            panel.setAttribute('aria-hidden', !isActive);
+        });
+        this.loadData();
+    }
+
+    bindEvents() {
+        document.getElementById('add-past-paper-btn')?.addEventListener('click', () => this.openModal());
+        document.getElementById('past-paper-form')?.addEventListener('submit', (e) => this.savePaper(e));
+    }
+
+    loadData() {
+        const allPapers = this.dataStore.get('pastPapers') || {};
+        const papers = allPapers[this.currentCategory] || [];
+        this.renderPapers(papers);
+    }
+
+    renderPapers(papers) {
+        const container = document.getElementById(`papers-${this.currentCategory}-list`);
+        if (!container) return;
+
+        if (papers.length === 0) {
+            container.innerHTML = '<p class="empty-state">No papers added yet. Click "Add Paper" to add one.</p>';
+            return;
+        }
+
+        container.innerHTML = papers.map(paper => `
+            <div class="admin-list-item" data-id="${paper.id}">
+                <div class="item-info">
+                    <span class="item-name">${AdminUtils.sanitizeHTML(paper.title)}</span>
+                    <span class="item-position">${AdminUtils.sanitizeHTML(paper.year)} · ${paper.fileType.toUpperCase()}</span>
+                </div>
+                <div class="item-actions">
+                    <button class="btn-icon edit-btn" data-id="${paper.id}" aria-label="Edit ${AdminUtils.sanitizeHTML(paper.title)}"><svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a.996.996 0 0 0 0-1.41l-2.34-2.34a.996.996 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg></button>
+                    <button class="btn-icon delete-btn" data-id="${paper.id}" aria-label="Delete ${AdminUtils.sanitizeHTML(paper.title)}"><svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12z"/></svg></button>
+                </div>
+            </div>
+        `).join('');
+
+        container.querySelectorAll('.edit-btn').forEach(btn => {
+            btn.addEventListener('click', () => this.openModal(btn.dataset.id));
+        });
+        container.querySelectorAll('.delete-btn').forEach(btn => {
+            btn.addEventListener('click', () => this.deletePaper(btn.dataset.id));
+        });
+    }
+
+    openModal(editId = null) {
+        const modal = document.getElementById('past-paper-modal');
+        const form = document.getElementById('past-paper-form');
+        form.reset();
+        document.getElementById('past-paper-id').value = '';
+        document.getElementById('past-paper-category').value = this.currentCategory;
+
+        if (editId) {
+            const allPapers = this.dataStore.get('pastPapers') || {};
+            const papers = allPapers[this.currentCategory] || [];
+            const paper = papers.find(p => p.id === editId);
+            if (paper) {
+                document.getElementById('past-paper-id').value = paper.id;
+                document.getElementById('past-paper-title').value = paper.title;
+                document.getElementById('past-paper-year').value = paper.year;
+                document.getElementById('past-paper-file-url').value = paper.fileUrl;
+                document.getElementById('past-paper-file-type').value = paper.fileType;
+                document.getElementById('past-paper-modal-title').textContent = 'Edit Past Paper';
+            }
+        } else {
+            document.getElementById('past-paper-modal-title').textContent = 'Add Past Paper';
+        }
+
+        AdminUtils.showModal('past-paper-modal');
+    }
+
+    async savePaper(e) {
+        e.preventDefault();
+        const id = document.getElementById('past-paper-id').value;
+        const title = document.getElementById('past-paper-title').value.trim();
+        const year = document.getElementById('past-paper-year').value.trim();
+        const fileUrl = document.getElementById('past-paper-file-url').value.trim();
+        const fileType = document.getElementById('past-paper-file-type').value;
+
+        if (!title || !year || !fileUrl) {
+            AdminUtils.showToast('Please fill in all required fields', 'error');
+            return;
+        }
+
+        const allPapers = this.dataStore.get('pastPapers') || {};
+        if (!allPapers[this.currentCategory]) {
+            allPapers[this.currentCategory] = [];
+        }
+
+        if (id) {
+            const index = allPapers[this.currentCategory].findIndex(p => p.id === id);
+            if (index !== -1) {
+                allPapers[this.currentCategory][index] = { ...allPapers[this.currentCategory][index], title, year, fileUrl, fileType };
+            }
+        } else {
+            allPapers[this.currentCategory].push({
+                id: AdminUtils.generateId(),
+                title,
+                year,
+                fileUrl,
+                fileType
+            });
+        }
+
+        await this.dataStore.save('pastPapers', allPapers);
+        AdminUtils.hideModal('past-paper-modal');
+        AdminUtils.showToast(id ? 'Paper updated' : 'Paper added', 'success');
+    }
+
+    async deletePaper(id) {
+        const confirmed = await AdminUtils.confirmAction('Are you sure you want to delete this paper?');
+        if (!confirmed) return;
+
+        const allPapers = this.dataStore.get('pastPapers') || {};
+        if (allPapers[this.currentCategory]) {
+            allPapers[this.currentCategory] = allPapers[this.currentCategory].filter(p => p.id !== id);
+            await this.dataStore.save('pastPapers', allPapers);
+        }
+        AdminUtils.showToast('Paper deleted', 'success');
+    }
+}
+
+// ============================================================================
 // Main Admin App
 // ============================================================================
 class AdminApp {
@@ -3269,6 +3952,13 @@ class AdminApp {
         this.modules.content = new ContentManager(this.dataStore);
         this.modules.committee = new CommitteeManager(this.dataStore);
         this.modules.monitoringCommittee = new MonitoringCommitteeManager(this.dataStore);
+        this.modules.monitoringCommittee1 = new MonitoringCommittee1ManagerAdmin(this.dataStore);
+        this.modules.monitoringCommittee2 = new MonitoringCommittee2ManagerAdmin(this.dataStore);
+        this.modules.patrons = new PatronsManagerAdmin(this.dataStore);
+        this.modules.auditor = new AuditorManagerAdmin(this.dataStore);
+        this.modules.vizhuthuhal = new VizhuthuhalManagerAdmin(this.dataStore);
+        this.modules.eventSlide = new EventSlideManagerAdmin(this.dataStore);
+        this.modules.pastPapers = new PastPapersManagerAdmin(this.dataStore);
         this.modules.events = new EventsManager(this.dataStore);
         this.modules.pilotExam = new PilotExamManager(this.dataStore);
         this.modules.settings = new SettingsManager(this.dataStore, this.modules.auth);
@@ -3278,6 +3968,12 @@ class AdminApp {
 
         // Initialize VisibilityControlsManager (calls renderAll)
         this.modules.visibility.init();
+
+        // Update dashboard stats with new data sources
+        this.modules.dashboard.dataStore.subscribe('monitoringCommittee1', () => this.modules.dashboard.updateStats());
+        this.modules.dashboard.dataStore.subscribe('monitoringCommittee2', () => this.modules.dashboard.updateStats());
+        this.modules.dashboard.dataStore.subscribe('patrons', () => this.modules.dashboard.updateStats());
+        this.modules.dashboard.dataStore.subscribe('pastPapers', () => this.modules.dashboard.updateStats());
 
         console.log('✅ TDUSA Admin Panel initialized with Credentials Auth');
     }

@@ -1408,7 +1408,6 @@ class SectionVisibilityManager {
         const sectionMap = {
             'hero': 'hero',
             'about': 'about',
-            'advantages': 'advantages',
             'committee': 'committee',
             'monitoring-committee': 'monitoring-committee',
             'events': 'events',
@@ -2150,6 +2149,819 @@ class VisualEffects {
 // ============================================================================
 // Performance Monitor
 // ============================================================================
+// ============================================================================
+// Patrons Manager
+// ============================================================================
+class PatronsManager {
+    constructor() {
+        this.container = document.querySelector('[data-patrons-container]');
+        this.data = null;
+        this.init();
+    }
+
+    async init() {
+        await this.loadData();
+        this.render();
+        // Listen for storage changes from admin panel (cross-tab sync)
+        window.addEventListener('storage', (e) => {
+            if (e.key === 'tdusa-patrons') {
+                this.loadData().then(() => this.render());
+            }
+        });
+    }
+
+    async loadData() {
+        // 1. Check localStorage (admin panel data)
+        const stored = localStorage.getItem('tdusa-patrons');
+        if (stored) {
+            try {
+                this.data = JSON.parse(stored);
+                return;
+            } catch {
+                // Invalid data, continue to fallback
+            }
+        }
+
+        // 2. Try API
+        try {
+            const response = await fetch('/data/patrons.json');
+            if (response.ok) {
+                this.data = await response.json();
+                return;
+            }
+        } catch {
+            // Network error, continue to fallback
+        }
+
+        // 3. Embedded fallback
+        this.data = this.getEmbeddedData();
+    }
+
+    getEmbeddedData() {
+        return [
+            { id: 'p1', name: 'Prof. S. Srisatkunarajah', position: 'Vice Chancellor, Eastern University', photo: '/assets/images/patrons/patron-1.jpg' },
+            { id: 'p2', name: 'Prof. V. Kanagasingam', position: 'Dean, Faculty of Science', photo: '/assets/images/patrons/patron-2.jpg' },
+            { id: 'p3', name: 'Prof. T. Mugunthan', position: 'Dean, Faculty of Commerce', photo: '/assets/images/patrons/patron-3.jpg' },
+            { id: 'p4', name: 'Dr. S. Tharmalingam', position: 'Senior Lecturer, Dept. of Physics', photo: '/assets/images/patrons/patron-4.jpg' }
+        ];
+    }
+
+    render() {
+        if (!this.container) return;
+
+        const patrons = this.data || [];
+
+        if (patrons.length === 0) {
+            this.container.innerHTML = `
+                <div class="patrons-empty" style="grid-column: 1 / -1; text-align: center; padding: 3rem; color: var(--color-text-muted);">
+                    <svg viewBox="0 0 24 24" width="64" height="64" style="margin: 0 auto 1rem; opacity: 0.3;" aria-hidden="true"><path fill="currentColor" d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+                    <h3>No patrons available</h3>
+                    <p>Patron data will be available soon</p>
+                </div>
+            `;
+            return;
+        }
+
+        this.container.innerHTML = patrons.map((patron, index) => `
+            <article class="patron-card" style="animation-delay: ${index * 100}ms" data-animate="fade-up">
+                <div class="patron-avatar avatar avatar-lg avatar-ring" style="background-image: url('${Utils.sanitizeHTML(patron.photo)}');">
+                    ${patron.photo.includes('placeholder') ? '<span>' + patron.name.charAt(0) + '</span>' : ''}
+                </div>
+                <h4 class="patron-name">${Utils.sanitizeHTML(patron.name)}</h4>
+                <p class="patron-position">${Utils.sanitizeHTML(patron.position)}</p>
+            </article>
+        `).join('');
+    }
+}
+
+// ============================================================================
+// Monitoring Committee 1 Manager
+// ============================================================================
+class MonitoringCommittee1Manager {
+    constructor() {
+        this.container = document.querySelector('[data-monitoring-committee-1]');
+        this.data = null;
+        this.init();
+    }
+
+    async init() {
+        await this.loadData();
+        this.render();
+        // Listen for storage changes from admin panel (cross-tab sync)
+        window.addEventListener('storage', (e) => {
+            if (e.key === 'tdusa-monitoring-committee-1') {
+                this.loadData().then(() => this.render());
+            }
+            if (e.key && e.key.startsWith('tdusa-visibility-')) {
+                this.render();
+            }
+        });
+    }
+
+    async loadData() {
+        // 1. Check localStorage (admin panel data)
+        const stored = localStorage.getItem('tdusa-monitoring-committee-1');
+        if (stored) {
+            try {
+                this.data = JSON.parse(stored);
+                return;
+            } catch {
+                // Invalid data, continue to fallback
+            }
+        }
+
+        // 2. Try API
+        try {
+            const response = await fetch('/data/monitoring-committee-1.json');
+            if (response.ok) {
+                this.data = await response.json();
+                return;
+            }
+        } catch {
+            // Network error, continue to fallback
+        }
+
+        // 3. Embedded fallback
+        this.data = this.getEmbeddedData();
+    }
+
+    getEmbeddedData() {
+        return [
+            { id: 'mc1-1', name: 'Arun Tharmalingam', position: 'Chief Monitor', photo: '/assets/images/committee/placeholder.svg' },
+            { id: 'mc1-2', name: 'Priya Sivakumar', position: 'Senior Monitor', photo: '/assets/images/committee/placeholder.svg' },
+            { id: 'mc1-3', name: 'Kumar Rajaratnam', position: 'Monitor', photo: '/assets/images/committee/placeholder.svg' },
+            { id: 'mc1-4', name: 'Devi Navaratnam', position: 'Monitor', photo: '/assets/images/committee/placeholder.svg' }
+        ];
+    }
+
+    getVisibility(key, defaultValue = {}) {
+        const stored = localStorage.getItem(`tdusa-visibility-${key}`);
+        if (stored) {
+            try {
+                return JSON.parse(stored);
+            } catch {
+                return defaultValue;
+            }
+        }
+        return defaultValue;
+    }
+
+    render() {
+        if (!this.container) return;
+
+        const members = this.data || [];
+
+        // Get visibility settings from localStorage
+        const visibility = this.getVisibility('monitoringCommittee1', {});
+
+        // Filter members based on visibility
+        const visibleMembers = members.filter(member => visibility[member.id] !== false);
+
+        if (visibleMembers.length === 0) {
+            this.container.innerHTML = `
+                <div class="committee-empty" style="grid-column: 1 / -1; text-align: center; padding: 3rem; color: var(--color-text-muted);">
+                    <svg viewBox="0 0 24 24" width="64" height="64" style="margin: 0 auto 1rem; opacity: 0.3;" aria-hidden="true"><path fill="currentColor" d="M12 4.5C7 4.5 2.73 7.61 1 11.5 2.73 15.39 7 18.5 12 18.5s9.27-3.11 11-7C21.27 7.61 17 4.5 12 4.5zM12 17c-3.86 0-7-2.34-7-7s3.14-7 7-7 7 2.34 7 7-3.14 7-7 7z"/></svg>
+                    <h3>No monitoring committee members (Group 1)</h3>
+                    <p>Data will be available soon</p>
+                </div>
+            `;
+            return;
+        }
+
+        this.container.innerHTML = visibleMembers.map((member, index) => `
+            <article class="committee-member" style="animation-delay: ${index * 100}ms" data-animate="fade-up">
+                <div class="member-avatar avatar avatar-lg avatar-ring" style="background-image: url('${Utils.sanitizeHTML(member.photo)}');">
+                    ${member.photo.includes('placeholder') ? '<span>' + member.name.charAt(0) + '</span>' : ''}
+                </div>
+                <h4 class="member-name">${Utils.sanitizeHTML(member.name)}</h4>
+                <p class="member-role">${Utils.sanitizeHTML(member.position)}</p>
+            </article>
+        `).join('');
+    }
+}
+
+// ============================================================================
+// Monitoring Committee 2 Manager
+// ============================================================================
+class MonitoringCommittee2Manager {
+    constructor() {
+        this.container = document.querySelector('[data-monitoring-committee-2]');
+        this.data = null;
+        this.init();
+    }
+
+    async init() {
+        await this.loadData();
+        this.render();
+        // Listen for storage changes from admin panel (cross-tab sync)
+        window.addEventListener('storage', (e) => {
+            if (e.key === 'tdusa-monitoring-committee-2') {
+                this.loadData().then(() => this.render());
+            }
+            if (e.key && e.key.startsWith('tdusa-visibility-')) {
+                this.render();
+            }
+        });
+    }
+
+    async loadData() {
+        // 1. Check localStorage (admin panel data)
+        const stored = localStorage.getItem('tdusa-monitoring-committee-2');
+        if (stored) {
+            try {
+                this.data = JSON.parse(stored);
+                return;
+            } catch {
+                // Invalid data, continue to fallback
+            }
+        }
+
+        // 2. Try API
+        try {
+            const response = await fetch('/data/monitoring-committee-2.json');
+            if (response.ok) {
+                this.data = await response.json();
+                return;
+            }
+        } catch {
+            // Network error, continue to fallback
+        }
+
+        // 3. Embedded fallback
+        this.data = this.getEmbeddedData();
+    }
+
+    getEmbeddedData() {
+        return [
+            { id: 'mc2-1', name: 'Rajesh Kanesalingam', position: 'Chief Monitor', photo: '/assets/images/committee/placeholder.svg' },
+            { id: 'mc2-2', name: 'Anjali Mahendran', position: 'Senior Monitor', photo: '/assets/images/committee/placeholder.svg' },
+            { id: 'mc2-3', name: 'Suresh Kumar', position: 'Monitor', photo: '/assets/images/committee/placeholder.svg' },
+            { id: 'mc2-4', name: 'Meera Kanesalingam', position: 'Monitor', photo: '/assets/images/committee/placeholder.svg' }
+        ];
+    }
+
+    getVisibility(key, defaultValue = {}) {
+        const stored = localStorage.getItem(`tdusa-visibility-${key}`);
+        if (stored) {
+            try {
+                return JSON.parse(stored);
+            } catch {
+                return defaultValue;
+            }
+        }
+        return defaultValue;
+    }
+
+    render() {
+        if (!this.container) return;
+
+        const members = this.data || [];
+
+        // Get visibility settings from localStorage
+        const visibility = this.getVisibility('monitoringCommittee2', {});
+
+        // Filter members based on visibility
+        const visibleMembers = members.filter(member => visibility[member.id] !== false);
+
+        if (visibleMembers.length === 0) {
+            this.container.innerHTML = `
+                <div class="committee-empty" style="grid-column: 1 / -1; text-align: center; padding: 3rem; color: var(--color-text-muted);">
+                    <svg viewBox="0 0 24 24" width="64" height="64" style="margin: 0 auto 1rem; opacity: 0.3;" aria-hidden="true"><path fill="currentColor" d="M12 4.5C7 4.5 2.73 7.61 1 11.5 2.73 15.39 7 18.5 12 18.5s9.27-3.11 11-7C21.27 7.61 17 4.5 12 4.5zM12 17c-3.86 0-7-2.34-7-7s3.14-7 7-7 7 2.34 7 7-3.14 7-7 7z"/></svg>
+                    <h3>No monitoring committee members (Group 2)</h3>
+                    <p>Data will be available soon</p>
+                </div>
+            `;
+            return;
+        }
+
+        this.container.innerHTML = visibleMembers.map((member, index) => `
+            <article class="committee-member" style="animation-delay: ${index * 100}ms" data-animate="fade-up">
+                <div class="member-avatar avatar avatar-lg avatar-ring" style="background-image: url('${Utils.sanitizeHTML(member.photo)}');">
+                    ${member.photo.includes('placeholder') ? '<span>' + member.name.charAt(0) + '</span>' : ''}
+                </div>
+                <h4 class="member-name">${Utils.sanitizeHTML(member.name)}</h4>
+                <p class="member-role">${Utils.sanitizeHTML(member.position)}</p>
+            </article>
+        `).join('');
+    }
+}
+
+// ============================================================================
+// Auditor Manager
+// ============================================================================
+class AuditorManager {
+    constructor() {
+        this.container = document.querySelector('[data-auditor-container]');
+        this.data = null;
+        this.init();
+    }
+
+    async init() {
+        await this.loadData();
+        this.render();
+        // Listen for storage changes from admin panel (cross-tab sync)
+        window.addEventListener('storage', (e) => {
+            if (e.key === 'tdusa-auditor') {
+                this.loadData().then(() => this.render());
+            }
+            if (e.key && e.key.startsWith('tdusa-visibility-')) {
+                this.render();
+            }
+        });
+    }
+
+    async loadData() {
+        // 1. Check localStorage (admin panel data)
+        const stored = localStorage.getItem('tdusa-auditor');
+        if (stored) {
+            try {
+                this.data = JSON.parse(stored);
+                return;
+            } catch {
+                // Invalid data, continue to fallback
+            }
+        }
+
+        // 2. Try API
+        try {
+            const response = await fetch('/data/auditor.json');
+            if (response.ok) {
+                this.data = await response.json();
+                return;
+            }
+        } catch {
+            // Network error, continue to fallback
+        }
+
+        // 3. Embedded fallback
+        this.data = this.getEmbeddedData();
+    }
+
+    getEmbeddedData() {
+        return {
+            id: 'aud-1',
+            name: 'Mr. S. Thavakumar',
+            position: 'Auditor',
+            photo: '/assets/images/committee/placeholder.svg'
+        };
+    }
+
+    getVisibility(key, defaultValue = {}) {
+        const stored = localStorage.getItem(`tdusa-visibility-${key}`);
+        if (stored) {
+            try {
+                return JSON.parse(stored);
+            } catch {
+                return defaultValue;
+            }
+        }
+        return defaultValue;
+    }
+
+    render() {
+        if (!this.container) return;
+
+        const auditor = this.data;
+
+        // Get visibility settings from localStorage
+        const visibility = this.getVisibility('auditor', {});
+
+        // Check if auditor is visible
+        if (auditor && visibility[auditor.id] === false) {
+            this.container.innerHTML = '';
+            return;
+        }
+
+        if (auditor) {
+            this.container.innerHTML = `
+                <div class="auditor-card" data-animate="fade-up">
+                    <div class="auditor-avatar avatar avatar-lg avatar-ring" style="background-image: url('${Utils.sanitizeHTML(auditor.photo)}');">
+                        ${auditor.photo.includes('placeholder') ? '<span>' + auditor.name.charAt(0) + '</span>' : ''}
+                    </div>
+                    <div class="auditor-info">
+                        <h4 class="auditor-name">${Utils.sanitizeHTML(auditor.name)}</h4>
+                        <p class="auditor-role">${Utils.sanitizeHTML(auditor.position)}</p>
+                    </div>
+                </div>
+            `;
+        } else {
+            this.container.innerHTML = `
+                <div class="auditor-card" style="text-align: center; padding: 2rem; color: var(--color-text-muted);" data-animate="fade-up">
+                    <svg viewBox="0 0 24 24" width="64" height="64" style="margin: 0 auto 1rem; opacity: 0.3;" aria-hidden="true"><path fill="currentColor" d="M12 4.5C7 4.5 2.73 7.61 1 11.5 2.73 15.39 7 18.5 12 18.5s9.27-3.11 11-7C21.27 7.61 17 4.5 12 4.5zM12 17c-3.86 0-7-2.34-7-7s3.14-7 7-7 7 2.34 7 7-3.14 7-7 7z"/></svg>
+                    <h3>Auditor information not available</h3>
+                    <p>Data will be available soon</p>
+                </div>
+            `;
+        }
+    }
+}
+
+// ============================================================================
+// Vizhuthuhal / Magazine Manager
+// ============================================================================
+class VizhuthuhalManager {
+    constructor() {
+        this.container = document.querySelector('[data-vizhuthuhal-container]');
+        this.data = null;
+        this.init();
+    }
+
+    async init() {
+        await this.loadData();
+        this.render();
+        // Listen for storage changes from admin panel (cross-tab sync)
+        window.addEventListener('storage', (e) => {
+            if (e.key === 'tdusa-vizhuthuhal') {
+                this.loadData().then(() => this.render());
+            }
+        });
+    }
+
+    async loadData() {
+        // 1. Check localStorage (admin panel data)
+        const stored = localStorage.getItem('tdusa-vizhuthuhal');
+        if (stored) {
+            try {
+                this.data = JSON.parse(stored);
+                return;
+            } catch {
+                // Invalid data, continue to fallback
+            }
+        }
+
+        // 2. Try API
+        try {
+            const response = await fetch('/data/vizhuthuhal.json');
+            if (response.ok) {
+                this.data = await response.json();
+                return;
+            }
+        } catch {
+            // Network error, continue to fallback
+        }
+
+        // 3. Embedded fallback
+        this.data = this.getEmbeddedData();
+    }
+
+    getEmbeddedData() {
+        return {
+            title: 'THIGAZHOZHI',
+            subtitle: 'TDUSA\'s Annual Magazine - A collection of memories, achievements, and student voices',
+            coverImage: 'https://tdusaimages.blob.core.windows.net/eventimgs/book.gif',
+            downloadUrl: 'https://drive.google.com/drive/folders/1M9Naha--CE4kdcpD_5UbjW8R2kJRGe3W?usp=sharing',
+            downloadText: 'GET YOUR E-BOOK HERE'
+        };
+    }
+
+    render() {
+        // The vizhuthuhal section is mostly static HTML in index.html
+        // This manager could be used for dynamic content updates if needed
+        // For now, the HTML in index.html handles the display
+        console.log('VizhuthuhalManager: Section rendered via static HTML');
+    }
+}
+
+// ============================================================================
+// Event Slide Manager
+// ============================================================================
+class EventSlideManager {
+    constructor() {
+        this.container = document.querySelector('[data-event-slide-container]');
+        this.data = null;
+        this.init();
+    }
+
+    async init() {
+        await this.loadData();
+        this.render();
+        // Listen for storage changes from admin panel (cross-tab sync)
+        window.addEventListener('storage', (e) => {
+            if (e.key === 'tdusa-event-slide') {
+                this.loadData().then(() => this.render());
+            }
+        });
+    }
+
+    async loadData() {
+        // 1. Check localStorage (admin panel data)
+        const stored = localStorage.getItem('tdusa-event-slide');
+        if (stored) {
+            try {
+                this.data = JSON.parse(stored);
+                return;
+            } catch {
+                // Invalid data, continue to fallback
+            }
+        }
+
+        // 2. Try API
+        try {
+            const response = await fetch('/data/event-slide.json');
+            if (response.ok) {
+                this.data = await response.json();
+                return;
+            }
+        } catch {
+            // Network error, continue to fallback
+        }
+
+        // 3. Embedded fallback
+        this.data = this.getEmbeddedData();
+    }
+
+    getEmbeddedData() {
+        return {
+            title: 'Upcoming Event',
+            description: 'Stay tuned for our next major event. We\'re planning something exciting for the TDUSA community!',
+            image: '/assets/images/events/event-slide.jpg',
+            ctaText: 'View All Events',
+            ctaLink: '#events'
+        };
+    }
+
+    render() {
+        if (!this.container) return;
+
+        const eventSlide = this.data;
+
+        if (eventSlide) {
+            // Find the event slide elements and update them
+            const contentEl = document.querySelector('.event-slide-content');
+            const imageEl = document.querySelector('.event-slide-image img');
+
+            if (contentEl) {
+                const titleEl = contentEl.querySelector('h3');
+                const descEl = contentEl.querySelector('p');
+                const linkEl = contentEl.querySelector('a');
+
+                if (titleEl && eventSlide.title) titleEl.textContent = eventSlide.title;
+                if (descEl && eventSlide.description) descEl.textContent = eventSlide.description;
+                if (linkEl && eventSlide.ctaText) {
+                    linkEl.innerHTML = `<span>${Utils.sanitizeHTML(eventSlide.ctaText)}</span><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M5 12h14M12 5l7 7-7 7"/></svg>`;
+                }
+            }
+
+            if (imageEl && eventSlide.image) {
+                imageEl.src = eventSlide.image;
+                imageEl.alt = eventSlide.title || 'TDUSA Event';
+            }
+        }
+    }
+}
+
+// ============================================================================
+// Particles Manager (tsparticles)
+// ============================================================================
+class ParticlesManager {
+    constructor() {
+        this.container = document.getElementById('tsparticles');
+        this.init();
+    }
+
+    async init() {
+        if (!this.container) return;
+
+        // Check if tsparticles is loaded
+        if (typeof tsParticles === 'undefined') {
+            console.warn('tsparticles not loaded, skipping particle initialization');
+            return;
+        }
+
+        // Check reduced motion preference
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (prefersReducedMotion) {
+            console.log('Reduced motion preferred, skipping particles');
+            return;
+        }
+
+        try {
+            await tsParticles.load('tsparticles', {
+                fullScreen: { enable: true, zIndex: 1 },
+                background: { color: 'transparent' },
+                particles: {
+                    number: { value: 50, density: { enable: true, area: 800 } },
+                    color: { value: ['#4F46E5', '#0891B2', '#EA580C'] },
+                    shape: { type: 'circle' },
+                    opacity: { value: { min: 0.1, max: 0.5 }, animation: { enable: true, speed: 1, minimumValue: 0.1, sync: false } },
+                    size: { value: { min: 1, max: 3 }, animation: { enable: true, speed: 2, minimumValue: 0.1, sync: false } },
+                    move: { enable: true, speed: 1, direction: 'none', random: true, straight: false, outModes: { default: 'bounce' } },
+                    links: { enable: true, distance: 150, color: '#4F46E5', opacity: 0.2, width: 1 }
+                },
+                interactivity: {
+                    events: {
+                        onHover: { enable: true, mode: 'grab' },
+                        onClick: { enable: true, mode: 'push' }
+                    },
+                    modes: {
+                        grab: { distance: 200, links: { opacity: 0.5 } },
+                        push: { quantity: 4 }
+                    }
+                },
+                detectRetina: true
+            });
+            console.log('✅ tsparticles initialized');
+        } catch (error) {
+            console.warn('Failed to initialize tsparticles:', error);
+        }
+    }
+}
+
+// ============================================================================
+// Past Papers Manager
+// ============================================================================
+class PastPapersManager {
+    constructor() {
+        this.tabs = document.querySelectorAll('.past-papers-tab');
+        this.containers = {
+            bio: document.querySelector('[data-past-papers-container]'),
+            maths: document.querySelector('[data-past-papers-container-maths]'),
+            commerce: document.querySelector('[data-past-papers-container-commerce]'),
+            biotech: document.querySelector('[data-past-papers-container-biotech]'),
+            etech: document.querySelector('[data-past-papers-container-etech]'),
+            arts: document.querySelector('[data-past-papers-container-arts]')
+        };
+        this.currentCategory = 'bio';
+        this.data = {};
+        this.init();
+    }
+
+    async init() {
+        await this.loadData();
+        this.bindTabs();
+        this.renderCategory(this.currentCategory);
+        // Listen for storage changes from admin panel (cross-tab sync)
+        window.addEventListener('storage', (e) => {
+            if (e.key === 'tdusa-past-papers') {
+                this.loadData().then(() => this.renderCategory(this.currentCategory));
+            }
+            if (e.key && e.key.startsWith('tdusa-visibility-')) {
+                this.renderCategory(this.currentCategory);
+            }
+        });
+    }
+
+    bindTabs() {
+        this.tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const category = tab.dataset.category;
+                this.setCategory(category);
+            });
+        });
+    }
+
+    setCategory(category) {
+        this.currentCategory = category;
+
+        // Update tab active state
+        this.tabs.forEach(tab => {
+            const isActive = tab.dataset.category === category;
+            tab.classList.toggle('active', isActive);
+            tab.setAttribute('aria-selected', isActive);
+        });
+
+        // Show/hide tab panels
+        Object.entries(this.containers).forEach(([cat, container]) => {
+            if (container) {
+                container.hidden = cat !== category;
+            }
+        });
+
+        this.renderCategory(category);
+    }
+
+    async loadData() {
+        // 1. Check localStorage (admin panel data)
+        const stored = localStorage.getItem('tdusa-past-papers');
+        if (stored) {
+            try {
+                this.data = JSON.parse(stored);
+                return;
+            } catch {
+                // Invalid data, continue to fallback
+            }
+        }
+
+        // 2. Try API
+        try {
+            const response = await fetch('/data/past-papers.json');
+            if (response.ok) {
+                this.data = await response.json();
+                return;
+            }
+        } catch {
+            // Network error, continue to fallback
+        }
+
+        // 3. Embedded fallback
+        this.data = this.getEmbeddedData();
+    }
+
+    getEmbeddedData() {
+        return {
+            bio: [
+                { id: 'bio-2025', title: 'TDUSA Pilot Exam - Biology 2025', year: '2025', url: '/assets/past-papers/bio-2025.pdf' },
+                { id: 'bio-2024', title: 'TDUSA Pilot Exam - Biology 2024', year: '2024', url: '/assets/past-papers/bio-2024.pdf' },
+                { id: 'bio-2023', title: 'TDUSA Pilot Exam - Biology 2023', year: '2023', url: '/assets/past-papers/bio-2023.pdf' },
+                { id: 'bio-2022', title: 'TDUSA Pilot Exam - Biology 2022', year: '2022', url: '/assets/past-papers/bio-2022.pdf' }
+            ],
+            maths: [
+                { id: 'maths-2025', title: 'TDUSA Pilot Exam - Physical Science 2025', year: '2025', url: '/assets/past-papers/maths-2025.pdf' },
+                { id: 'maths-2024', title: 'TDUSA Pilot Exam - Physical Science 2024', year: '2024', url: '/assets/past-papers/maths-2024.pdf' },
+                { id: 'maths-2023', title: 'TDUSA Pilot Exam - Physical Science 2023', year: '2023', url: '/assets/past-papers/maths-2023.pdf' },
+                { id: 'maths-2022', title: 'TDUSA Pilot Exam - Physical Science 2022', year: '2022', url: '/assets/past-papers/maths-2022.pdf' }
+            ],
+            commerce: [
+                { id: 'commerce-2025', title: 'TDUSA Pilot Exam - Commerce 2025', year: '2025', url: '/assets/past-papers/commerce-2025.pdf' },
+                { id: 'commerce-2024', title: 'TDUSA Pilot Exam - Commerce 2024', year: '2024', url: '/assets/past-papers/commerce-2024.pdf' },
+                { id: 'commerce-2023', title: 'TDUSA Pilot Exam - Commerce 2023', year: '2023', url: '/assets/past-papers/commerce-2023.pdf' },
+                { id: 'commerce-2022', title: 'TDUSA Pilot Exam - Commerce 2022', year: '2022', url: '/assets/past-papers/commerce-2022.pdf' }
+            ],
+            biotech: [
+                { id: 'biotech-2025', title: 'TDUSA Pilot Exam - Bio Technology 2025', year: '2025', url: '/assets/past-papers/biotech-2025.pdf' },
+                { id: 'biotech-2024', title: 'TDUSA Pilot Exam - Bio Technology 2024', year: '2024', url: '/assets/past-papers/biotech-2024.pdf' },
+                { id: 'biotech-2023', title: 'TDUSA Pilot Exam - Bio Technology 2023', year: '2023', url: '/assets/past-papers/biotech-2023.pdf' }
+            ],
+            etech: [
+                { id: 'etech-2025', title: 'TDUSA Pilot Exam - Engineering Technology 2025', year: '2025', url: '/assets/past-papers/etech-2025.pdf' },
+                { id: 'etech-2024', title: 'TDUSA Pilot Exam - Engineering Technology 2024', year: '2024', url: '/assets/past-papers/etech-2024.pdf' },
+                { id: 'etech-2023', title: 'TDUSA Pilot Exam - Engineering Technology 2023', year: '2023', url: '/assets/past-papers/etech-2023.pdf' }
+            ],
+            arts: [
+                { id: 'arts-2025', title: 'TDUSA Pilot Exam - Arts 2025', year: '2025', url: '/assets/past-papers/arts-2025.pdf' },
+                { id: 'arts-2024', title: 'TDUSA Pilot Exam - Arts 2024', year: '2024', url: '/assets/past-papers/arts-2024.pdf' },
+                { id: 'arts-2023', title: 'TDUSA Pilot Exam - Arts 2023', year: '2023', url: '/assets/past-papers/arts-2023.pdf' }
+            ]
+        };
+    }
+
+    getVisibility(key, defaultValue = {}) {
+        const stored = localStorage.getItem(`tdusa-visibility-${key}`);
+        if (stored) {
+            try {
+                return JSON.parse(stored);
+            } catch {
+                return defaultValue;
+            }
+        }
+        return defaultValue;
+    }
+
+    formatCategory(category) {
+        const categories = {
+            bio: 'Biology',
+            maths: 'Physical Science',
+            commerce: 'Commerce',
+            biotech: 'Bio Technology',
+            etech: 'Engineering Technology',
+            arts: 'Arts'
+        };
+        return categories[category] || category;
+    }
+
+    renderCategory(category) {
+        const container = this.containers[category];
+        if (!container) return;
+
+        const papers = this.data[category] || [];
+        const visibility = this.getVisibility('pastPapers', {});
+
+        // Filter by visibility
+        const visiblePapers = papers.filter(paper => visibility[paper.id] !== false);
+
+        if (visiblePapers.length === 0) {
+            container.innerHTML = `
+                <div class="past-papers-empty" style="grid-column: 1 / -1; text-align: center; padding: 3rem; color: var(--color-text-muted);">
+                    <svg viewBox="0 0 24 24" width="64" height="64" style="margin: 0 auto 1rem; opacity: 0.3;" aria-hidden="true"><path fill="currentColor" d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 14H6v-2h6v2zm4-4H6v-2h10v2zm0-4H6V7h10v2z"/></svg>
+                    <h3>No past papers available</h3>
+                    <p>Past papers for ${this.formatCategory(category)} will be available soon</p>
+                </div>
+            `;
+            return;
+        }
+
+        container.innerHTML = visiblePapers.map((paper, index) => {
+            // Detect Google Drive links
+            const isDriveLink = paper.url && paper.url.includes('drive.google.com');
+            const linkText = isDriveLink ? 'Open in Drive' : 'Download';
+            const linkIcon = isDriveLink
+                ? '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>'
+                : '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>';
+
+            return `
+                <article class="past-paper-card" style="animation-delay: ${index * 100}ms" data-animate="fade-up">
+                    <h4 class="past-paper-title">${Utils.sanitizeHTML(paper.title)}</h4>
+                    <span class="past-paper-year">${Utils.sanitizeHTML(paper.year)}</span>
+                    <a href="${Utils.sanitizeHTML(paper.url)}" class="past-paper-link" target="_blank" rel="noopener noreferrer" ${isDriveLink ? 'data-drive-link="true"' : ''}>
+                        <span>${linkText}</span>
+                        ${linkIcon}
+                    </a>
+                </article>
+            `;
+        }).join('');
+    }
+}
+
 class PerformanceMonitor {
     constructor() {
         this.metrics = {};
@@ -2271,6 +3083,7 @@ class TDUSAApp {
         this.modules.events = new EventsManager();
         this.modules.gallery = new GalleryManager();
         this.modules.pilotExam = new PilotExamManager();
+        this.modules.pastPapers = new PastPapersManager();
         this.modules.sectionVisibility = new SectionVisibilityManager();
         this.modules.contactForm = new ContactFormManager();
         this.modules.cookieConsent = new CookieConsentManager();
