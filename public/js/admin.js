@@ -313,10 +313,29 @@ class DataStore {
 
             try {
                 const stored = localStorage.getItem(storageKey);
+                let data;
+
                 if (stored) {
-                    this.data[key] = JSON.parse(stored);
+                    data = JSON.parse(stored);
+
+                    // Special handling for committee: ensure data exists for current year
+                    if (key === 'committee') {
+                        const currentYear = localStorage.getItem('tdusa-committee-year') || '2026';
+                        const hasCurrentYear = Array.isArray(data) && data.some(m => m.year === currentYear);
+                        if (!hasCurrentYear) {
+                            // Generate default members for current year and merge
+                            const defaultMembers = (ADMIN_CONFIG.defaultData.committee || []).map(member => ({
+                                ...member,
+                                id: `${member.id}-${currentYear}`,
+                                year: currentYear
+                            }));
+                            data = [...(Array.isArray(data) ? data : []), ...defaultMembers];
+                            // Save updated data back to localStorage
+                            await this.saveCommitteeData(data);
+                        }
+                    }
                 } else {
-                    // Special handling for committee: use current year from localStorage
+                    // No stored data - use defaults with current year
                     let defaultData = ADMIN_CONFIG.defaultData[key] || [];
                     if (key === 'committee') {
                         const currentYear = localStorage.getItem('tdusa-committee-year') || '2026';
@@ -325,9 +344,11 @@ class DataStore {
                             year: currentYear
                         }));
                     }
-                    this.data[key] = defaultData;
+                    data = defaultData;
                     await this.save(key);
                 }
+
+                this.data[key] = data;
                 console.log(`✅ DataStore: Loaded ${key} (${storageKey})`);
             } catch (e) {
                 console.warn(`⚠️ DataStore: Failed to load ${key}, using defaults:`, e);
@@ -335,6 +356,14 @@ class DataStore {
             }
         }
         console.log('✅ DataStore initialization complete');
+    }
+
+    // Helper to save committee data
+    async saveCommitteeData(data) {
+        const storageKey = ADMIN_CONFIG.storage.committee;
+        if (storageKey) {
+            localStorage.setItem(storageKey, JSON.stringify(data));
+        }
     }
 
     get(key) {
