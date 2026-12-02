@@ -1144,7 +1144,7 @@ class ContentManager {
         document.getElementById('about-title').value = about.title;
         document.getElementById('about-description').value = about.description;
         document.getElementById('about-mission').value = about.mission;
-        document.getElementById('about-activities').value = about.activities?.join('\n') || '';
+        // Activities are rendered via list editor (about-activities-editor), not a textarea
         this.renderActivitiesEditor(about.activities);
         this.renderValuesEditor(about.values);
     }
