@@ -420,6 +420,7 @@ class SmoothScroll {
 class ScrollAnimations {
     constructor() {
         this.observer = null;
+        this.mutationObserver = null;
         this.init();
     }
 
@@ -428,7 +429,6 @@ class ScrollAnimations {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
                     entry.target.classList.add('animated');
-                    // Unobserve after animation to save resources
                     this.observer.unobserve(entry.target);
                 }
             });
@@ -437,8 +437,31 @@ class ScrollAnimations {
             rootMargin: CONFIG.animation.rootMargin
         });
 
+        // Observe existing elements
         document.querySelectorAll('[data-animate]').forEach(el => {
             this.observer.observe(el);
+        });
+
+        // Watch for dynamically added elements (e.g., committee members rendered after data load)
+        this.mutationObserver = new MutationObserver((mutations) => {
+            mutations.forEach(mutation => {
+                mutation.addedNodes.forEach(node => {
+                    if (node.nodeType === Node.ELEMENT_NODE) {
+                        if (node.matches('[data-animate]')) {
+                            this.observer.observe(node);
+                        }
+                        // Also check descendants
+                        node.querySelectorAll('[data-animate]').forEach(el => {
+                            this.observer.observe(el);
+                        });
+                    }
+                });
+            });
+        });
+
+        this.mutationObserver.observe(document.body, {
+            childList: true,
+            subtree: true
         });
     }
 }
