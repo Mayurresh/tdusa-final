@@ -101,19 +101,48 @@ const ADMIN_CONFIG = {
             }
         },
         committee: [
-            { id: '1', name: 'Braveen Thuraisingam', position: 'President', photo: '/assets/images/committee/braveen.png', year: '2026' },
-            { id: '2', name: 'Divejikan Sivakumar', position: 'Vice President', photo: '/assets/images/committee/divejikan.png', year: '2026' },
-            { id: '3', name: 'Dusheepan Tharmalingam', position: 'Secretary', photo: '/assets/images/committee/dusheepan.png', year: '2026' },
-            { id: '4', name: 'Gohethan Rajaratnam', position: 'Treasurer', photo: '/assets/images/committee/gohethan.png', year: '2026' },
-            { id: '5', name: 'Lenin Prabhakaran', position: 'Academic Secretary', photo: '/assets/images/committee/lenin.png', year: '2026' },
-            { id: '6', name: 'Sangeetha Mahendran', position: 'Events Coordinator', photo: '/assets/images/committee/sangeetha.png', year: '2026' },
-            { id: '7', name: 'Santhosh Kumar', position: 'Sports Secretary', photo: '/assets/images/committee/santhosh.png', year: '2026' },
-            { id: '8', name: 'Sathurshan Kanesalingam', position: 'Media Secretary', photo: '/assets/images/committee/sathurshan.png', year: '2026' },
-            { id: '9', name: 'Sriyathurshan Navaratnam', position: 'Cultural Secretary', photo: '/assets/images/committee/sriyathurshan.png', year: '2026' },
-            { id: '10', name: 'Umasuthan Thavakumar', position: 'Welfare Secretary', photo: '/assets/images/committee/umasuthan.png', year: '2026' },
-            { id: '11', name: 'Vaikunthan Sivanesan', position: 'IT Secretary', photo: '/assets/images/committee/vaikunthan.png', year: '2026' },
-            { id: '12', name: 'Vishagan Tharmarajah', position: 'External Affairs', photo: '/assets/images/committee/vishagan.png', year: '2026' },
-            { id: '13', name: 'Harini Rajendran', position: 'Women\'s Representative', photo: '/assets/images/committee/harini.png', year: '2026' }
+            // 2026 Committee (Current)
+            { id: '1-2026', name: 'Braveen Thuraisingam', position: 'President', photo: '/assets/images/committee/braveen.png', year: '2026' },
+            { id: '2-2026', name: 'Divejikan Sivakumar', position: 'Vice President', photo: '/assets/images/committee/divejikan.png', year: '2026' },
+            { id: '3-2026', name: 'Dusheepan Tharmalingam', position: 'Secretary', photo: '/assets/images/committee/dusheepan.png', year: '2026' },
+            { id: '4-2026', name: 'Gohethan Rajaratnam', position: 'Treasurer', photo: '/assets/images/committee/gohethan.png', year: '2026' },
+            { id: '5-2026', name: 'Lenin Prabhakaran', position: 'Academic Secretary', photo: '/assets/images/committee/lenin.png', year: '2026' },
+            { id: '6-2026', name: 'Sangeetha Mahendran', position: 'Events Coordinator', photo: '/assets/images/committee/sangeetha.png', year: '2026' },
+            { id: '7-2026', name: 'Santhosh Kumar', position: 'Sports Secretary', photo: '/assets/images/committee/santhosh.png', year: '2026' },
+            { id: '8-2026', name: 'Sathurshan Kanesalingam', position: 'Media Secretary', photo: '/assets/images/committee/sathurshan.png', year: '2026' },
+            { id: '9-2026', name: 'Sriyathurshan Navaratnam', position: 'Cultural Secretary', photo: '/assets/images/committee/sriyathurshan.png', year: '2026' },
+            { id: '10-2026', name: 'Umasuthan Thavakumar', position: 'Welfare Secretary', photo: '/assets/images/committee/umasuthan.png', year: '2026' },
+            { id: '11-2026', name: 'Vaikunthan Sivanesan', position: 'IT Secretary', photo: '/assets/images/committee/vaikunthan.png', year: '2026' },
+            { id: '12-2026', name: 'Vishagan Tharmarajah', position: 'External Affairs', photo: '/assets/images/committee/vishagan.png', year: '2026' },
+            { id: '13-2026', name: 'Harini Rajendran', position: 'Women\'s Representative', photo: '/assets/images/committee/harini.png', year: '2026' },
+            // 2025 Committee (Past)
+            { id: '1-2025', name: 'Arun Tharmalingam', position: 'President', photo: '/assets/images/committee/placeholder.svg', year: '2025' },
+            { id: '2-2025', name: 'Priya Sivakumar', position: 'Vice President', photo: '/assets/images/committee/placeholder.svg', year: '2025' },
+            { id: '3-2025', name: 'Kumar Rajaratnam', position: 'Secretary', photo: '/assets/images/committee/placeholder.svg', year: '2025' },
+            { id: '4-2025', name: 'Devi Navaratnam', position: 'Treasurer', photo: '/assets/images/committee/placeholder.svg', year: '2025' },
+            { id: '5-2025', name: 'Rajesh Kanesalingam', position: 'Academic Secretary', photo: '/assets/images/committee/placeholder.svg', year: '2025' },
+            { id: '6-2025', name: 'Anjali Mahendran', position: 'Events Coordinator', photo: '/assets/images/committee/placeholder.svg', year: '2025' },
+            { id: '7-2025', name: 'Suresh Kumar', position: 'Sports Secretary', photo: '/assets/images/committee/placeholder.svg', year: '2025' },
+            { id: '8-2025', name: 'Meera Kanesalingam', position: 'Media Secretary', photo: '/assets/images/committee/placeholder.svg', year: '2025' },
+            { id: '9-2025', name: 'Karthik Navaratnam', position: 'Cultural Secretary', photo: '/assets/images/committee/placeholder.svg', year: '2025' },
+            { id: '10-2025', name: 'Lakshmi Thavakumar', position: 'Welfare Secretary', photo: '/assets/images/committee/placeholder.svg', year: '2025' },
+            { id: '11-2025', name: 'Naveen Sivanesan', position: 'IT Secretary', photo: '/assets/images/committee/placeholder.svg', year: '2025' },
+            { id: '12-2025', name: 'Divya Tharmarajah', position: 'External Affairs', photo: '/assets/images/committee/placeholder.svg', year: '2025' },
+            { id: '13-2025', name: 'Shalini Rajendran', position: 'Women\'s Representative', photo: '/assets/images/committee/placeholder.svg', year: '2025' },
+            // 2024 Committee (Past)
+            { id: '1-2024', name: 'Sivakumar Thuraisingam', position: 'President', photo: '/assets/images/committee/placeholder.svg', year: '2024' },
+            { id: '2-2024', name: 'Ganeshan Sivakumar', position: 'Vice President', photo: '/assets/images/committee/placeholder.svg', year: '2024' },
+            { id: '3-2024', name: 'Murugan Tharmalingam', position: 'Secretary', photo: '/assets/images/committee/placeholder.svg', year: '2024' },
+            { id: '4-2024', name: 'Ravichandran Rajaratnam', position: 'Treasurer', photo: '/assets/images/committee/placeholder.svg', year: '2024' },
+            { id: '5-2024', name: 'Balasubramaniam Prabhakaran', position: 'Academic Secretary', photo: '/assets/images/committee/placeholder.svg', year: '2024' },
+            { id: '6-2024', name: 'Kamala Mahendran', position: 'Events Coordinator', photo: '/assets/images/committee/placeholder.svg', year: '2024' },
+            { id: '7-2024', name: 'Ramesh Kumar', position: 'Sports Secretary', photo: '/assets/images/committee/placeholder.svg', year: '2024' },
+            { id: '8-2024', name: 'Sivanesan Kanesalingam', position: 'Media Secretary', photo: '/assets/images/committee/placeholder.svg', year: '2024' },
+            { id: '9-2024', name: 'Natarajan Navaratnam', position: 'Cultural Secretary', photo: '/assets/images/committee/placeholder.svg', year: '2024' },
+            { id: '10-2024', name: 'Lakshmanan Thavakumar', position: 'Welfare Secretary', photo: '/assets/images/committee/placeholder.svg', year: '2024' },
+            { id: '11-2024', name: 'Subramaniam Sivanesan', position: 'IT Secretary', photo: '/assets/images/committee/placeholder.svg', year: '2024' },
+            { id: '12-2024', name: 'Parvathi Tharmarajah', position: 'External Affairs', photo: '/assets/images/committee/placeholder.svg', year: '2024' },
+            { id: '13-2024', name: 'Saraswathi Rajendran', position: 'Women\'s Representative', photo: '/assets/images/committee/placeholder.svg', year: '2024' }
         ],
         monitoringCommittee: [
             { id: 'm1', name: 'Arun Tharmalingam', position: 'Chief Monitor', photo: '/assets/images/committee/placeholder.svg' },
@@ -305,6 +334,23 @@ class DataStore {
         this.listeners = new Map();
     }
 
+    /**
+     * Clean up committee data older than 2 years from current year
+     * @param {Array} committeeData - Array of committee members
+     * @returns {Array} - Filtered committee data
+     */
+    cleanupOldCommitteeData(committeeData) {
+        if (!Array.isArray(committeeData)) return committeeData;
+
+        const currentYear = parseInt(localStorage.getItem('tdusa-committee-year') || '2026', 10);
+        const cutoffYear = currentYear - 2; // Keep current year and 2 previous years
+
+        return committeeData.filter(member => {
+            const memberYear = parseInt(member.year, 10);
+            return !isNaN(memberYear) && memberYear >= cutoffYear;
+        });
+    }
+
     async init() {
         // Load all data from localStorage
         for (const [key, storageKey] of Object.entries(ADMIN_CONFIG.storage)) {
@@ -318,8 +364,11 @@ class DataStore {
                 if (stored) {
                     data = JSON.parse(stored);
 
-                    // Special handling for committee: ensure data exists for current year
+                    // Special handling for committee: ensure data exists for current year AND cleanup old data
                     if (key === 'committee') {
+                        // First, clean up old data (older than 2 years)
+                        data = this.cleanupOldCommitteeData(data);
+
                         const currentYear = localStorage.getItem('tdusa-committee-year') || '2026';
                         const hasCurrentYear = Array.isArray(data) && data.some(m => m.year === currentYear);
                         if (!hasCurrentYear) {
@@ -1414,9 +1463,16 @@ class CommitteeManager {
         localStorage.setItem('tdusa-committee-year', year);
         this.updateYearSelectOptions(year);
 
-        // Check if there's data for the new year; if not, generate default data
+        // Run cleanup to remove committee data older than 2 years from current year
         const committee = this.dataStore.get('committee') || [];
-        const hasDataForYear = committee.some(m => m.year === year);
+        const cleanedCommittee = this.dataStore.cleanupOldCommitteeData(committee);
+        if (cleanedCommittee.length !== committee.length) {
+            this.dataStore.set('committee', cleanedCommittee);
+            AdminUtils.showToast(`Removed committee data older than ${parseInt(year, 10) - 2}`, 'info');
+        }
+
+        // Check if there's data for the new year; if not, generate default data
+        const hasDataForYear = cleanedCommittee.some(m => m.year === year);
         if (!hasDataForYear) {
             // Generate default committee data for the new year
             const defaultMembers = ADMIN_CONFIG.defaultData.committee.map(member => ({
@@ -1425,7 +1481,7 @@ class CommitteeManager {
                 year: year
             }));
             // Merge with existing data (keep other years' data)
-            const otherYears = committee.filter(m => m.year !== year);
+            const otherYears = cleanedCommittee.filter(m => m.year !== year);
             this.dataStore.set('committee', [...otherYears, ...defaultMembers]);
         }
         this.renderTable();
@@ -1440,7 +1496,8 @@ class CommitteeManager {
     updateYearSelectOptions(year) {
         const select = document.getElementById('member-year-select');
         if (!select) return;
-        select.innerHTML = `<option value="${year}" selected>${year}</option>`;
+        const years = ['2026', '2025', '2024'];
+        select.innerHTML = years.map(y => `<option value="${y}" ${y === year ? 'selected' : ''}>${y}</option>`).join('');
         select.value = year;
     }
 

@@ -485,6 +485,7 @@ class CommitteeManager {
     async init() {
         await this.loadData();
         this.renderCurrentYear();
+        this.bindYearTabs();
         // Listen for storage changes from admin panel (cross-tab sync)
         window.addEventListener('storage', (e) => {
             if (e.key === 'tdusa-committee' || e.key === 'tdusa-committee-year') {
@@ -496,14 +497,60 @@ class CommitteeManager {
         });
     }
 
+    bindYearTabs() {
+        const tabs = document.querySelectorAll('.committee-tab[data-year]');
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const year = tab.dataset.year;
+                this.switchYear(year);
+            });
+        });
+    }
+
+    switchYear(year) {
+        // Update active tab
+        document.querySelectorAll('.committee-tab').forEach(t => {
+            t.classList.toggle('active', t.dataset.year === year);
+            t.setAttribute('aria-selected', t.dataset.year === year);
+        });
+
+        // Update tab panels
+        document.querySelectorAll('[role="tabpanel"][id^="panel-"]').forEach(panel => {
+            panel.hidden = panel.id !== `panel-${year}`;
+        });
+
+        // Update current year and render
+        this.currentYear = year;
+        this.render(year);
+    }
+
+    /**
+     * Clean up committee data older than 2 years from current year
+     * @param {Array} committeeData - Array of committee members
+     * @returns {Array} - Filtered committee data
+     */
+    cleanupOldCommitteeData(committeeData) {
+        if (!Array.isArray(committeeData)) return committeeData;
+
+        const currentYear = parseInt(this.getCurrentYear(), 10);
+        const cutoffYear = currentYear - 2; // Keep current year and 2 previous years
+
+        return committeeData.filter(member => {
+            const memberYear = parseInt(member.year, 10);
+            return !isNaN(memberYear) && memberYear >= cutoffYear;
+        });
+    }
+
     async loadData() {
         // 1. Check localStorage (admin panel data)
         const stored = localStorage.getItem('tdusa-committee');
         if (stored) {
             try {
                 const rawData = JSON.parse(stored);
+                // Clean up old data (older than 2 years)
+                const cleanedData = this.cleanupOldCommitteeData(rawData);
                 // Admin panel saves flat array; main website needs grouped by year
-                this.data = this.groupCommitteeByYear(rawData);
+                this.data = this.groupCommitteeByYear(cleanedData);
                 return;
             } catch {
                 // Invalid data, continue to fallback
@@ -515,7 +562,8 @@ class CommitteeManager {
             const response = await fetch(CONFIG.api.committeeEndpoint);
             if (response.ok) {
                 const rawData = await response.json();
-                this.data = this.groupCommitteeByYear(rawData);
+                const cleanedData = this.cleanupOldCommitteeData(rawData);
+                this.data = this.groupCommitteeByYear(cleanedData);
                 return;
             }
         } catch {
@@ -530,14 +578,13 @@ class CommitteeManager {
         // Handle both formats: flat array or already grouped
         if (!Array.isArray(members)) return members; // Already grouped
 
-        const currentYear = this.getCurrentYear();
-        const grouped = { [currentYear]: [] };
+        const grouped = { '2026': [], '2025': [], '2024': [] };
         members.forEach(member => {
-            const year = member.year || currentYear;
+            const year = member.year || '2026';
             if (grouped[year]) {
                 grouped[year].push(member);
             } else {
-                grouped[currentYear].push(member);
+                grouped['2026'].push(member); // fallback to current year
             }
         });
         return grouped;
@@ -546,25 +593,58 @@ class CommitteeManager {
     getEmbeddedData() {
         // Embedded committee data with actual photos from assets
         // IDs must match admin panel default data for visibility controls to work
-        const currentYear = this.getCurrentYear();
         const members2026 = [
-            { id: '1', name: 'Braveen Thuraisingam', position: 'President', photo: '/assets/images/committee/braveen.png', year: '2026' },
-            { id: '2', name: 'Divejikan Sivakumar', position: 'Vice President', photo: '/assets/images/committee/divejikan.png', year: '2026' },
-            { id: '3', name: 'Dusheepan Tharmalingam', position: 'Secretary', photo: '/assets/images/committee/dusheepan.png', year: '2026' },
-            { id: '4', name: 'Gohethan Rajaratnam', position: 'Treasurer', photo: '/assets/images/committee/gohethan.png', year: '2026' },
-            { id: '5', name: 'Lenin Prabhakaran', position: 'Academic Secretary', photo: '/assets/images/committee/lenin.png', year: '2026' },
-            { id: '6', name: 'Sangeetha Mahendran', position: 'Events Coordinator', photo: '/assets/images/committee/sangeetha.png', year: '2026' },
-            { id: '7', name: 'Santhosh Kumar', position: 'Sports Secretary', photo: '/assets/images/committee/santhosh.png', year: '2026' },
-            { id: '8', name: 'Sathurshan Kanesalingam', position: 'Media Secretary', photo: '/assets/images/committee/sathurshan.png', year: '2026' },
-            { id: '9', name: 'Sriyathurshan Navaratnam', position: 'Cultural Secretary', photo: '/assets/images/committee/sriyathurshan.png', year: '2026' },
-            { id: '10', name: 'Umasuthan Thavakumar', position: 'Welfare Secretary', photo: '/assets/images/committee/umasuthan.png', year: '2026' },
-            { id: '11', name: 'Vaikunthan Sivanesan', position: 'IT Secretary', photo: '/assets/images/committee/vaikunthan.png', year: '2026' },
-            { id: '12', name: 'Vishagan Tharmarajah', position: 'External Affairs', photo: '/assets/images/committee/vishagan.png', year: '2026' },
-            { id: '13', name: 'Harini Rajendran', position: 'Women\'s Representative', photo: '/assets/images/committee/harini.png', year: '2026' }
+            { id: '1-2026', name: 'Braveen Thuraisingam', position: 'President', photo: '/assets/images/committee/braveen.png', year: '2026' },
+            { id: '2-2026', name: 'Divejikan Sivakumar', position: 'Vice President', photo: '/assets/images/committee/divejikan.png', year: '2026' },
+            { id: '3-2026', name: 'Dusheepan Tharmalingam', position: 'Secretary', photo: '/assets/images/committee/dusheepan.png', year: '2026' },
+            { id: '4-2026', name: 'Gohethan Rajaratnam', position: 'Treasurer', photo: '/assets/images/committee/gohethan.png', year: '2026' },
+            { id: '5-2026', name: 'Lenin Prabhakaran', position: 'Academic Secretary', photo: '/assets/images/committee/lenin.png', year: '2026' },
+            { id: '6-2026', name: 'Sangeetha Mahendran', position: 'Events Coordinator', photo: '/assets/images/committee/sangeetha.png', year: '2026' },
+            { id: '7-2026', name: 'Santhosh Kumar', position: 'Sports Secretary', photo: '/assets/images/committee/santhosh.png', year: '2026' },
+            { id: '8-2026', name: 'Sathurshan Kanesalingam', position: 'Media Secretary', photo: '/assets/images/committee/sathurshan.png', year: '2026' },
+            { id: '9-2026', name: 'Sriyathurshan Navaratnam', position: 'Cultural Secretary', photo: '/assets/images/committee/sriyathurshan.png', year: '2026' },
+            { id: '10-2026', name: 'Umasuthan Thavakumar', position: 'Welfare Secretary', photo: '/assets/images/committee/umasuthan.png', year: '2026' },
+            { id: '11-2026', name: 'Vaikunthan Sivanesan', position: 'IT Secretary', photo: '/assets/images/committee/vaikunthan.png', year: '2026' },
+            { id: '12-2026', name: 'Vishagan Tharmarajah', position: 'External Affairs', photo: '/assets/images/committee/vishagan.png', year: '2026' },
+            { id: '13-2026', name: 'Harini Rajendran', position: 'Women\'s Representative', photo: '/assets/images/committee/harini.png', year: '2026' }
+        ];
+
+        const members2025 = [
+            { id: '1-2025', name: 'Arun Tharmalingam', position: 'President', photo: '/assets/images/committee/placeholder.svg', year: '2025' },
+            { id: '2-2025', name: 'Priya Sivakumar', position: 'Vice President', photo: '/assets/images/committee/placeholder.svg', year: '2025' },
+            { id: '3-2025', name: 'Kumar Rajaratnam', position: 'Secretary', photo: '/assets/images/committee/placeholder.svg', year: '2025' },
+            { id: '4-2025', name: 'Devi Navaratnam', position: 'Treasurer', photo: '/assets/images/committee/placeholder.svg', year: '2025' },
+            { id: '5-2025', name: 'Rajesh Kanesalingam', position: 'Academic Secretary', photo: '/assets/images/committee/placeholder.svg', year: '2025' },
+            { id: '6-2025', name: 'Anjali Mahendran', position: 'Events Coordinator', photo: '/assets/images/committee/placeholder.svg', year: '2025' },
+            { id: '7-2025', name: 'Suresh Kumar', position: 'Sports Secretary', photo: '/assets/images/committee/placeholder.svg', year: '2025' },
+            { id: '8-2025', name: 'Meera Kanesalingam', position: 'Media Secretary', photo: '/assets/images/committee/placeholder.svg', year: '2025' },
+            { id: '9-2025', name: 'Karthik Navaratnam', position: 'Cultural Secretary', photo: '/assets/images/committee/placeholder.svg', year: '2025' },
+            { id: '10-2025', name: 'Lakshmi Thavakumar', position: 'Welfare Secretary', photo: '/assets/images/committee/placeholder.svg', year: '2025' },
+            { id: '11-2025', name: 'Naveen Sivanesan', position: 'IT Secretary', photo: '/assets/images/committee/placeholder.svg', year: '2025' },
+            { id: '12-2025', name: 'Divya Tharmarajah', position: 'External Affairs', photo: '/assets/images/committee/placeholder.svg', year: '2025' },
+            { id: '13-2025', name: 'Shalini Rajendran', position: 'Women\'s Representative', photo: '/assets/images/committee/placeholder.svg', year: '2025' }
+        ];
+
+        const members2024 = [
+            { id: '1-2024', name: 'Sivakumar Thuraisingam', position: 'President', photo: '/assets/images/committee/placeholder.svg', year: '2024' },
+            { id: '2-2024', name: 'Ganeshan Sivakumar', position: 'Vice President', photo: '/assets/images/committee/placeholder.svg', year: '2024' },
+            { id: '3-2024', name: 'Murugan Tharmalingam', position: 'Secretary', photo: '/assets/images/committee/placeholder.svg', year: '2024' },
+            { id: '4-2024', name: 'Ravichandran Rajaratnam', position: 'Treasurer', photo: '/assets/images/committee/placeholder.svg', year: '2024' },
+            { id: '5-2024', name: 'Balasubramaniam Prabhakaran', position: 'Academic Secretary', photo: '/assets/images/committee/placeholder.svg', year: '2024' },
+            { id: '6-2024', name: 'Kamala Mahendran', position: 'Events Coordinator', photo: '/assets/images/committee/placeholder.svg', year: '2024' },
+            { id: '7-2024', name: 'Ramesh Kumar', position: 'Sports Secretary', photo: '/assets/images/committee/placeholder.svg', year: '2024' },
+            { id: '8-2024', name: 'Sivanesan Kanesalingam', position: 'Media Secretary', photo: '/assets/images/committee/placeholder.svg', year: '2024' },
+            { id: '9-2024', name: 'Natarajan Navaratnam', position: 'Cultural Secretary', photo: '/assets/images/committee/placeholder.svg', year: '2024' },
+            { id: '10-2024', name: 'Lakshmanan Thavakumar', position: 'Welfare Secretary', photo: '/assets/images/committee/placeholder.svg', year: '2024' },
+            { id: '11-2024', name: 'Subramaniam Sivanesan', position: 'IT Secretary', photo: '/assets/images/committee/placeholder.svg', year: '2024' },
+            { id: '12-2024', name: 'Parvathi Tharmarajah', position: 'External Affairs', photo: '/assets/images/committee/placeholder.svg', year: '2024' },
+            { id: '13-2024', name: 'Saraswathi Rajendran', position: 'Women\'s Representative', photo: '/assets/images/committee/placeholder.svg', year: '2024' }
         ];
 
         return {
-            [currentYear]: members2026
+            '2026': members2026,
+            '2025': members2025,
+            '2024': members2024
         };
     }
 
@@ -612,11 +692,6 @@ class CommitteeManager {
                 </div>
                 <h4 class="member-name">${Utils.sanitizeHTML(member.name)}</h4>
                 <p class="member-role">${Utils.sanitizeHTML(member.position)}</p>
-                <p class="member-bio">Dedicated student leader serving the TDUSA community</p>
-                <div class="member-social">
-                    <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12" fill="currentColor"/><circle cx="4" cy="4" r="2" fill="currentColor"/></svg></a>
-                    <a href="#" aria-label="GitHub"><svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg></a>
-                </div>
             </article>
         `).join('');
     }
@@ -725,10 +800,6 @@ class MonitoringCommitteeManager {
                 </div>
                 <h4 class="member-name">${Utils.sanitizeHTML(member.name)}</h4>
                 <p class="member-role">${Utils.sanitizeHTML(member.position)}</p>
-                <p class="member-bio">Ensuring transparency and accountability in TDUSA operations</p>
-                <div class="member-social">
-                    <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12" fill="currentColor"/><circle cx="4" cy="4" r="2" fill="currentColor"/></svg></a>
-                </div>
             </article>
         `).join('');
     }
