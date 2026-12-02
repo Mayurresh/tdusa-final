@@ -1442,7 +1442,6 @@ class CommitteeManager {
         if (!select) return;
         select.innerHTML = `<option value="${year}" selected>${year}</option>`;
         select.value = year;
-        document.getElementById('member-year').value = year;
     }
 
     renderTable() {
@@ -1525,7 +1524,6 @@ class CommitteeManager {
         form.reset();
         document.getElementById('member-id').value = '';
         document.getElementById('member-year-select').value = this.currentYear;
-        document.getElementById('member-year').value = this.currentYear;
         document.getElementById('member-photo-preview').innerHTML = '';
 
         const title = document.getElementById('member-modal-title');

@@ -193,7 +193,7 @@ const Utils = {
         toast.className = `toast ${type}`;
         toast.innerHTML = `
             <span class="toast-icon" aria-hidden="true">${icons[type]}</span>
-            <span class="toast-message">${Utils.sanitizeHTML(message)}</span>
+            <div class="toast-content"><strong class="toast-title">${Utils.sanitizeHTML(message)}</strong></div>
             <button class="toast-close" aria-label="Dismiss notification">
                 <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
             </button>
@@ -203,7 +203,7 @@ const Utils = {
 
         // Auto remove
         const removeToast = () => {
-            toast.classList.add('removing');
+            toast.classList.add('exiting');
             toast.addEventListener('animationend', () => toast.remove());
         };
 
@@ -427,7 +427,7 @@ class ScrollAnimations {
         this.observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
-                    entry.target.classList.add('animate-in');
+                    entry.target.classList.add('animated');
                     // Unobserve after animation to save resources
                     this.observer.unobserve(entry.target);
                 }
@@ -584,15 +584,15 @@ class CommitteeManager {
 
         targetContainer.innerHTML = visibleMembers.map((member, index) => `
             <article class="committee-member" style="animation-delay: ${index * 100}ms" data-animate="fade-up">
-                <div class="member-image">
-                    <img src="${Utils.sanitizeHTML(member.photo)}"
-                         alt="${Utils.sanitizeHTML(member.name)}"
-                         loading="lazy"
-                         onerror="this.src='/assets/images/committee/placeholder.svg'">
+                <div class="member-avatar avatar avatar-lg avatar-ring" style="background-image: url('${Utils.sanitizeHTML(member.photo)}');">
+                    ${member.photo.includes('placeholder') ? '<span>' + member.name.charAt(0) + '</span>' : ''}
                 </div>
-                <div class="member-info">
-                    <h4 class="member-name">${Utils.sanitizeHTML(member.name)}</h4>
-                    <p class="member-position">${Utils.sanitizeHTML(member.position)}</p>
+                <h4 class="member-name">${Utils.sanitizeHTML(member.name)}</h4>
+                <p class="member-role">${Utils.sanitizeHTML(member.position)}</p>
+                <p class="member-bio">Dedicated student leader serving the TDUSA community</p>
+                <div class="member-social">
+                    <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12" fill="currentColor"/><circle cx="4" cy="4" r="2" fill="currentColor"/></svg></a>
+                    <a href="#" aria-label="GitHub"><svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg></a>
                 </div>
             </article>
         `).join('');
@@ -697,15 +697,14 @@ class MonitoringCommitteeManager {
 
         this.container.innerHTML = visibleMembers.map((member, index) => `
             <article class="committee-member" style="animation-delay: ${index * 100}ms" data-animate="fade-up">
-                <div class="member-image">
-                    <img src="${Utils.sanitizeHTML(member.photo)}"
-                         alt="${Utils.sanitizeHTML(member.name)}"
-                         loading="lazy"
-                         onerror="this.src='/assets/images/committee/placeholder.svg'">
+                <div class="member-avatar avatar avatar-lg avatar-ring" style="background-image: url('${Utils.sanitizeHTML(member.photo)}');">
+                    ${member.photo.includes('placeholder') ? '<span>' + member.name.charAt(0) + '</span>' : ''}
                 </div>
-                <div class="member-info">
-                    <h4 class="member-name">${Utils.sanitizeHTML(member.name)}</h4>
-                    <p class="member-position">${Utils.sanitizeHTML(member.position)}</p>
+                <h4 class="member-name">${Utils.sanitizeHTML(member.name)}</h4>
+                <p class="member-role">${Utils.sanitizeHTML(member.position)}</p>
+                <p class="member-bio">Ensuring transparency and accountability in TDUSA operations</p>
+                <div class="member-social">
+                    <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12" fill="currentColor"/><circle cx="4" cy="4" r="2" fill="currentColor"/></svg></a>
                 </div>
             </article>
         `).join('');
@@ -924,15 +923,17 @@ class EventsManager {
                          alt="${Utils.sanitizeHTML(event.title)}"
                          loading="lazy"
                          onerror="this.src='/assets/images/events/placeholder.svg'">
-                    <span class="event-category">${this.formatCategory(event.category)}</span>
                 </div>
                 <div class="event-content">
-                    <h4 class="event-title">${Utils.sanitizeHTML(event.title)}</h4>
-                    <div class="event-date">
-                        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11z"/></svg>
-                        ${Utils.formatDate(event.date)}
+                    <div class="event-meta">
+                        <span><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11z"/></svg> ${Utils.formatDate(event.date)}</span>
+                        <span class="event-category ${event.category}">${this.formatCategory(event.category)}</span>
                     </div>
-                    <p style="margin-top: 0.75rem; font-size: 0.9375rem; color: var(--color-text-muted);">${Utils.sanitizeHTML(event.description)}</p>
+                    <h3 class="event-title">${Utils.sanitizeHTML(event.title)}</h3>
+                    <p class="event-description">${Utils.sanitizeHTML(event.description)}</p>
+                    <div class="event-footer">
+                        <span class="event-category ${event.category}">${this.formatCategory(event.category)}</span>
+                    </div>
                 </div>
             </article>
         `).join('');
@@ -1061,7 +1062,7 @@ class GalleryManager {
                      loading="lazy"
                      onerror="this.src='/assets/images/moments/placeholder.svg'">
                 <figcaption class="gallery-overlay">
-                    <span class="gallery-caption">${Utils.sanitizeHTML(item.caption)}</span>
+                    <span class="gallery-title">${Utils.sanitizeHTML(item.caption)}</span>
                 </figcaption>
             </figure>
         `;
@@ -1087,7 +1088,7 @@ class GalleryManager {
 
     openLightbox(item) {
         const img = item.querySelector('img');
-        const caption = item.querySelector('.gallery-caption')?.textContent || '';
+        const caption = item.querySelector('.gallery-title')?.textContent || '';
 
         const lightbox = document.createElement('div');
         lightbox.className = 'lightbox';
@@ -1258,12 +1259,12 @@ class ContentManager {
 
         const btnPrimary = document.getElementById('check-results-btn');
         if (btnPrimary && hero.btnPrimary) {
-            btnPrimary.innerHTML = `<span>${Utils.sanitizeHTML(hero.btnPrimary)}</span>`;
+            btnPrimary.innerHTML = `<span>${Utils.sanitizeHTML(hero.btnPrimary)}</span><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M9 11l3 3L22 4"/></svg>`;
         }
 
         const btnSecondary = document.querySelector('.hero-actions .btn-outline');
         if (btnSecondary && hero.btnSecondary) {
-            btnSecondary.innerHTML = `<span>${Utils.sanitizeHTML(hero.btnSecondary)}</span>`;
+            btnSecondary.innerHTML = `<span>${Utils.sanitizeHTML(hero.btnSecondary)}</span><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M5 12h14M12 5l7 7-7 7"/></svg>`;
         }
     }
 
@@ -1571,7 +1572,7 @@ class PilotExamManager {
             this.resultContainer.innerHTML = `
                 <div class="result-header">
                     <h4>Results for Index: ${Utils.sanitizeHTML(indexNumber)}</h4>
-                    <span class="result-badge ${isPass ? 'pass' : 'fail'}">${isPass ? 'Pass' : 'Needs Improvement'}</span>
+                    <span class="badge ${isPass ? 'badge-success' : 'badge-accent'}">${isPass ? 'Pass' : 'Needs Improvement'}</span>
                 </div>
                 <div class="result-grid">
                     <div class="result-item">
@@ -1643,7 +1644,7 @@ class PilotExamManager {
                 <div class="modal-result-header">
                     <h4>TDUSA Pilot Exam ${examYear}</h4>
                     <p>Index Number: ${Utils.sanitizeHTML(indexNumber)}</p>
-                    <span class="result-badge ${isPass ? 'pass' : 'fail'}">${isPass ? 'Pass' : 'Needs Improvement'}</span>
+                    <span class="badge ${isPass ? 'badge-success' : 'badge-accent'}">${isPass ? 'Pass' : 'Needs Improvement'}</span>
                 </div>
                 <div class="modal-result-grid">
                     <div class="result-item">
@@ -2004,7 +2005,7 @@ class VisualEffects {
 
     initMouseGlow() {
         // Use correct selectors from actual HTML
-        const cards = document.querySelectorAll('.illustration-card, .benefit-card, .committee-member, .event-card, .value-card');
+        const cards = document.querySelectorAll('.illustration-card, .benefit-card, .committee-member, .event-card, .value-card, .contact-card');
 
         cards.forEach(card => {
             card.addEventListener('mousemove', (e) => {
