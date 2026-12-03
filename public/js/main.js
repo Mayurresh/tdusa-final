@@ -1518,7 +1518,7 @@ class ContentManager {
     }
 
     updateHero(hero) {
-        const badge = document.query('.hero-badge');
+        const badge = document.querySelector('.hero-badge');
         if (badge && hero.badge) {
             badge.innerHTML = `<span class="badge-dot" aria-hidden="true"></span>${Utils.sanitizeHTML(hero.badge)}`;
         }
@@ -3515,7 +3515,37 @@ class PastPapersManager {
             }
         }
 
-        // 2. Try API
+        // 2. Try fetching from Google Drive CSV (TDUSApre style with PapaParse)
+        try {
+            console.log('Fetching past papers from Google Drive CSV...');
+            const categories = Object.keys(this.containers);
+            const fetchedData = {};
+
+            for (const category of categories) {
+                const papers = await this.fetchFromGoogleDrive(category);
+                if (papers.length > 0) {
+                    fetchedData[category] = papers;
+                }
+            }
+
+            // If we got data from Google Drive for any category, use it
+            if (Object.keys(fetchedData).length > 0) {
+                // Merge with embedded data for categories that didn't have Google Drive data
+                const embeddedData = this.getEmbeddedData();
+                for (const category of categories) {
+                    if (!fetchedData[category] && embeddedData[category]) {
+                        fetchedData[category] = embeddedData[category];
+                    }
+                }
+                this.data = fetchedData;
+                return;
+            }
+        } catch (error) {
+            console.warn('Failed to fetch from Google Drive CSV:', error);
+            // Continue to next fallback
+        }
+
+        // 3. Try API
         try {
             const response = await fetch(CONFIG.api.pastPapersEndpoint);
             if (response.ok) {
@@ -3526,7 +3556,7 @@ class PastPapersManager {
             // Network error, continue to fallback
         }
 
-        // 3. Embedded fallback
+        // 4. Embedded fallback
         this.data = this.getEmbeddedData();
     }
 
