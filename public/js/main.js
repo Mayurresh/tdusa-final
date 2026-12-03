@@ -1834,6 +1834,16 @@ class PilotExamManager {
             form.addEventListener('submit', (e) => this.handleModalSubmit(e));
         }
 
+        // Real-time error clearing for modal form
+        const modalStreamSelect = this.modalBody.querySelector('#modal-exam-stream');
+        const modalIndexInput = this.modalBody.querySelector('#modal-index-number');
+        if (modalStreamSelect) {
+            modalStreamSelect.addEventListener('change', () => this.clearError(modalStreamSelect));
+        }
+        if (modalIndexInput) {
+            modalIndexInput.addEventListener('input', () => this.clearError(modalIndexInput));
+        }
+
         // Show modal
         this.resultModal.hidden = false;
         document.body.style.overflow = 'hidden';
@@ -1994,10 +2004,16 @@ class PilotExamManager {
             this.form.addEventListener('submit', (e) => this.handleSubmit(e));
         }
 
+        // Clear error on input for main page form
+        if (this.indexInput) {
+            this.indexInput.addEventListener('input', () => this.clearError(this.indexInput));
+        }
+
         // Stream select change
         if (this.streamSelect) {
             this.streamSelect.addEventListener('change', (e) => {
                 this.currentStream = e.target.value;
+                this.clearError(this.streamSelect);
             });
         }
 
@@ -2173,10 +2189,12 @@ class PilotExamManager {
         }
         if (this.indexInput) {
             this.indexInput.value = '';
+            this.clearError(this.indexInput);
         }
         if (this.streamSelect) {
             this.streamSelect.value = 'Bio';
             this.currentStream = 'Bio';
+            this.clearError(this.streamSelect);
         }
     }
 
@@ -2325,7 +2343,14 @@ class PilotExamManager {
         if (!input) return;
         input.style.borderColor = 'var(--color-error)';
         const errorEl = input.parentElement?.querySelector('.form-error');
-        if (errorEl) errorEl.textContent = message;
+        if (errorEl) {
+            errorEl.textContent = message;
+            // Auto-dismiss after 4 seconds
+            clearTimeout(input._errorTimeout);
+            input._errorTimeout = setTimeout(() => {
+                this.clearError(input);
+            }, 4000);
+        }
     }
 
     clearError(input) {
@@ -2333,6 +2358,11 @@ class PilotExamManager {
         input.style.borderColor = '';
         const errorEl = input.parentElement?.querySelector('.form-error');
         if (errorEl) errorEl.textContent = '';
+        // Clear any pending auto-dismiss timeout
+        if (input._errorTimeout) {
+            clearTimeout(input._errorTimeout);
+            input._errorTimeout = null;
+        }
     }
 }
 
@@ -2429,13 +2459,25 @@ class ContactFormManager {
     showError(input, message) {
         input.style.borderColor = 'var(--color-error)';
         const errorEl = input.parentElement?.querySelector('.form-error');
-        if (errorEl) errorEl.textContent = message;
+        if (errorEl) {
+            errorEl.textContent = message;
+            // Auto-dismiss after 4 seconds
+            clearTimeout(input._errorTimeout);
+            input._errorTimeout = setTimeout(() => {
+                this.clearError(input);
+            }, 4000);
+        }
     }
 
     clearError(input) {
         input.style.borderColor = '';
         const errorEl = input.parentElement?.querySelector('.form-error');
         if (errorEl) errorEl.textContent = '';
+        // Clear any pending auto-dismiss timeout
+        if (input._errorTimeout) {
+            clearTimeout(input._errorTimeout);
+            input._errorTimeout = null;
+        }
     }
 }
 
