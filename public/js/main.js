@@ -2242,8 +2242,10 @@ class ContactFormManager {
         e.preventDefault();
 
         let isValid = true;
+        const formData = {};
         this.form.querySelectorAll('input, select, textarea').forEach(input => {
             if (!this.validateField(input)) isValid = false;
+            formData[input.name] = input.value.trim();
         });
 
         if (!isValid) {
@@ -2251,21 +2253,33 @@ class ContactFormManager {
             return;
         }
 
-        // Simulate form submission
+        // Build mailto link with form data
+        const subject = `TDUSA Contact: ${formData.subject || 'General Inquiry'}`;
+        const body = `Name: ${formData.name}\nEmail: ${formData.email}\nPhone: ${formData.phone || 'Not provided'}\nUniversity: ${formData.university || 'Not specified'}\nSubject: ${formData.subject}\n\nMessage:\n${formData.message}`;
+
+        const mailtoLink = `mailto:info@tdusasl.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+        // Show brief sending state
         const submitBtn = this.form.querySelector('button[type="submit"]');
         const originalText = submitBtn.innerHTML;
         submitBtn.disabled = true;
         submitBtn.innerHTML = `
             <span class="spinner" style="width: 20px; height: 20px; border: 2px solid rgba(255,255,255,0.3); border-top-color: white; border-radius: 50%; animation: spin 1s linear infinite;"></span>
-            <span>Sending...</span>
+            <span>Opening Gmail...</span>
         `;
 
+        // Redirect to Gmail via mailto
         setTimeout(() => {
-            submitBtn.disabled = false;
-            submitBtn.innerHTML = originalText;
-            this.form.reset();
-            Utils.showToast('Message sent successfully! We\'ll get back to you soon.', 'success');
-        }, 1500);
+            window.location.href = mailtoLink;
+
+            // Reset button after a short delay
+            setTimeout(() => {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalText;
+                this.form.reset();
+                Utils.showToast('Redirecting to Gmail... Please send the email from your email client.', 'success');
+            }, 500);
+        }, 500);
     }
 
     showError(input, message) {
@@ -3507,6 +3521,64 @@ class ServiceWorkerManager {
 }
 
 // ============================================================================
+// Testimonials Manager (TDUSApre inspired)
+// ============================================================================
+class TestimonialsManager {
+    constructor() {
+        this.container = document.getElementById('testimonials-grid');
+        this.testimonials = this.getTestimonialsData();
+        this.init();
+    }
+
+    getTestimonialsData() {
+        // Testimonials from TDUSApre reference
+        return [
+            {
+                name: 'Mrs. J.J. Muraleetharan',
+                role: 'Secretary Ministry of Health, Indigenous Medicine, Probation and Child Care, Social Welfare and Rural Electrification, Eastern Province, Trincomalee',
+                image: '/assets/images/testimonial/muraleetharan.jpg',
+                quote: 'I really admire the services rendered by TDUSA to upgrade the education level of students in GCE(O/L), GCE(A/L) and to the students in need. The members of this association are hard working and committed to their vision. I wish them success in all their endeavours.'
+            },
+            {
+                name: 'Rt. Rev. Dr. Christian Noel Emmanuel',
+                role: 'Bishop of Trincomalee',
+                image: '/assets/images/testimonial/bishop.jpg',
+                quote: 'I am immensely proud to wish the Trincomalee District University Students\' Organisation on their first issue of the book "Thihazholi". The organisation strives to uplift the educational standards of Trincomalee students. It\'s a timely need for O/L, A/L and University students, which helps them get proper guidance. The issue of the book "Thihazholi" in order to depict their service over the past 25 years and to appreciate the members who worked their best, is a highly appreciatable act. I wish all the best for the organisation\'s growth and for the betterment of the students and society.'
+            },
+            {
+                name: 'Mrs. N. Pillainayagam',
+                role: 'Provincial Education Director, Eastern Province',
+                image: '/assets/images/testimonial/pde.jpg',
+                quote: 'In the year 2021, the eastern province achieved the places of 1st for the O/L examination and 4th for the A/L examination. I strongly believe that TDUSA has made a considerable amount of impact on this achievement. I am proud that the organisation is doing many impressive acts including academic development, encouraging extra-curricular activities, conducting cultural events like Thai Pongal, conducting competitions and giving aid to students with financial needs. I wish the very best on the release of "Thihazholi" and immensely wish for the continuous development of TDUSA.'
+            }
+        ];
+    }
+
+    init() {
+        this.render();
+    }
+
+    render() {
+        if (!this.container) return;
+
+        this.container.innerHTML = this.testimonials.map((testimonial, index) => `
+            <article class="testimonial-card" style="animation-delay: ${index * 150}ms" data-animate="fade-up">
+                <div class="testimonial-avatar">
+                    <img src="${Utils.sanitizeHTML(testimonial.image)}"
+                         alt="${Utils.sanitizeHTML(testimonial.name)}"
+                         loading="lazy"
+                         onerror="this.src='/assets/images/testimonial/placeholder.jpg'; this.onerror=null;">
+                </div>
+                <div class="testimonial-content">
+                    <p>"${Utils.sanitizeHTML(testimonial.quote)}"</p>
+                    <p class="testimonial-cite"><strong>${Utils.sanitizeHTML(testimonial.name)}</strong><br>${Utils.sanitizeHTML(testimonial.role)}</p>
+                </div>
+            </article>
+        `).join('');
+    }
+}
+
+// ============================================================================
 // Main Application Initialization
 // ============================================================================
 class TDUSAApp {
@@ -3545,6 +3617,7 @@ class TDUSAApp {
         this.modules.gallery = new GalleryManager();
         this.modules.pilotExam = new PilotExamManager();
         this.modules.pastPapers = new PastPapersManager();
+        this.modules.testimonials = new TestimonialsManager();
         this.modules.sectionVisibility = new SectionVisibilityManager();
         this.modules.contactForm = new ContactFormManager();
         this.modules.cookieConsent = new CookieConsentManager();

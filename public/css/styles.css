@@ -1195,6 +1195,228 @@ address { font-style: normal; }
     color: var(--color-text-muted);
 }
 
+/* --- Enhanced Structure Cards (TDUSApre inspired) --- */
+.structure-card-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+    margin: 3rem auto;
+    max-width: 1000px;
+    flex-wrap: wrap;
+    perspective: 1000px;
+}
+
+.structure-stat-card {
+    position: relative;
+    flex: 1;
+    min-width: 280px;
+    max-width: 320px;
+    height: 220px;
+    border-radius: var(--radius-xl);
+    background: var(--color-bg-card);
+    border: 2px solid var(--color-primary);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow: var(--shadow-lg), var(--shadow-glow);
+    transition: all var(--transition-spring);
+    transform-style: preserve-3d;
+}
+
+.structure-stat-card:hover {
+    transform: translateY(-12px) scale(1.02);
+    box-shadow: var(--shadow-xl), var(--shadow-glow-strong);
+    border-color: var(--color-primary-light);
+}
+
+.structure-stat-inner {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    padding: 2rem 1.5rem;
+    text-align: center;
+    background: linear-gradient(135deg, var(--color-bg-card) 0%, var(--color-bg-elevated) 100%);
+    border-radius: calc(var(--radius-xl) - 2px);
+}
+
+.stat-icon-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, rgba(5, 83, 241, 0.15), rgba(0, 212, 170, 0.15));
+    border: 2px solid var(--color-primary);
+    color: var(--color-primary);
+    margin-bottom: 1.25rem;
+    transition: all var(--transition-base);
+}
+
+.structure-stat-card:hover .stat-icon-wrapper {
+    transform: scale(1.15) rotate(5deg);
+    background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+    border-color: transparent;
+    color: white;
+    box-shadow: var(--shadow-glow);
+}
+
+.stat-content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.structure-stat-card .stat-value {
+    font-family: var(--font-heading);
+    font-size: clamp(2.5rem, 3vw, 3.5rem);
+    font-weight: 700;
+    color: var(--color-text);
+    line-height: 1;
+}
+
+.structure-stat-card .stat-label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-primary);
+}
+
+.stat-back-card {
+    position: absolute;
+    inset: -4px;
+    border-radius: var(--radius-xl);
+    background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+    opacity: 0.15;
+    filter: blur(20px);
+    z-index: 1;
+    transition: all var(--transition-base);
+}
+
+.structure-stat-card:hover .stat-back-card {
+    opacity: 0.3;
+    transform: scale(1.1);
+    filter: blur(30px);
+}
+
+/* --- Testimonials Slider (TDUSApre inspired) --- */
+.testimonials-grid {
+    display: grid !important;
+    gap: 1.5rem;
+}
+
+.testimonial-card {
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    padding: 2rem;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition: all var(--transition-base);
+    position: relative;
+    overflow: hidden;
+}
+
+.testimonial-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--transition-spring);
+}
+
+.testimonial-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-xl);
+    border-color: var(--color-border-strong);
+}
+
+.testimonial-card:hover::before {
+    transform: scaleX(1);
+}
+
+.testimonial-avatar {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    margin: 0 auto 1.25rem;
+    border: 3px solid var(--color-primary);
+    padding: 3px;
+    background: var(--color-bg-elevated);
+    overflow: hidden;
+}
+
+.testimonial-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.testimonial-content {
+    text-align: center;
+}
+
+.testimonial-content p {
+    font-size: 0.9375rem;
+    line-height: 1.7;
+    color: var(--color-text);
+    margin-bottom: 1.25rem;
+    font-style: italic;
+}
+
+.testimonial-cite {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--color-text-muted);
+    line-height: 1.5;
+}
+
+.testimonial-cite strong {
+    color: var(--color-text);
+}
+
+/* Responsive for structure cards */
+@media (max-width: 768px) {
+    .structure-card-wrapper {
+        gap: 1.5rem;
+        margin: 2rem auto;
+    }
+    .structure-stat-card {
+        min-width: 240px;
+        max-width: 100%;
+        height: 200px;
+    }
+    .stat-icon-wrapper {
+        width: 64px;
+        height: 64px;
+    }
+    .structure-stat-card .stat-value {
+        font-size: clamp(2rem, 5vw, 3rem);
+    }
+}
+
+@media (max-width: 480px) {
+    .structure-card-wrapper {
+        flex-direction: column;
+        align-items: center;
+    }
+    .structure-stat-card {
+        width: 100%;
+        max-width: 280px;
+    }
+}
+
 /* --- Events & Gallery --- */
 .events-filter {
     display: flex;
