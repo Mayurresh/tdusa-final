@@ -10,7 +10,6 @@ const CONFIG = {
     api: {
         pilotExamEndpoint: '/data/pilot-exam-results.json',
         committeeEndpoint: '/data/committee.json',
-        monitoringCommitteeEndpoint: '/data/monitoring-committee.json',
         eventsEndpoint: '/data/events.json',
         galleryEndpoint: '/data/gallery.json',
         contentEndpoint: '/data/content.json',
@@ -48,12 +47,6 @@ const CONFIG = {
             { id: '11-2026', name: 'Vaikunthan Sivanesan', position: 'IT Secretary', photo: '/assets/images/committee/vaikunthan.png', year: '2026' },
             { id: '12-2026', name: 'Vishagan Tharmarajah', position: 'External Affairs', photo: '/assets/images/committee/vishagan.png', year: '2026' },
             { id: '13-2026', name: 'Harini Rajendran', position: 'Women\'s Representative', photo: '/assets/images/committee/harini.png', year: '2026' }
-        ],
-        monitoringCommittee: [
-            { id: 'm1', name: 'Arun Tharmalingam', position: 'Chief Monitor', photo: '/assets/images/committee/placeholder.svg' },
-            { id: 'm2', name: 'Priya Sivakumar', position: 'Senior Monitor', photo: '/assets/images/committee/placeholder.svg' },
-            { id: 'm3', name: 'Kumar Rajaratnam', position: 'Monitor', photo: '/assets/images/committee/placeholder.svg' },
-            { id: 'm4', name: 'Devi Navaratnam', position: 'Monitor', photo: '/assets/images/committee/placeholder.svg' }
         ],
         events: [
             { id: '1', title: 'TDUSA Pilot Exam 2025', category: 'pilot', date: '2025-08-15', description: 'Annual pilot examination for A/L students across Trincomalee District', image: '/assets/images/events/pilot-exam-2025.jpg', gallery: ['/assets/images/events/pilot-1.jpg', '/assets/images/events/pilot-2.jpg', '/assets/images/events/pilot-3.jpg'] },
@@ -812,135 +805,6 @@ class CommitteeManager {
 }
 
 // ============================================================================
-// Monitoring Committee Manager
-// ============================================================================
-class MonitoringCommitteeManager {
-    constructor() {
-        this.container = document.querySelector('[data-monitoring-committee-container]');
-        this.data = null;
-        this.init();
-    }
-
-    async init() {
-        await this.loadData();
-        this.render();
-        // Listen for storage changes from admin panel (cross-tab sync)
-        window.addEventListener('storage', (e) => {
-            if (e.key === 'tdusa-monitoring-committee') {
-                this.loadData().then(() => this.render());
-            }
-            if (e.key && e.key.startsWith('tdusa-visibility-')) {
-                this.render();
-            }
-        });
-        // Listen for BroadcastChannel messages from admin panel (same-tab sync)
-        this.setupBroadcastListener();
-    }
-
-    setupBroadcastListener() {
-        try {
-            if (typeof BroadcastChannel !== 'undefined') {
-                const channel = new BroadcastChannel('tdusa-data-sync');
-                channel.onmessage = (event) => {
-                    const { key } = event.data;
-                    if (key === 'monitoringCommittee') {
-                        this.loadData().then(() => this.render());
-                    }
-                    if (key && key.startsWith('visibility-')) {
-                        this.render();
-                    }
-                };
-            }
-        } catch (e) {
-            console.warn('BroadcastChannel not available:', e);
-        }
-    }
-
-    async loadData() {
-        // 1. Check localStorage (admin panel data)
-        const stored = localStorage.getItem('tdusa-monitoring-committee');
-        if (stored) {
-            try {
-                this.data = JSON.parse(stored);
-                return;
-            } catch {
-                // Invalid data, continue to fallback
-            }
-        }
-
-        // 2. Try API
-        try {
-            const response = await fetch(CONFIG.api.monitoringCommitteeEndpoint || '/data/monitoring-committee.json');
-            if (response.ok) {
-                this.data = await response.json();
-                return;
-            }
-        } catch {
-            // Network error, continue to fallback
-        }
-
-        // 3. Embedded fallback
-        this.data = this.getEmbeddedData();
-    }
-
-    getEmbeddedData() {
-        // Embedded monitoring committee data with actual photos from assets
-        // IDs must match admin panel default data for visibility controls to work
-        return [
-            { id: 'm1', name: 'Arun Tharmalingam', position: 'Chief Monitor', photo: '/assets/images/committee/placeholder.svg' },
-            { id: 'm2', name: 'Priya Sivakumar', position: 'Senior Monitor', photo: '/assets/images/committee/placeholder.svg' },
-            { id: 'm3', name: 'Kumar Rajaratnam', position: 'Monitor', photo: '/assets/images/committee/placeholder.svg' },
-            { id: 'm4', name: 'Devi Navaratnam', position: 'Monitor', photo: '/assets/images/committee/placeholder.svg' }
-        ];
-    }
-
-    render() {
-        if (!this.container) return;
-
-        const members = this.data || [];
-
-        // Get visibility settings from localStorage
-        const visibility = this.getVisibility('monitoringCommittee', {});
-
-        // Filter members based on visibility
-        const visibleMembers = members.filter(member => visibility[member.id] !== false);
-
-        if (visibleMembers.length === 0) {
-            this.container.innerHTML = `
-                <div class="committee-empty" style="grid-column: 1 / -1; text-align: center; padding: 3rem; color: var(--color-text-muted);">
-                    <svg viewBox="0 0 24 24" width="64" height="64" style="margin: 0 auto 1rem; opacity: 0.3;" aria-hidden="true"><path fill="currentColor" d="M12 4.5C7 4.5 2.73 7.61 1 11.5 2.73 15.39 7 18.5 12 18.5s9.27-3.11 11-7C21.27 7.61 17 4.5 12 4.5zM12 17c-3.86 0-7-2.34-7-7s3.14-7 7 7-3.14 7-7 7z"/></svg>
-                    <h3>No monitoring committee members</h3>
-                    <p>Data will be available soon</p>
-                </div>
-            `;
-            return;
-        }
-
-        this.container.innerHTML = visibleMembers.map((member, index) => `
-            <article class="committee-member" style="animation-delay: ${index * 100}ms" data-animate="fade-up">
-                <div class="member-avatar avatar avatar-lg avatar-ring" style="background-image: url('${Utils.sanitizeHTML(member.photo)}');">
-                    ${member.photo.includes('placeholder') ? '<span>' + member.name.charAt(0) + '</span>' : ''}
-                </div>
-                <h4 class="member-name">${Utils.sanitizeHTML(member.name)}</h4>
-                <p class="member-role">${Utils.sanitizeHTML(member.position)}</p>
-            </article>
-        `).join('');
-    }
-
-    getVisibility(key, defaultValue = {}) {
-        const stored = localStorage.getItem(`tdusa-visibility-${key}`);
-        if (stored) {
-            try {
-                return JSON.parse(stored);
-            } catch {
-                return defaultValue;
-            }
-        }
-        return defaultValue;
-    }
-}
-
-// ============================================================================
 // Events Manager
 // ============================================================================
 class EventsManager {
@@ -1610,7 +1474,6 @@ class SectionVisibilityManager {
             'hero': 'hero',
             'about': 'about',
             'committee': 'committee',
-            'monitoring-committee': 'monitoring-committee',
             'events': 'events',
             'pilot-exam': 'pilot-exam',
             'contact': 'contact'
@@ -2814,256 +2677,152 @@ class PatronsManager {
 }
 
 // ============================================================================
-// Monitoring Committee 1 Manager
+// Contact Form Manager
 // ============================================================================
-class MonitoringCommittee1Manager {
+class ContactFormManager {
     constructor() {
-        this.container = document.querySelector('[data-monitoring-committee-1]');
-        this.data = null;
+        this.form = document.getElementById('contact-form');
+        this.toastContainer = document.getElementById('toast-container');
         this.init();
     }
 
-    async init() {
-        await this.loadData();
-        this.render();
-        // Listen for storage changes from admin panel (cross-tab sync)
-        window.addEventListener('storage', (e) => {
-            if (e.key === 'tdusa-monitoring-committee-1') {
-                this.loadData().then(() => this.render());
-            }
-            if (e.key && e.key.startsWith('tdusa-visibility-')) {
-                this.render();
-            }
+    init() {
+        if (!this.form) return;
+
+        this.form.addEventListener('submit', (e) => this.handleSubmit(e));
+
+        // Add input validation feedback
+        const inputs = this.form.querySelectorAll('input, textarea');
+        inputs.forEach(input => {
+            input.addEventListener('blur', () => this.validateField(input));
+            input.addEventListener('input', () => this.clearError(input));
         });
-        // Listen for BroadcastChannel messages from admin panel (same-tab sync)
-        this.setupBroadcastListener();
     }
 
-    setupBroadcastListener() {
-        try {
-            if (typeof BroadcastChannel !== 'undefined') {
-                const channel = new BroadcastChannel('tdusa-data-sync');
-                channel.onmessage = (event) => {
-                    const { key } = event.data;
-                    if (key === 'monitoringCommittee1') {
-                        this.loadData().then(() => this.render());
-                    }
-                    if (key && key.startsWith('visibility-')) {
-                        this.render();
-                    }
-                };
-            }
-        } catch (e) {
-            console.warn('BroadcastChannel not available:', e);
+    validateField(field) {
+        const value = field.value.trim();
+        let isValid = true;
+        let errorMessage = '';
+
+        if (field.hasAttribute('required') && !value) {
+            isValid = false;
+            errorMessage = `${field.name.charAt(0).toUpperCase() + field.name.slice(1)} is required`;
+        } else if (field.type === 'email' && value && !this.isValidEmail(value)) {
+            isValid = false;
+            errorMessage = 'Please enter a valid email address';
+        } else if (field.name === 'phone' && value && !this.isValidPhone(value)) {
+            isValid = false;
+            errorMessage = 'Please enter a valid phone number';
+        }
+
+        this.showFieldError(field, isValid, errorMessage);
+        return isValid;
+    }
+
+    isValidEmail(email) {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    }
+
+    isValidPhone(phone) {
+        return /^[\+]?[(]?[0-9]{1,3}[)]?[-\s\.]?[(]?[0-9]{1,3}[)]?[-\s\.]?[0-9]{4,6}$/.test(phone);
+    }
+
+    showFieldError(field, isValid, message) {
+        const existingError = field.parentNode.querySelector('.field-error');
+        if (existingError) existingError.remove();
+
+        if (!isValid) {
+            const error = document.createElement('span');
+            error.className = 'field-error';
+            error.textContent = message;
+            error.style.cssText = 'color: var(--color-error); font-size: 0.875rem; margin-top: 0.25rem; display: block;';
+            field.parentNode.appendChild(error);
+            field.style.borderColor = 'var(--color-error)';
+        } else {
+            field.style.borderColor = '';
         }
     }
 
-    async loadData() {
-        // 1. Check localStorage (admin panel data)
-        const stored = localStorage.getItem('tdusa-monitoring-committee-1');
-        if (stored) {
-            try {
-                this.data = JSON.parse(stored);
-                return;
-            } catch {
-                // Invalid data, continue to fallback
-            }
-        }
-
-        // 2. Try API
-        try {
-            const response = await fetch('/data/monitoring-committee-1.json');
-            if (response.ok) {
-                this.data = await response.json();
-                return;
-            }
-        } catch {
-            // Network error, continue to fallback
-        }
-
-        // 3. Embedded fallback
-        this.data = this.getEmbeddedData();
+    clearError(field) {
+        const existingError = field.parentNode.querySelector('.field-error');
+        if (existingError) existingError.remove();
+        field.style.borderColor = '';
     }
 
-    getEmbeddedData() {
-        return [
-            { id: 'mc1-1', name: 'Arun Tharmalingam', position: 'Chief Monitor', photo: '/assets/images/patron/mon1.jpg' },
-            { id: 'mc1-2', name: 'Priya Sivakumar', position: 'Senior Monitor', photo: '/assets/images/patron/mon2.jpg' },
-            { id: 'mc1-3', name: 'Kumar Rajaratnam', position: 'Monitor', photo: '/assets/images/patron/mon4.jpg' },
-            { id: 'mc1-4', name: 'Devi Navaratnam', position: 'Monitor', photo: '/assets/images/patron/mon5.jpg' }
-        ];
-    }
+    async handleSubmit(e) {
+        e.preventDefault();
 
-    getVisibility(key, defaultValue = {}) {
-        const stored = localStorage.getItem(`tdusa-visibility-${key}`);
-        if (stored) {
-            try {
-                return JSON.parse(stored);
-            } catch {
-                return defaultValue;
-            }
-        }
-        return defaultValue;
-    }
+        const formData = new FormData(this.form);
+        const data = Object.fromEntries(formData);
 
-    render() {
-        if (!this.container) return;
+        // Validate all fields
+        const inputs = this.form.querySelectorAll('input[required], textarea[required]');
+        let isValid = true;
+        inputs.forEach(input => {
+            if (!this.validateField(input)) isValid = false;
+        });
 
-        const members = this.data || [];
-
-        // Get visibility settings from localStorage
-        const visibility = this.getVisibility('monitoringCommittee1', {});
-
-        // Filter members based on visibility
-        const visibleMembers = members.filter(member => visibility[member.id] !== false);
-
-        if (visibleMembers.length === 0) {
-            this.container.innerHTML = `
-                <div class="committee-empty" style="grid-column: 1 / -1; text-align: center; padding: 3rem; color: var(--color-text-muted);">
-                    <svg viewBox="0 0 24 24" width="64" height="64" style="margin: 0 auto 1rem; opacity: 0.3;" aria-hidden="true"><path fill="currentColor" d="M12 4.5C7 4.5 2.73 7.61 1 11.5 2.73 15.39 7 18.5 12 18.5s9.27-3.11 11-7C21.27 7.61 17 4.5 12 4.5zM12 17c-3.86 0-7-2.34-7-7s3.14-7 7 7-3.14 7-7 7z"/></svg>
-                    <h3>No monitoring committee members (Group 1)</h3>
-                    <p>Data will be available soon</p>
-                </div>
-            `;
+        if (!isValid) {
+            this.showError('Please fill in all required fields correctly');
             return;
         }
 
-        this.container.innerHTML = visibleMembers.map((member, index) => `
-            <article class="committee-member" style="animation-delay: ${index * 100}ms" data-animate="fade-up">
-                <div class="member-avatar avatar avatar-lg avatar-ring" style="background-image: url('${Utils.sanitizeHTML(member.photo)}');">
-                    ${member.photo.includes('placeholder') ? '<span>' + member.name.charAt(0) + '</span>' : ''}
-                </div>
-                <h4 class="member-name">${Utils.sanitizeHTML(member.name)}</h4>
-                <p class="member-role">${Utils.sanitizeHTML(member.position)}</p>
-            </article>
-        `).join('');
-    }
-}
+        // Create mailto link
+        const subject = encodeURIComponent(`Contact Form: ${data.subject || 'General Inquiry'}`);
+        const body = encodeURIComponent(
+            `Name: ${data.name}\n` +
+            `Email: ${data.email}\n` +
+            `Phone: ${data.phone || 'Not provided'}\n` +
+            `Subject: ${data.subject || 'General Inquiry'}\n\n` +
+            `Message:\n${data.message}`
+        );
 
-// ============================================================================
-// Monitoring Committee 2 Manager
-// ============================================================================
-class MonitoringCommittee2Manager {
-    constructor() {
-        this.container = document.querySelector('[data-monitoring-committee-2]');
-        this.data = null;
-        this.init();
-    }
+        const mailtoLink = `mailto:info@tdusasl.com?subject=${subject}&body=${body}`;
 
-    async init() {
-        await this.loadData();
-        this.render();
-        // Listen for storage changes from admin panel (cross-tab sync)
-        window.addEventListener('storage', (e) => {
-            if (e.key === 'tdusa-monitoring-committee-2') {
-                this.loadData().then(() => this.render());
-            }
-            if (e.key && e.key.startsWith('tdusa-visibility-')) {
-                this.render();
-            }
-        });
-        // Listen for BroadcastChannel messages from admin panel (same-tab sync)
-        this.setupBroadcastListener();
+        // Open email client
+        window.location.href = mailtoLink;
+
+        // Show success message
+        this.showSuccess('Redirecting to your email client...');
+
+        // Reset form
+        this.form.reset();
     }
 
-    setupBroadcastListener() {
-        try {
-            if (typeof BroadcastChannel !== 'undefined') {
-                const channel = new BroadcastChannel('tdusa-data-sync');
-                channel.onmessage = (event) => {
-                    const { key } = event.data;
-                    if (key === 'monitoringCommittee2') {
-                        this.loadData().then(() => this.render());
-                    }
-                    if (key && key.startsWith('visibility-')) {
-                        this.render();
-                    }
-                };
-            }
-        } catch (e) {
-            console.warn('BroadcastChannel not available:', e);
-        }
+    showError(message) {
+        this.showToast(message, 'error');
     }
 
-    async loadData() {
-        // 1. Check localStorage (admin panel data)
-        const stored = localStorage.getItem('tdusa-monitoring-committee-2');
-        if (stored) {
-            try {
-                this.data = JSON.parse(stored);
-                return;
-            } catch {
-                // Invalid data, continue to fallback
-            }
-        }
-
-        // 2. Try API
-        try {
-            const response = await fetch('/data/monitoring-committee-2.json');
-            if (response.ok) {
-                this.data = await response.json();
-                return;
-            }
-        } catch {
-            // Network error, continue to fallback
-        }
-
-        // 3. Embedded fallback
-        this.data = this.getEmbeddedData();
+    showSuccess(message) {
+        this.showToast(message, 'success');
     }
 
-    getEmbeddedData() {
-        return [
-            { id: 'mc2-1', name: 'Rajesh Kanesalingam', position: 'Chief Monitor', photo: '/assets/images/patron/mon6.jpg' },
-            { id: 'mc2-2', name: 'Anjali Mahendran', position: 'Senior Monitor', photo: '/assets/images/patron/mon7.jpg' },
-            { id: 'mc2-3', name: 'Suresh Kumar', position: 'Monitor', photo: '/assets/images/patron/patron1.jpg' },
-            { id: 'mc2-4', name: 'Meera Kanesalingam', position: 'Monitor', photo: '/assets/images/patron/patron2.jpg' }
-        ];
-    }
+    showToast(message, type = 'info') {
+        if (!this.toastContainer) return;
 
-    getVisibility(key, defaultValue = {}) {
-        const stored = localStorage.getItem(`tdusa-visibility-${key}`);
-        if (stored) {
-            try {
-                return JSON.parse(stored);
-            } catch {
-                return defaultValue;
-            }
-        }
-        return defaultValue;
-    }
+        const icons = {
+            success: '<svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>',
+            error: '<svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>',
+            info: '<svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>'
+        };
 
-    render() {
-        if (!this.container) return;
+        const toast = document.createElement('div');
+        toast.className = `toast ${type}`;
+        toast.innerHTML = `
+            <span class="toast-icon" aria-hidden="true">${icons[type]}</span>
+            <span class="toast-message">${Utils.sanitizeHTML(message)}</span>
+            <button class="toast-close" aria-label="Dismiss"><svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button>
+        `;
 
-        const members = this.data || [];
+        this.toastContainer.appendChild(toast);
 
-        // Get visibility settings from localStorage
-        const visibility = this.getVisibility('monitoringCommittee2', {});
+        const removeToast = () => {
+            toast.classList.add('removing');
+            toast.addEventListener('animationend', () => toast.remove());
+        };
 
-        // Filter members based on visibility
-        const visibleMembers = members.filter(member => visibility[member.id] !== false);
-
-        if (visibleMembers.length === 0) {
-            this.container.innerHTML = `
-                <div class="committee-empty" style="grid-column: 1 / -1; text-align: center; padding: 3rem; color: var(--color-text-muted);">
-                    <svg viewBox="0 0 24 24" width="64" height="64" style="margin: 0 auto 1rem; opacity: 0.3;" aria-hidden="true"><path fill="currentColor" d="M12 4.5C7 4.5 2.73 7.61 1 11.5 2.73 15.39 7 18.5 12 18.5s9.27-3.11 11-7C21.27 7.61 17 4.5 12 4.5zM12 17c-3.86 0-7-2.34-7-7s3.14-7 7 7-3.14 7-7 7z"/></svg>
-                    <h3>No monitoring committee members (Group 2)</h3>
-                    <p>Data will be available soon</p>
-                </div>
-            `;
-            return;
-        }
-
-        this.container.innerHTML = visibleMembers.map((member, index) => `
-            <article class="committee-member" style="animation-delay: ${index * 100}ms" data-animate="fade-up">
-                <div class="member-avatar avatar avatar-lg avatar-ring" style="background-image: url('${Utils.sanitizeHTML(member.photo)}');">
-                    ${member.photo.includes('placeholder') ? '<span>' + member.name.charAt(0) + '</span>' : ''}
-                </div>
-                <h4 class="member-name">${Utils.sanitizeHTML(member.name)}</h4>
-                <p class="member-role">${Utils.sanitizeHTML(member.position)}</p>
-            </article>
-        `).join('');
+        toast.querySelector('.toast-close').addEventListener('click', removeToast);
+        setTimeout(removeToast, 4000);
     }
 }
 
@@ -3447,19 +3206,18 @@ class ParticlesManager {
 
 // ============================================================================
 // Past Papers Manager (Enhanced with Google Drive CSV via PapaParse)
+// 4 Categories: Maths & Bio, Commerce, Arts, Technology
 // ============================================================================
 class PastPapersManager {
     constructor() {
         this.tabs = document.querySelectorAll('.past-papers-tab');
         this.containers = {
-            bio: document.querySelector('[data-past-papers-container]'),
-            maths: document.querySelector('[data-past-papers-container-maths]'),
+            'maths-bio': document.querySelector('[data-past-papers-container]'),
             commerce: document.querySelector('[data-past-papers-container-commerce]'),
-            biotech: document.querySelector('[data-past-papers-container-biotech]'),
-            etech: document.querySelector('[data-past-papers-container-etech]'),
-            arts: document.querySelector('[data-past-papers-container-arts]')
+            arts: document.querySelector('[data-past-papers-container-arts]'),
+            technology: document.querySelector('[data-past-papers-container-technology]')
         };
-        this.currentCategory = 'bio';
+        this.currentCategory = 'maths-bio';
         this.data = {};
         this.csvCache = new Map();
         this.loadingStates = new Set();
@@ -3469,14 +3227,15 @@ class PastPapersManager {
     async init() {
         await this.loadData();
         this.bindTabs();
-        this.renderCategory(this.currentCategory);
+        // Render ALL categories on load so 4 tiles are visible by default
+        Object.keys(this.containers).forEach(cat => this.renderCategory(cat));
         // Listen for storage changes from admin panel (cross-tab sync)
         window.addEventListener('storage', (e) => {
             if (e.key === 'tdusa-past-papers') {
-                this.loadData().then(() => this.renderCategory(this.currentCategory));
+                this.loadData().then(() => Object.keys(this.containers).forEach(cat => this.renderCategory(cat)));
             }
             if (e.key && e.key.startsWith('tdusa-visibility-')) {
-                this.renderCategory(this.currentCategory);
+                Object.keys(this.containers).forEach(cat => this.renderCategory(cat));
             }
         });
         // Listen for BroadcastChannel messages from admin panel (same-tab sync)
@@ -3490,10 +3249,10 @@ class PastPapersManager {
                 channel.onmessage = (event) => {
                     const { key } = event.data;
                     if (key === 'pastPapers') {
-                        this.loadData().then(() => this.renderCategory(this.currentCategory));
+                        this.loadData().then(() => Object.keys(this.containers).forEach(cat => this.renderCategory(cat)));
                     }
                     if (key && key.startsWith('visibility-')) {
-                        this.renderCategory(this.currentCategory);
+                        Object.keys(this.containers).forEach(cat => this.renderCategory(cat));
                     }
                 };
             }
@@ -3590,17 +3349,13 @@ class PastPapersManager {
 
     getEmbeddedData() {
         return {
-            bio: [
-                { id: 'bio-2025', title: 'TDUSA Pilot Exam - Biology 2025', year: '2025', url: '/assets/past-papers/bio-2025.pdf' },
-                { id: 'bio-2024', title: 'TDUSA Pilot Exam - Biology 2024', year: '2024', url: '/assets/past-papers/bio-2024.pdf' },
-                { id: 'bio-2023', title: 'TDUSA Pilot Exam - Biology 2023', year: '2023', url: '/assets/past-papers/bio-2023.pdf' },
-                { id: 'bio-2022', title: 'TDUSA Pilot Exam - Biology 2022', year: '2022', url: '/assets/past-papers/bio-2022.pdf' }
-            ],
-            maths: [
-                { id: 'maths-2025', title: 'TDUSA Pilot Exam - Physical Science 2025', year: '2025', url: '/assets/past-papers/maths-2025.pdf' },
-                { id: 'maths-2024', title: 'TDUSA Pilot Exam - Physical Science 2024', year: '2024', url: '/assets/past-papers/maths-2024.pdf' },
-                { id: 'maths-2023', title: 'TDUSA Pilot Exam - Physical Science 2023', year: '2023', url: '/assets/past-papers/maths-2023.pdf' },
-                { id: 'maths-2022', title: 'TDUSA Pilot Exam - Physical Science 2022', year: '2022', url: '/assets/past-papers/maths-2022.pdf' }
+            'maths-bio': [
+                { id: 'maths-bio-2025', title: 'TDUSA Pilot Exam - Mathematics 2025', year: '2025', url: '/assets/past-papers/maths-2025.pdf', subject: 'Mathematics' },
+                { id: 'maths-bio-2024', title: 'TDUSA Pilot Exam - Biology 2025', year: '2025', url: '/assets/past-papers/bio-2025.pdf', subject: 'Biology' },
+                { id: 'maths-bio-2023', title: 'TDUSA Pilot Exam - Mathematics 2024', year: '2024', url: '/assets/past-papers/maths-2024.pdf', subject: 'Mathematics' },
+                { id: 'maths-bio-2022', title: 'TDUSA Pilot Exam - Biology 2024', year: '2024', url: '/assets/past-papers/bio-2024.pdf', subject: 'Biology' },
+                { id: 'maths-bio-2021', title: 'TDUSA Pilot Exam - Mathematics 2023', year: '2023', url: '/assets/past-papers/maths-2023.pdf', subject: 'Mathematics' },
+                { id: 'maths-bio-2020', title: 'TDUSA Pilot Exam - Biology 2023', year: '2023', url: '/assets/past-papers/bio-2023.pdf', subject: 'Biology' }
             ],
             commerce: [
                 { id: 'commerce-2025', title: 'TDUSA Pilot Exam - Commerce 2025', year: '2025', url: '/assets/past-papers/commerce-2025.pdf' },
@@ -3608,20 +3363,18 @@ class PastPapersManager {
                 { id: 'commerce-2023', title: 'TDUSA Pilot Exam - Commerce 2023', year: '2023', url: '/assets/past-papers/commerce-2023.pdf' },
                 { id: 'commerce-2022', title: 'TDUSA Pilot Exam - Commerce 2022', year: '2022', url: '/assets/past-papers/commerce-2022.pdf' }
             ],
-            biotech: [
-                { id: 'biotech-2025', title: 'TDUSA Pilot Exam - Bio Technology 2025', year: '2025', url: '/assets/past-papers/biotech-2025.pdf' },
-                { id: 'biotech-2024', title: 'TDUSA Pilot Exam - Bio Technology 2024', year: '2024', url: '/assets/past-papers/biotech-2024.pdf' },
-                { id: 'biotech-2023', title: 'TDUSA Pilot Exam - Bio Technology 2023', year: '2023', url: '/assets/past-papers/biotech-2023.pdf' }
-            ],
-            etech: [
-                { id: 'etech-2025', title: 'TDUSA Pilot Exam - Engineering Technology 2025', year: '2025', url: '/assets/past-papers/etech-2025.pdf' },
-                { id: 'etech-2024', title: 'TDUSA Pilot Exam - Engineering Technology 2024', year: '2024', url: '/assets/past-papers/etech-2024.pdf' },
-                { id: 'etech-2023', title: 'TDUSA Pilot Exam - Engineering Technology 2023', year: '2023', url: '/assets/past-papers/etech-2023.pdf' }
-            ],
             arts: [
                 { id: 'arts-2025', title: 'TDUSA Pilot Exam - Arts 2025', year: '2025', url: '/assets/past-papers/arts-2025.pdf' },
                 { id: 'arts-2024', title: 'TDUSA Pilot Exam - Arts 2024', year: '2024', url: '/assets/past-papers/arts-2024.pdf' },
                 { id: 'arts-2023', title: 'TDUSA Pilot Exam - Arts 2023', year: '2023', url: '/assets/past-papers/arts-2023.pdf' }
+            ],
+            technology: [
+                { id: 'tech-2025', title: 'TDUSA Pilot Exam - Bio Technology 2025', year: '2025', url: '/assets/past-papers/biotech-2025.pdf', subject: 'Bio Technology' },
+                { id: 'tech-2024', title: 'TDUSA Pilot Exam - Engineering Technology 2025', year: '2025', url: '/assets/past-papers/etech-2025.pdf', subject: 'Engineering Technology' },
+                { id: 'tech-2023', title: 'TDUSA Pilot Exam - Bio Technology 2024', year: '2024', url: '/assets/past-papers/biotech-2024.pdf', subject: 'Bio Technology' },
+                { id: 'tech-2022', title: 'TDUSA Pilot Exam - Engineering Technology 2024', year: '2024', url: '/assets/past-papers/etech-2024.pdf', subject: 'Engineering Technology' },
+                { id: 'tech-2021', title: 'TDUSA Pilot Exam - Bio Technology 2023', year: '2023', url: '/assets/past-papers/biotech-2023.pdf', subject: 'Bio Technology' },
+                { id: 'tech-2020', title: 'TDUSA Pilot Exam - Engineering Technology 2023', year: '2023', url: '/assets/past-papers/etech-2023.pdf', subject: 'Engineering Technology' }
             ]
         };
     }
@@ -3640,12 +3393,10 @@ class PastPapersManager {
 
     formatCategory(category) {
         const categories = {
-            bio: 'Biology',
-            maths: 'Physical Science',
+            'maths-bio': 'Mathematics & Biology',
             commerce: 'Commerce',
-            biotech: 'Bio Technology',
-            etech: 'Engineering Technology',
-            arts: 'Arts'
+            arts: 'Arts',
+            technology: 'Technology'
         };
         return categories[category] || category;
     }
@@ -3782,6 +3533,9 @@ class PastPapersManager {
             // Calculate stagger delay for hover animation
             const staggerDelay = index * 50;
 
+            // Build subject display for combined categories
+            const subjectDisplay = paper.subject ? `<span class="past-paper-subject">${Utils.sanitizeHTML(paper.subject)}</span>` : '';
+
             return `
                 <article class="past-paper-card" style="animation-delay: ${staggerDelay}ms; --stagger-delay: ${staggerDelay}ms;" data-animate="fade-up">
                     <header class="past-paper-card-header">
@@ -3790,6 +3544,7 @@ class PastPapersManager {
                     </header>
                     <div class="past-paper-card-body">
                         <h4 class="past-paper-title">${Utils.sanitizeHTML(paper.title)}</h4>
+                        ${subjectDisplay ? `<div class="past-paper-meta" style="margin-bottom: 0.5rem;">${subjectDisplay}</div>` : ''}
                         <div class="past-paper-meta">
                             <span><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11z"/></svg> ${Utils.sanitizeHTML(paper.year)}</span>
                             ${paper.source === 'google-drive' ? '<span><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg> Google Drive</span>' : ''}
@@ -3903,12 +3658,20 @@ class ServiceWorkerManager {
 }
 
 // ============================================================================
-// Testimonials Manager (TDUSApre inspired)
+// Testimonials Manager (TDUSApre inspired sliding carousel)
+// Auto-slides every 3 seconds, shows one testimonial at a time
 // ============================================================================
 class TestimonialsManager {
     constructor() {
-        this.container = document.getElementById('testimonials-grid');
+        this.track = document.getElementById('testimonial-track');
+        this.dotsContainer = document.getElementById('testimonial-dots');
+        this.prevBtn = document.getElementById('testimonial-prev');
+        this.nextBtn = document.getElementById('testimonial-next');
         this.testimonials = this.getTestimonialsData();
+        this.currentIndex = 0;
+        this.autoSlideInterval = null;
+        this.autoSlideDelay = 3000; // 3 seconds
+        this.isAnimating = false;
         this.init();
     }
 
@@ -3938,25 +3701,185 @@ class TestimonialsManager {
 
     init() {
         this.render();
+        this.bindEvents();
+        this.startAutoSlide();
+        this.setupBroadcastListener();
+    }
+
+    setupBroadcastListener() {
+        try {
+            if (typeof BroadcastChannel !== 'undefined') {
+                const channel = new BroadcastChannel('tdusa-data-sync');
+                channel.onmessage = (event) => {
+                    const { key } = event.data;
+                    if (key === 'testimonials') {
+                        this.testimonials = this.getTestimonialsData();
+                        this.currentIndex = 0;
+                        this.render();
+                        this.goToSlide(0);
+                    }
+                };
+            }
+        } catch (e) {
+            console.warn('BroadcastChannel not available for testimonials:', e);
+        }
     }
 
     render() {
-        if (!this.container) return;
+        if (!this.track) return;
 
-        this.container.innerHTML = this.testimonials.map((testimonial, index) => `
-            <article class="testimonial-card" style="animation-delay: ${index * 150}ms" data-animate="fade-up">
-                <div class="testimonial-avatar">
-                    <img src="${Utils.sanitizeHTML(testimonial.image)}"
-                         alt="${Utils.sanitizeHTML(testimonial.name)}"
-                         loading="lazy"
-                         onerror="this.src='/assets/images/testimonial/placeholder.jpg'; this.onerror=null;">
-                </div>
-                <div class="testimonial-content">
-                    <p>"${Utils.sanitizeHTML(testimonial.quote)}"</p>
-                    <p class="testimonial-cite"><strong>${Utils.sanitizeHTML(testimonial.name)}</strong><br>${Utils.sanitizeHTML(testimonial.role)}</p>
-                </div>
-            </article>
+        this.track.innerHTML = this.testimonials.map((testimonial, index) => `
+            <div class="testimonial-slide" data-index="${index}">
+                <article class="testimonial-card" data-animate="fade-up">
+                    <div class="testimonial-avatar">
+                        <img src="${Utils.sanitizeHTML(testimonial.image)}"
+                             alt="${Utils.sanitizeHTML(testimonial.name)}"
+                             loading="lazy"
+                             onerror="this.src='/assets/images/testimonial/placeholder.jpg'; this.onerror=null;">
+                    </div>
+                    <div class="testimonial-content">
+                        <p>"${Utils.sanitizeHTML(testimonial.quote)}"</p>
+                        <p class="testimonial-cite"><strong>${Utils.sanitizeHTML(testimonial.name)}</strong><br><span>${Utils.sanitizeHTML(testimonial.role)}</span></p>
+                    </div>
+                </article>
+            </div>
         `).join('');
+
+        // Render dots
+        if (this.dotsContainer) {
+            this.dotsContainer.innerHTML = this.testimonials.map((_, index) => `
+                <button class="testimonial-dot ${index === 0 ? 'active' : ''}"
+                        role="tab"
+                        aria-label="Go to testimonial ${index + 1}"
+                        aria-selected="${index === 0}"
+                        data-index="${index}"></button>
+            `).join('');
+        }
+    }
+
+    bindEvents() {
+        // Navigation buttons
+        if (this.prevBtn) {
+            this.prevBtn.addEventListener('click', () => this.prevSlide());
+        }
+        if (this.nextBtn) {
+            this.nextBtn.addEventListener('click', () => this.nextSlide());
+        }
+
+        // Dot navigation
+        if (this.dotsContainer) {
+            this.dotsContainer.addEventListener('click', (e) => {
+                const dot = e.target.closest('.testimonial-dot');
+                if (dot) {
+                    const index = parseInt(dot.dataset.index, 10);
+                    this.goToSlide(index);
+                }
+            });
+        }
+
+        // Pause auto-slide on hover
+        const carousel = document.querySelector('.testimonial-carousel');
+        if (carousel) {
+            carousel.addEventListener('mouseenter', () => this.stopAutoSlide());
+            carousel.addEventListener('mouseleave', () => this.startAutoSlide());
+
+            // Pause on focus (accessibility)
+            carousel.addEventListener('focusin', () => this.stopAutoSlide());
+            carousel.addEventListener('focusout', () => this.startAutoSlide());
+        }
+
+        // Touch/swipe support
+        this.setupTouchSupport();
+    }
+
+    setupTouchSupport() {
+        let startX = 0;
+        let startY = 0;
+        let isDragging = false;
+
+        this.track.addEventListener('touchstart', (e) => {
+            startX = e.touches[0].clientX;
+            startY = e.touches[0].clientY;
+            isDragging = true;
+            this.stopAutoSlide();
+        }, { passive: true });
+
+        this.track.addEventListener('touchmove', (e) => {
+            if (!isDragging) return;
+            const deltaX = e.touches[0].clientX - startX;
+            const deltaY = e.touches[0].clientY - startY;
+
+            // Only handle horizontal swipes
+            if (Math.abs(deltaX) > Math.abs(deltaY) && Math.abs(deltaX) > 30) {
+                e.preventDefault();
+            }
+        }, { passive: false });
+
+        this.track.addEventListener('touchend', (e) => {
+            if (!isDragging) return;
+            isDragging = false;
+
+            const deltaX = e.changedTouches[0].clientX - startX;
+            if (Math.abs(deltaX) > 50) {
+                if (deltaX > 0) {
+                    this.prevSlide();
+                } else {
+                    this.nextSlide();
+                }
+            }
+            this.startAutoSlide();
+        }, { passive: true });
+    }
+
+    goToSlide(index) {
+        if (this.isAnimating || index === this.currentIndex) return;
+        if (index < 0) index = this.testimonials.length - 1;
+        if (index >= this.testimonials.length) index = 0;
+
+        this.isAnimating = true;
+        this.currentIndex = index;
+
+        // Update track position
+        const translateX = -index * 100;
+        this.track.style.transform = `translateX(${translateX}%)`;
+
+        // Update dots
+        if (this.dotsContainer) {
+            this.dotsContainer.querySelectorAll('.testimonial-dot').forEach((dot, i) => {
+                const isActive = i === index;
+                dot.classList.toggle('active', isActive);
+                dot.setAttribute('aria-selected', isActive);
+            });
+        }
+
+        // Reset animation flag after transition
+        setTimeout(() => {
+            this.isAnimating = false;
+        }, 500);
+    }
+
+    nextSlide() {
+        const nextIndex = (this.currentIndex + 1) % this.testimonials.length;
+        this.goToSlide(nextIndex);
+    }
+
+    prevSlide() {
+        const prevIndex = (this.currentIndex - 1 + this.testimonials.length) % this.testimonials.length;
+        this.goToSlide(prevIndex);
+    }
+
+    startAutoSlide() {
+        this.stopAutoSlide();
+        this.autoSlideInterval = setInterval(() => {
+            this.nextSlide();
+        }, this.autoSlideDelay);
+    }
+
+    stopAutoSlide() {
+        if (this.autoSlideInterval) {
+            clearInterval(this.autoSlideInterval);
+            this.autoSlideInterval = null;
+        }
     }
 }
 

@@ -12,9 +12,6 @@ const ADMIN_CONFIG = {
         theme: 'tdusa-theme',
         content: 'tdusa-content',
         committee: 'tdusa-committee',
-        monitoringCommittee: 'tdusa-monitoring-committee',
-        monitoringCommittee1: 'tdusa-monitoring-committee-1',
-        monitoringCommittee2: 'tdusa-monitoring-committee-2',
         patrons: 'tdusa-patrons',
         auditor: 'tdusa-auditor',
         vizhuthuhal: 'tdusa-vizhuthuhal',
@@ -137,12 +134,6 @@ const ADMIN_CONFIG = {
             { id: '12-2024', name: 'Parvathi Tharmarajah', position: 'External Affairs', photo: '/assets/images/committee/placeholder.svg', year: '2024' },
             { id: '13-2024', name: 'Saraswathi Rajendran', position: 'Women\'s Representative', photo: '/assets/images/committee/placeholder.svg', year: '2024' }
         ],
-        monitoringCommittee: [
-            { id: 'm1', name: 'Arun Tharmalingam', position: 'Chief Monitor', photo: '/assets/images/patron/mon1.jpg' },
-            { id: 'm2', name: 'Priya Sivakumar', position: 'Senior Monitor', photo: '/assets/images/patron/mon2.jpg' },
-            { id: 'm3', name: 'Kumar Rajaratnam', position: 'Monitor', photo: '/assets/images/patron/mon4.jpg' },
-            { id: 'm4', name: 'Devi Navaratnam', position: 'Monitor', photo: '/assets/images/patron/mon5.jpg' }
-        ],
         events: [
             { id: '1', title: 'TDUSA Pilot Exam 2025', category: 'pilot', date: '2025-08-15', description: 'Annual pilot examination for A/L students across Trincomalee District', image: '/assets/images/events/pilot-exam-2025.jpg', gallery: ['/assets/images/events/pilot-1.jpg', '/assets/images/events/pilot-2.jpg', '/assets/images/events/pilot-3.jpg'] },
             { id: '2', title: 'Leadership Workshop 2025', category: 'academic', date: '2025-06-20', description: 'Three-day leadership development workshop with industry experts', image: '/assets/images/events/leadership-2025.jpg', gallery: ['/assets/images/events/leadership-1.jpg', '/assets/images/events/leadership-2.jpg'] },
@@ -185,18 +176,6 @@ const ADMIN_CONFIG = {
             { id: 'p3', name: 'Prof. T. Mugunthan', position: 'Dean, Faculty of Commerce', photo: '/assets/images/patron/placeholder.svg' },
             { id: 'p4', name: 'Dr. S. Tharmalingam', position: 'Senior Lecturer, Dept. of Physics', photo: '/assets/images/patron/placeholder.svg' }
         ],
-        monitoringCommittee1: [
-            { id: 'mc1-1', name: 'Arun Tharmalingam', position: 'Chief Monitor', photo: '/assets/images/patron/mon1.jpg' },
-            { id: 'mc1-2', name: 'Priya Sivakumar', position: 'Senior Monitor', photo: '/assets/images/patron/mon2.jpg' },
-            { id: 'mc1-3', name: 'Kumar Rajaratnam', position: 'Monitor', photo: '/assets/images/patron/mon4.jpg' },
-            { id: 'mc1-4', name: 'Devi Navaratnam', position: 'Monitor', photo: '/assets/images/patron/mon5.jpg' }
-        ],
-        monitoringCommittee2: [
-            { id: 'mc2-1', name: 'Rajesh Kanesalingam', position: 'Chief Monitor', photo: '/assets/images/patron/mon6.jpg' },
-            { id: 'mc2-2', name: 'Anjali Mahendran', position: 'Senior Monitor', photo: '/assets/images/patron/mon7.jpg' },
-            { id: 'mc2-3', name: 'Suresh Kumar', position: 'Monitor', photo: '/assets/images/patron/patron1.jpg' },
-            { id: 'mc2-4', name: 'Meera Kanesalingam', position: 'Monitor', photo: '/assets/images/patron/patron2.jpg' }
-        ],
         auditor: {
             id: 'aud-1',
             name: 'Mr. S. Thavakumar',
@@ -218,29 +197,25 @@ const ADMIN_CONFIG = {
             ctaLink: '#events'
         },
         pastPapers: {
-            bio: [
-                { id: 'bio-1', title: 'Biology Pilot Exam 2024', year: '2024', fileUrl: '/assets/papers/bio-2024.pdf', fileType: 'pdf' },
-                { id: 'bio-2', title: 'Biology Pilot Exam 2023', year: '2023', fileUrl: '/assets/papers/bio-2023.pdf', fileType: 'pdf' }
-            ],
-            maths: [
-                { id: 'maths-1', title: 'Physical Science Pilot Exam 2024', year: '2024', fileUrl: '/assets/papers/maths-2024.pdf', fileType: 'pdf' },
-                { id: 'maths-2', title: 'Physical Science Pilot Exam 2023', year: '2023', fileUrl: '/assets/papers/maths-2023.pdf', fileType: 'pdf' }
+            'maths-bio': [
+                { id: 'maths-bio-1', title: 'Mathematics Pilot Exam 2024', year: '2024', fileUrl: '/assets/papers/maths-2024.pdf', fileType: 'pdf', subject: 'Mathematics' },
+                { id: 'maths-bio-2', title: 'Biology Pilot Exam 2024', year: '2024', fileUrl: '/assets/papers/bio-2024.pdf', fileType: 'pdf', subject: 'Biology' },
+                { id: 'maths-bio-3', title: 'Mathematics Pilot Exam 2023', year: '2023', fileUrl: '/assets/papers/maths-2023.pdf', fileType: 'pdf', subject: 'Mathematics' },
+                { id: 'maths-bio-4', title: 'Biology Pilot Exam 2023', year: '2023', fileUrl: '/assets/papers/bio-2023.pdf', fileType: 'pdf', subject: 'Biology' }
             ],
             commerce: [
                 { id: 'commerce-1', title: 'Commerce Pilot Exam 2024', year: '2024', fileUrl: '/assets/papers/commerce-2024.pdf', fileType: 'pdf' },
                 { id: 'commerce-2', title: 'Commerce Pilot Exam 2023', year: '2023', fileUrl: '/assets/papers/commerce-2023.pdf', fileType: 'pdf' }
             ],
-            biotech: [
-                { id: 'biotech-1', title: 'Bio Technology Pilot Exam 2024', year: '2024', fileUrl: '/assets/papers/biotech-2024.pdf', fileType: 'pdf' },
-                { id: 'biotech-2', title: 'Bio Technology Pilot Exam 2023', year: '2023', fileUrl: '/assets/papers/biotech-2023.pdf', fileType: 'pdf' }
-            ],
-            etech: [
-                { id: 'etech-1', title: 'Engineering Technology Pilot Exam 2024', year: '2024', fileUrl: '/assets/papers/etech-2024.pdf', fileType: 'pdf' },
-                { id: 'etech-2', title: 'Engineering Technology Pilot Exam 2023', year: '2023', fileUrl: '/assets/papers/etech-2023.pdf', fileType: 'pdf' }
-            ],
             arts: [
                 { id: 'arts-1', title: 'Arts Pilot Exam 2024', year: '2024', fileUrl: '/assets/papers/arts-2024.pdf', fileType: 'pdf' },
                 { id: 'arts-2', title: 'Arts Pilot Exam 2023', year: '2023', fileUrl: '/assets/papers/arts-2023.pdf', fileType: 'pdf' }
+            ],
+            technology: [
+                { id: 'tech-1', title: 'Bio Technology Pilot Exam 2024', year: '2024', fileUrl: '/assets/papers/biotech-2024.pdf', fileType: 'pdf', subject: 'Bio Technology' },
+                { id: 'tech-2', title: 'Engineering Technology Pilot Exam 2024', year: '2024', fileUrl: '/assets/papers/etech-2024.pdf', fileType: 'pdf', subject: 'Engineering Technology' },
+                { id: 'tech-3', title: 'Bio Technology Pilot Exam 2023', year: '2023', fileUrl: '/assets/papers/biotech-2023.pdf', fileType: 'pdf', subject: 'Bio Technology' },
+                { id: 'tech-4', title: 'Engineering Technology Pilot Exam 2023', year: '2023', fileUrl: '/assets/papers/etech-2023.pdf', fileType: 'pdf', subject: 'Engineering Technology' }
             ]
         }
     }
@@ -1085,7 +1060,6 @@ class SidebarManager {
             dashboard: 'Dashboard',
             content: 'Page Content',
             committee: 'Committee Members',
-            'monitoring-committee': 'Monitoring Committee',
             events: 'Events & Gallery',
             'pilot-exam': 'Pilot Exam Results',
             visibility: 'Visibility Controls',
@@ -1553,7 +1527,6 @@ class CommitteeManager {
         let storageKey;
         switch (type) {
             case 'committee': storageKey = 'committee'; break;
-            case 'monitoringCommittee': storageKey = 'monitoringCommittee'; break;
             case 'events': storageKey = 'events'; break;
             case 'gallery': storageKey = 'gallery'; break;
         }
@@ -1648,194 +1621,6 @@ class CommitteeManager {
 
         const committee = (this.dataStore.get('committee') || []).filter(m => m.id !== id);
         this.dataStore.set('committee', committee);
-        this.renderTable();
-        AdminUtils.showToast('Member deleted', 'success');
-    }
-
-    handlePhotoPreview(e, previewId) {
-        const file = e.target.files[0];
-        if (!file) return;
-
-        const preview = document.getElementById(previewId);
-        const url = URL.createObjectURL(file);
-        preview.innerHTML = `<img src="${url}" alt="Preview" style="width: 48px; height: 48px; border-radius: var(--radius-md); object-fit: cover;">`;
-    }
-}
-
-// ============================================================================
-// Monitoring Committee Manager
-// ============================================================================
-class MonitoringCommitteeManager {
-    constructor(dataStore) {
-        this.dataStore = dataStore;
-        this.init();
-    }
-
-    init() {
-        this.bindEvents();
-        this.renderTable();
-    }
-
-    bindEvents() {
-        document.getElementById('add-monitoring-member-btn')?.addEventListener('click', () => this.openModal());
-
-        document.getElementById('monitoring-member-form')?.addEventListener('submit', (e) => this.saveMember(e));
-
-        document.getElementById('monitoring-member-photo-btn')?.addEventListener('click', () => {
-            document.getElementById('monitoring-member-photo')?.click();
-        });
-        document.getElementById('monitoring-member-photo')?.addEventListener('change', (e) => this.handlePhotoPreview(e, 'monitoring-member-photo-preview'));
-
-        document.querySelectorAll('#monitoring-member-modal [data-close]').forEach(btn => {
-            btn.addEventListener('click', () => AdminUtils.hideModal('monitoring-member-modal'));
-        });
-    }
-
-    renderTable() {
-        const monitoringCommittee = this.dataStore.get('monitoringCommittee') || [];
-        const tbody = document.getElementById('monitoring-committee-tbody');
-
-        if (monitoringCommittee.length === 0) {
-            tbody.innerHTML = `
-                <tr>
-                    <td colspan="5" style="text-align: center; padding: 3rem; color: var(--color-text-muted);">
-                        No monitoring committee members
-                    </td>
-                </tr>
-            `;
-            return;
-        }
-
-        tbody.innerHTML = monitoringCommittee.map(member => `
-            <tr data-id="${member.id}">
-                <td>
-                    <img src="${AdminUtils.sanitizeHTML(member.photo)}" alt="${AdminUtils.sanitizeHTML(member.name)}" class="member-photo" onerror="this.src='/assets/images/committee/placeholder.svg'">
-                </td>
-                <td>${AdminUtils.sanitizeHTML(member.name)}</td>
-                <td>${AdminUtils.sanitizeHTML(member.position)}</td>
-                <td>
-                    <label class="toggle-switch" title="Toggle visibility on website">
-                        <input type="checkbox" class="visibility-toggle" data-id="${member.id}" data-type="monitoringCommittee" ${member.visible !== false ? 'checked' : ''} aria-label="Show ${AdminUtils.sanitizeHTML(member.name)} on website">
-                        <span class="toggle-slider"></span>
-                    </label>
-                </td>
-                <td>
-                    <div class="table-actions">
-                        <button class="btn-icon" data-edit="${member.id}" aria-label="Edit"><svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path fill="currentColor" d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
-                        <button class="btn-icon delete" data-delete="${member.id}" aria-label="Delete"><svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12z"/></svg></button>
-                    </div>
-                </td>
-            </tr>
-        `).join('');
-
-        tbody.querySelectorAll('[data-edit]').forEach(btn => {
-            btn.addEventListener('click', () => this.openModal(btn.dataset.edit));
-        });
-        tbody.querySelectorAll('[data-delete]').forEach(btn => {
-            btn.addEventListener('click', () => this.deleteMember(btn.dataset.delete));
-        });
-
-        tbody.querySelectorAll('.visibility-toggle').forEach(toggle => {
-            toggle.addEventListener('change', (e) => this.toggleVisibility(e.target));
-        });
-    }
-
-    toggleVisibility(toggle) {
-        const id = toggle.dataset.id;
-        const type = toggle.dataset.type;
-        const visible = toggle.checked;
-
-        let storageKey;
-        switch (type) {
-            case 'monitoringCommittee': storageKey = 'monitoringCommittee'; break;
-            case 'committee': storageKey = 'committee'; break;
-            case 'events': storageKey = 'events'; break;
-            case 'gallery': storageKey = 'gallery'; break;
-        }
-
-        if (storageKey) {
-            const items = this.dataStore.get(storageKey) || [];
-            const item = items.find(m => m.id === id);
-            if (item) {
-                item.visible = visible;
-                this.dataStore.set(storageKey, items);
-                AdminUtils.showToast(`${type} visibility updated`, 'success');
-            }
-        }
-    }
-
-    openModal(id = null) {
-        const form = document.getElementById('monitoring-member-form');
-        form.reset();
-        document.getElementById('monitoring-member-id').value = '';
-        document.getElementById('monitoring-member-photo-preview').innerHTML = '';
-
-        const title = document.getElementById('monitoring-member-modal-title');
-
-        if (id) {
-            const member = (this.dataStore.get('monitoringCommittee') || []).find(m => m.id === id);
-            if (member) {
-                title.textContent = 'Edit Monitoring Committee Member';
-                document.getElementById('monitoring-member-id').value = member.id;
-                document.getElementById('monitoring-member-name').value = member.name;
-                document.getElementById('monitoring-member-position').value = member.position;
-                if (member.photo) {
-                    document.getElementById('monitoring-member-photo-preview').innerHTML = `
-                        <img src="${AdminUtils.sanitizeHTML(member.photo)}" alt="Preview" style="width: 48px; height: 48px; border-radius: var(--radius-md); object-fit: cover;">
-                    `;
-                }
-            }
-        } else {
-            title.textContent = 'Add Monitoring Committee Member';
-        }
-
-        AdminUtils.showModal('monitoring-member-modal');
-    }
-
-    async saveMember(e) {
-        e.preventDefault();
-
-        const id = document.getElementById('monitoring-member-id').value;
-        const photoInput = document.getElementById('monitoring-member-photo');
-        let photo = '';
-
-        if (photoInput.files[0]) {
-            photo = await AdminUtils.readFileAsDataURL(photoInput.files[0]);
-        } else if (id) {
-            const existing = (this.dataStore.get('monitoringCommittee') || []).find(m => m.id === id);
-            photo = existing?.photo || '';
-        } else {
-            photo = '/assets/images/committee/placeholder.svg';
-        }
-
-        const member = {
-            id: id || AdminUtils.generateId(),
-            name: document.getElementById('monitoring-member-name').value,
-            position: document.getElementById('monitoring-member-position').value,
-            photo
-        };
-
-        const monitoringCommittee = this.dataStore.get('monitoringCommittee') || [];
-        const index = monitoringCommittee.findIndex(m => m.id === member.id);
-
-        if (index >= 0) {
-            monitoringCommittee[index] = member;
-        } else {
-            monitoringCommittee.push(member);
-        }
-
-        this.dataStore.set('monitoringCommittee', monitoringCommittee);
-        this.renderTable();
-        AdminUtils.hideModal('monitoring-member-modal');
-        AdminUtils.showToast(id ? 'Member updated' : 'Member added', 'success');
-    }
-
-    async deleteMember(id) {
-        const confirmed = await AdminUtils.confirmAction('Are you sure you want to delete this monitoring committee member?');
-        if (!confirmed) return;
-
-        const monitoringCommittee = (this.dataStore.get('monitoringCommittee') || []).filter(m => m.id !== id);
-        this.dataStore.set('monitoringCommittee', monitoringCommittee);
         this.renderTable();
         AdminUtils.showToast('Member deleted', 'success');
     }
@@ -2037,7 +1822,6 @@ class EventsManager {
             case 'events': storageKey = 'events'; break;
             case 'gallery': storageKey = 'gallery'; break;
             case 'committee': storageKey = 'committee'; break;
-            case 'monitoringCommittee': storageKey = 'monitoringCommittee'; break;
         }
 
         if (storageKey) {
@@ -2880,7 +2664,6 @@ class VisibilityControlsManager {
             this.updateCommitteeYearDisplay();
             this.renderAll();
             this.dataStore.subscribe('committee', () => this.renderCommitteeVisibility());
-            this.dataStore.subscribe('monitoringCommittee', () => this.renderMonitoringCommitteeVisibility());
             this.dataStore.subscribe('events', () => this.renderEventsVisibility());
             this.dataStore.subscribe('gallery', () => this.renderGalleryVisibility());
             this.dataStore.subscribe('pilotExam', () => this.renderPilotExamVisibility());
@@ -2904,7 +2687,6 @@ class VisibilityControlsManager {
     renderAll() {
         try { this.renderSectionVisibility(); } catch (e) { console.error('renderSectionVisibility error:', e); }
         try { this.renderCommitteeVisibility(); } catch (e) { console.error('renderCommitteeVisibility error:', e); }
-        try { this.renderMonitoringCommitteeVisibility(); } catch (e) { console.error('renderMonitoringCommitteeVisibility error:', e); }
         try { this.renderEventsVisibility(); } catch (e) { console.error('renderEventsVisibility error:', e); }
         try { this.renderGalleryVisibility(); } catch (e) { console.error('renderGalleryVisibility error:', e); }
         try { this.renderPilotExamVisibility(); } catch (e) { console.error('renderPilotExamVisibility error:', e); }
@@ -2918,7 +2700,6 @@ class VisibilityControlsManager {
             { key: 'hero', label: 'Hero Section', defaultVisible: true },
             { key: 'about', label: 'About TDUSA', defaultVisible: true },
             { key: 'committee', label: 'Committee Members', defaultVisible: true },
-            { key: 'monitoring-committee', label: 'Monitoring Committee', defaultVisible: true },
             { key: 'events', label: 'Events & Gallery', defaultVisible: true },
             { key: 'pilot-exam', label: 'Pilot Exam Results', defaultVisible: true },
             { key: 'contact', label: 'Contact Section', defaultVisible: true }
@@ -2980,40 +2761,6 @@ class VisibilityControlsManager {
 
         container.querySelectorAll('.item-visibility-toggle[data-type="committee"]').forEach(toggle => {
             toggle.addEventListener('change', (e) => this.toggleItemVisibility(e.target, 'committee'));
-        });
-    }
-
-    renderMonitoringCommitteeVisibility() {
-        const container = document.getElementById('monitoring-committee-visibility-list');
-        if (!container) return;
-
-        const monitoringCommittee = this.dataStore.get('monitoringCommittee') || [];
-        const visibility = this.getVisibility('monitoringCommittee', {});
-
-        if (monitoringCommittee.length === 0) {
-            container.innerHTML = '<p class="empty-state">No monitoring committee members</p>';
-            return;
-        }
-
-        container.innerHTML = monitoringCommittee.map(member => {
-            const isVisible = visibility[member.id] !== false;
-            return `
-                <div class="visibility-item">
-                    <div class="visibility-info">
-                        <span class="visibility-label">${AdminUtils.sanitizeHTML(member.name)}</span>
-                        <span class="visibility-position">${AdminUtils.sanitizeHTML(member.position)}</span>
-                        <span class="visibility-badge ${isVisible ? 'visible' : 'hidden'}">${isVisible ? 'Visible' : 'Hidden'}</span>
-                    </div>
-                    <label class="toggle-switch" title="Toggle visibility">
-                        <input type="checkbox" class="item-visibility-toggle" data-type="monitoringCommittee" data-id="${member.id}" ${isVisible ? 'checked' : ''} aria-label="Show ${AdminUtils.sanitizeHTML(member.name)} on website">
-                        <span class="toggle-slider"></span>
-                    </label>
-                </div>
-            `;
-        }).join('');
-
-        container.querySelectorAll('.item-visibility-toggle[data-type="monitoringCommittee"]').forEach(toggle => {
-            toggle.addEventListener('change', (e) => this.toggleItemVisibility(e.target, 'monitoringCommittee'));
         });
     }
 
@@ -3181,9 +2928,6 @@ class DashboardStats {
 
     init() {
         this.dataStore.subscribe('committee', () => this.updateStats());
-        this.dataStore.subscribe('monitoringCommittee', () => this.updateStats());
-        this.dataStore.subscribe('monitoringCommittee1', () => this.updateStats());
-        this.dataStore.subscribe('monitoringCommittee2', () => this.updateStats());
         this.dataStore.subscribe('patrons', () => this.updateStats());
         this.dataStore.subscribe('events', () => this.updateStats());
         this.dataStore.subscribe('gallery', () => this.updateStats());
@@ -3194,9 +2938,6 @@ class DashboardStats {
 
     updateStats() {
         const committee = this.dataStore.get('committee') || [];
-        const monitoringCommittee = this.dataStore.get('monitoringCommittee') || [];
-        const monitoringCommittee1 = this.dataStore.get('monitoringCommittee1') || [];
-        const monitoringCommittee2 = this.dataStore.get('monitoringCommittee2') || [];
         const patrons = this.dataStore.get('patrons') || [];
         const events = this.dataStore.get('events') || [];
         const gallery = this.dataStore.get('gallery') || [];
@@ -3212,7 +2953,6 @@ class DashboardStats {
         }
 
         document.getElementById('stat-committee').textContent = committee.length;
-        document.getElementById('stat-monitoring').textContent = monitoringCommittee.length + monitoringCommittee1.length + monitoringCommittee2.length;
         document.getElementById('stat-events').textContent = events.length;
         document.getElementById('stat-gallery').textContent = gallery.length;
         document.getElementById('stat-results').textContent = Object.keys(pilotExam).length;
@@ -3402,248 +3142,6 @@ class PatronsManagerAdmin {
         const patrons = (this.dataStore.get('patrons') || []).filter(p => p.id !== id);
         await this.dataStore.save('patrons', patrons);
         AdminUtils.showToast('Patron deleted', 'success');
-    }
-}
-
-// ============================================================================
-// Monitoring Committee 1 Manager (Admin)
-// ============================================================================
-class MonitoringCommittee1ManagerAdmin {
-    constructor(dataStore) {
-        this.dataStore = dataStore;
-        this.init();
-    }
-
-    init() {
-        this.bindEvents();
-        this.loadData();
-        this.dataStore.subscribe('monitoringCommittee1', () => this.loadData());
-    }
-
-    bindEvents() {
-        document.getElementById('add-mc1-btn')?.addEventListener('click', () => this.openModal());
-        document.getElementById('mc1-form')?.addEventListener('submit', (e) => this.saveMember(e));
-    }
-
-    loadData() {
-        const members = this.dataStore.get('monitoringCommittee1') || [];
-        this.renderMembers(members);
-    }
-
-    renderMembers(members) {
-        const container = document.getElementById('mc1-list');
-        if (!container) return;
-
-        if (members.length === 0) {
-            container.innerHTML = '<p class="empty-state">No members added yet. Click "Add Member" to add one.</p>';
-            return;
-        }
-
-        container.innerHTML = members.map(member => `
-            <div class="admin-list-item" data-id="${member.id}">
-                <div class="item-preview">
-                    <div class="avatar avatar-sm" style="background-image: url('${AdminUtils.sanitizeHTML(member.photo)}');">${member.photo.includes('placeholder') ? member.name.charAt(0) : ''}</div>
-                </div>
-                <div class="item-info">
-                    <span class="item-name">${AdminUtils.sanitizeHTML(member.name)}</span>
-                    <span class="item-position">${AdminUtils.sanitizeHTML(member.position)}</span>
-                </div>
-                <div class="item-actions">
-                    <button class="btn-icon edit-btn" data-id="${member.id}" aria-label="Edit ${AdminUtils.sanitizeHTML(member.name)}"><svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a.996.996 0 0 0 0-1.41l-2.34-2.34a.996.996 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg></button>
-                    <button class="btn-icon delete-btn" data-id="${member.id}" aria-label="Delete ${AdminUtils.sanitizeHTML(member.name)}"><svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12z"/></svg></button>
-                </div>
-            </div>
-        `).join('');
-
-        container.querySelectorAll('.edit-btn').forEach(btn => {
-            btn.addEventListener('click', () => this.openModal(btn.dataset.id));
-        });
-        container.querySelectorAll('.delete-btn').forEach(btn => {
-            btn.addEventListener('click', () => this.deleteMember(btn.dataset.id));
-        });
-    }
-
-    openModal(editId = null) {
-        const modal = document.getElementById('mc1-modal');
-        const form = document.getElementById('mc1-form');
-        form.reset();
-        document.getElementById('mc1-id').value = '';
-        document.getElementById('mc1-preview').style.backgroundImage = '';
-
-        if (editId) {
-            const members = this.dataStore.get('monitoringCommittee1') || [];
-            const member = members.find(m => m.id === editId);
-            if (member) {
-                document.getElementById('mc1-id').value = member.id;
-                document.getElementById('mc1-name').value = member.name;
-                document.getElementById('mc1-position').value = member.position;
-                document.getElementById('mc1-photo').value = member.photo;
-                document.getElementById('mc1-preview').style.backgroundImage = `url('${member.photo}')`;
-                document.getElementById('mc1-modal-title').textContent = 'Edit Member';
-            }
-        } else {
-            document.getElementById('mc1-modal-title').textContent = 'Add Member';
-        }
-
-        AdminUtils.showModal('mc1-modal');
-    }
-
-    async saveMember(e) {
-        e.preventDefault();
-        const id = document.getElementById('mc1-id').value;
-        const name = document.getElementById('mc1-name').value.trim();
-        const position = document.getElementById('mc1-position').value.trim();
-        const photo = document.getElementById('mc1-photo').value.trim() || '/assets/images/committee/placeholder.svg';
-
-        if (!name || !position) {
-            AdminUtils.showToast('Please fill in all required fields', 'error');
-            return;
-        }
-
-        const members = this.dataStore.get('monitoringCommittee1') || [];
-
-        if (id) {
-            const index = members.findIndex(m => m.id === id);
-            if (index !== -1) {
-                members[index] = { ...members[index], name, position, photo };
-            }
-        } else {
-            members.push({ id: AdminUtils.generateId(), name, position, photo });
-        }
-
-        await this.dataStore.save('monitoringCommittee1', members);
-        AdminUtils.hideModal('mc1-modal');
-        AdminUtils.showToast(id ? 'Member updated' : 'Member added', 'success');
-    }
-
-    async deleteMember(id) {
-        const confirmed = await AdminUtils.confirmAction('Are you sure you want to delete this member?');
-        if (!confirmed) return;
-
-        const members = (this.dataStore.get('monitoringCommittee1') || []).filter(m => m.id !== id);
-        await this.dataStore.save('monitoringCommittee1', members);
-        AdminUtils.showToast('Member deleted', 'success');
-    }
-}
-
-// ============================================================================
-// Monitoring Committee 2 Manager (Admin)
-// ============================================================================
-class MonitoringCommittee2ManagerAdmin {
-    constructor(dataStore) {
-        this.dataStore = dataStore;
-        this.init();
-    }
-
-    init() {
-        this.bindEvents();
-        this.loadData();
-        this.dataStore.subscribe('monitoringCommittee2', () => this.loadData());
-    }
-
-    bindEvents() {
-        document.getElementById('add-mc2-btn')?.addEventListener('click', () => this.openModal());
-        document.getElementById('mc2-form')?.addEventListener('submit', (e) => this.saveMember(e));
-    }
-
-    loadData() {
-        const members = this.dataStore.get('monitoringCommittee2') || [];
-        this.renderMembers(members);
-    }
-
-    renderMembers(members) {
-        const container = document.getElementById('mc2-list');
-        if (!container) return;
-
-        if (members.length === 0) {
-            container.innerHTML = '<p class="empty-state">No members added yet. Click "Add Member" to add one.</p>';
-            return;
-        }
-
-        container.innerHTML = members.map(member => `
-            <div class="admin-list-item" data-id="${member.id}">
-                <div class="item-preview">
-                    <div class="avatar avatar-sm" style="background-image: url('${AdminUtils.sanitizeHTML(member.photo)}');">${member.photo.includes('placeholder') ? member.name.charAt(0) : ''}</div>
-                </div>
-                <div class="item-info">
-                    <span class="item-name">${AdminUtils.sanitizeHTML(member.name)}</span>
-                    <span class="item-position">${AdminUtils.sanitizeHTML(member.position)}</span>
-                </div>
-                <div class="item-actions">
-                    <button class="btn-icon edit-btn" data-id="${member.id}" aria-label="Edit ${AdminUtils.sanitizeHTML(member.name)}"><svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a.996.996 0 0 0 0-1.41l-2.34-2.34a.996.996 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg></button>
-                    <button class="btn-icon delete-btn" data-id="${member.id}" aria-label="Delete ${AdminUtils.sanitizeHTML(member.name)}"><svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12z"/></svg></button>
-                </div>
-            </div>
-        `).join('');
-
-        container.querySelectorAll('.edit-btn').forEach(btn => {
-            btn.addEventListener('click', () => this.openModal(btn.dataset.id));
-        });
-        container.querySelectorAll('.delete-btn').forEach(btn => {
-            btn.addEventListener('click', () => this.deleteMember(btn.dataset.id));
-        });
-    }
-
-    openModal(editId = null) {
-        const modal = document.getElementById('mc2-modal');
-        const form = document.getElementById('mc2-form');
-        form.reset();
-        document.getElementById('mc2-id').value = '';
-        document.getElementById('mc2-preview').style.backgroundImage = '';
-
-        if (editId) {
-            const members = this.dataStore.get('monitoringCommittee2') || [];
-            const member = members.find(m => m.id === editId);
-            if (member) {
-                document.getElementById('mc2-id').value = member.id;
-                document.getElementById('mc2-name').value = member.name;
-                document.getElementById('mc2-position').value = member.position;
-                document.getElementById('mc2-photo').value = member.photo;
-                document.getElementById('mc2-preview').style.backgroundImage = `url('${member.photo}')`;
-                document.getElementById('mc2-modal-title').textContent = 'Edit Member';
-            }
-        } else {
-            document.getElementById('mc2-modal-title').textContent = 'Add Member';
-        }
-
-        AdminUtils.showModal('mc2-modal');
-    }
-
-    async saveMember(e) {
-        e.preventDefault();
-        const id = document.getElementById('mc2-id').value;
-        const name = document.getElementById('mc2-name').value.trim();
-        const position = document.getElementById('mc2-position').value.trim();
-        const photo = document.getElementById('mc2-photo').value.trim() || '/assets/images/committee/placeholder.svg';
-
-        if (!name || !position) {
-            AdminUtils.showToast('Please fill in all required fields', 'error');
-            return;
-        }
-
-        const members = this.dataStore.get('monitoringCommittee2') || [];
-
-        if (id) {
-            const index = members.findIndex(m => m.id === id);
-            if (index !== -1) {
-                members[index] = { ...members[index], name, position, photo };
-            }
-        } else {
-            members.push({ id: AdminUtils.generateId(), name, position, photo });
-        }
-
-        await this.dataStore.save('monitoringCommittee2', members);
-        AdminUtils.hideModal('mc2-modal');
-        AdminUtils.showToast(id ? 'Member updated' : 'Member added', 'success');
-    }
-
-    async deleteMember(id) {
-        const confirmed = await AdminUtils.confirmAction('Are you sure you want to delete this member?');
-        if (!confirmed) return;
-
-        const members = (this.dataStore.get('monitoringCommittee2') || []).filter(m => m.id !== id);
-        await this.dataStore.save('monitoringCommittee2', members);
-        AdminUtils.showToast('Member deleted', 'success');
     }
 }
 
@@ -3898,6 +3396,19 @@ class PastPapersManagerAdmin {
         document.getElementById('past-paper-id').value = '';
         document.getElementById('past-paper-category').value = this.currentCategory;
 
+        // Show/hide subject field based on category
+        const subjectGroup = document.getElementById('past-paper-subject-group');
+        const subjectSelect = document.getElementById('past-paper-subject');
+        const combinedCategories = ['maths-bio', 'technology'];
+
+        if (combinedCategories.includes(this.currentCategory)) {
+            subjectGroup.hidden = false;
+            // Set appropriate options
+            subjectSelect.innerHTML = this.getSubjectOptions(this.currentCategory);
+        } else {
+            subjectGroup.hidden = true;
+        }
+
         if (editId) {
             const allPapers = this.dataStore.get('pastPapers') || {};
             const papers = allPapers[this.currentCategory] || [];
@@ -3908,6 +3419,9 @@ class PastPapersManagerAdmin {
                 document.getElementById('past-paper-year').value = paper.year;
                 document.getElementById('past-paper-file-url').value = paper.fileUrl;
                 document.getElementById('past-paper-file-type').value = paper.fileType;
+                if (paper.subject) {
+                    document.getElementById('past-paper-subject').value = paper.subject;
+                }
                 document.getElementById('past-paper-modal-title').textContent = 'Edit Past Paper';
             }
         } else {
@@ -3917,6 +3431,16 @@ class PastPapersManagerAdmin {
         AdminUtils.showModal('past-paper-modal');
     }
 
+    getSubjectOptions(category) {
+        if (category === 'maths-bio') {
+            return '<option value="">Select subject</option><option value="Mathematics">Mathematics</option><option value="Biology">Biology</option>';
+        }
+        if (category === 'technology') {
+            return '<option value="">Select subject</option><option value="Bio Technology">Bio Technology</option><option value="Engineering Technology">Engineering Technology</option>';
+        }
+        return '<option value="">Select subject</option>';
+    }
+
     async savePaper(e) {
         e.preventDefault();
         const id = document.getElementById('past-paper-id').value;
@@ -3924,6 +3448,7 @@ class PastPapersManagerAdmin {
         const year = document.getElementById('past-paper-year').value.trim();
         const fileUrl = document.getElementById('past-paper-file-url').value.trim();
         const fileType = document.getElementById('past-paper-file-type').value;
+        const subject = document.getElementById('past-paper-subject').value;
 
         if (!title || !year || !fileUrl) {
             AdminUtils.showToast('Please fill in all required fields', 'error');
@@ -3935,18 +3460,21 @@ class PastPapersManagerAdmin {
             allPapers[this.currentCategory] = [];
         }
 
+        const paperData = { title, year, fileUrl, fileType };
+        // Include subject for combined categories
+        if (['maths-bio', 'technology'].includes(this.currentCategory) && subject) {
+            paperData.subject = subject;
+        }
+
         if (id) {
             const index = allPapers[this.currentCategory].findIndex(p => p.id === id);
             if (index !== -1) {
-                allPapers[this.currentCategory][index] = { ...allPapers[this.currentCategory][index], title, year, fileUrl, fileType };
+                allPapers[this.currentCategory][index] = { ...allPapers[this.currentCategory][index], ...paperData };
             }
         } else {
             allPapers[this.currentCategory].push({
                 id: AdminUtils.generateId(),
-                title,
-                year,
-                fileUrl,
-                fileType
+                ...paperData
             });
         }
 
@@ -3992,9 +3520,6 @@ class AdminApp {
         this.modules.sidebar = new SidebarManager();
         this.modules.content = new ContentManager(this.dataStore);
         this.modules.committee = new CommitteeManager(this.dataStore);
-        this.modules.monitoringCommittee = new MonitoringCommitteeManager(this.dataStore);
-        this.modules.monitoringCommittee1 = new MonitoringCommittee1ManagerAdmin(this.dataStore);
-        this.modules.monitoringCommittee2 = new MonitoringCommittee2ManagerAdmin(this.dataStore);
         this.modules.patrons = new PatronsManagerAdmin(this.dataStore);
         this.modules.auditor = new AuditorManagerAdmin(this.dataStore);
         this.modules.vizhuthuhal = new VizhuthuhalManagerAdmin(this.dataStore);
@@ -4011,8 +3536,6 @@ class AdminApp {
         this.modules.visibility.init();
 
         // Update dashboard stats with new data sources
-        this.modules.dashboard.dataStore.subscribe('monitoringCommittee1', () => this.modules.dashboard.updateStats());
-        this.modules.dashboard.dataStore.subscribe('monitoringCommittee2', () => this.modules.dashboard.updateStats());
         this.modules.dashboard.dataStore.subscribe('patrons', () => this.modules.dashboard.updateStats());
         this.modules.dashboard.dataStore.subscribe('pastPapers', () => this.modules.dashboard.updateStats());
 
