@@ -138,10 +138,10 @@ const ADMIN_CONFIG = {
             { id: '13-2024', name: 'Saraswathi Rajendran', position: 'Women\'s Representative', photo: '/assets/images/committee/placeholder.svg', year: '2024' }
         ],
         monitoringCommittee: [
-            { id: 'm1', name: 'Arun Tharmalingam', position: 'Chief Monitor', photo: '/assets/images/committee/placeholder.svg' },
-            { id: 'm2', name: 'Priya Sivakumar', position: 'Senior Monitor', photo: '/assets/images/committee/placeholder.svg' },
-            { id: 'm3', name: 'Kumar Rajaratnam', position: 'Monitor', photo: '/assets/images/committee/placeholder.svg' },
-            { id: 'm4', name: 'Devi Navaratnam', position: 'Monitor', photo: '/assets/images/committee/placeholder.svg' }
+            { id: 'm1', name: 'Arun Tharmalingam', position: 'Chief Monitor', photo: '/assets/images/patron/mon1.jpg' },
+            { id: 'm2', name: 'Priya Sivakumar', position: 'Senior Monitor', photo: '/assets/images/patron/mon2.jpg' },
+            { id: 'm3', name: 'Kumar Rajaratnam', position: 'Monitor', photo: '/assets/images/patron/mon4.jpg' },
+            { id: 'm4', name: 'Devi Navaratnam', position: 'Monitor', photo: '/assets/images/patron/mon5.jpg' }
         ],
         events: [
             { id: '1', title: 'TDUSA Pilot Exam 2025', category: 'pilot', date: '2025-08-15', description: 'Annual pilot examination for A/L students across Trincomalee District', image: '/assets/images/events/pilot-exam-2025.jpg', gallery: ['/assets/images/events/pilot-1.jpg', '/assets/images/events/pilot-2.jpg', '/assets/images/events/pilot-3.jpg'] },
@@ -180,28 +180,28 @@ const ADMIN_CONFIG = {
             "20251243": { maths: 76, physics: 74, chemistry: 78, zscore: 0.678, rank: 62, examYear: '2025' }
         },
         patrons: [
-            { id: 'p1', name: 'Prof. S. Srisatkunarajah', position: 'Vice Chancellor, Eastern University', photo: '/assets/images/patrons/patron-1.jpg' },
-            { id: 'p2', name: 'Prof. V. Kanagasingam', position: 'Dean, Faculty of Science', photo: '/assets/images/patrons/patron-2.jpg' },
-            { id: 'p3', name: 'Prof. T. Mugunthan', position: 'Dean, Faculty of Commerce', photo: '/assets/images/patrons/patron-3.jpg' },
-            { id: 'p4', name: 'Dr. S. Tharmalingam', position: 'Senior Lecturer, Dept. of Physics', photo: '/assets/images/patrons/patron-4.jpg' }
+            { id: 'p1', name: 'Prof. S. Srisatkunarajah', position: 'Vice Chancellor, Eastern University', photo: '/assets/images/patron/patron1.jpg' },
+            { id: 'p2', name: 'Prof. V. Kanagasingam', position: 'Dean, Faculty of Science', photo: '/assets/images/patron/patron2.jpg' },
+            { id: 'p3', name: 'Prof. T. Mugunthan', position: 'Dean, Faculty of Commerce', photo: '/assets/images/patron/placeholder.svg' },
+            { id: 'p4', name: 'Dr. S. Tharmalingam', position: 'Senior Lecturer, Dept. of Physics', photo: '/assets/images/patron/placeholder.svg' }
         ],
         monitoringCommittee1: [
-            { id: 'mc1-1', name: 'Arun Tharmalingam', position: 'Chief Monitor', photo: '/assets/images/committee/placeholder.svg' },
-            { id: 'mc1-2', name: 'Priya Sivakumar', position: 'Senior Monitor', photo: '/assets/images/committee/placeholder.svg' },
-            { id: 'mc1-3', name: 'Kumar Rajaratnam', position: 'Monitor', photo: '/assets/images/committee/placeholder.svg' },
-            { id: 'mc1-4', name: 'Devi Navaratnam', position: 'Monitor', photo: '/assets/images/committee/placeholder.svg' }
+            { id: 'mc1-1', name: 'Arun Tharmalingam', position: 'Chief Monitor', photo: '/assets/images/patron/mon1.jpg' },
+            { id: 'mc1-2', name: 'Priya Sivakumar', position: 'Senior Monitor', photo: '/assets/images/patron/mon2.jpg' },
+            { id: 'mc1-3', name: 'Kumar Rajaratnam', position: 'Monitor', photo: '/assets/images/patron/mon4.jpg' },
+            { id: 'mc1-4', name: 'Devi Navaratnam', position: 'Monitor', photo: '/assets/images/patron/mon5.jpg' }
         ],
         monitoringCommittee2: [
-            { id: 'mc2-1', name: 'Rajesh Kanesalingam', position: 'Chief Monitor', photo: '/assets/images/committee/placeholder.svg' },
-            { id: 'mc2-2', name: 'Anjali Mahendran', position: 'Senior Monitor', photo: '/assets/images/committee/placeholder.svg' },
-            { id: 'mc2-3', name: 'Suresh Kumar', position: 'Monitor', photo: '/assets/images/committee/placeholder.svg' },
-            { id: 'mc2-4', name: 'Meera Kanesalingam', position: 'Monitor', photo: '/assets/images/committee/placeholder.svg' }
+            { id: 'mc2-1', name: 'Rajesh Kanesalingam', position: 'Chief Monitor', photo: '/assets/images/patron/mon6.jpg' },
+            { id: 'mc2-2', name: 'Anjali Mahendran', position: 'Senior Monitor', photo: '/assets/images/patron/mon7.jpg' },
+            { id: 'mc2-3', name: 'Suresh Kumar', position: 'Monitor', photo: '/assets/images/patron/patron1.jpg' },
+            { id: 'mc2-4', name: 'Meera Kanesalingam', position: 'Monitor', photo: '/assets/images/patron/patron2.jpg' }
         ],
         auditor: {
             id: 'aud-1',
             name: 'Mr. S. Thavakumar',
             position: 'Auditor',
-            photo: '/assets/images/committee/placeholder.svg'
+            photo: '/assets/images/patron/auditor.jpg'
         },
         vizhuthuhal: {
             title: 'THIGAZHOZHI',

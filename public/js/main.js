@@ -2750,10 +2750,10 @@ class PatronsManager {
 
     getEmbeddedData() {
         return [
-            { id: 'p1', name: 'Prof. S. Srisatkunarajah', position: 'Vice Chancellor, Eastern University', photo: '/assets/images/patrons/patron-1.jpg' },
-            { id: 'p2', name: 'Prof. V. Kanagasingam', position: 'Dean, Faculty of Science', photo: '/assets/images/patrons/patron-2.jpg' },
-            { id: 'p3', name: 'Prof. T. Mugunthan', position: 'Dean, Faculty of Commerce', photo: '/assets/images/patrons/patron-3.jpg' },
-            { id: 'p4', name: 'Dr. S. Tharmalingam', position: 'Senior Lecturer, Dept. of Physics', photo: '/assets/images/patrons/patron-4.jpg' }
+            { id: 'p1', name: 'Prof. S. Srisatkunarajah', position: 'Vice Chancellor, Eastern University', photo: '/assets/images/patron/patron1.jpg' },
+            { id: 'p2', name: 'Prof. V. Kanagasingam', position: 'Dean, Faculty of Science', photo: '/assets/images/patron/patron2.jpg' },
+            { id: 'p3', name: 'Prof. T. Mugunthan', position: 'Dean, Faculty of Commerce', photo: '/assets/images/patron/placeholder.svg' },
+            { id: 'p4', name: 'Dr. S. Tharmalingam', position: 'Senior Lecturer, Dept. of Physics', photo: '/assets/images/patron/placeholder.svg' }
         ];
     }
 
@@ -2859,10 +2859,10 @@ class MonitoringCommittee1Manager {
 
     getEmbeddedData() {
         return [
-            { id: 'mc1-1', name: 'Arun Tharmalingam', position: 'Chief Monitor', photo: '/assets/images/committee/placeholder.svg' },
-            { id: 'mc1-2', name: 'Priya Sivakumar', position: 'Senior Monitor', photo: '/assets/images/committee/placeholder.svg' },
-            { id: 'mc1-3', name: 'Kumar Rajaratnam', position: 'Monitor', photo: '/assets/images/committee/placeholder.svg' },
-            { id: 'mc1-4', name: 'Devi Navaratnam', position: 'Monitor', photo: '/assets/images/committee/placeholder.svg' }
+            { id: 'mc1-1', name: 'Arun Tharmalingam', position: 'Chief Monitor', photo: '/assets/images/patron/mon1.jpg' },
+            { id: 'mc1-2', name: 'Priya Sivakumar', position: 'Senior Monitor', photo: '/assets/images/patron/mon2.jpg' },
+            { id: 'mc1-3', name: 'Kumar Rajaratnam', position: 'Monitor', photo: '/assets/images/patron/mon4.jpg' },
+            { id: 'mc1-4', name: 'Devi Navaratnam', position: 'Monitor', photo: '/assets/images/patron/mon5.jpg' }
         ];
     }
 
@@ -2986,10 +2986,10 @@ class MonitoringCommittee2Manager {
 
     getEmbeddedData() {
         return [
-            { id: 'mc2-1', name: 'Rajesh Kanesalingam', position: 'Chief Monitor', photo: '/assets/images/committee/placeholder.svg' },
-            { id: 'mc2-2', name: 'Anjali Mahendran', position: 'Senior Monitor', photo: '/assets/images/committee/placeholder.svg' },
-            { id: 'mc2-3', name: 'Suresh Kumar', position: 'Monitor', photo: '/assets/images/committee/placeholder.svg' },
-            { id: 'mc2-4', name: 'Meera Kanesalingam', position: 'Monitor', photo: '/assets/images/committee/placeholder.svg' }
+            { id: 'mc2-1', name: 'Rajesh Kanesalingam', position: 'Chief Monitor', photo: '/assets/images/patron/mon6.jpg' },
+            { id: 'mc2-2', name: 'Anjali Mahendran', position: 'Senior Monitor', photo: '/assets/images/patron/mon7.jpg' },
+            { id: 'mc2-3', name: 'Suresh Kumar', position: 'Monitor', photo: '/assets/images/patron/patron1.jpg' },
+            { id: 'mc2-4', name: 'Meera Kanesalingam', position: 'Monitor', photo: '/assets/images/patron/patron2.jpg' }
         ];
     }
 
@@ -3116,7 +3116,7 @@ class AuditorManager {
             id: 'aud-1',
             name: 'Mr. S. Thavakumar',
             position: 'Auditor',
-            photo: '/assets/images/committee/placeholder.svg'
+            photo: '/assets/images/patron/auditor.jpg'
         };
     }
 
@@ -3860,19 +3860,19 @@ class TestimonialsManager {
             {
                 name: 'Mrs. J.J. Muraleetharan',
                 role: 'Secretary Ministry of Health, Indigenous Medicine, Probation and Child Care, Social Welfare and Rural Electrification, Eastern Province, Trincomalee',
-                image: '/assets/images/testimonial/muraleetharan.jpg',
+                image: '/assets/images/testimonial/muraleetharan.jpeg',
                 quote: 'I really admire the services rendered by TDUSA to upgrade the education level of students in GCE(O/L), GCE(A/L) and to the students in need. The members of this association are hard working and committed to their vision. I wish them success in all their endeavours.'
             },
             {
                 name: 'Rt. Rev. Dr. Christian Noel Emmanuel',
                 role: 'Bishop of Trincomalee',
-                image: '/assets/images/testimonial/bishop.jpg',
+                image: '/assets/images/testimonial/bishop.png',
                 quote: 'I am immensely proud to wish the Trincomalee District University Students\' Organisation on their first issue of the book "Thihazholi". The organisation strives to uplift the educational standards of Trincomalee students. It\'s a timely need for O/L, A/L and University students, which helps them get proper guidance. The issue of the book "Thihazholi" in order to depict their service over the past 25 years and to appreciate the members who worked their best, is a highly appreciatable act. I wish all the best for the organisation\'s growth and for the betterment of the students and society.'
             },
             {
                 name: 'Mrs. N. Pillainayagam',
                 role: 'Provincial Education Director, Eastern Province',
-                image: '/assets/images/testimonial/pde.jpg',
+                image: '/assets/images/testimonial/PDE.jpg',
                 quote: 'In the year 2021, the eastern province achieved the places of 1st for the O/L examination and 4th for the A/L examination. I strongly believe that TDUSA has made a considerable amount of impact on this achievement. I am proud that the organisation is doing many impressive acts including academic development, encouraging extra-curricular activities, conducting cultural events like Thai Pongal, conducting competitions and giving aid to students with financial needs. I wish the very best on the release of "Thihazholi" and immensely wish for the continuous development of TDUSA.'
             }
         ];
