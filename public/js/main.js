@@ -576,6 +576,27 @@ class CommitteeManager {
                 this.renderCurrentYear();
             }
         });
+        // Listen for BroadcastChannel messages from admin panel (same-tab sync)
+        this.setupBroadcastListener();
+    }
+
+    setupBroadcastListener() {
+        try {
+            if (typeof BroadcastChannel !== 'undefined') {
+                const channel = new BroadcastChannel('tdusa-data-sync');
+                channel.onmessage = (event) => {
+                    const { key } = event.data;
+                    if (key === 'committee' || key === 'committee-year') {
+                        this.loadData().then(() => this.renderCurrentYear());
+                    }
+                    if (key && key.startsWith('visibility-')) {
+                        this.renderCurrentYear();
+                    }
+                };
+            }
+        } catch (e) {
+            console.warn('BroadcastChannel not available:', e);
+        }
     }
 
     bindYearTabs() {
@@ -812,6 +833,27 @@ class MonitoringCommitteeManager {
                 this.render();
             }
         });
+        // Listen for BroadcastChannel messages from admin panel (same-tab sync)
+        this.setupBroadcastListener();
+    }
+
+    setupBroadcastListener() {
+        try {
+            if (typeof BroadcastChannel !== 'undefined') {
+                const channel = new BroadcastChannel('tdusa-data-sync');
+                channel.onmessage = (event) => {
+                    const { key } = event.data;
+                    if (key === 'monitoringCommittee') {
+                        this.loadData().then(() => this.render());
+                    }
+                    if (key && key.startsWith('visibility-')) {
+                        this.render();
+                    }
+                };
+            }
+        } catch (e) {
+            console.warn('BroadcastChannel not available:', e);
+        }
     }
 
     async loadData() {
@@ -923,6 +965,27 @@ class EventsManager {
                 this.render();
             }
         });
+        // Listen for BroadcastChannel messages from admin panel (same-tab sync)
+        this.setupBroadcastListener();
+    }
+
+    setupBroadcastListener() {
+        try {
+            if (typeof BroadcastChannel !== 'undefined') {
+                const channel = new BroadcastChannel('tdusa-data-sync');
+                channel.onmessage = (event) => {
+                    const { key } = event.data;
+                    if (key === 'events') {
+                        this.loadData().then(() => this.render());
+                    }
+                    if (key && key.startsWith('visibility-')) {
+                        this.render();
+                    }
+                };
+            }
+        } catch (e) {
+            console.warn('BroadcastChannel not available:', e);
+        }
     }
 
     async loadData() {
@@ -1159,6 +1222,27 @@ class GalleryManager {
                 this.render();
             }
         });
+        // Listen for BroadcastChannel messages from admin panel (same-tab sync)
+        this.setupBroadcastListener();
+    }
+
+    setupBroadcastListener() {
+        try {
+            if (typeof BroadcastChannel !== 'undefined') {
+                const channel = new BroadcastChannel('tdusa-data-sync');
+                channel.onmessage = (event) => {
+                    const { key } = event.data;
+                    if (key === 'gallery') {
+                        this.loadData().then(() => this.render());
+                    }
+                    if (key && key.startsWith('visibility-')) {
+                        this.render();
+                    }
+                };
+            }
+        } catch (e) {
+            console.warn('BroadcastChannel not available:', e);
+        }
     }
 
     async loadData() {
@@ -1385,6 +1469,24 @@ class ContentManager {
                 this.applyContent();
             }
         });
+        // Listen for BroadcastChannel messages from admin panel (same-tab sync)
+        this.setupBroadcastListener();
+    }
+
+    setupBroadcastListener() {
+        try {
+            if (typeof BroadcastChannel !== 'undefined') {
+                const channel = new BroadcastChannel('tdusa-data-sync');
+                channel.onmessage = (event) => {
+                    const { key } = event.data;
+                    if (key === 'content') {
+                        this.applyContent();
+                    }
+                };
+            }
+        } catch (e) {
+            console.warn('BroadcastChannel not available:', e);
+        }
     }
 
     applyContent() {
@@ -1468,6 +1570,24 @@ class SectionVisibilityManager {
                 this.applySectionVisibility();
             }
         });
+        // Listen for BroadcastChannel messages from admin panel (same-tab sync)
+        this.setupBroadcastListener();
+    }
+
+    setupBroadcastListener() {
+        try {
+            if (typeof BroadcastChannel !== 'undefined') {
+                const channel = new BroadcastChannel('tdusa-data-sync');
+                channel.onmessage = (event) => {
+                    const { key } = event.data;
+                    if (key && key.startsWith('visibility-')) {
+                        this.applySectionVisibility();
+                    }
+                };
+            }
+        } catch (e) {
+            console.warn('BroadcastChannel not available:', e);
+        }
     }
 
     getVisibility(key, defaultValue = {}) {
@@ -1552,6 +1672,30 @@ class PilotExamManager {
                 this.checkSectionVisibility();
             }
         });
+        // Listen for BroadcastChannel messages from admin panel (same-tab sync)
+        this.setupBroadcastListener();
+    }
+
+    setupBroadcastListener() {
+        try {
+            if (typeof BroadcastChannel !== 'undefined') {
+                const channel = new BroadcastChannel('tdusa-data-sync');
+                channel.onmessage = (event) => {
+                    const { key } = event.data;
+                    if (key === 'pilotExam' || key === 'pilot-exam-year') {
+                        this.loadData().then(() => {
+                            this.updateExamYearDisplay();
+                            this.checkSectionVisibility();
+                        });
+                    }
+                    if (key && key.startsWith('visibility-')) {
+                        this.checkSectionVisibility();
+                    }
+                };
+            }
+        } catch (e) {
+            console.warn('BroadcastChannel not available:', e);
+        }
     }
 
     checkSectionVisibility() {
@@ -2515,6 +2659,24 @@ class PatronsManager {
                 this.loadData().then(() => this.render());
             }
         });
+        // Listen for BroadcastChannel messages from admin panel (same-tab sync)
+        this.setupBroadcastListener();
+    }
+
+    setupBroadcastListener() {
+        try {
+            if (typeof BroadcastChannel !== 'undefined') {
+                const channel = new BroadcastChannel('tdusa-data-sync');
+                channel.onmessage = (event) => {
+                    const { key } = event.data;
+                    if (key === 'patrons') {
+                        this.loadData().then(() => this.render());
+                    }
+                };
+            }
+        } catch (e) {
+            console.warn('BroadcastChannel not available:', e);
+        }
     }
 
     async loadData() {
@@ -2603,6 +2765,27 @@ class MonitoringCommittee1Manager {
                 this.render();
             }
         });
+        // Listen for BroadcastChannel messages from admin panel (same-tab sync)
+        this.setupBroadcastListener();
+    }
+
+    setupBroadcastListener() {
+        try {
+            if (typeof BroadcastChannel !== 'undefined') {
+                const channel = new BroadcastChannel('tdusa-data-sync');
+                channel.onmessage = (event) => {
+                    const { key } = event.data;
+                    if (key === 'monitoringCommittee1') {
+                        this.loadData().then(() => this.render());
+                    }
+                    if (key && key.startsWith('visibility-')) {
+                        this.render();
+                    }
+                };
+            }
+        } catch (e) {
+            console.warn('BroadcastChannel not available:', e);
+        }
     }
 
     async loadData() {
@@ -2709,6 +2892,27 @@ class MonitoringCommittee2Manager {
                 this.render();
             }
         });
+        // Listen for BroadcastChannel messages from admin panel (same-tab sync)
+        this.setupBroadcastListener();
+    }
+
+    setupBroadcastListener() {
+        try {
+            if (typeof BroadcastChannel !== 'undefined') {
+                const channel = new BroadcastChannel('tdusa-data-sync');
+                channel.onmessage = (event) => {
+                    const { key } = event.data;
+                    if (key === 'monitoringCommittee2') {
+                        this.loadData().then(() => this.render());
+                    }
+                    if (key && key.startsWith('visibility-')) {
+                        this.render();
+                    }
+                };
+            }
+        } catch (e) {
+            console.warn('BroadcastChannel not available:', e);
+        }
     }
 
     async loadData() {
@@ -2815,6 +3019,27 @@ class AuditorManager {
                 this.render();
             }
         });
+        // Listen for BroadcastChannel messages from admin panel (same-tab sync)
+        this.setupBroadcastListener();
+    }
+
+    setupBroadcastListener() {
+        try {
+            if (typeof BroadcastChannel !== 'undefined') {
+                const channel = new BroadcastChannel('tdusa-data-sync');
+                channel.onmessage = (event) => {
+                    const { key } = event.data;
+                    if (key === 'auditor') {
+                        this.loadData().then(() => this.render());
+                    }
+                    if (key && key.startsWith('visibility-')) {
+                        this.render();
+                    }
+                };
+            }
+        } catch (e) {
+            console.warn('BroadcastChannel not available:', e);
+        }
     }
 
     async loadData() {
@@ -2922,6 +3147,24 @@ class VizhuthuhalManager {
                 this.loadData().then(() => this.render());
             }
         });
+        // Listen for BroadcastChannel messages from admin panel (same-tab sync)
+        this.setupBroadcastListener();
+    }
+
+    setupBroadcastListener() {
+        try {
+            if (typeof BroadcastChannel !== 'undefined') {
+                const channel = new BroadcastChannel('tdusa-data-sync');
+                channel.onmessage = (event) => {
+                    const { key } = event.data;
+                    if (key === 'vizhuthuhal') {
+                        this.loadData().then(() => this.render());
+                    }
+                };
+            }
+        } catch (e) {
+            console.warn('BroadcastChannel not available:', e);
+        }
     }
 
     async loadData() {
@@ -2988,6 +3231,24 @@ class EventSlideManager {
                 this.loadData().then(() => this.render());
             }
         });
+        // Listen for BroadcastChannel messages from admin panel (same-tab sync)
+        this.setupBroadcastListener();
+    }
+
+    setupBroadcastListener() {
+        try {
+            if (typeof BroadcastChannel !== 'undefined') {
+                const channel = new BroadcastChannel('tdusa-data-sync');
+                channel.onmessage = (event) => {
+                    const { key } = event.data;
+                    if (key === 'eventSlide') {
+                        this.loadData().then(() => this.render());
+                    }
+                };
+            }
+        } catch (e) {
+            console.warn('BroadcastChannel not available:', e);
+        }
     }
 
     async loadData() {
@@ -3148,6 +3409,27 @@ class PastPapersManager {
                 this.renderCategory(this.currentCategory);
             }
         });
+        // Listen for BroadcastChannel messages from admin panel (same-tab sync)
+        this.setupBroadcastListener();
+    }
+
+    setupBroadcastListener() {
+        try {
+            if (typeof BroadcastChannel !== 'undefined') {
+                const channel = new BroadcastChannel('tdusa-data-sync');
+                channel.onmessage = (event) => {
+                    const { key } = event.data;
+                    if (key === 'pastPapers') {
+                        this.loadData().then(() => this.renderCategory(this.currentCategory));
+                    }
+                    if (key && key.startsWith('visibility-')) {
+                        this.renderCategory(this.currentCategory);
+                    }
+                };
+            }
+        } catch (e) {
+            console.warn('BroadcastChannel not available:', e);
+        }
     }
 
     bindTabs() {

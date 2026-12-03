@@ -486,6 +486,20 @@ class DataStore {
         const storageKey = ADMIN_CONFIG.storage[key];
         if (storageKey) {
             localStorage.setItem(storageKey, JSON.stringify(this.data[key]));
+            // Broadcast change to other tabs (including main website)
+            this.broadcastChange(key, this.data[key]);
+        }
+    }
+
+    broadcastChange(key, value) {
+        try {
+            if (!this.broadcastChannel) {
+                this.broadcastChannel = new BroadcastChannel('tdusa-data-sync');
+            }
+            this.broadcastChannel.postMessage({ key, value, timestamp: Date.now() });
+        } catch (e) {
+            // BroadcastChannel not supported, fallback to storage event
+            console.warn('BroadcastChannel not available:', e);
         }
     }
 
@@ -1431,6 +1445,15 @@ class CommitteeManager {
     onYearChange(year) {
         this.currentYear = year;
         localStorage.setItem('tdusa-committee-year', year);
+        // Broadcast committee-year change for real-time sync
+        try {
+            if (!this.broadcastChannel) {
+                this.broadcastChannel = new BroadcastChannel('tdusa-data-sync');
+            }
+            this.broadcastChannel.postMessage({ key: 'committee-year', value: year, timestamp: Date.now() });
+        } catch (e) {
+            console.warn('BroadcastChannel not available:', e);
+        }
         this.updateYearSelectOptions(year);
 
         // Run cleanup to remove committee data older than 2 years from current year
@@ -2251,6 +2274,15 @@ class PilotExamManager {
     onPilotExamYearChange(year) {
         this.currentPilotExamYear = year;
         localStorage.setItem('tdusa-pilot-exam-year', year);
+        // Broadcast pilot-exam-year change for real-time sync
+        try {
+            if (!this.broadcastChannel) {
+                this.broadcastChannel = new BroadcastChannel('tdusa-data-sync');
+            }
+            this.broadcastChannel.postMessage({ key: 'pilot-exam-year', value: year, timestamp: Date.now() });
+        } catch (e) {
+            console.warn('BroadcastChannel not available:', e);
+        }
         this.renderResultsTable();
         this.updateCount();
         AdminUtils.showToast(`Pilot exam year changed to ${year}`, 'success');
@@ -3088,6 +3120,15 @@ class VisibilityControlsManager {
 
     setVisibility(key, value) {
         localStorage.setItem(`tdusa-visibility-${key}`, JSON.stringify(value));
+        // Broadcast visibility change for real-time sync
+        try {
+            if (!this.broadcastChannel) {
+                this.broadcastChannel = new BroadcastChannel('tdusa-data-sync');
+            }
+            this.broadcastChannel.postMessage({ key: `visibility-${key}`, value, timestamp: Date.now() });
+        } catch (e) {
+            console.warn('BroadcastChannel not available:', e);
+        }
     }
 
     toggleSectionVisibility(toggle) {
