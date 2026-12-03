@@ -13,7 +13,8 @@ const CONFIG = {
         monitoringCommitteeEndpoint: '/data/monitoring-committee.json',
         eventsEndpoint: '/data/events.json',
         galleryEndpoint: '/data/gallery.json',
-        contentEndpoint: '/data/content.json'
+        contentEndpoint: '/data/content.json',
+        pastPapersEndpoint: '/data/past-papers.json'
     },
     storage: {
         theme: 'tdusa-theme',
@@ -34,19 +35,19 @@ const CONFIG = {
             }
         },
         committee: [
-            { id: '1', name: 'Braveen Thuraisingam', position: 'President', photo: '/assets/images/committee/braveen.png', year: '2026' },
-            { id: '2', name: 'Divejikan Sivakumar', position: 'Vice President', photo: '/assets/images/committee/divejikan.png', year: '2026' },
-            { id: '3', name: 'Dusheepan Tharmalingam', position: 'Secretary', photo: '/assets/images/committee/dusheepan.png', year: '2026' },
-            { id: '4', name: 'Gohethan Rajaratnam', position: 'Treasurer', photo: '/assets/images/committee/gohethan.png', year: '2026' },
-            { id: '5', name: 'Lenin Prabhakaran', position: 'Academic Secretary', photo: '/assets/images/committee/lenin.png', year: '2026' },
-            { id: '6', name: 'Sangeetha Mahendran', position: 'Events Coordinator', photo: '/assets/images/committee/sangeetha.png', year: '2026' },
-            { id: '7', name: 'Santhosh Kumar', position: 'Sports Secretary', photo: '/assets/images/committee/santhosh.png', year: '2026' },
-            { id: '8', name: 'Sathurshan Kanesalingam', position: 'Media Secretary', photo: '/assets/images/committee/sathurshan.png', year: '2026' },
-            { id: '9', name: 'Sriyathurshan Navaratnam', position: 'Cultural Secretary', photo: '/assets/images/committee/sriyathurshan.png', year: '2026' },
-            { id: '10', name: 'Umasuthan Thavakumar', position: 'Welfare Secretary', photo: '/assets/images/committee/umasuthan.png', year: '2026' },
-            { id: '11', name: 'Vaikunthan Sivanesan', position: 'IT Secretary', photo: '/assets/images/committee/vaikunthan.png', year: '2026' },
-            { id: '12', name: 'Vishagan Tharmarajah', position: 'External Affairs', photo: '/assets/images/committee/vishagan.png', year: '2026' },
-            { id: '13', name: 'Harini Rajendran', position: 'Women\'s Representative', photo: '/assets/images/committee/harini.png', year: '2026' }
+            { id: '1-2026', name: 'Braveen Thuraisingam', position: 'President', photo: '/assets/images/committee/braveen.png', year: '2026' },
+            { id: '2-2026', name: 'Divejikan Sivakumar', position: 'Vice President', photo: '/assets/images/committee/divejikan.png', year: '2026' },
+            { id: '3-2026', name: 'Dusheepan Tharmalingam', position: 'Secretary', photo: '/assets/images/committee/dusheepan.png', year: '2026' },
+            { id: '4-2026', name: 'Gohethan Rajaratnam', position: 'Treasurer', photo: '/assets/images/committee/gohethan.png', year: '2026' },
+            { id: '5-2026', name: 'Lenin Prabhakaran', position: 'Academic Secretary', photo: '/assets/images/committee/lenin.png', year: '2026' },
+            { id: '6-2026', name: 'Sangeetha Mahendran', position: 'Events Coordinator', photo: '/assets/images/committee/sangeetha.png', year: '2026' },
+            { id: '7-2026', name: 'Santhosh Kumar', position: 'Sports Secretary', photo: '/assets/images/committee/santhosh.png', year: '2026' },
+            { id: '8-2026', name: 'Sathurshan Kanesalingam', position: 'Media Secretary', photo: '/assets/images/committee/sathurshan.png', year: '2026' },
+            { id: '9-2026', name: 'Sriyathurshan Navaratnam', position: 'Cultural Secretary', photo: '/assets/images/committee/sriyathurshan.png', year: '2026' },
+            { id: '10-2026', name: 'Umasuthan Thavakumar', position: 'Welfare Secretary', photo: '/assets/images/committee/umasuthan.png', year: '2026' },
+            { id: '11-2026', name: 'Vaikunthan Sivanesan', position: 'IT Secretary', photo: '/assets/images/committee/vaikunthan.png', year: '2026' },
+            { id: '12-2026', name: 'Vishagan Tharmarajah', position: 'External Affairs', photo: '/assets/images/committee/vishagan.png', year: '2026' },
+            { id: '13-2026', name: 'Harini Rajendran', position: 'Women\'s Representative', photo: '/assets/images/committee/harini.png', year: '2026' }
         ],
         monitoringCommittee: [
             { id: 'm1', name: 'Arun Tharmalingam', position: 'Chief Monitor', photo: '/assets/images/committee/placeholder.svg' },
@@ -107,6 +108,65 @@ const CONFIG = {
         threshold: 0.1,
         rootMargin: '0px 0px -50px 0px'
     }
+};
+
+// ============================================================================
+// Stream Configuration (TDUSApre style)
+// ============================================================================
+const STREAM_CONFIG = {
+    Bio: {
+        name: 'Biology',
+        subjects: ['Biology', 'Physics', 'Chemistry'],
+        subjectCodes: ['BIO', 'PHY', 'CHE'],
+        color: '#16a34a',
+        icon: 'dna'
+    },
+    Maths: {
+        name: 'Physical Science',
+        subjects: ['Mathematics', 'Physics', 'Chemistry'],
+        subjectCodes: ['MAT', 'PHY', 'CHE'],
+        color: '#0553f1',
+        icon: 'atom'
+    },
+    Commerce: {
+        name: 'Commerce',
+        subjects: ['Business Studies', 'Accounting', 'Economics'],
+        subjectCodes: ['BUS', 'ACC', 'ECO'],
+        color: '#ea580c',
+        icon: 'chart'
+    },
+    BioTechnology: {
+        name: 'Bio Technology',
+        subjects: ['Biology', 'Chemistry', 'Biotechnology'],
+        subjectCodes: ['BIO', 'CHE', 'BTE'],
+        color: '#7c3aed',
+        icon: 'flask'
+    },
+    ETechnology: {
+        name: 'Engineering Technology',
+        subjects: ['Engineering Technology', 'Science for Technology', 'Mathematics'],
+        subjectCodes: ['ETC', 'SFT', 'MAT'],
+        color: '#dc2626',
+        icon: 'cog'
+    },
+    Arts: {
+        name: 'Arts',
+        subjects: ['Logic', 'Political Science', 'Geography'],
+        subjectCodes: ['LOG', 'POL', 'GEO'],
+        color: '#db2777',
+        icon: 'palette'
+    }
+};
+
+// Google Drive CSV URLs for past papers (can be configured via admin panel)
+// Format: https://docs.google.com/spreadsheets/d/{SHEET_ID}/gviz/tq?tqx=out:csv&sheet={SHEET_NAME}
+const PAST_PAPERS_CSV_URLS = {
+    bio: 'https://docs.google.com/spreadsheets/d/1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms/gviz/tq?tqx=out:csv&sheet=Bio',
+    maths: 'https://docs.google.com/spreadsheets/d/1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms/gviz/tq?tqx=out:csv&sheet=Maths',
+    commerce: 'https://docs.google.com/spreadsheets/d/1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms/gviz/tq?tqx=out:csv&sheet=Commerce',
+    biotech: 'https://docs.google.com/spreadsheets/d/1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms/gviz/tq?tqx=out:csv&sheet=BioTechnology',
+    etech: 'https://docs.google.com/spreadsheets/d/1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms/gviz/tq?tqx=out:csv&sheet=ETechnology',
+    arts: 'https://docs.google.com/spreadsheets/d/1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms/gviz/tq?tqx=out:csv&sheet=Arts'
 };
 
 // ============================================================================
@@ -219,6 +279,27 @@ const Utils = {
     // Validate phone
     isValidPhone(phone) {
         return /^[\+]?[(]?[0-9]{1,3}[)]?[-\s\.]?[(]?[0-9]{1,3}[)]?[-\s\.]?[0-9]{4,6}$/.test(phone);
+    },
+
+    // Parse CSV using PapaParse (if available)
+    parseCSV(csvText) {
+        if (typeof Papa !== 'undefined') {
+            return Papa.parse(csvText, {
+                header: true,
+                skipEmptyLines: true,
+                transformHeader: header => header.trim()
+            }).data;
+        }
+        // Fallback simple CSV parser
+        const lines = csvText.trim().split('\n');
+        if (lines.length < 2) return [];
+        const headers = lines[0].split(',').map(h => h.trim());
+        return lines.slice(1).map(line => {
+            const values = line.split(',').map(v => v.trim());
+            const obj = {};
+            headers.forEach((h, i) => obj[h] = values[i] || '');
+            return obj;
+        });
     }
 };
 
@@ -785,7 +866,7 @@ class MonitoringCommitteeManager {
         if (visibleMembers.length === 0) {
             this.container.innerHTML = `
                 <div class="committee-empty" style="grid-column: 1 / -1; text-align: center; padding: 3rem; color: var(--color-text-muted);">
-                    <svg viewBox="0 0 24 24" width="64" height="64" style="margin: 0 auto 1rem; opacity: 0.3;" aria-hidden="true"><path fill="currentColor" d="M12 4.5C7 4.5 2.73 7.61 1 11.5 2.73 15.39 7 18.5 12 18.5s9.27-3.11 11-7C21.27 7.61 17 4.5 12 4.5zM12 17c-3.86 0-7-2.34-7-7s3.14-7 7-7 7 2.34 7 7-3.14 7-7 7z"/></svg>
+                    <svg viewBox="0 0 24 24" width="64" height="64" style="margin: 0 auto 1rem; opacity: 0.3;" aria-hidden="true"><path fill="currentColor" d="M12 4.5C7 4.5 2.73 7.61 1 11.5 2.73 15.39 7 18.5 12 18.5s9.27-3.11 11-7C21.27 7.61 17 4.5 12 4.5zM12 17c-3.86 0-7-2.34-7-7s3.14-7 7 7-3.14 7-7 7z"/></svg>
                     <h3>No monitoring committee members</h3>
                     <p>Data will be available soon</p>
                 </div>
@@ -1335,7 +1416,7 @@ class ContentManager {
     }
 
     updateHero(hero) {
-        const badge = document.querySelector('.hero-badge');
+        const badge = document.query('.hero-badge');
         if (badge && hero.badge) {
             badge.innerHTML = `<span class="badge-dot" aria-hidden="true"></span>${Utils.sanitizeHTML(hero.badge)}`;
         }
@@ -1436,19 +1517,21 @@ class SectionVisibilityManager {
 }
 
 // ============================================================================
-// Pilot Exam Results Manager
+// Pilot Exam Results Manager (Enhanced with Stream Selection)
 // ============================================================================
 class PilotExamManager {
     constructor() {
         this.form = document.querySelector(CONFIG.selectors.pilotExamForm);
         this.resultContainer = document.querySelector(CONFIG.selectors.pilotExamResult);
         this.indexInput = document.querySelector(CONFIG.selectors.indexNumberInput);
+        this.streamSelect = document.getElementById('exam-stream');
         this.checkBtn = document.querySelector(CONFIG.selectors.checkResultsBtn);
         this.resultModal = document.querySelector(CONFIG.selectors.resultModal);
         this.modalBody = document.querySelector(CONFIG.selectors.modalBody);
         this.modalCloseBtns = document.querySelectorAll(CONFIG.selectors.modalClose);
         this.data = null;
         this.cache = new Map();
+        this.currentStream = 'Bio'; // Default stream
         this.init();
     }
 
@@ -1516,6 +1599,151 @@ class PilotExamManager {
         });
     }
 
+    // ============================================================================
+    // Stream Configuration Methods (TDUSApre style)
+    // ============================================================================
+
+    /**
+     * Get stream configuration
+     * @returns {Object} Stream configuration object
+     */
+    getStreamConfig() {
+        return STREAM_CONFIG;
+    }
+
+    /**
+     * Get subjects for a specific stream
+     * @param {string} streamKey - Stream key (e.g., 'Bio', 'Maths', 'Commerce')
+     * @returns {Array} Array of subject names
+     */
+    getSubjectsForStream(streamKey) {
+        const config = STREAM_CONFIG[streamKey];
+        return config ? config.subjects : [];
+    }
+
+    /**
+     * Get subject codes for a specific stream
+     * @param {string} streamKey - Stream key
+     * @returns {Array} Array of subject codes
+     */
+    getSubjectCodesForStream(streamKey) {
+        const config = STREAM_CONFIG[streamKey];
+        return config ? config.subjectCodes : [];
+    }
+
+    /**
+     * Get stream color for theming
+     * @param {string} streamKey - Stream key
+     * @returns {string} Hex color
+     */
+    getStreamColor(streamKey) {
+        const config = STREAM_CONFIG[streamKey];
+        return config ? config.color : '#0553f1';
+    }
+
+    // ============================================================================
+    // Modal Management Methods (TDUSApre Material-UI Dialog style)
+    // ============================================================================
+
+    /**
+     * Open modal with stream selection form (for Hero/Nav buttons)
+     */
+    openModalWithForm() {
+        if (!this.resultModal || !this.modalBody) return;
+
+        // Get exam year
+        let examYear = localStorage.getItem('tdusa-pilot-exam-year') || new Date().getFullYear().toString();
+
+        // Build stream selector form
+        const streamOptions = Object.entries(STREAM_CONFIG).map(([key, config]) =>
+            `<option value="${key}">${config.name}</option>`
+        ).join('');
+
+        this.modalBody.innerHTML = `
+            <div class="stream-selector-form" id="stream-selector-form">
+                <div class="modal-result-header">
+                    <h4>TDUSA Pilot Exam ${examYear}</h4>
+                    <p>Select your stream and enter your index number to view results</p>
+                </div>
+                <form id="modal-stream-form" novalidate>
+                    <div class="form-group">
+                        <label for="modal-exam-stream">Stream <span class="required" aria-hidden="true">*</span></label>
+                        <select id="modal-exam-stream" name="examStream" required>
+                            <option value="">Select your stream</option>
+                            ${streamOptions}
+                        </select>
+                        <span class="form-error" aria-live="polite"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="modal-index-number">Index Number <span class="required" aria-hidden="true">*</span></label>
+                        <input type="text" id="modal-index-number" name="indexNumber" required inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" placeholder="Enter your index number (e.g., 20251234)">
+                        <span class="form-error" aria-live="polite"></span>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-lg btn-full"><span>Check Results</span><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M9 11l3 3L22 4"/></svg></button>
+                </form>
+            </div>
+        `;
+
+        // Bind form submission
+        const form = this.modalBody.querySelector('#modal-stream-form');
+        if (form) {
+            form.addEventListener('submit', (e) => this.handleModalSubmit(e));
+        }
+
+        // Show modal
+        this.resultModal.hidden = false;
+        document.body.style.overflow = 'hidden';
+
+        // Focus first input
+        setTimeout(() => {
+            const streamSelect = this.modalBody.querySelector('#modal-exam-stream');
+            streamSelect?.focus();
+        }, 100);
+    }
+
+    /**
+     * Handle modal form submission
+     * @param {Event} e - Submit event
+     */
+    handleModalSubmit(e) {
+        e.preventDefault();
+
+        const form = e.target;
+        const streamSelect = form.querySelector('#modal-exam-stream');
+        const indexInput = form.querySelector('#modal-index-number');
+
+        const stream = streamSelect?.value;
+        const indexNumber = indexInput?.value?.trim();
+
+        // Validate
+        if (!stream) {
+            this.showError(streamSelect, 'Please select your stream');
+            return;
+        }
+        if (!indexNumber) {
+            this.showError(indexInput, 'Please enter your index number');
+            return;
+        }
+
+        this.clearError(streamSelect);
+        this.clearError(indexInput);
+
+        // Set current stream and lookup
+        this.currentStream = stream;
+        this.lookupResult(indexNumber, stream);
+    }
+
+    /**
+     * Reset modal back to stream selection form
+     */
+    resetModalToForm() {
+        this.openModalWithForm();
+    }
+
+    // ============================================================================
+    // Data Loading & Lookup
+    // ============================================================================
+
     async loadData() {
         // 1. Check localStorage (admin panel data) - primary source
         const stored = localStorage.getItem('tdusa-pilot-exam');
@@ -1567,34 +1795,73 @@ class PilotExamManager {
     }
 
     getEmbeddedData() {
-        // Sample pilot exam results data
+        // Sample pilot exam results data - stream-specific
         // In production, this would come from an Excel sheet uploaded via admin panel
         return {
-            "20251234": { maths: 85, physics: 78, chemistry: 92, zscore: 1.847, rank: 12 },
-            "20251235": { maths: 92, physics: 88, chemistry: 85, zscore: 2.103, rank: 5 },
-            "20251236": { maths: 78, physics: 82, chemistry: 75, zscore: 0.923, rank: 45 },
-            "20251237": { maths: 88, physics: 91, chemistry: 89, zscore: 2.341, rank: 3 },
-            "20251238": { maths: 72, physics: 68, chemistry: 70, zscore: 0.456, rank: 78 },
-            "20251239": { maths: 95, physics: 94, chemistry: 96, zscore: 2.876, rank: 1 },
-            "20251240": { maths: 81, physics: 79, chemistry: 83, zscore: 1.234, rank: 28 },
-            "20251241": { maths: 69, physics: 71, chemistry: 65, zscore: 0.123, rank: 112 },
-            "20251242": { maths: 87, physics: 85, chemistry: 90, zscore: 2.012, rank: 8 },
-            "20251243": { maths: 76, physics: 74, chemistry: 78, zscore: 0.678, rank: 62 }
+            // Biology stream
+            "20251234": { stream: 'Bio', biology: 85, physics: 78, chemistry: 92, zscore: 1.847, rank: 12, examYear: '2025' },
+            "20251235": { stream: 'Bio', biology: 92, physics: 88, chemistry: 85, zscore: 2.103, rank: 5, examYear: '2025' },
+            "20251236": { stream: 'Bio', biology: 78, physics: 82, chemistry: 75, zscore: 0.923, rank: 45, examYear: '2025' },
+            "20251237": { stream: 'Bio', biology: 88, physics: 91, chemistry: 89, zscore: 2.341, rank: 3, examYear: '2025' },
+            "20251238": { stream: 'Bio', biology: 72, physics: 68, chemistry: 70, zscore: 0.456, rank: 78, examYear: '2025' },
+            "20251239": { stream: 'Bio', biology: 95, physics: 94, chemistry: 96, zscore: 2.876, rank: 1, examYear: '2025' },
+            "20251240": { stream: 'Bio', biology: 81, physics: 79, chemistry: 83, zscore: 1.234, rank: 28, examYear: '2025' },
+            "20251241": { stream: 'Bio', biology: 69, physics: 71, chemistry: 65, zscore: 0.123, rank: 112, examYear: '2025' },
+            "20251242": { stream: 'Bio', biology: 87, physics: 85, chemistry: 90, zscore: 2.012, rank: 8, examYear: '2025' },
+            "20251243": { stream: 'Bio', biology: 76, physics: 74, chemistry: 78, zscore: 0.678, rank: 62, examYear: '2025' },
+
+            // Physical Science stream
+            "20252234": { stream: 'Maths', maths: 85, physics: 78, chemistry: 92, zscore: 1.847, rank: 12, examYear: '2025' },
+            "20252235": { stream: 'Maths', maths: 92, physics: 88, chemistry: 85, zscore: 2.103, rank: 5, examYear: '2025' },
+            "20252236": { stream: 'Maths', maths: 78, physics: 82, chemistry: 75, zscore: 0.923, rank: 45, examYear: '2025' },
+            "20252237": { stream: 'Maths', maths: 88, physics: 91, chemistry: 89, zscore: 2.341, rank: 3, examYear: '2025' },
+            "20252238": { stream: 'Maths', maths: 72, physics: 68, chemistry: 70, zscore: 0.456, rank: 78, examYear: '2025' },
+            "20252239": { stream: 'Maths', maths: 95, physics: 94, chemistry: 96, zscore: 2.876, rank: 1, examYear: '2025' },
+            "20252240": { stream: 'Maths', maths: 81, physics: 79, chemistry: 83, zscore: 1.234, rank: 28, examYear: '2025' },
+            "20252241": { stream: 'Maths', maths: 69, physics: 71, chemistry: 65, zscore: 0.123, rank: 112, examYear: '2025' },
+            "20252242": { stream: 'Maths', maths: 87, physics: 85, chemistry: 90, zscore: 2.012, rank: 8, examYear: '2025' },
+            "20252243": { stream: 'Maths', maths: 76, physics: 74, chemistry: 78, zscore: 0.678, rank: 62, examYear: '2025' },
+
+            // Commerce stream
+            "20253234": { stream: 'Commerce', business: 85, accounting: 78, economics: 92, zscore: 1.847, rank: 12, examYear: '2025' },
+            "20253235": { stream: 'Commerce', business: 92, accounting: 88, economics: 85, zscore: 2.103, rank: 5, examYear: '2025' },
+            "20253236": { stream: 'Commerce', business: 78, accounting: 82, economics: 75, zscore: 0.923, rank: 45, examYear: '2025' },
+            "20253237": { stream: 'Commerce', business: 88, accounting: 91, economics: 89, zscore: 2.341, rank: 3, examYear: '2025' },
+            "20253238": { stream: 'Commerce', business: 72, accounting: 68, economics: 70, zscore: 0.456, rank: 78, examYear: '2025' },
+            "20253239": { stream: 'Commerce', business: 95, accounting: 94, economics: 96, zscore: 2.876, rank: 1, examYear: '2025' },
+
+            // Bio Technology stream
+            "20254234": { stream: 'BioTechnology', biology: 85, chemistry: 78, biotechnology: 92, zscore: 1.847, rank: 12, examYear: '2025' },
+            "20254235": { stream: 'BioTechnology', biology: 92, chemistry: 88, biotechnology: 85, zscore: 2.103, rank: 5, examYear: '2025' },
+
+            // Engineering Technology stream
+            "20255234": { stream: 'ETechnology', engineering: 85, science: 78, maths: 92, zscore: 1.847, rank: 12, examYear: '2025' },
+            "20255235": { stream: 'ETechnology', engineering: 92, science: 88, maths: 85, zscore: 2.103, rank: 5, examYear: '2025' },
+
+            // Arts stream
+            "20256234": { stream: 'Arts', logic: 85, political: 78, geography: 92, zscore: 1.847, rank: 12, examYear: '2025' },
+            "20256235": { stream: 'Arts', logic: 92, political: 88, geography: 85, zscore: 2.103, rank: 5, examYear: '2025' }
         };
     }
 
     bindEvents() {
-        // Form submission
+        // Form submission (main page form)
         if (this.form) {
             this.form.addEventListener('submit', (e) => this.handleSubmit(e));
+        }
+
+        // Stream select change
+        if (this.streamSelect) {
+            this.streamSelect.addEventListener('change', (e) => {
+                this.currentStream = e.target.value;
+            });
         }
 
         // Check results button in hero
         if (this.checkBtn) {
             this.checkBtn.addEventListener('click', (e) => {
                 e.preventDefault();
-                document.querySelector('#pilot-exam')?.scrollIntoView({ behavior: 'smooth' });
-                setTimeout(() => this.indexInput?.focus(), 500);
+                this.openModalWithForm();
             });
         }
 
@@ -1620,34 +1887,45 @@ class PilotExamManager {
         e.preventDefault();
 
         const indexNumber = this.indexInput?.value?.trim();
+        const stream = this.streamSelect?.value || this.currentStream;
+
         if (!indexNumber) {
             this.showError(this.indexInput, 'Please enter your index number');
             return;
         }
 
         this.clearError(this.indexInput);
-        this.lookupResult(indexNumber);
+        this.lookupResult(indexNumber, stream);
     }
 
-    lookupResult(indexNumber) {
+    lookupResult(indexNumber, stream = this.currentStream) {
         // Show loading state
-        const submitBtn = this.form.querySelector('button[type="submit"]');
-        const originalText = submitBtn.innerHTML;
-        submitBtn.disabled = true;
-        submitBtn.innerHTML = `
-            <span class="spinner" style="width: 20px; height: 20px; border: 2px solid rgba(255,255,255,0.3); border-top-color: white; border-radius: 50%; animation: spin 1s linear infinite;"></span>
-            <span>Checking...</span>
-        `;
+        const submitBtn = this.form?.querySelector('button[type="submit"]') ||
+                          this.modalBody?.querySelector('button[type="submit"]');
+        const originalText = submitBtn?.innerHTML;
+        if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = `
+                <span class="spinner" style="width: 20px; height: 20px; border: 2px solid rgba(255,255,255,0.3); border-top-color: white; border-radius: 50%; animation: spin 1s linear infinite;"></span>
+                <span>Checking...</span>
+            `;
+        }
 
         // Simulate API delay
         setTimeout(() => {
-            const result = this.data[indexNumber];
+            // Filter data by stream if available
+            let result = this.data[indexNumber];
 
-            submitBtn.disabled = false;
-            submitBtn.innerHTML = originalText;
+            // If result exists but stream doesn't match, still show it (for backward compatibility)
+            // In production, you might want strict stream matching
+
+            if (submitBtn) {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalText;
+            }
 
             if (result) {
-                this.showResult(result, indexNumber);
+                this.showResult(result, indexNumber, stream);
             } else {
                 this.showError(this.indexInput, 'No results found for this index number. Please verify and try again.');
                 Utils.showToast('No results found for this index number', 'error');
@@ -1655,69 +1933,110 @@ class PilotExamManager {
         }, 800);
     }
 
-    showResult(result, indexNumber) {
-        // Determine pass/fail (example: average > 60)
-        const average = (result.maths + result.physics + result.chemistry) / 3;
+    showResult(result, indexNumber, stream = this.currentStream) {
+        // Get stream config for display
+        const streamConfig = STREAM_CONFIG[stream] || STREAM_CONFIG.Bio;
+        const subjects = streamConfig.subjects;
+        const subjectCodes = streamConfig.subjectCodes;
+
+        // Extract subject scores from result
+        const subjectScores = subjects.map((subject, i) => {
+            const code = subjectCodes[i]?.toLowerCase();
+            return {
+                name: subject,
+                code: subjectCodes[i],
+                score: result[code] || result[subject.toLowerCase()] || 0
+            };
+        });
+
+        const validScores = subjectScores.filter(s => s.score > 0);
+        const average = validScores.length > 0
+            ? validScores.reduce((sum, s) => sum + s.score, 0) / validScores.length
+            : 0;
         const isPass = average >= 60;
 
         // Show inline result
         if (this.resultContainer) {
             this.resultContainer.hidden = false;
-            this.resultContainer.innerHTML = `
-                <div class="result-header">
-                    <h4>Results for Index: ${Utils.sanitizeHTML(indexNumber)}</h4>
-                    <span class="badge ${isPass ? 'badge-success' : 'badge-accent'}">${isPass ? 'Pass' : 'Needs Improvement'}</span>
-                </div>
-                <div class="result-grid">
-                    <div class="result-item">
-                        <span class="result-label">Mathematics</span>
-                        <span class="result-value">${result.maths}</span>
-                    </div>
-                    <div class="result-item">
-                        <span class="result-label">Physics</span>
-                        <span class="result-value">${result.physics}</span>
-                    </div>
-                    <div class="result-item">
-                        <span class="result-label">Chemistry</span>
-                        <span class="result-value">${result.chemistry}</span>
-                    </div>
-                    <div class="result-item">
-                        <span class="result-label">Average</span>
-                        <span class="result-value">${average.toFixed(1)}</span>
-                    </div>
-                    <div class="result-item">
-                        <span class="result-label">Z-Score</span>
-                        <span class="result-value zscore">${result.zscore.toFixed(3)}</span>
-                    </div>
-                    <div class="result-item">
-                        <span class="result-label">District Rank</span>
-                        <span class="result-value rank">${result.rank}</span>
-                    </div>
-                </div>
-                <div class="result-actions">
-                    <button type="button" class="btn btn-outline" onclick="this.closest('.pilot-exam-result').hidden=true; document.getElementById('index-number').value=''">
-                        Check Another
-                    </button>
-                    <button type="button" class="btn btn-primary" data-print-result>
-                        <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M19 8H5c-1.66 0-3 1.34-3 3v6h4v4h12v-4h4v-6c0-1.66-1.34-3-3-3zm-6 12c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm0-4c-.55 0-1-.45-1-1V7c0-.55.45-1 1-1s1 .45 1 1v8c0 .55-.45 1-1 1z"/></svg>
-                        Print Result
-                    </button>
-                </div>
-            `;
+            this.resultContainer.innerHTML = this.buildResultHTML(result, indexNumber, stream, subjectScores, average, isPass);
 
             // Add print functionality
             this.resultContainer.querySelector('[data-print-result]')?.addEventListener('click', () => {
-                this.printResult(result, indexNumber, isPass, average);
+                this.printResult(result, indexNumber, stream, subjectScores, average, isPass);
+            });
+
+            // Add check another button
+            this.resultContainer.querySelector('[data-check-another]')?.addEventListener('click', () => {
+                this.resetInlineResult();
             });
         }
 
         // Also show in modal
-        this.showModalResult(result, indexNumber, isPass, average);
+        this.showModalResult(result, indexNumber, stream, subjectScores, average, isPass);
 
         Utils.showToast('Results found!', 'success');
     }
 
-    showModalResult(result, indexNumber, isPass, average) {
+    buildResultHTML(result, indexNumber, stream, subjectScores, average, isPass) {
+        const streamConfig = STREAM_CONFIG[stream] || STREAM_CONFIG.Bio;
+        const streamName = streamConfig.name;
+
+        const subjectItems = subjectScores.map(s => `
+            <div class="result-item">
+                <span class="result-label">${Utils.sanitizeHTML(s.name)}</span>
+                <span class="result-value">${s.score}</span>
+            </div>
+        `).join('');
+
+        return `
+            <div class="result-header">
+                <h4>Results for Index: ${Utils.sanitizeHTML(indexNumber)}</h4>
+                <span class="badge ${isPass ? 'badge-success' : 'badge-accent'}">${isPass ? 'Pass' : 'Needs Improvement'}</span>
+            </div>
+            <div class="stream-badge" style="background: ${streamConfig.color}20; color: ${streamConfig.color};">${streamName}</div>
+            <div class="result-grid">
+                ${subjectItems}
+                <div class="result-item">
+                    <span class="result-label">Average</span>
+                    <span class="result-value">${average.toFixed(1)}</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">Z-Score</span>
+                    <span class="result-value zscore">${(result.zscore || 0).toFixed(3)}</span>
+                </div>
+                <div class="result-item">
+                    <span class="result-label">District Rank</span>
+                    <span class="result-value rank">${result.rank || 'N/A'}</span>
+                </div>
+            </div>
+            <div class="result-actions">
+                <button type="button" class="btn btn-outline" data-check-another>
+                    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M17 11l-5 5-5-5"/></svg>
+                    Check Another
+                </button>
+                <button type="button" class="btn btn-primary" data-print-result>
+                    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M19 8H5c-1.66 0-3 1.34-3 3v6h4v4h12v-4h4v-6c0-1.66-1.34-3-3-3zm-6 12c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm0-4c-.55 0-1-.45-1-1V7c0-.55.45-1 1-1s1 .45 1 1v8c0 .55-.45 1-1 1z"/></svg>
+                    Print Result
+                </button>
+            </div>
+        `;
+    }
+
+    resetInlineResult() {
+        if (this.resultContainer) {
+            this.resultContainer.hidden = true;
+            this.resultContainer.innerHTML = '';
+        }
+        if (this.indexInput) {
+            this.indexInput.value = '';
+        }
+        if (this.streamSelect) {
+            this.streamSelect.value = 'Bio';
+            this.currentStream = 'Bio';
+        }
+    }
+
+    showModalResult(result, indexNumber, stream, subjectScores, average, isPass) {
         if (!this.modalBody || !this.resultModal) return;
 
         // Get exam year from localStorage
@@ -1733,45 +2052,49 @@ class PilotExamManager {
             examYear = new Date().getFullYear().toString();
         }
 
+        const streamConfig = STREAM_CONFIG[stream] || STREAM_CONFIG.Bio;
+        const streamName = streamConfig.name;
+
+        const subjectItems = subjectScores.map(s => `
+            <div class="result-item">
+                <span class="result-label">${Utils.sanitizeHTML(s.name)}</span>
+                <span class="result-value">${s.score}</span>
+            </div>
+        `).join('');
+
         this.modalBody.innerHTML = `
             <div class="modal-result">
                 <div class="modal-result-header">
                     <h4>TDUSA Pilot Exam ${examYear}</h4>
                     <p>Index Number: ${Utils.sanitizeHTML(indexNumber)}</p>
+                    <span class="stream-badge" style="background: ${streamConfig.color}20; color: ${streamConfig.color};">${streamName}</span>
                     <span class="badge ${isPass ? 'badge-success' : 'badge-accent'}">${isPass ? 'Pass' : 'Needs Improvement'}</span>
                 </div>
                 <div class="modal-result-grid">
-                    <div class="result-item">
-                        <span class="result-label">Mathematics</span>
-                        <span class="result-value">${result.maths}</span>
-                    </div>
-                    <div class="result-item">
-                        <span class="result-label">Physics</span>
-                        <span class="result-value">${result.physics}</span>
-                    </div>
-                    <div class="result-item">
-                        <span class="result-label">Chemistry</span>
-                        <span class="result-value">${result.chemistry}</span>
-                    </div>
+                    ${subjectItems}
                     <div class="result-item">
                         <span class="result-label">Average</span>
                         <span class="result-value">${average.toFixed(1)}</span>
                     </div>
                     <div class="result-item">
                         <span class="result-label">Z-Score</span>
-                        <span class="result-value zscore">${result.zscore.toFixed(3)}</span>
+                        <span class="result-value zscore">${(result.zscore || 0).toFixed(3)}</span>
                     </div>
                     <div class="result-item">
                         <span class="result-label">District Rank</span>
-                        <span class="result-value rank">${result.rank}</span>
+                        <span class="result-value rank">${result.rank || 'N/A'}</span>
                     </div>
                 </div>
                 <div class="modal-result-actions">
                     <button type="button" class="btn btn-outline" data-print-modal>
-                        <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M19 8H5c-1.66 0-3 1.34-3 3v6h4v4h12v-4h4v-6c0-1.66-1.34-3-3-3zm-6 12c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm0-4c-.55 0-1-.45-1-1V7c0-.55.45-1 1-1s1 .45 1 1v8c0 .55-.45 1-1 1z"/></svg>
+                        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M19 8H5c-1.66 0-3 1.34-3 3v6h4v4h12v-4h4v-6c0-1.66-1.34-3-3-3zm-6 12c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm0-4c-.55 0-1-.45-1-1V7c0-.55.45-1 1-1s1 .45 1 1v8c0 .55-.45 1-1 1z"/></svg>
                         Print
                     </button>
                     <button type="button" class="btn btn-primary" data-close-modal>Close</button>
+                    <button type="button" class="btn btn-outline" data-check-another-modal>
+                        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M17 11l-5 5-5-5"/></svg>
+                        Check Another
+                    </button>
                 </div>
             </div>
         `;
@@ -1781,12 +2104,22 @@ class PilotExamManager {
 
         // Bind modal actions
         this.modalBody.querySelector('[data-print-modal]')?.addEventListener('click', () => {
-            this.printResult(result, indexNumber, isPass, average);
+            this.printResult(result, indexNumber, stream, subjectScores, average, isPass);
         });
         this.modalBody.querySelector('[data-close-modal]')?.addEventListener('click', () => this.closeModal());
+        this.modalBody.querySelector('[data-check-another-modal]')?.addEventListener('click', () => {
+            this.resetModalToForm();
+        });
     }
 
-    printResult(result, indexNumber, isPass, average) {
+    printResult(result, indexNumber, stream, subjectScores, average, isPass) {
+        const streamConfig = STREAM_CONFIG[stream] || STREAM_CONFIG.Bio;
+        const streamName = streamConfig.name;
+
+        const subjectRows = subjectScores.map(s => `
+            <div class="result-item"><span class="result-label">${s.name}</span><span class="result-value">${s.score}</span></div>
+        `).join('');
+
         const printWindow = window.open('', '_blank');
         printWindow.document.write(`
             <!DOCTYPE html>
@@ -1807,6 +2140,7 @@ class PilotExamManager {
                     .badge { display: inline-block; padding: 0.5rem 1rem; border-radius: 20px; font-weight: bold; }
                     .pass { background: #d4edda; color: #155724; }
                     .fail { background: #f8d7da; color: #721c24; }
+                    .stream-badge { display: inline-block; padding: 0.375rem 1rem; border-radius: 20px; font-weight: 600; font-size: 0.875rem; margin: 1rem 0; }
                     .footer { margin-top: 2rem; text-align: center; color: #666; font-size: 0.8rem; }
                     @media print { body { padding: 0; } .no-print { display: none; } }
                 </style>
@@ -1815,17 +2149,16 @@ class PilotExamManager {
                 <div class="header">
                     <div class="logo">TDUSA</div>
                     <div class="tagline">Studies Determine Future</div>
-                    <h2>Pilot Exam Result 2025</h2>
+                    <h2>Pilot Exam Result ${examYear}</h2>
+                    <div class="stream-badge" style="background: ${streamConfig.color}20; color: ${streamConfig.color};">${streamName}</div>
                 </div>
                 <p><strong>Index Number:</strong> ${indexNumber}</p>
                 <span class="badge ${isPass ? 'pass' : 'fail'}">${isPass ? 'Pass' : 'Needs Improvement'}</span>
                 <div class="result-grid">
-                    <div class="result-item"><span class="result-label">Mathematics</span><span class="result-value">${result.maths}</span></div>
-                    <div class="result-item"><span class="result-label">Physics</span><span class="result-value">${result.physics}</span></div>
-                    <div class="result-item"><span class="result-label">Chemistry</span><span class="result-value">${result.chemistry}</span></div>
+                    ${subjectRows}
                     <div class="result-item"><span class="result-label">Average</span><span class="result-value">${average.toFixed(1)}</span></div>
-                    <div class="result-item"><span class="result-label">Z-Score</span><span class="result-value zscore">${result.zscore.toFixed(3)}</span></div>
-                    <div class="result-item"><span class="result-label">District Rank</span><span class="result-value rank">${result.rank}</span></div>
+                    <div class="result-item"><span class="result-label">Z-Score</span><span class="result-value zscore">${(result.zscore || 0).toFixed(3)}</span></div>
+                    <div class="result-item"><span class="result-label">District Rank</span><span class="result-value rank">${result.rank || 'N/A'}</span></div>
                 </div>
                 <div class="footer">
                     <p>Trincomalee District University Students' Association</p>
@@ -2320,7 +2653,7 @@ class MonitoringCommittee1Manager {
         if (visibleMembers.length === 0) {
             this.container.innerHTML = `
                 <div class="committee-empty" style="grid-column: 1 / -1; text-align: center; padding: 3rem; color: var(--color-text-muted);">
-                    <svg viewBox="0 0 24 24" width="64" height="64" style="margin: 0 auto 1rem; opacity: 0.3;" aria-hidden="true"><path fill="currentColor" d="M12 4.5C7 4.5 2.73 7.61 1 11.5 2.73 15.39 7 18.5 12 18.5s9.27-3.11 11-7C21.27 7.61 17 4.5 12 4.5zM12 17c-3.86 0-7-2.34-7-7s3.14-7 7-7 7 2.34 7 7-3.14 7-7 7z"/></svg>
+                    <svg viewBox="0 0 24 24" width="64" height="64" style="margin: 0 auto 1rem; opacity: 0.3;" aria-hidden="true"><path fill="currentColor" d="M12 4.5C7 4.5 2.73 7.61 1 11.5 2.73 15.39 7 18.5 12 18.5s9.27-3.11 11-7C21.27 7.61 17 4.5 12 4.5zM12 17c-3.86 0-7-2.34-7-7s3.14-7 7 7-3.14 7-7 7z"/></svg>
                     <h3>No monitoring committee members (Group 1)</h3>
                     <p>Data will be available soon</p>
                 </div>
@@ -2426,7 +2759,7 @@ class MonitoringCommittee2Manager {
         if (visibleMembers.length === 0) {
             this.container.innerHTML = `
                 <div class="committee-empty" style="grid-column: 1 / -1; text-align: center; padding: 3rem; color: var(--color-text-muted);">
-                    <svg viewBox="0 0 24 24" width="64" height="64" style="margin: 0 auto 1rem; opacity: 0.3;" aria-hidden="true"><path fill="currentColor" d="M12 4.5C7 4.5 2.73 7.61 1 11.5 2.73 15.39 7 18.5 12 18.5s9.27-3.11 11-7C21.27 7.61 17 4.5 12 4.5zM12 17c-3.86 0-7-2.34-7-7s3.14-7 7-7 7 2.34 7 7-3.14 7-7 7z"/></svg>
+                    <svg viewBox="0 0 24 24" width="64" height="64" style="margin: 0 auto 1rem; opacity: 0.3;" aria-hidden="true"><path fill="currentColor" d="M12 4.5C7 4.5 2.73 7.61 1 11.5 2.73 15.39 7 18.5 12 18.5s9.27-3.11 11-7C21.27 7.61 17 4.5 12 4.5zM12 17c-3.86 0-7-2.34-7-7s3.14-7 7 7-3.14 7-7 7z"/></svg>
                     <h3>No monitoring committee members (Group 2)</h3>
                     <p>Data will be available soon</p>
                 </div>
@@ -2547,7 +2880,7 @@ class AuditorManager {
         } else {
             this.container.innerHTML = `
                 <div class="auditor-card" style="text-align: center; padding: 2rem; color: var(--color-text-muted);" data-animate="fade-up">
-                    <svg viewBox="0 0 24 24" width="64" height="64" style="margin: 0 auto 1rem; opacity: 0.3;" aria-hidden="true"><path fill="currentColor" d="M12 4.5C7 4.5 2.73 7.61 1 11.5 2.73 15.39 7 18.5 12 18.5s9.27-3.11 11-7C21.27 7.61 17 4.5 12 4.5zM12 17c-3.86 0-7-2.34-7-7s3.14-7 7-7 7 2.34 7 7-3.14 7-7 7z"/></svg>
+                    <svg viewBox="0 0 24 24" width="64" height="64" style="margin: 0 auto 1rem; opacity: 0.3;" aria-hidden="true"><path fill="currentColor" d="M12 4.5C7 4.5 2.73 7.61 1 11.5 2.73 15.39 7 18.5 12 18.5s9.27-3.11 11-7C21.27 7.61 17 4.5 12 4.5zM12 17c-3.86 0-7-2.34-7-7s3.14-7 7 7-3.14 7-7 7z"/></svg>
                     <h3>Auditor information not available</h3>
                     <p>Data will be available soon</p>
                 </div>
@@ -2768,7 +3101,7 @@ class ParticlesManager {
 }
 
 // ============================================================================
-// Past Papers Manager
+// Past Papers Manager (Enhanced with Google Drive CSV via PapaParse)
 // ============================================================================
 class PastPapersManager {
     constructor() {
@@ -2783,6 +3116,8 @@ class PastPapersManager {
         };
         this.currentCategory = 'bio';
         this.data = {};
+        this.csvCache = new Map();
+        this.loadingStates = new Set();
         this.init();
     }
 
@@ -2844,7 +3179,7 @@ class PastPapersManager {
 
         // 2. Try API
         try {
-            const response = await fetch('/data/past-papers.json');
+            const response = await fetch(CONFIG.api.pastPapersEndpoint);
             if (response.ok) {
                 this.data = await response.json();
                 return;
@@ -2919,6 +3254,105 @@ class PastPapersManager {
         return categories[category] || category;
     }
 
+    // ============================================================================
+    // Google Drive CSV Fetching (TDUSApre style with PapaParse)
+    // ============================================================================
+
+    /**
+     * Fetch and parse CSV from Google Drive
+     * @param {string} category - Category key (bio, maths, commerce, etc.)
+     * @returns {Promise<Array>} Array of paper objects
+     */
+    async fetchFromGoogleDrive(category) {
+        // Check cache first
+        if (this.csvCache.has(category)) {
+            return this.csvCache.get(category);
+        }
+
+        // Check if already loading
+        if (this.loadingStates.has(category)) {
+            // Wait for existing fetch to complete
+            await new Promise(resolve => {
+                const checkInterval = setInterval(() => {
+                    if (!this.loadingStates.has(category)) {
+                        clearInterval(checkInterval);
+                        resolve();
+                    }
+                }, 100);
+            });
+            return this.csvCache.get(category) || [];
+        }
+
+        this.loadingStates.add(category);
+
+        try {
+            // Try to get CSV URL from localStorage (admin configurable)
+            const storedUrls = localStorage.getItem('tdusa-past-papers-csv-urls');
+            let csvUrls = PAST_PAPERS_CSV_URLS;
+
+            if (storedUrls) {
+                try {
+                    csvUrls = { ...PAST_PAPERS_CSV_URLS, ...JSON.parse(storedUrls) };
+                } catch {
+                    // Use defaults
+                }
+            }
+
+            const csvUrl = csvUrls[category];
+            if (!csvUrl) {
+                console.warn(`No CSV URL configured for category: ${category}`);
+                this.loadingStates.delete(category);
+                return [];
+            }
+
+            console.log(`Fetching past papers from Google Drive for ${category}...`);
+
+            const response = await fetch(csvUrl);
+            if (!response.ok) {
+                throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+            }
+
+            const csvText = await response.text();
+            const parsedData = Utils.parseCSV(csvText);
+
+            // Transform CSV data to paper objects
+            const papers = parsedData.map((row, index) => {
+                // Expected CSV columns: id, title, year, url, drive_url, thumbnail
+                return {
+                    id: row.id || `${category}-${row.year || '2025'}-${index}`,
+                    title: row.title || `TDUSA Pilot Exam - ${this.formatCategory(category)} ${row.year || '2025'}`,
+                    year: row.year || '2025',
+                    url: row.url || row.drive_url || row.download_url || '',
+                    thumbnail: row.thumbnail || '',
+                    source: 'google-drive'
+                };
+            }).filter(paper => paper.url); // Only include papers with valid URLs
+
+            // Cache the result
+            this.csvCache.set(category, papers);
+            this.loadingStates.delete(category);
+
+            console.log(`✅ Loaded ${papers.length} past papers from Google Drive for ${category}`);
+            return papers;
+        } catch (error) {
+            console.warn(`Failed to fetch from Google Drive for ${category}:`, error);
+            this.loadingStates.delete(category);
+            return [];
+        }
+    }
+
+    /**
+     * Merge local data with Google Drive data
+     * @param {string} category - Category key
+     * @param {Array} localData - Local/embedded data
+     * @returns {Array} Merged and deduplicated papers
+     */
+    mergeData(category, localData) {
+        // For now, return local data. In production, you could merge with CSV data.
+        // This method is available for future enhancement when CSV URLs are configured.
+        return localData;
+    }
+
     renderCategory(category) {
         const container = this.containers[category];
         if (!container) return;
@@ -2940,6 +3374,7 @@ class PastPapersManager {
             return;
         }
 
+        // Build card stack HTML (TDUSApre style with overlapping cards)
         container.innerHTML = visiblePapers.map((paper, index) => {
             // Detect Google Drive links
             const isDriveLink = paper.url && paper.url.includes('drive.google.com');
@@ -2948,17 +3383,43 @@ class PastPapersManager {
                 ? '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>'
                 : '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>';
 
+            // Calculate stagger delay for hover animation
+            const staggerDelay = index * 50;
+
             return `
-                <article class="past-paper-card" style="animation-delay: ${index * 100}ms" data-animate="fade-up">
-                    <h4 class="past-paper-title">${Utils.sanitizeHTML(paper.title)}</h4>
-                    <span class="past-paper-year">${Utils.sanitizeHTML(paper.year)}</span>
-                    <a href="${Utils.sanitizeHTML(paper.url)}" class="past-paper-link" target="_blank" rel="noopener noreferrer" ${isDriveLink ? 'data-drive-link="true"' : ''}>
-                        <span>${linkText}</span>
-                        ${linkIcon}
-                    </a>
+                <article class="past-paper-card" style="animation-delay: ${staggerDelay}ms; --stagger-delay: ${staggerDelay}ms;" data-animate="fade-up">
+                    <header class="past-paper-card-header">
+                        <span class="past-paper-stream">${this.formatCategory(category)}</span>
+                        <span class="past-paper-year-badge">${Utils.sanitizeHTML(paper.year)}</span>
+                    </header>
+                    <div class="past-paper-card-body">
+                        <h4 class="past-paper-title">${Utils.sanitizeHTML(paper.title)}</h4>
+                        <div class="past-paper-meta">
+                            <span><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11z"/></svg> ${Utils.sanitizeHTML(paper.year)}</span>
+                            ${paper.source === 'google-drive' ? '<span><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg> Google Drive</span>' : ''}
+                        </div>
+                        <div class="past-paper-progress">
+                            <div class="past-paper-progress-bar">
+                                <div class="past-paper-progress-fill" style="width: 0%; transition-delay: ${staggerDelay + 200}ms;"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <footer class="past-paper-card-footer">
+                        <a href="${Utils.sanitizeHTML(paper.url)}" class="past-paper-download" target="_blank" rel="noopener noreferrer" ${isDriveLink ? 'data-drive-link="true"' : ''}>
+                            <span>${linkText}</span>
+                            ${linkIcon}
+                        </a>
+                    </footer>
                 </article>
             `;
         }).join('');
+
+        // Trigger progress bar animations
+        setTimeout(() => {
+            container.querySelectorAll('.past-paper-progress-fill').forEach(fill => {
+                fill.style.width = '100%';
+            });
+        }, 100);
     }
 }
 
@@ -3127,5 +3588,7 @@ const app = new TDUSAApp();
 window.TDUSA = {
     app,
     modules: app.modules,
-    Utils
+    Utils,
+    STREAM_CONFIG,
+    PAST_PAPERS_CSV_URLS
 };
