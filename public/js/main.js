@@ -2344,7 +2344,21 @@ class PilotExamManager {
         input.style.borderColor = 'var(--color-error)';
         const errorEl = input.parentElement?.querySelector('.form-error');
         if (errorEl) {
-            errorEl.textContent = message;
+            // Create error message with close button
+            errorEl.innerHTML = `
+                <span class="form-error-message">${Utils.sanitizeHTML(message)}</span>
+                <button type="button" class="form-error-close" aria-label="Dismiss error" title="Dismiss">
+                    <svg viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+                </button>
+            `;
+            // Add click handler for close button
+            const closeBtn = errorEl.querySelector('.form-error-close');
+            if (closeBtn) {
+                closeBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    this.clearError(input);
+                });
+            }
             // Auto-dismiss after 4 seconds
             clearTimeout(input._errorTimeout);
             input._errorTimeout = setTimeout(() => {
@@ -2460,7 +2474,21 @@ class ContactFormManager {
         input.style.borderColor = 'var(--color-error)';
         const errorEl = input.parentElement?.querySelector('.form-error');
         if (errorEl) {
-            errorEl.textContent = message;
+            // Create error message with close button
+            errorEl.innerHTML = `
+                <span class="form-error-message">${Utils.sanitizeHTML(message)}</span>
+                <button type="button" class="form-error-close" aria-label="Dismiss error" title="Dismiss">
+                    <svg viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+                </button>
+            `;
+            // Add click handler for close button
+            const closeBtn = errorEl.querySelector('.form-error-close');
+            if (closeBtn) {
+                closeBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    this.clearError(input);
+                });
+            }
             // Auto-dismiss after 4 seconds
             clearTimeout(input._errorTimeout);
             input._errorTimeout = setTimeout(() => {
@@ -3966,7 +3994,6 @@ class TDUSAApp {
         // Feature modules
         this.modules.content = new ContentManager();
         this.modules.committee = new CommitteeManager();
-        this.modules.monitoringCommittee = new MonitoringCommitteeManager();
         this.modules.events = new EventsManager();
         this.modules.gallery = new GalleryManager();
         this.modules.pilotExam = new PilotExamManager();
