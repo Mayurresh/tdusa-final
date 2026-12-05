@@ -146,15 +146,18 @@ Excel file should have these columns:
 
 ## 📦 Deployment
 
-### Static Hosting (Recommended)
-- **Netlify:** Drag & drop `public` folder
-- **Vercel:** Connect GitHub repo
-- **GitHub Pages:** Enable in repo settings
-- **Firebase Hosting:** `firebase deploy`
-- **Cloudflare Pages:** Connect repo
+### Cloudflare Pages (Current)
+1. Connect your GitHub repository
+2. Build command: (leave empty - no build needed)
+3. Build output directory: `public`
+4. Deploy!
 
-### Traditional Hosting
-Upload `public` folder contents to web server root.
+### Other Static Hosting
+- **Vercel:** Connect GitHub repo, output: `public`
+- **Netlify:** Drag & drop `public` folder
+- **GitHub Pages:** Enable in repo settings, source: `public` folder
+- **Firebase Hosting:** `firebase deploy --public public`
+- **Traditional Hosting:** Upload `public` folder contents to web server root
 
 ## 📝 Data Persistence
 
@@ -166,6 +169,8 @@ All admin data stored in `localStorage`:
 - `tdusa-pilot-exam` - Exam results
 - `tdusa-admin-auth` - Session
 - `tdusa-theme` - Dark/light preference
+
+Cross-tab sync via `BroadcastChannel` API.
 
 ## 🛠️ Development
 
