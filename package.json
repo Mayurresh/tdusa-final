@@ -3,10 +3,10 @@
   "version": "1.0.0",
   "description": "TDUSA Website with Admin Panel",
   "scripts": {
-    "dev": "netlify dev",
+    "dev": "npx serve public -p 3000",
     "build": "echo 'Static site - no build needed'"
   },
   "devDependencies": {
-    "netlify-cli": "^27.20.1"
+    "serve": "^14.2.0"
   }
 }
