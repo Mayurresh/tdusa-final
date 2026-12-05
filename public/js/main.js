@@ -805,21 +805,20 @@ class CommitteeManager {
 }
 
 // ============================================================================
-// Events Manager
+// Events Manager - Vertical Timeline/Roadmap
+// Shows 1994 founding at top, then events from 2019+ with photos
 // ============================================================================
 class EventsManager {
     constructor() {
         this.container = document.querySelector(CONFIG.selectors.eventsContainer);
-        this.filterBtns = document.querySelectorAll(CONFIG.selectors.filterBtns);
-        this.currentFilter = 'all';
         this.data = null;
         this.init();
     }
 
     async init() {
         await this.loadData();
-        this.bindFilters();
         this.render();
+        this.setupScrollAnimation();
         // Listen for storage changes from admin panel (cross-tab sync)
         window.addEventListener('storage', (e) => {
             if (e.key === 'tdusa-events') {
@@ -973,72 +972,95 @@ class EventsManager {
         ];
     }
 
-    bindFilters() {
-        this.filterBtns.forEach(btn => {
-            btn.addEventListener('click', () => {
-                const filter = btn.dataset.filter;
-                this.setFilter(filter);
-            });
-        });
-    }
-
-    setFilter(filter) {
-        this.currentFilter = filter;
-
-        this.filterBtns.forEach(btn => {
-            const isActive = btn.dataset.filter === filter;
-            btn.classList.toggle('active', isActive);
-            btn.setAttribute('aria-selected', isActive);
-        });
-
-        this.render();
-    }
-
     render() {
         if (!this.container) return;
 
         // Get visibility settings from localStorage
         const visibility = this.getVisibility('events', {});
 
-        const filtered = this.currentFilter === 'all'
-            ? this.data
-            : this.data.filter(event => event.category === this.currentFilter);
-
         // Filter by visibility
-        const visibleEvents = filtered.filter(event => visibility[event.id] !== false);
+        const visibleEvents = this.data.filter(event => visibility[event.id] !== false);
 
-        if (visibleEvents.length === 0) {
-            this.container.innerHTML = `
-                <div class="events-empty" style="grid-column: 1 / -1; text-align: center; padding: 3rem; color: var(--color-text-muted);">
-                    <svg viewBox="0 0 24 24" width="64" height="64" style="margin: 0 auto 1rem; opacity: 0.3;" aria-hidden="true"><path fill="currentColor" d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11z"/></svg>
-                    <h3>No events found</h3>
-                    <p>No events match the selected category</p>
+        // Sort events by date descending (newest first)
+        const sortedEvents = [...visibleEvents].sort((a, b) => new Date(b.date) - new Date(a.date));
+
+        // Build timeline HTML
+        // Start with founding entry (1994)
+        let html = `
+            <div class="timeline-founding" data-animate="fade-up">
+                <div class="timeline-founding-icon">
+                    <svg viewBox="0 0 24 24" width="36" height="36" aria-hidden="true"><path fill="currentColor" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
                 </div>
+                <div class="timeline-founding-year">1994</div>
+                <h2 class="timeline-founding-title">TDUSA Founded</h2>
+                <p class="timeline-founding-description">Trincomalee District University Students' Association was established with a vision to empower students and uplift educational standards across the district.</p>
+            </div>
+            <div class="timeline" role="list" aria-label="TDUSA Events Timeline">
+        `;
+
+        // Add events as timeline items
+        sortedEvents.forEach((event, index) => {
+            const year = new Date(event.date).getFullYear();
+            const hasImage = event.image && event.image.trim() !== '';
+            const imageClass = hasImage ? 'has-image' : '';
+
+            html += `
+                <article class="timeline-item" role="listitem" style="animation-delay: ${index * 150}ms" data-animate="fade-up">
+                    <div class="timeline-marker" aria-hidden="true"></div>
+                    <div class="timeline-year" aria-hidden="true">${year}</div>
+                    <div class="timeline-content ${imageClass}">
+                        ${hasImage ? `
+                            <div class="timeline-image">
+                                <img src="${Utils.sanitizeHTML(event.image)}"
+                                     alt="${Utils.sanitizeHTML(event.title)}"
+                                     loading="lazy"
+                                     onerror="this.style.display='none'; this.parentElement.style.display='none';">
+                            </div>
+                        ` : ''}
+                        <div class="timeline-header">
+                            <h3 class="timeline-title">${Utils.sanitizeHTML(event.title)}</h3>
+                            <span class="timeline-category ${event.category}">${this.formatCategory(event.category)}</span>
+                        </div>
+                        <div class="timeline-date">
+                            <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11z"/></svg>
+                            ${Utils.formatDate(event.date)}
+                        </div>
+                        <p class="timeline-description">${Utils.sanitizeHTML(event.description)}</p>
+                    </div>
+                </article>
             `;
-            return;
-        }
+        });
 
-        this.container.innerHTML = visibleEvents.map((event, index) => `
-            <article class="event-card" style="animation-delay: ${index * 100}ms" data-animate="fade-up">
-                <div class="event-image">
-                    <img src="${Utils.sanitizeHTML(event.image)}"
-                         alt="${Utils.sanitizeHTML(event.title)}"
-                         loading="lazy"
-                         onerror="this.src='/assets/images/events/placeholder.svg'">
-                </div>
-                <div class="event-content">
-                    <div class="event-meta">
-                        <span><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11z"/></svg> ${Utils.formatDate(event.date)}</span>
-                        <span class="event-category ${event.category}">${this.formatCategory(event.category)}</span>
-                    </div>
-                    <h3 class="event-title">${Utils.sanitizeHTML(event.title)}</h3>
-                    <p class="event-description">${Utils.sanitizeHTML(event.description)}</p>
-                    <div class="event-footer">
-                        <span class="event-category ${event.category}">${this.formatCategory(event.category)}</span>
-                    </div>
-                </div>
-            </article>
-        `).join('');
+        html += `
+            </div>
+            <div class="timeline-scroll-indicator" aria-hidden="true">
+                <p>Scroll to explore our journey</p>
+                <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+            </div>
+        `;
+
+        this.container.innerHTML = html;
+    }
+
+    setupScrollAnimation() {
+        // IntersectionObserver for timeline items
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        });
+
+        // Observe timeline items after render
+        setTimeout(() => {
+            this.container.querySelectorAll('.timeline-item').forEach(item => {
+                observer.observe(item);
+            });
+        }, 100);
     }
 
     getVisibility(key, defaultValue = {}) {
@@ -3206,18 +3228,16 @@ class ParticlesManager {
 
 // ============================================================================
 // Past Papers Manager (Enhanced with Google Drive CSV via PapaParse)
-// 4 Categories: Maths & Bio, Commerce, Arts, Technology
+// 4 Categories in Grid Layout: Maths & Bio, Commerce, Arts, Technology
 // ============================================================================
 class PastPapersManager {
     constructor() {
-        this.tabs = document.querySelectorAll('.past-papers-tab');
         this.containers = {
             'maths-bio': document.querySelector('[data-past-papers-container]'),
             commerce: document.querySelector('[data-past-papers-container-commerce]'),
             arts: document.querySelector('[data-past-papers-container-arts]'),
             technology: document.querySelector('[data-past-papers-container-technology]')
         };
-        this.currentCategory = 'maths-bio';
         this.data = {};
         this.csvCache = new Map();
         this.loadingStates = new Set();
@@ -3226,8 +3246,7 @@ class PastPapersManager {
 
     async init() {
         await this.loadData();
-        this.bindTabs();
-        // Render ALL categories on load so 4 tiles are visible by default
+        // Render ALL categories on load - 4 column grid layout
         Object.keys(this.containers).forEach(cat => this.renderCategory(cat));
         // Listen for storage changes from admin panel (cross-tab sync)
         window.addEventListener('storage', (e) => {
@@ -3259,35 +3278,6 @@ class PastPapersManager {
         } catch (e) {
             console.warn('BroadcastChannel not available:', e);
         }
-    }
-
-    bindTabs() {
-        this.tabs.forEach(tab => {
-            tab.addEventListener('click', () => {
-                const category = tab.dataset.category;
-                this.setCategory(category);
-            });
-        });
-    }
-
-    setCategory(category) {
-        this.currentCategory = category;
-
-        // Update tab active state
-        this.tabs.forEach(tab => {
-            const isActive = tab.dataset.category === category;
-            tab.classList.toggle('active', isActive);
-            tab.setAttribute('aria-selected', isActive);
-        });
-
-        // Show/hide tab panels
-        Object.entries(this.containers).forEach(([cat, container]) => {
-            if (container) {
-                container.hidden = cat !== category;
-            }
-        });
-
-        this.renderCategory(category);
     }
 
     async loadData() {

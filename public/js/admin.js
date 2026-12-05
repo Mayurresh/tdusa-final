@@ -1060,6 +1060,7 @@ class SidebarManager {
             dashboard: 'Dashboard',
             content: 'Page Content',
             committee: 'Committee Members',
+            'monitoring-committee': 'Monitoring Committee & Auditor',
             events: 'Events & Gallery',
             'pilot-exam': 'Pilot Exam Results',
             visibility: 'Visibility Controls',
@@ -1376,17 +1377,34 @@ class ContentManager {
 }
 
 // ============================================================================
-// Committee Manager
+// Committee Manager (Fixed 12 Positions)
 // ============================================================================
 class CommitteeManager {
     constructor(dataStore) {
         this.dataStore = dataStore;
+        // Fixed positions for Executive Committee (12 positions)
+        this.fixedPositions = [
+            { id: 'president', title: 'President', category: 'executive' },
+            { id: 'secretary', title: 'Secretary', category: 'executive' },
+            { id: 'treasurer', title: 'Treasurer', category: 'executive' },
+            { id: 'vice-president', title: 'Vice President', category: 'executive' },
+            { id: 'joint-secretary', title: 'Joint Secretary', category: 'executive' },
+            { id: 'editor-1', title: 'Editor', category: 'executive' },
+            { id: 'editor-2', title: 'Editor', category: 'executive' },
+            { id: 'member-1', title: 'Member', category: 'executive' },
+            { id: 'member-2', title: 'Member', category: 'executive' },
+            { id: 'member-3', title: 'Member', category: 'executive' },
+            { id: 'member-4', title: 'Member', category: 'executive' },
+            { id: 'mutur-east', title: 'Mutur East', category: 'executive' },
+            { id: 'mutur-west', title: 'Mutur West', category: 'executive' }
+        ];
         this.init();
     }
 
     init() {
         this.bindEvents();
         this.loadCurrentYear();
+        this.ensureFixedPositions();
         this.renderTable();
     }
 
@@ -1394,18 +1412,7 @@ class CommitteeManager {
         const yearSelector = document.getElementById('current-committee-year');
         yearSelector?.addEventListener('change', (e) => this.onYearChange(e.target.value));
 
-        document.getElementById('add-member-btn')?.addEventListener('click', () => this.openModal());
-
-        document.getElementById('member-form')?.addEventListener('submit', (e) => this.saveMember(e));
-
-        document.getElementById('member-photo-btn')?.addEventListener('click', () => {
-            document.getElementById('member-photo')?.click();
-        });
-        document.getElementById('member-photo')?.addEventListener('change', (e) => this.handlePhotoPreview(e, 'member-photo-preview'));
-
-        document.querySelectorAll('#member-modal [data-close]').forEach(btn => {
-            btn.addEventListener('click', () => AdminUtils.hideModal('member-modal'));
-        });
+        // No add member button - positions are fixed
     }
 
     loadCurrentYear() {
@@ -1438,19 +1445,7 @@ class CommitteeManager {
             AdminUtils.showToast(`Removed committee data older than ${parseInt(year, 10) - 2}`, 'info');
         }
 
-        // Check if there's data for the new year; if not, generate default data
-        const hasDataForYear = cleanedCommittee.some(m => m.year === year);
-        if (!hasDataForYear) {
-            // Generate default committee data for the new year
-            const defaultMembers = ADMIN_CONFIG.defaultData.committee.map(member => ({
-                ...member,
-                id: `${member.id}-${year}`, // Unique ID per year
-                year: year
-            }));
-            // Merge with existing data (keep other years' data)
-            const otherYears = cleanedCommittee.filter(m => m.year !== year);
-            this.dataStore.set('committee', [...otherYears, ...defaultMembers]);
-        }
+        this.ensureFixedPositions();
         this.renderTable();
         this.updateVisibilityControlsYearDisplay(year);
         AdminUtils.showToast(`Committee year changed to ${year}`, 'success');
@@ -1463,20 +1458,58 @@ class CommitteeManager {
     updateYearSelectOptions(year) {
         const select = document.getElementById('member-year-select');
         if (!select) return;
-        const years = ['2026', '2025', '2024'];
-        select.innerHTML = years.map(y => `<option value="${y}" ${y === year ? 'selected' : ''}>${y}</option>`).join('');
+        select.innerHTML = `<option value="${year}" selected>${year}</option>`;
         select.value = year;
+        document.getElementById('member-year').value = year;
+    }
+
+    ensureFixedPositions() {
+        const committee = this.dataStore.get('committee') || [];
+
+        // Ensure all fixed positions exist for current year
+        this.fixedPositions.forEach(pos => {
+            const exists = committee.find(m => m.positionId === pos.id && m.year === this.currentYear);
+            if (!exists) {
+                committee.push({
+                    id: AdminUtils.generateId(),
+                    positionId: pos.id,
+                    title: pos.title,
+                    category: pos.category,
+                    name: '',
+                    photo: '/assets/images/committee/placeholder.svg',
+                    visible: true,
+                    year: this.currentYear
+                });
+            }
+        });
+
+        // Remove any non-fixed positions for this year
+        const filtered = committee.filter(m =>
+            m.year !== this.currentYear ||
+            this.fixedPositions.some(p => p.id === m.positionId)
+        );
+
+        this.dataStore.set('committee', filtered);
     }
 
     renderTable() {
         const committee = this.dataStore.get('committee') || [];
         const filtered = committee.filter(m => m.year === this.currentYear);
+
+        // Sort by fixed position order
+        const positionOrder = {};
+        this.fixedPositions.forEach((pos, idx) => {
+            positionOrder[pos.id] = idx;
+        });
+
+        filtered.sort((a, b) => (positionOrder[a.positionId] || 999) - (positionOrder[b.positionId] || 999));
+
         const tbody = document.getElementById('committee-tbody');
 
         if (filtered.length === 0) {
             tbody.innerHTML = `
                 <tr>
-                    <td colspan="6" style="text-align: center; padding: 3rem; color: var(--color-text-muted);">
+                    <td colspan="4" style="text-align: center; padding: 3rem; color: var(--color-text-muted);">
                         No committee members for ${this.currentYear}
                     </td>
                 </tr>
@@ -1485,153 +1518,188 @@ class CommitteeManager {
         }
 
         tbody.innerHTML = filtered.map(member => `
-            <tr data-id="${member.id}">
+            <tr data-id="${member.id}" data-position-id="${member.positionId}">
+                <td>${AdminUtils.sanitizeHTML(member.title)}</td>
                 <td>
                     <img src="${AdminUtils.sanitizeHTML(member.photo)}" alt="${AdminUtils.sanitizeHTML(member.name)}" class="member-photo" onerror="this.src='/assets/images/committee/placeholder.svg'">
                 </td>
-                <td>${AdminUtils.sanitizeHTML(member.name)}</td>
-                <td>${AdminUtils.sanitizeHTML(member.position)}</td>
-                <td>${AdminUtils.sanitizeHTML(member.year)}</td>
                 <td>
-                    <label class="toggle-switch" title="Toggle visibility on website">
-                        <input type="checkbox" class="visibility-toggle" data-id="${member.id}" data-type="committee" ${member.visible !== false ? 'checked' : ''} aria-label="Show ${AdminUtils.sanitizeHTML(member.name)} on website">
-                        <span class="toggle-slider"></span>
-                    </label>
+                    <input type="text" class="inline-edit-name" value="${AdminUtils.sanitizeHTML(member.name)}" placeholder="Enter name" data-id="${member.id}" aria-label="Edit name for ${AdminUtils.sanitizeHTML(member.title)}">
                 </td>
                 <td>
-                    <div class="table-actions">
-                        <button class="btn-icon" data-edit="${member.id}" aria-label="Edit"><svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path fill="currentColor" d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></button>
-                        <button class="btn-icon delete" data-delete="${member.id}" aria-label="Delete"><svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12z"/></svg></button>
-                    </div>
+                    <label class="toggle-switch" title="Toggle visibility on website">
+                        <input type="checkbox" class="visibility-toggle" data-id="${member.id}" data-type="committee" ${member.visible !== false ? 'checked' : ''} aria-label="Show ${AdminUtils.sanitizeHTML(member.name) || member.title} on website">
+                        <span class="toggle-slider"></span>
+                    </label>
                 </td>
             </tr>
         `).join('');
 
-        tbody.querySelectorAll('[data-edit]').forEach(btn => {
-            btn.addEventListener('click', () => this.openModal(btn.dataset.edit));
-        });
-        tbody.querySelectorAll('[data-delete]').forEach(btn => {
-            btn.addEventListener('click', () => this.deleteMember(btn.dataset.delete));
-        });
-
-        tbody.querySelectorAll('.visibility-toggle').forEach(toggle => {
-            toggle.addEventListener('change', (e) => this.toggleVisibility(e.target));
-        });
+        // Bind inline edit events
+        this.bindInlineEdits();
     }
 
-    toggleVisibility(toggle) {
-        const id = toggle.dataset.id;
-        const type = toggle.dataset.type;
-        const visible = toggle.checked;
-
-        let storageKey;
-        switch (type) {
-            case 'committee': storageKey = 'committee'; break;
-            case 'events': storageKey = 'events'; break;
-            case 'gallery': storageKey = 'gallery'; break;
-        }
-
-        if (storageKey) {
-            const items = this.dataStore.get(storageKey) || [];
-            const item = items.find(m => m.id === id);
-            if (item) {
-                item.visible = visible;
-                this.dataStore.set(storageKey, items);
-                AdminUtils.showToast(`${type} visibility updated`, 'success');
-            }
-        }
-    }
-
-    openModal(id = null) {
-        const form = document.getElementById('member-form');
-        form.reset();
-        document.getElementById('member-id').value = '';
-        document.getElementById('member-year-select').value = this.currentYear;
-        document.getElementById('member-photo-preview').innerHTML = '';
-
-        const title = document.getElementById('member-modal-title');
-
-        if (id) {
-            const member = (this.dataStore.get('committee') || []).find(m => m.id === id);
-            if (member) {
-                title.textContent = 'Edit Committee Member';
-                document.getElementById('member-id').value = member.id;
-                document.getElementById('member-name').value = member.name;
-                document.getElementById('member-position').value = member.position;
-                if (member.photo) {
-                    document.getElementById('member-photo-preview').innerHTML = `
-                        <img src="${AdminUtils.sanitizeHTML(member.photo)}" alt="Preview" style="width: 48px; height: 48px; border-radius: var(--radius-md); object-fit: cover;">
-                    `;
+    bindInlineEdits() {
+        document.querySelectorAll('#committee-tbody .inline-edit-name').forEach(input => {
+            input.addEventListener('blur', (e) => this.saveInlineEdit(e.target));
+            input.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    e.target.blur();
                 }
-            }
-        } else {
-            title.textContent = 'Add Committee Member';
-        }
-
-        AdminUtils.showModal('member-modal');
+            });
+        });
     }
 
-    async saveMember(e) {
-        e.preventDefault();
-
-        const id = document.getElementById('member-id').value;
-        const photoInput = document.getElementById('member-photo');
-        let photo = '';
-
-        if (photoInput.files[0]) {
-            photo = await AdminUtils.readFileAsDataURL(photoInput.files[0]);
-        } else if (id) {
-            const existing = (this.dataStore.get('committee') || []).find(m => m.id === id);
-            photo = existing?.photo || '';
-        }
-
-        let visible = true;
-        if (id) {
-            const existing = (this.dataStore.get('committee') || []).find(m => m.id === id);
-            visible = existing?.visible !== false;
-        }
-
-        const member = {
-            id: id || AdminUtils.generateId(),
-            name: document.getElementById('member-name').value,
-            position: document.getElementById('member-position').value,
-            year: this.currentYear,
-            photo,
-            visible
-        };
+    saveInlineEdit(input) {
+        const id = input.dataset.id;
+        const name = input.value.trim();
 
         const committee = this.dataStore.get('committee') || [];
-        const index = committee.findIndex(m => m.id === member.id);
+        const member = committee.find(m => m.id === id);
 
-        if (index >= 0) {
-            committee[index] = member;
-        } else {
-            committee.push(member);
+        if (member) {
+            member.name = name;
+            this.dataStore.set('committee', committee);
+            AdminUtils.showToast(`Updated ${member.title}`, 'success');
+        }
+    }
+}
+
+// ============================================================================
+// Monitoring Committee Manager (Fixed 9 Monitoring + 1 Auditor)
+// ============================================================================
+class MonitoringCommitteeManager {
+    constructor(dataStore) {
+        this.dataStore = dataStore;
+        // Fixed positions for Monitoring Committee (9 positions) + Auditor (1 position)
+        this.fixedPositions = [
+            { id: 'mc-1', title: 'Monitoring Committee Member 1', category: 'monitoring', type: 'monitoring' },
+            { id: 'mc-2', title: 'Monitoring Committee Member 2', category: 'monitoring', type: 'monitoring' },
+            { id: 'mc-3', title: 'Monitoring Committee Member 3', category: 'monitoring', type: 'monitoring' },
+            { id: 'mc-4', title: 'Monitoring Committee Member 4', category: 'monitoring', type: 'monitoring' },
+            { id: 'mc-5', title: 'Monitoring Committee Member 5', category: 'monitoring', type: 'monitoring' },
+            { id: 'mc-6', title: 'Monitoring Committee Member 6', category: 'monitoring', type: 'monitoring' },
+            { id: 'mc-7', title: 'Monitoring Committee Member 7', category: 'monitoring', type: 'monitoring' },
+            { id: 'mc-8', title: 'Monitoring Committee Member 8', category: 'monitoring', type: 'monitoring' },
+            { id: 'mc-9', title: 'Monitoring Committee Member 9', category: 'monitoring', type: 'monitoring' },
+            { id: 'auditor', title: 'Auditor', category: 'auditor', type: 'auditor' }
+        ];
+        this.init();
+    }
+
+    init() {
+        this.bindEvents();
+        this.ensureFixedPositions();
+        this.renderTable();
+    }
+
+    bindEvents() {
+        // No add member button - positions are fixed
+    }
+
+    ensureFixedPositions() {
+        const monitoringCommittee = this.dataStore.get('monitoringCommittee') || [];
+
+        // Ensure all fixed positions exist
+        this.fixedPositions.forEach(pos => {
+            const exists = monitoringCommittee.find(m => m.positionId === pos.id);
+            if (!exists) {
+                monitoringCommittee.push({
+                    id: AdminUtils.generateId(),
+                    positionId: pos.id,
+                    title: pos.title,
+                    category: pos.category,
+                    type: pos.type,
+                    name: '',
+                    photo: '/assets/images/committee/placeholder.svg',
+                    visible: true
+                });
+            }
+        });
+
+        // Remove any non-fixed positions
+        const filtered = monitoringCommittee.filter(m =>
+            this.fixedPositions.some(p => p.id === m.positionId)
+        );
+
+        this.dataStore.set('monitoringCommittee', filtered);
+    }
+
+    renderTable() {
+        const monitoringCommittee = this.dataStore.get('monitoringCommittee') || [];
+
+        // Sort by fixed position order
+        const positionOrder = {};
+        this.fixedPositions.forEach((pos, idx) => {
+            positionOrder[pos.id] = idx;
+        });
+
+        monitoringCommittee.sort((a, b) => (positionOrder[a.positionId] || 999) - (positionOrder[b.positionId] || 999));
+
+        const tbody = document.getElementById('monitoring-committee-tbody');
+
+        if (monitoringCommittee.length === 0) {
+            tbody.innerHTML = `
+                <tr>
+                    <td colspan="5" style="text-align: center; padding: 3rem; color: var(--color-text-muted);">
+                        No monitoring committee members
+                    </td>
+                </tr>
+            `;
+            return;
         }
 
-        this.dataStore.set('committee', committee);
-        this.renderTable();
-        AdminUtils.hideModal('member-modal');
-        AdminUtils.showToast(id ? 'Member updated' : 'Member added', 'success');
+        tbody.innerHTML = monitoringCommittee.map(member => {
+            const isAuditor = member.type === 'auditor';
+            const typeLabel = isAuditor ? 'Auditor' : 'Monitoring Committee';
+            const typeClass = isAuditor ? 'type-auditor' : 'type-monitoring';
+
+            return `
+            <tr data-id="${member.id}" data-position-id="${member.positionId}">
+                <td><span class="type-badge ${typeClass}">${typeLabel}</span></td>
+                <td>${AdminUtils.sanitizeHTML(member.title)}</td>
+                <td>
+                    <img src="${AdminUtils.sanitizeHTML(member.photo)}" alt="${AdminUtils.sanitizeHTML(member.name)}" class="member-photo" onerror="this.src='/assets/images/committee/placeholder.svg'">
+                </td>
+                <td>
+                    <input type="text" class="inline-edit-name" value="${AdminUtils.sanitizeHTML(member.name)}" placeholder="Enter name" data-id="${member.id}" aria-label="Edit name for ${AdminUtils.sanitizeHTML(member.title)}">
+                </td>
+                <td>
+                    <label class="toggle-switch" title="Toggle visibility on website">
+                        <input type="checkbox" class="visibility-toggle" data-id="${member.id}" data-type="monitoringCommittee" ${member.visible !== false ? 'checked' : ''} aria-label="Show ${AdminUtils.sanitizeHTML(member.name) || member.title} on website">
+                        <span class="toggle-slider"></span>
+                    </label>
+                </td>
+            </tr>
+        `}).join('');
+
+        // Bind inline edit events
+        this.bindInlineEdits();
     }
 
-    async deleteMember(id) {
-        const confirmed = await AdminUtils.confirmAction('Are you sure you want to delete this committee member?');
-        if (!confirmed) return;
-
-        const committee = (this.dataStore.get('committee') || []).filter(m => m.id !== id);
-        this.dataStore.set('committee', committee);
-        this.renderTable();
-        AdminUtils.showToast('Member deleted', 'success');
+    bindInlineEdits() {
+        document.querySelectorAll('#monitoring-committee-tbody .inline-edit-name').forEach(input => {
+            input.addEventListener('blur', (e) => this.saveInlineEdit(e.target));
+            input.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    e.target.blur();
+                }
+            });
+        });
     }
 
-    handlePhotoPreview(e, previewId) {
-        const file = e.target.files[0];
-        if (!file) return;
+    saveInlineEdit(input) {
+        const id = input.dataset.id;
+        const name = input.value.trim();
 
-        const preview = document.getElementById(previewId);
-        const url = URL.createObjectURL(file);
-        preview.innerHTML = `<img src="${url}" alt="Preview" style="width: 48px; height: 48px; border-radius: var(--radius-md); object-fit: cover;">`;
+        const monitoringCommittee = this.dataStore.get('monitoringCommittee') || [];
+        const member = monitoringCommittee.find(m => m.id === id);
+
+        if (member) {
+            member.name = name;
+            this.dataStore.set('monitoringCommittee', monitoringCommittee);
+            AdminUtils.showToast(`Updated ${member.title}`, 'success');
+        }
     }
 }
 
@@ -3520,6 +3588,7 @@ class AdminApp {
         this.modules.sidebar = new SidebarManager();
         this.modules.content = new ContentManager(this.dataStore);
         this.modules.committee = new CommitteeManager(this.dataStore);
+        this.modules.monitoringCommittee = new MonitoringCommitteeManager(this.dataStore);
         this.modules.patrons = new PatronsManagerAdmin(this.dataStore);
         this.modules.auditor = new AuditorManagerAdmin(this.dataStore);
         this.modules.vizhuthuhal = new VizhuthuhalManagerAdmin(this.dataStore);

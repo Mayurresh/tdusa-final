@@ -581,7 +581,11 @@
         <!-- Pilot Exam Results Section -->
         <section id="pilot-exam" class="section pilot-exam" aria-labelledby="pilot-title">
             <div class="container"><div class="section-header" data-animate="fade-up"><span class="section-tag">Results</span><h2 id="pilot-title" class="section-title">TDUSA Pilot Exam Results</h2><p class="section-description">Check your pilot exam results by selecting your stream and entering your index number. Results include marks, Z-Score, and Rank.</p></div>
-                <div class="pilot-exam-card" data-animate="fade-up" data-delay="100"><div class="pilot-exam-header"><div class="pilot-exam-icon"><svg viewBox="0 0 24 24" width="48" height="48" aria-hidden="true"><path fill="currentColor" d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline fill="none" stroke="currentColor" stroke-width="2" points="14 2 14 8 20 8"/><line fill="none" stroke="currentColor" stroke-width="2" x1="16" y1="13" x2="8" y2="13"/><line fill="none" stroke="currentColor" stroke-width="2" x1="16" y1="17" x2="8" y2="17"/><polyline fill="none" stroke="currentColor" stroke-width="2" points="10 9 9 9 8 9"/></svg></div><h3>TDUSA Pilot Exam <span data-pilot-exam-year>2025</span></h3><p>Select your stream and enter your index number to view your results</p></div><form class="pilot-exam-form" id="pilot-exam-form" novalidate><div class="form-row"><div class="form-group"><label for="exam-stream">Stream <span class="required" aria-hidden="true">*</span></label><select id="exam-stream" name="examStream" required><option value="">Select your stream</option><option value="Bio">Biology</option><option value="Maths">Physical Science</option><option value="Commerce">Commerce</option><option value="BioTechnology">Bio Technology</option><option value="ETechnology">Engineering Technology</option><option value="Arts">Arts</option></select><span class="form-error" aria-live="polite"></span></div><div class="form-group"><label for="index-number">Index Number <span class="required" aria-hidden="true">*</span></label><input type="text" id="index-number" name="indexNumber" required inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" placeholder="Enter your index number (e.g., 20251234)"><span class="form-error" aria-live="polite"></span></div></div><button type="submit" class="btn btn-primary btn-lg btn-full" id="check-results-submit"><span>Check Results</span><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M9 11l3 3L22 4"/></svg></button></form><div class="pilot-exam-result" id="pilot-exam-result" hidden></div><div class="pilot-exam-info"><h4>About TDUSA Pilot Exams</h4><ul><li>Conducted annually for A/L students in Trincomalee District</li><li>Covers streams: Biology, Physical Science, Commerce, Bio Technology, Engineering Technology, Arts</li><li>Results include marks, Z-Score calculation, and district ranking</li><li>Helps students gauge their preparation for final exams</li><li>Free for all TDUSA members</li></ul></div></div></div>
+                <div class="pilot-exam-card" data-animate="fade-up" data-delay="100"><div class="pilot-exam-header"><div class="pilot-exam-icon"><svg viewBox="0 0 24 24" width="48" height="48" aria-hidden="true"><path fill="currentColor" d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline fill="none" stroke="currentColor" stroke-width="2" points="14 2 14 8 20 8"/><line fill="none" stroke="currentColor" stroke-width="2" x1="16" y1="13" x2="8" y2="13"/><line fill="none" stroke="currentColor" stroke-width="2" x1="16" y1="17" x2="8" y2="17"/><polyline fill="none" stroke="currentColor" stroke-width="2" points="10 9 9 9 8 9"/></svg></div><h3>TDUSA Pilot Exam <span data-pilot-exam-year>2025</span></h3><p>Select your stream and enter your index number to view your results</p></div><form class="pilot-exam-form" id="pilot-exam-form" novalidate><div class="form-row"><div class="form-group"><label for="exam-stream">Stream <span class="required" aria-hidden="true">*</span></label><select id="exam-stream" name="examStream" required><option value="">Select your stream</option><option value="Bio">Biology</option><option value="Maths">Physical Science</option><option value="Commerce">Commerce</option><option value="BioTechnology">Bio Technology</option><option value="ETechnology">Engineering Technology</option><option value="Arts">Arts</option></select><span class="form-error" aria-live="polite"></span></div><div class="form-group"><label for="index-number">Index Number <span class="required" aria-hidden="true">*</span></label><input type="text" id="index-number" name="indexNumber" required inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" placeholder="Enter your index number (e.g., 20251234)"><span class="form-error" aria-live="polite"></span></div></div><button type="submit" class="btn btn-primary btn-lg btn-full" id="check-results-submit"><span>Check Results</span><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M9 11l3 3L22 4"/></svg></button></form><div class="pilot-exam-result" id="pilot-exam-result" hidden></div><div class="pilot-exam-info"><h4>About TDUSA Pilot Exams</h4><ul><li>Conducted annually for A/L students in Trincomalee District</li><li>Covers streams: Biology, Physical Science, Commerce, Bio Technology, Engineering Technology, Arts</li><li>Results include marks, Z-Score calculation, and district ranking</li><li>Helps students gauge their preparation for final exams</li><li>Free for all TDUSA members</li></ul></div>
+                <div class="pilot-exam-folder-note" data-animate="fade-up" data-delay="200">
+                    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline fill="none" stroke="currentColor" stroke-width="2" points="14 2 14 8 20 8"/></svg>
+                    <p><strong>Pilot Exam Past Papers Folders:</strong> Add past papers to the respective Google Drive folders in the <a href="#past-papers">Past Papers section</a> above — each category (Maths &amp; Bio, Commerce, Arts, Technology) has its own dedicated folder.</p>
+                </div></div></div>
         </section>
 
         <!-- Results Modal - Enhanced with Stream Selector Form (TDUSApre style) -->
@@ -629,11 +633,10 @@
             </div>
         </div>
 
-        <!-- Events - Vertical Timeline -->
-        <section id="events" class="section events-gallery" aria-labelledby="events-title">
-            <div class="container"><div class="section-header" data-animate="fade-up"><span class="section-tag">Our Journey</span><h2 id="events-title" class="section-title">Events &amp; Timeline</h2><p class="section-description">Memories from our events, workshops, and community gatherings. Every event tells a story of connection and growth.</p></div>
-                <div class="timeline" role="list" aria-label="Events timeline" data-events-container></div>
-                <div class="show-more-events"><button class="btn btn-outline" id="show-more-events-btn" hidden><span>Show More Events</span><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 5v14M19 12l-7 7-7-7"/></svg></button></div>
+        <!-- Events - Vertical Timeline/Roadmap (1994 to Present) -->
+        <section id="events" class="section events-timeline" aria-labelledby="events-title">
+            <div class="container"><div class="section-header" data-animate="fade-up"><span class="section-tag">Our Journey</span><h2 id="events-title" class="section-title">Events Timeline</h2><p class="section-description">From our founding in 1994 to today — explore the milestones, events, and memories that shaped TDUSA's journey over three decades.</p></div>
+                <div class="timeline-roadmap" role="list" aria-label="Events timeline roadmap" data-events-container></div>
                 <div class="gallery-section" data-animate="fade-up" data-delay="200"><h3 style="text-align: center; margin-bottom: 2rem; font-size: var(--text-2xl);">Photo Gallery</h3><div class="gallery-grid" role="list" data-gallery></div></div></div>
         </section>
 
@@ -721,16 +724,78 @@
             </div>
         </section>
 
-        <!-- Past Papers - Enhanced with Card Stack Animation -->
+        <!-- Past Papers - 4 Card Grid Layout (TDUSApre inspired) -->
         <section id="past-papers" class="section past-papers" aria-labelledby="past-papers-title">
-            <div class="container"><div class="section-header" data-animate="fade-up"><span class="section-tag">Resources</span><h2 id="past-papers-title" class="section-title">Past Papers</h2><p class="section-description">Access past pilot exam papers and study materials to prepare for your exams.</p></div>
-                <div class="past-papers-tabs" role="tablist" aria-label="Past paper categories" data-animate="fade-up" data-delay="100"><button class="past-papers-tab active" role="tab" aria-selected="true" aria-controls="panel-papers-maths-bio" data-category="maths-bio">Maths &amp; Bio</button><button class="past-papers-tab" role="tab" aria-selected="false" aria-controls="panel-papers-commerce" data-category="commerce">Commerce</button><button class="past-papers-tab" role="tab" aria-selected="false" aria-controls="panel-papers-arts" data-category="arts">Arts</button><button class="past-papers-tab" role="tab" aria-selected="false" aria-controls="panel-papers-technology" data-category="technology">Technology</button></div>
+            <div class="container">
+                <div class="section-header" data-animate="fade-up">
+                    <span class="section-tag">Resources</span>
+                    <h2 id="past-papers-title" class="section-title">Past Papers &amp; Explanations</h2>
+                    <p class="section-description">Access past pilot exam papers and detailed explanations for all streams. Practice with real exam questions to boost your preparation.</p>
+                </div>
 
-                <!-- Card Stack Container (TDUSApre style) - 4 tabs always show 4 tiles -->
-                <div class="past-papers-stack" role="tabpanel" id="panel-papers-maths-bio" aria-label="Maths & Bio past papers" data-past-papers-container></div>
-                <div class="past-papers-stack" role="tabpanel" id="panel-papers-commerce" aria-label="Commerce past papers" data-past-papers-container-commerce hidden></div>
-                <div class="past-papers-stack" role="tabpanel" id="panel-papers-arts" aria-label="Arts past papers" data-past-papers-container-arts hidden></div>
-                <div class="past-papers-stack" role="tabpanel" id="panel-papers-technology" aria-label="Technology past papers" data-past-papers-container-technology hidden></div>
+                <div class="papers-grid" role="list" aria-label="Past papers by category" data-animate="fade-up" data-delay="100">
+                    <!-- Maths & Bio (combines Biology + Physical Science) -->
+                    <article class="paper-card" role="listitem" data-stream="maths-bio">
+                        <a href="https://drive.google.com/drive/folders/1ne2TmxnNiB7fgSJ_o0kJO3ED_MBiVl1w?usp=drive_link" target="_blank" rel="noopener noreferrer" class="paper-link" aria-label="Maths &amp; Bio Past Papers">
+                            <div class="paper-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                                </svg>
+                            </div>
+                            <h3 class="paper-title">Maths &amp; Bio</h3>
+                            <p class="paper-desc">Past papers &amp; explanations for Biology and Physical Science streams</p>
+                            <span class="paper-cta">Open Folder <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+                        </a>
+                    </article>
+
+                    <!-- Commerce -->
+                    <article class="paper-card" role="listitem" data-stream="commerce">
+                        <a href="https://drive.google.com/drive/folders/1N5CwKS5Up-oHfCwzNxlBr_GBHkIN_2f-?usp=sharing" target="_blank" rel="noopener noreferrer" class="paper-link" aria-label="Commerce Past Papers">
+                            <div class="paper-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                                </svg>
+                            </div>
+                            <h3 class="paper-title">Commerce</h3>
+                            <p class="paper-desc">Past papers &amp; explanations for Commerce stream</p>
+                            <span class="paper-cta">Open Folder <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+                        </a>
+                    </article>
+
+                    <!-- Arts -->
+                    <article class="paper-card" role="listitem" data-stream="arts">
+                        <a href="https://drive.google.com/drive/folders/1o2X5kIcM_1Xe8bo9s5lD75x7pn_iqH4B?usp=share_link" target="_blank" rel="noopener noreferrer" class="paper-link" aria-label="Arts Past Papers">
+                            <div class="paper-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                                </svg>
+                            </div>
+                            <h3 class="paper-title">Arts</h3>
+                            <p class="paper-desc">Past papers &amp; explanations for Arts stream</p>
+                            <span class="paper-cta">Open Folder <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+                        </a>
+                    </article>
+
+                    <!-- Technology (combines Bio Technology + Engineering Technology) -->
+                    <article class="paper-card" role="listitem" data-stream="technology">
+                        <a href="https://drive.google.com/drive/folders/1XJvGB0H_vkoGpLz9yN8aZG0JXTunqVbY?usp=share_link" target="_blank" rel="noopener noreferrer" class="paper-link" aria-label="Technology Past Papers">
+                            <div class="paper-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                                    <polyline points="9 22 9 12 15 12 15 22"/>
+                                </svg>
+                            </div>
+                            <h3 class="paper-title">Technology</h3>
+                            <p class="paper-desc">Past papers &amp; explanations for Bio Technology and Engineering Technology streams</p>
+                            <span class="paper-cta">Open Folder <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+                        </a>
+                    </article>
+                </div>
+
+                <div class="papers-note" data-animate="fade-up" data-delay="200">
+                    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+                    <p>All papers are hosted on Google Drive. Click any stream to access past papers, marking schemes, and detailed explanations. Content is updated regularly.</p>
+                </div>
             </div>
         </section>
 
