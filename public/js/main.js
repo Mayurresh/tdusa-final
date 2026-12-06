@@ -796,15 +796,26 @@ class CommitteeManager {
             return;
         }
 
-        targetContainer.innerHTML = visibleMembers.map((member, index) => `
+        targetContainer.innerHTML = visibleMembers.map((member, index) => {
+            const photoUrl = Utils.sanitizeHTML(member.photo || '/assets/images/committee/placeholder.svg');
+            const isPlaceholder = photoUrl.includes('placeholder');
+            const initial = member.name ? member.name.charAt(0).toUpperCase() : '?';
+
+            return `
             <article class="committee-member" style="animation-delay: ${index * 100}ms" data-animate="fade-up">
-                <div class="member-avatar avatar avatar-lg avatar-ring" style="background-image: url('${Utils.sanitizeHTML(member.photo)}');">
-                    ${member.photo.includes('placeholder') ? '<span>' + member.name.charAt(0) + '</span>' : ''}
+                <div class="member-avatar avatar avatar-lg avatar-ring">
+                    <img src="${photoUrl}"
+                         alt="${Utils.sanitizeHTML(member.name)}"
+                         loading="lazy"
+                         onerror="this.onerror=null; this.src='/assets/images/committee/placeholder.svg'; this.nextElementSibling?.style.setProperty('display', 'flex');"
+                         style="${isPlaceholder ? 'display: none;' : ''}">
+                    <span class="avatar-initial" style="${!isPlaceholder ? 'display: none;' : 'display: flex;'}">${initial}</span>
                 </div>
                 <h4 class="member-name">${Utils.sanitizeHTML(member.name)}</h4>
                 <p class="member-role">${Utils.sanitizeHTML(member.position)}</p>
             </article>
-        `).join('');
+        `;
+        }).join('');
     }
 
     getVisibility(key, defaultValue = {}) {
@@ -1030,10 +1041,19 @@ class MonitoringCommitteeManager {
             const isAuditor = member.type === 'auditor';
             const typeClass = isAuditor ? 'type-auditor' : 'type-monitoring';
             const typeLabel = isAuditor ? 'Auditor' : 'Monitoring Committee';
+            const photoUrl = Utils.sanitizeHTML(member.photo || '/assets/images/committee/placeholder.svg');
+            const isPlaceholder = photoUrl.includes('placeholder');
+            const initial = member.name ? member.name.charAt(0).toUpperCase() : '?';
+
             return `
                 <article class="committee-member" style="animation-delay: ${index * 100}ms" data-animate="fade-up">
-                    <div class="member-avatar avatar avatar-lg avatar-ring" style="background-image: url('${Utils.sanitizeHTML(member.photo || '/assets/images/committee/placeholder.svg')}');">
-                        ${(!member.photo || member.photo.includes('placeholder')) && member.name ? '<span>' + member.name.charAt(0).toUpperCase() + '</span>' : ''}
+                    <div class="member-avatar avatar avatar-lg avatar-ring">
+                        <img src="${photoUrl}"
+                             alt="${Utils.sanitizeHTML(member.name || 'Vacant')}"
+                             loading="lazy"
+                             onerror="this.onerror=null; this.src='/assets/images/committee/placeholder.svg'; this.nextElementSibling?.style.setProperty('display', 'flex');"
+                             style="${isPlaceholder ? 'display: none;' : ''}">
+                        <span class="avatar-initial" style="${!isPlaceholder ? 'display: none;' : 'display: flex;'}">${initial}</span>
                     </div>
                     <h4 class="member-name">${Utils.sanitizeHTML(member.name || 'Vacant')}</h4>
                     <p class="member-role">${Utils.sanitizeHTML(member.position || member.title || 'Member')}</p>
@@ -2926,15 +2946,26 @@ class PatronsManager {
             return;
         }
 
-        this.container.innerHTML = patrons.map((patron, index) => `
+        this.container.innerHTML = patrons.map((patron, index) => {
+            const photoUrl = Utils.sanitizeHTML(patron.photo || '/assets/images/patron/placeholder.svg');
+            const isPlaceholder = photoUrl.includes('placeholder');
+            const initial = patron.name ? patron.name.charAt(0).toUpperCase() : '?';
+
+            return `
             <article class="patron-card" style="animation-delay: ${index * 100}ms" data-animate="fade-up">
-                <div class="patron-avatar avatar avatar-lg avatar-ring" style="background-image: url('${Utils.sanitizeHTML(patron.photo)}');">
-                    ${patron.photo.includes('placeholder') ? '<span>' + patron.name.charAt(0) + '</span>' : ''}
+                <div class="patron-avatar avatar avatar-lg avatar-ring">
+                    <img src="${photoUrl}"
+                         alt="${Utils.sanitizeHTML(patron.name)}"
+                         loading="lazy"
+                         onerror="this.onerror=null; this.src='/assets/images/patron/placeholder.svg'; this.nextElementSibling?.style.setProperty('display', 'flex');"
+                         style="${isPlaceholder ? 'display: none;' : ''}">
+                    <span class="avatar-initial" style="${!isPlaceholder ? 'display: none;' : 'display: flex;'}">${initial}</span>
                 </div>
                 <h4 class="patron-name">${Utils.sanitizeHTML(patron.name)}</h4>
                 <p class="patron-position">${Utils.sanitizeHTML(patron.position)}</p>
             </article>
-        `).join('');
+        `;
+        }).join('');
     }
 }
 
@@ -3043,10 +3074,19 @@ class AuditorManager {
         }
 
         if (auditor) {
+            const photoUrl = Utils.sanitizeHTML(auditor.photo || '/assets/images/patron/placeholder.svg');
+            const isPlaceholder = photoUrl.includes('placeholder');
+            const initial = auditor.name ? auditor.name.charAt(0).toUpperCase() : '?';
+
             this.container.innerHTML = `
                 <div class="auditor-card" data-animate="fade-up">
-                    <div class="auditor-avatar avatar avatar-lg avatar-ring" style="background-image: url('${Utils.sanitizeHTML(auditor.photo)}');">
-                        ${auditor.photo.includes('placeholder') ? '<span>' + auditor.name.charAt(0) + '</span>' : ''}
+                    <div class="auditor-avatar avatar avatar-lg avatar-ring">
+                        <img src="${photoUrl}"
+                             alt="${Utils.sanitizeHTML(auditor.name)}"
+                             loading="lazy"
+                             onerror="this.onerror=null; this.src='/assets/images/patron/placeholder.svg'; this.nextElementSibling?.style.setProperty('display', 'flex');"
+                             style="${isPlaceholder ? 'display: none;' : ''}">
+                        <span class="avatar-initial" style="${!isPlaceholder ? 'display: none;' : 'display: flex;'}">${initial}</span>
                     </div>
                     <div class="auditor-info">
                         <h4 class="auditor-name">${Utils.sanitizeHTML(auditor.name)}</h4>
@@ -3651,42 +3691,34 @@ class PastPapersManager {
             return;
         }
 
-        // Build card stack HTML (TDUSApre style with overlapping cards)
-        container.innerHTML = visiblePapers.map((paper, index) => {
-            // Detect Google Drive links
+        // Build 4-tile grid HTML (TDUSApre style - separate tiles with gaps)
+        // Show max 4 papers per category in a responsive grid
+        const displayPapers = visiblePapers.slice(0, 4);
+        container.innerHTML = displayPapers.map((paper, index) => {
             const isDriveLink = paper.url && paper.url.includes('drive.google.com');
             const linkText = isDriveLink ? 'Open in Drive' : 'Download';
             const linkIcon = isDriveLink
-                ? '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>'
-                : '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>';
+                ? '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>'
+                : '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>';
 
-            // Calculate stagger delay for hover animation
-            const staggerDelay = index * 50;
-
-            // Build subject display for combined categories
             const subjectDisplay = paper.subject ? `<span class="past-paper-subject">${Utils.sanitizeHTML(paper.subject)}</span>` : '';
 
             return `
-                <article class="past-paper-card" style="animation-delay: ${staggerDelay}ms; --stagger-delay: ${staggerDelay}ms;" data-animate="fade-up">
-                    <header class="past-paper-card-header">
+                <article class="past-paper-tile" style="animation-delay: ${index * 100}ms" data-animate="fade-up">
+                    <div class="past-paper-tile-header">
                         <span class="past-paper-stream">${this.formatCategory(category)}</span>
                         <span class="past-paper-year-badge">${Utils.sanitizeHTML(paper.year)}</span>
-                    </header>
-                    <div class="past-paper-card-body">
+                    </div>
+                    <div class="past-paper-tile-body">
                         <h4 class="past-paper-title">${Utils.sanitizeHTML(paper.title)}</h4>
                         ${subjectDisplay ? `<div class="past-paper-meta" style="margin-bottom: 0.5rem;">${subjectDisplay}</div>` : ''}
                         <div class="past-paper-meta">
                             <span><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11z"/></svg> ${Utils.sanitizeHTML(paper.year)}</span>
-                            ${paper.source === 'google-drive' ? '<span><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg> Google Drive</span>' : ''}
-                        </div>
-                        <div class="past-paper-progress">
-                            <div class="past-paper-progress-bar">
-                                <div class="past-paper-progress-fill" style="width: 0%; transition-delay: ${staggerDelay + 200}ms;"></div>
-                            </div>
+                            ${paper.source === 'google-drive' ? '<span class="drive-badge"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg> Google Drive</span>' : ''}
                         </div>
                     </div>
-                    <footer class="past-paper-card-footer">
-                        <a href="${Utils.sanitizeHTML(paper.url)}" class="past-paper-download" target="_blank" rel="noopener noreferrer" ${isDriveLink ? 'data-drive-link="true"' : ''}>
+                    <footer class="past-paper-tile-footer">
+                        <a href="${Utils.sanitizeHTML(paper.url)}" class="past-paper-tile-link" target="_blank" rel="noopener noreferrer" ${isDriveLink ? 'data-drive-link="true"' : ''}>
                             <span>${linkText}</span>
                             ${linkIcon}
                         </a>
@@ -3694,13 +3726,6 @@ class PastPapersManager {
                 </article>
             `;
         }).join('');
-
-        // Trigger progress bar animations
-        setTimeout(() => {
-            container.querySelectorAll('.past-paper-progress-fill').forEach(fill => {
-                fill.style.width = '100%';
-            });
-        }, 100);
     }
 }
 
@@ -3802,7 +3827,20 @@ class TestimonialsManager {
         this.autoSlideInterval = null;
         this.autoSlideDelay = 3000; // 3 seconds
         this.isAnimating = false;
-        this.init();
+
+        // Ensure elements exist, retry if needed
+        if (!this.track || !this.dotsContainer) {
+            // Retry after a short delay
+            setTimeout(() => {
+                this.track = document.getElementById('testimonial-track');
+                this.dotsContainer = document.getElementById('testimonial-dots');
+                this.prevBtn = document.getElementById('testimonial-prev');
+                this.nextBtn = document.getElementById('testimonial-next');
+                this.init();
+            }, 100);
+        } else {
+            this.init();
+        }
     }
 
     getTestimonialsData() {
@@ -3834,6 +3872,9 @@ class TestimonialsManager {
         this.bindEvents();
         this.startAutoSlide();
         this.setupBroadcastListener();
+
+        // Force re-render after a short delay to ensure DOM is ready
+        setTimeout(() => this.render(), 200);
     }
 
     setupBroadcastListener() {
@@ -3856,34 +3897,47 @@ class TestimonialsManager {
     }
 
     render() {
-        if (!this.track) return;
+        // Re-find elements in case they weren't available at construction
+        if (!this.track) this.track = document.getElementById('testimonial-track');
+        if (!this.dotsContainer) this.dotsContainer = document.getElementById('testimonial-dots');
+        if (!this.prevBtn) this.prevBtn = document.getElementById('testimonial-prev');
+        if (!this.nextBtn) this.nextBtn = document.getElementById('testimonial-next');
 
-        this.track.innerHTML = this.testimonials.map((testimonial, index) => `
-            <div class="testimonial-slide" data-index="${index}">
-                <article class="testimonial-card" data-animate="fade-up">
-                    <div class="testimonial-avatar">
-                        <img src="${Utils.sanitizeHTML(testimonial.image)}"
-                             alt="${Utils.sanitizeHTML(testimonial.name)}"
-                             loading="lazy"
-                             onerror="this.src='/assets/images/testimonial/placeholder.jpg'; this.onerror=null;">
-                    </div>
-                    <div class="testimonial-content">
-                        <p>"${Utils.sanitizeHTML(testimonial.quote)}"</p>
-                        <p class="testimonial-cite"><strong>${Utils.sanitizeHTML(testimonial.name)}</strong><br><span>${Utils.sanitizeHTML(testimonial.role)}</span></p>
-                    </div>
-                </article>
-            </div>
-        `).join('');
+        if (!this.track) {
+            console.warn('TestimonialsManager: track element not found');
+            return;
+        }
 
-        // Render dots
-        if (this.dotsContainer) {
-            this.dotsContainer.innerHTML = this.testimonials.map((_, index) => `
-                <button class="testimonial-dot ${index === 0 ? 'active' : ''}"
-                        role="tab"
-                        aria-label="Go to testimonial ${index + 1}"
-                        aria-selected="${index === 0}"
-                        data-index="${index}"></button>
+        try {
+            this.track.innerHTML = this.testimonials.map((testimonial, index) => `
+                <div class="testimonial-slide" data-index="${index}">
+                    <article class="testimonial-card" data-animate="fade-up">
+                        <div class="testimonial-avatar">
+                            <img src="${Utils.sanitizeHTML(testimonial.image)}"
+                                 alt="${Utils.sanitizeHTML(testimonial.name)}"
+                                 loading="lazy"
+                                 onerror="this.src='/assets/images/testimonial/placeholder.jpg'; this.onerror=null;">
+                        </div>
+                        <div class="testimonial-content">
+                            <p>"${Utils.sanitizeHTML(testimonial.quote)}"</p>
+                            <p class="testimonial-cite"><strong>${Utils.sanitizeHTML(testimonial.name)}</strong><br><span>${Utils.sanitizeHTML(testimonial.role)}</span></p>
+                        </div>
+                    </article>
+                </div>
             `).join('');
+
+            // Render dots
+            if (this.dotsContainer) {
+                this.dotsContainer.innerHTML = this.testimonials.map((_, index) => `
+                    <button class="testimonial-dot ${index === 0 ? 'active' : ''}"
+                            role="tab"
+                            aria-label="Go to testimonial ${index + 1}"
+                            aria-selected="${index === 0}"
+                            data-index="${index}"></button>
+                `).join('');
+            }
+        } catch (error) {
+            console.error('TestimonialsManager.render error:', error);
         }
     }
 
