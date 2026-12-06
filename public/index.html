@@ -15,6 +15,8 @@
     <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
     <script src="https://cdn.sheetjs.com/xlsx-0.20.0/package/dist/xlsx.full.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/tsparticles@2.12.0/tsparticles.min.js"></script>
+    <!-- Alpine.js for lightweight reactivity (UI optimization) -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.1/dist/cdn.min.js"></script>
     <style>
         :root {
             --color-primary: #0553f1;
@@ -519,6 +521,18 @@
         @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
         .spinner { animation: spin 1s linear infinite; }
     </style>
+    <!-- Inline theme initialization to prevent FOUC -->
+    <script>
+        (function() {
+            try {
+                var theme = localStorage.getItem('tdusa-theme') ||
+                    (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+                document.documentElement.setAttribute('data-theme', theme);
+            } catch (e) {
+                // Ignore errors (e.g., private browsing, disabled localStorage)
+            }
+        })();
+    </script>
 </head>
 <body>
     <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -699,6 +713,15 @@
                         <div class="committee-grid" role="tabpanel" id="panel-exec-2026" aria-label="2026 Executive Committee" data-committee-container></div>
                         <div class="committee-grid" role="tabpanel" id="panel-exec-2025" aria-label="2025 Executive Committee" data-committee-container-2025 hidden></div>
                         <div class="committee-grid" role="tabpanel" id="panel-exec-2024" aria-label="2024 Executive Committee" data-committee-container-2024 hidden></div>
+                    </div>
+
+                    <!-- Monitoring Committee & Auditor -->
+                    <div class="structure-section monitoring-committee-section">
+                        <h3 class="structure-header">Monitoring Committee &amp; Auditor</h3>
+                        <div class="committee-tabs" role="tablist" aria-label="Monitoring Committee years" style="margin-bottom: 1.5rem;"><button class="committee-tab active" role="tab" aria-selected="true" aria-controls="panel-mc-2026" data-year="2026" data-committee-type="monitoring">2026</button><button class="committee-tab" role="tab" aria-selected="false" aria-controls="panel-mc-2025" data-year="2025" data-committee-type="monitoring">2025</button><button class="committee-tab" role="tab" aria-selected="false" aria-controls="panel-mc-2024" data-year="2024" data-committee-type="monitoring">2024</button></div>
+                        <div class="committee-grid" role="tabpanel" id="panel-mc-2026" aria-label="2026 Monitoring Committee" data-monitoring-container></div>
+                        <div class="committee-grid" role="tabpanel" id="panel-mc-2025" aria-label="2025 Monitoring Committee" data-monitoring-container-2025 hidden></div>
+                        <div class="committee-grid" role="tabpanel" id="panel-mc-2024" aria-label="2024 Monitoring Committee" data-monitoring-container-2024 hidden></div>
                     </div>
 
                     <!-- Auditor -->

@@ -820,6 +820,230 @@ class CommitteeManager {
 }
 
 // ============================================================================
+// Monitoring Committee Manager
+// ============================================================================
+class MonitoringCommitteeManager {
+    constructor() {
+        this.containers = document.querySelectorAll('[data-monitoring-container], [data-monitoring-container-2025], [data-monitoring-container-2024]');
+        this.currentYear = this.getCurrentYear();
+        this.data = null;
+        this.init();
+    }
+
+    getCurrentYear() {
+        return localStorage.getItem('tdusa-committee-year') || '2026';
+    }
+
+    async init() {
+        await this.loadData();
+        this.renderCurrentYear();
+        this.bindYearTabs();
+        // Listen for storage changes from admin panel (cross-tab sync)
+        window.addEventListener('storage', (e) => {
+            if (e.key === 'tdusa-monitoringCommittee' || e.key === 'tdusa-committee-year') {
+                this.loadData().then(() => this.renderCurrentYear());
+            }
+        });
+        // Listen for BroadcastChannel messages from admin panel (same-tab sync)
+        this.setupBroadcastListener();
+    }
+
+    setupBroadcastListener() {
+        try {
+            if (typeof BroadcastChannel !== 'undefined') {
+                const channel = new BroadcastChannel('tdusa-data-sync');
+                channel.onmessage = (event) => {
+                    const { key } = event.data;
+                    if (key === 'monitoringCommittee' || key === 'committee-year') {
+                        this.loadData().then(() => this.renderCurrentYear());
+                    }
+                };
+            }
+        } catch (e) {
+            console.warn('BroadcastChannel not available:', e);
+        }
+    }
+
+    bindYearTabs() {
+        const tabs = document.querySelectorAll('.committee-tab[data-committee-type="monitoring"]');
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const year = tab.dataset.year;
+                this.switchYear(year);
+            });
+        });
+    }
+
+    switchYear(year) {
+        // Update active tab
+        document.querySelectorAll('.committee-tab[data-committee-type="monitoring"]').forEach(t => {
+            t.classList.toggle('active', t.dataset.year === year);
+            t.setAttribute('aria-selected', t.dataset.year === year);
+        });
+
+        // Update tab panels
+        document.querySelectorAll('[role="tabpanel"][id^="panel-mc-"]').forEach(panel => {
+            panel.hidden = panel.id !== `panel-mc-${year}`;
+        });
+
+        // Update current year and render
+        this.currentYear = year;
+        this.render(year);
+    }
+
+    async loadData() {
+        // 1. Check localStorage (admin panel data)
+        const stored = localStorage.getItem('tdusa-monitoringCommittee');
+        if (stored) {
+            try {
+                const rawData = JSON.parse(stored);
+                this.data = this.groupMonitoringCommitteeByYear(rawData);
+                return;
+            } catch {
+                // Invalid data, continue to fallback
+            }
+        }
+
+        // 2. Try API
+        try {
+            const response = await fetch('/data/monitoring-committee.json');
+            if (response.ok) {
+                const rawData = await response.json();
+                this.data = this.groupMonitoringCommitteeByYear(rawData);
+                return;
+            }
+        } catch {
+            // Network error, continue to fallback
+        }
+
+        // 3. Embedded fallback
+        this.data = this.getEmbeddedData();
+    }
+
+    groupMonitoringCommitteeByYear(members) {
+        if (!Array.isArray(members)) return members; // Already grouped
+
+        const grouped = { '2026': [], '2025': [], '2024': [] };
+        members.forEach(member => {
+            const year = member.year || '2026';
+            const normalizedMember = {
+                ...member,
+                position: member.position || member.title || member.positionId || 'Member',
+                type: member.type || (member.positionId === 'auditor' ? 'auditor' : 'monitoring'),
+                id: member.id || `${(member.positionId || member.position || 'member').toLowerCase().replace(/\s+/g, '-')}-${year}`
+            };
+            if (grouped[year]) {
+                grouped[year].push(normalizedMember);
+            } else {
+                grouped['2026'].push(normalizedMember);
+            }
+        });
+        return grouped;
+    }
+
+    getEmbeddedData() {
+        const members2026 = [
+            { id: 'mc-1-2026', name: '', position: 'Monitoring Committee Member 1', positionId: 'mc-1', type: 'monitoring', photo: '/assets/images/committee/placeholder.svg', year: '2026', visible: true },
+            { id: 'mc-2-2026', name: '', position: 'Monitoring Committee Member 2', positionId: 'mc-2', type: 'monitoring', photo: '/assets/images/committee/placeholder.svg', year: '2026', visible: true },
+            { id: 'mc-3-2026', name: '', position: 'Monitoring Committee Member 3', positionId: 'mc-3', type: 'monitoring', photo: '/assets/images/committee/placeholder.svg', year: '2026', visible: true },
+            { id: 'mc-4-2026', name: '', position: 'Monitoring Committee Member 4', positionId: 'mc-4', type: 'monitoring', photo: '/assets/images/committee/placeholder.svg', year: '2026', visible: true },
+            { id: 'mc-5-2026', name: '', position: 'Monitoring Committee Member 5', positionId: 'mc-5', type: 'monitoring', photo: '/assets/images/committee/placeholder.svg', year: '2026', visible: true },
+            { id: 'mc-6-2026', name: '', position: 'Monitoring Committee Member 6', positionId: 'mc-6', type: 'monitoring', photo: '/assets/images/committee/placeholder.svg', year: '2026', visible: true },
+            { id: 'mc-7-2026', name: '', position: 'Monitoring Committee Member 7', positionId: 'mc-7', type: 'monitoring', photo: '/assets/images/committee/placeholder.svg', year: '2026', visible: true },
+            { id: 'mc-8-2026', name: '', position: 'Monitoring Committee Member 8', positionId: 'mc-8', type: 'monitoring', photo: '/assets/images/committee/placeholder.svg', year: '2026', visible: true },
+            { id: 'mc-9-2026', name: '', position: 'Monitoring Committee Member 9', positionId: 'mc-9', type: 'monitoring', photo: '/assets/images/committee/placeholder.svg', year: '2026', visible: true },
+            { id: 'auditor-2026', name: '', position: 'Auditor', positionId: 'auditor', type: 'auditor', photo: '/assets/images/committee/placeholder.svg', year: '2026', visible: true }
+        ];
+
+        const members2025 = [
+            { id: 'mc-1-2025', name: '', position: 'Monitoring Committee Member 1', positionId: 'mc-1', type: 'monitoring', photo: '/assets/images/committee/placeholder.svg', year: '2025', visible: true },
+            { id: 'mc-2-2025', name: '', position: 'Monitoring Committee Member 2', positionId: 'mc-2', type: 'monitoring', photo: '/assets/images/committee/placeholder.svg', year: '2025', visible: true },
+            { id: 'mc-3-2025', name: '', position: 'Monitoring Committee Member 3', positionId: 'mc-3', type: 'monitoring', photo: '/assets/images/committee/placeholder.svg', year: '2025', visible: true },
+            { id: 'mc-4-2025', name: '', position: 'Monitoring Committee Member 4', positionId: 'mc-4', type: 'monitoring', photo: '/assets/images/committee/placeholder.svg', year: '2025', visible: true },
+            { id: 'mc-5-2025', name: '', position: 'Monitoring Committee Member 5', positionId: 'mc-5', type: 'monitoring', photo: '/assets/images/committee/placeholder.svg', year: '2025', visible: true },
+            { id: 'mc-6-2025', name: '', position: 'Monitoring Committee Member 6', positionId: 'mc-6', type: 'monitoring', photo: '/assets/images/committee/placeholder.svg', year: '2025', visible: true },
+            { id: 'mc-7-2025', name: '', position: 'Monitoring Committee Member 7', positionId: 'mc-7', type: 'monitoring', photo: '/assets/images/committee/placeholder.svg', year: '2025', visible: true },
+            { id: 'mc-8-2025', name: '', position: 'Monitoring Committee Member 8', positionId: 'mc-8', type: 'monitoring', photo: '/assets/images/committee/placeholder.svg', year: '2025', visible: true },
+            { id: 'mc-9-2025', name: '', position: 'Monitoring Committee Member 9', positionId: 'mc-9', type: 'monitoring', photo: '/assets/images/committee/placeholder.svg', year: '2025', visible: true },
+            { id: 'auditor-2025', name: '', position: 'Auditor', positionId: 'auditor', type: 'auditor', photo: '/assets/images/committee/placeholder.svg', year: '2025', visible: true }
+        ];
+
+        const members2024 = [
+            { id: 'mc-1-2024', name: '', position: 'Monitoring Committee Member 1', positionId: 'mc-1', type: 'monitoring', photo: '/assets/images/committee/placeholder.svg', year: '2024', visible: true },
+            { id: 'mc-2-2024', name: '', position: 'Monitoring Committee Member 2', positionId: 'mc-2', type: 'monitoring', photo: '/assets/images/committee/placeholder.svg', year: '2024', visible: true },
+            { id: 'mc-3-2024', name: '', position: 'Monitoring Committee Member 3', positionId: 'mc-3', type: 'monitoring', photo: '/assets/images/committee/placeholder.svg', year: '2024', visible: true },
+            { id: 'mc-4-2024', name: '', position: 'Monitoring Committee Member 4', positionId: 'mc-4', type: 'monitoring', photo: '/assets/images/committee/placeholder.svg', year: '2024', visible: true },
+            { id: 'mc-5-2024', name: '', position: 'Monitoring Committee Member 5', positionId: 'mc-5', type: 'monitoring', photo: '/assets/images/committee/placeholder.svg', year: '2024', visible: true },
+            { id: 'mc-6-2024', name: '', position: 'Monitoring Committee Member 6', positionId: 'mc-6', type: 'monitoring', photo: '/assets/images/committee/placeholder.svg', year: '2024', visible: true },
+            { id: 'mc-7-2024', name: '', position: 'Monitoring Committee Member 7', positionId: 'mc-7', type: 'monitoring', photo: '/assets/images/committee/placeholder.svg', year: '2024', visible: true },
+            { id: 'mc-8-2024', name: '', position: 'Monitoring Committee Member 8', positionId: 'mc-8', type: 'monitoring', photo: '/assets/images/committee/placeholder.svg', year: '2024', visible: true },
+            { id: 'mc-9-2024', name: '', position: 'Monitoring Committee Member 9', positionId: 'mc-9', type: 'monitoring', photo: '/assets/images/committee/placeholder.svg', year: '2024', visible: true },
+            { id: 'auditor-2024', name: '', position: 'Auditor', positionId: 'auditor', type: 'auditor', photo: '/assets/images/committee/placeholder.svg', year: '2024', visible: true }
+        ];
+
+        return { '2026': members2026, '2025': members2025, '2024': members2024 };
+    }
+
+    getVisibility(key, defaultValue = {}) {
+        const stored = localStorage.getItem(`tdusa-visibility-${key}`);
+        if (stored) {
+            try {
+                return JSON.parse(stored);
+            } catch {
+                return defaultValue;
+            }
+        }
+        return defaultValue;
+    }
+
+    render(year, container = null) {
+        // Find the container for the specific year
+        let targetContainer = container;
+        if (!targetContainer) {
+            const containerSelector = year === '2026' ? '[data-monitoring-container]' :
+                                     year === '2025' ? '[data-monitoring-container-2025]' :
+                                     '[data-monitoring-container-2024]';
+            targetContainer = document.querySelector(containerSelector);
+        }
+        if (!targetContainer) targetContainer = this.containers[0];
+
+        const members = this.data[year] || [];
+
+        // Show all members (visibility controls removed per user request)
+        const visibility = this.getVisibility('monitoringCommittee', {});
+        const visibleMembers = members.filter(member => visibility[member.id] !== false);
+        const displayMembers = visibleMembers.length > 0 ? visibleMembers : members;
+
+        if (displayMembers.length === 0) {
+            targetContainer.innerHTML = `
+                <div class="committee-empty" style="grid-column: 1 / -1; text-align: center; padding: 3rem; color: var(--color-text-muted);">
+                    <svg viewBox="0 0 24 24" width="64" height="64" style="margin: 0 auto 1rem; opacity: 0.3;" aria-hidden="true"><path fill="currentColor" d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+                    <h3>No monitoring committee members for ${year}</h3>
+                    <p>Data will be available soon</p>
+                </div>
+            `;
+            return;
+        }
+
+        targetContainer.innerHTML = displayMembers.map((member, index) => {
+            const isAuditor = member.type === 'auditor';
+            const typeClass = isAuditor ? 'type-auditor' : 'type-monitoring';
+            const typeLabel = isAuditor ? 'Auditor' : 'Monitoring Committee';
+            return `
+                <article class="committee-member" style="animation-delay: ${index * 100}ms" data-animate="fade-up">
+                    <div class="member-avatar avatar avatar-lg avatar-ring" style="background-image: url('${Utils.sanitizeHTML(member.photo || '/assets/images/committee/placeholder.svg')}');">
+                        ${(!member.photo || member.photo.includes('placeholder')) && member.name ? '<span>' + member.name.charAt(0).toUpperCase() + '</span>' : ''}
+                    </div>
+                    <h4 class="member-name">${Utils.sanitizeHTML(member.name || 'Vacant')}</h4>
+                    <p class="member-role">${Utils.sanitizeHTML(member.position || member.title || 'Member')}</p>
+                    <span class="type-badge ${typeClass}">${typeLabel}</span>
+                </article>
+            `;
+        }).join('');
+    }
+}
+
+// ============================================================================
 // Events Manager - Vertical Timeline/Roadmap
 // Shows 1994 founding at top, then events from 2019+ with photos
 // ============================================================================
@@ -2713,159 +2937,6 @@ class PatronsManager {
     }
 }
 
-// ============================================================================
-// Contact Form Manager
-// ============================================================================
-class ContactFormManager {
-    constructor() {
-        this.form = document.getElementById('contact-form');
-        this.toastContainer = document.getElementById('toast-container');
-        this.init();
-    }
-
-    init() {
-        if (!this.form) return;
-
-        this.form.addEventListener('submit', (e) => this.handleSubmit(e));
-
-        // Add input validation feedback
-        const inputs = this.form.querySelectorAll('input, textarea');
-        inputs.forEach(input => {
-            input.addEventListener('blur', () => this.validateField(input));
-            input.addEventListener('input', () => this.clearError(input));
-        });
-    }
-
-    validateField(field) {
-        const value = field.value.trim();
-        let isValid = true;
-        let errorMessage = '';
-
-        if (field.hasAttribute('required') && !value) {
-            isValid = false;
-            errorMessage = `${field.name.charAt(0).toUpperCase() + field.name.slice(1)} is required`;
-        } else if (field.type === 'email' && value && !this.isValidEmail(value)) {
-            isValid = false;
-            errorMessage = 'Please enter a valid email address';
-        } else if (field.name === 'phone' && value && !this.isValidPhone(value)) {
-            isValid = false;
-            errorMessage = 'Please enter a valid phone number';
-        }
-
-        this.showFieldError(field, isValid, errorMessage);
-        return isValid;
-    }
-
-    isValidEmail(email) {
-        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-    }
-
-    isValidPhone(phone) {
-        return /^[\+]?[(]?[0-9]{1,3}[)]?[-\s\.]?[(]?[0-9]{1,3}[)]?[-\s\.]?[0-9]{4,6}$/.test(phone);
-    }
-
-    showFieldError(field, isValid, message) {
-        const existingError = field.parentNode.querySelector('.field-error');
-        if (existingError) existingError.remove();
-
-        if (!isValid) {
-            const error = document.createElement('span');
-            error.className = 'field-error';
-            error.textContent = message;
-            error.style.cssText = 'color: var(--color-error); font-size: 0.875rem; margin-top: 0.25rem; display: block;';
-            field.parentNode.appendChild(error);
-            field.style.borderColor = 'var(--color-error)';
-        } else {
-            field.style.borderColor = '';
-        }
-    }
-
-    clearError(field) {
-        const existingError = field.parentNode.querySelector('.field-error');
-        if (existingError) existingError.remove();
-        field.style.borderColor = '';
-    }
-
-    async handleSubmit(e) {
-        e.preventDefault();
-
-        const formData = new FormData(this.form);
-        const data = Object.fromEntries(formData);
-
-        // Validate all fields
-        const inputs = this.form.querySelectorAll('input[required], textarea[required]');
-        let isValid = true;
-        inputs.forEach(input => {
-            if (!this.validateField(input)) isValid = false;
-        });
-
-        if (!isValid) {
-            this.showError('Please fill in all required fields correctly');
-            return;
-        }
-
-        // Create mailto link
-        const subject = encodeURIComponent(`Contact Form: ${data.subject || 'General Inquiry'}`);
-        const body = encodeURIComponent(
-            `Name: ${data.name}\n` +
-            `Email: ${data.email}\n` +
-            `Phone: ${data.phone || 'Not provided'}\n` +
-            `Subject: ${data.subject || 'General Inquiry'}\n\n` +
-            `Message:\n${data.message}`
-        );
-
-        const mailtoLink = `mailto:info@tdusasl.com?subject=${subject}&body=${body}`;
-
-        // Open email client
-        window.location.href = mailtoLink;
-
-        // Show success message
-        this.showSuccess('Redirecting to your email client...');
-
-        // Reset form
-        this.form.reset();
-    }
-
-    showError(message) {
-        this.showToast(message, 'error');
-    }
-
-    showSuccess(message) {
-        this.showToast(message, 'success');
-    }
-
-    showToast(message, type = 'info') {
-        if (!this.toastContainer) return;
-
-        const icons = {
-            success: '<svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>',
-            error: '<svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>',
-            info: '<svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>'
-        };
-
-        const toast = document.createElement('div');
-        toast.className = `toast ${type}`;
-        toast.innerHTML = `
-            <span class="toast-icon" aria-hidden="true">${icons[type]}</span>
-            <span class="toast-message">${Utils.sanitizeHTML(message)}</span>
-            <button class="toast-close" aria-label="Dismiss"><svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button>
-        `;
-
-        this.toastContainer.appendChild(toast);
-
-        const removeToast = () => {
-            toast.classList.add('removing');
-            toast.addEventListener('animationend', () => toast.remove());
-        };
-
-        toast.querySelector('.toast-close').addEventListener('click', removeToast);
-        setTimeout(removeToast, 4000);
-    }
-}
-
-// ============================================================================
-// Auditor Manager
-// ============================================================================
 class AuditorManager {
     constructor() {
         this.container = document.querySelector('[data-auditor-container]');
@@ -3922,6 +3993,7 @@ class TDUSAApp {
         // Feature modules
         this.modules.content = new ContentManager();
         this.modules.committee = new CommitteeManager();
+        this.modules.monitoringCommittee = new MonitoringCommitteeManager();
         this.modules.events = new EventsManager();
         this.modules.gallery = new GalleryManager();
         this.modules.pilotExam = new PilotExamManager();

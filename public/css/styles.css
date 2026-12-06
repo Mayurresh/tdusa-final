@@ -1265,6 +1265,83 @@ address { font-style: normal; }
     color: var(--color-text-muted);
 }
 
+/* --- Committee Member with Avatar Layout --- */
+.committee-member {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 1.5rem;
+    background: var(--color-bg-card);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition: all var(--transition-base);
+}
+.committee-member:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-xl);
+    border-color: var(--color-border-strong);
+}
+
+.member-avatar {
+    width: 80px;
+    height: 80px;
+    margin-bottom: 1rem;
+    flex-shrink: 0;
+}
+
+.member-name {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--color-text);
+    margin-bottom: 0.25rem;
+}
+
+.member-role {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-primary);
+    margin-bottom: 0.5rem;
+}
+
+/* Type Badge for Monitoring Committee */
+.type-badge {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    border-radius: var(--radius-full);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+.type-monitoring {
+    background: rgba(5, 83, 241, 0.1);
+    color: var(--color-primary);
+    border: 1px solid rgba(5, 83, 241, 0.2);
+}
+.type-auditor {
+    background: rgba(220, 38, 38, 0.1);
+    color: var(--color-error);
+    border: 1px solid rgba(220, 38, 38, 0.2);
+}
+[data-theme="dark"] .type-monitoring {
+    background: rgba(61, 124, 255, 0.2);
+    color: var(--color-primary-light);
+    border-color: rgba(61, 124, 255, 0.3);
+}
+[data-theme="dark"] .type-auditor {
+    background: rgba(239, 68, 68, 0.2);
+    color: #fca5a5;
+    border-color: rgba(239, 68, 68, 0.3);
+}
+
+/* Monitoring Committee Section */
+.monitoring-committee-section {
+    margin-top: 3rem;
+}
+
 /* --- Enhanced Structure Cards (TDUSApre inspired) --- */
 .structure-card-wrapper {
     display: flex;
