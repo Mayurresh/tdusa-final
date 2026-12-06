@@ -3,6 +3,23 @@
  * Premium website functionality with modern ES6+ patterns
  */
 
+// Global error handler to display errors on page
+window.addEventListener('error', (e) => {
+    const errorDiv = document.createElement('div');
+    errorDiv.style.cssText = 'position:fixed;top:10px;right:10px;background:#fee;border:1px solid #f88;padding:10px;z-index:9999;font-family:monospace;font-size:12px;max-width:400px;';
+    errorDiv.textContent = `JS Error: ${e.message} at ${e.filename}:${e.lineno}:${e.colno}`;
+    document.body.appendChild(errorDiv);
+    console.error('Global error:', e);
+});
+
+window.addEventListener('unhandledrejection', (e) => {
+    const errorDiv = document.createElement('div');
+    errorDiv.style.cssText = 'position:fixed;top:10px;right:10px;background:#fee;border:1px solid #f88;padding:10px;z-index:9999;font-family:monospace;font-size:12px;max-width:400px;';
+    errorDiv.textContent = `Unhandled Promise Rejection: ${e.reason}`;
+    document.body.appendChild(errorDiv);
+    console.error('Unhandled rejection:', e.reason);
+});
+
 // ============================================================================
 // Configuration & Constants
 // ============================================================================
