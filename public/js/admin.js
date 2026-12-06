@@ -1470,16 +1470,32 @@ class CommitteeManager {
         this.fixedPositions.forEach(pos => {
             const exists = committee.find(m => m.positionId === pos.id && m.year === this.currentYear);
             if (!exists) {
+                // Use consistent ID format matching main website expectations
+                const positionId = pos.id;
+                const memberId = `${positionId}-${this.currentYear}`;
                 committee.push({
-                    id: AdminUtils.generateId(),
-                    positionId: pos.id,
-                    title: pos.title,
+                    id: memberId,
+                    positionId: positionId,
+                    position: pos.title,  // Use 'position' field to match main website
+                    title: pos.title,     // Keep 'title' for backward compatibility
                     category: pos.category,
                     name: '',
                     photo: '/assets/images/committee/placeholder.svg',
                     visible: true,
                     year: this.currentYear
                 });
+            } else {
+                // Ensure existing entries have both 'position' and 'title' fields for compatibility
+                if (exists.position === undefined && exists.title !== undefined) {
+                    exists.position = exists.title;
+                }
+                if (exists.title === undefined && exists.position !== undefined) {
+                    exists.title = exists.position;
+                }
+                // Ensure positionId is set
+                if (exists.positionId === undefined) {
+                    exists.positionId = pos.id;
+                }
             }
         });
 
@@ -1519,16 +1535,16 @@ class CommitteeManager {
 
         tbody.innerHTML = filtered.map(member => `
             <tr data-id="${member.id}" data-position-id="${member.positionId}">
-                <td>${AdminUtils.sanitizeHTML(member.title)}</td>
+                <td>${AdminUtils.sanitizeHTML(member.position || member.title)}</td>
                 <td>
                     <img src="${AdminUtils.sanitizeHTML(member.photo)}" alt="${AdminUtils.sanitizeHTML(member.name)}" class="member-photo" onerror="this.src='/assets/images/committee/placeholder.svg'">
                 </td>
                 <td>
-                    <input type="text" class="inline-edit-name" value="${AdminUtils.sanitizeHTML(member.name)}" placeholder="Enter name" data-id="${member.id}" aria-label="Edit name for ${AdminUtils.sanitizeHTML(member.title)}">
+                    <input type="text" class="inline-edit-name" value="${AdminUtils.sanitizeHTML(member.name)}" placeholder="Enter name" data-id="${member.id}" aria-label="Edit name for ${AdminUtils.sanitizeHTML(member.position || member.title)}">
                 </td>
                 <td>
                     <label class="toggle-switch" title="Toggle visibility on website">
-                        <input type="checkbox" class="visibility-toggle" data-id="${member.id}" data-type="committee" ${member.visible !== false ? 'checked' : ''} aria-label="Show ${AdminUtils.sanitizeHTML(member.name) || member.title} on website">
+                        <input type="checkbox" class="visibility-toggle" data-id="${member.id}" data-type="committee" ${member.visible !== false ? 'checked' : ''} aria-label="Show ${AdminUtils.sanitizeHTML(member.name) || member.position || member.title} on website">
                         <span class="toggle-slider"></span>
                     </label>
                 </td>
@@ -1607,13 +1623,22 @@ class MonitoringCommitteeManager {
                 monitoringCommittee.push({
                     id: AdminUtils.generateId(),
                     positionId: pos.id,
-                    title: pos.title,
+                    position: pos.title,  // Use 'position' field to match main website
+                    title: pos.title,     // Keep 'title' for backward compatibility
                     category: pos.category,
                     type: pos.type,
                     name: '',
                     photo: '/assets/images/committee/placeholder.svg',
                     visible: true
                 });
+            } else {
+                // Ensure existing entries have both 'position' and 'title' fields for compatibility
+                if (exists.position === undefined && exists.title !== undefined) {
+                    exists.position = exists.title;
+                }
+                if (exists.title === undefined && exists.position !== undefined) {
+                    exists.title = exists.position;
+                }
             }
         });
 
@@ -1653,20 +1678,21 @@ class MonitoringCommitteeManager {
             const isAuditor = member.type === 'auditor';
             const typeLabel = isAuditor ? 'Auditor' : 'Monitoring Committee';
             const typeClass = isAuditor ? 'type-auditor' : 'type-monitoring';
+            const displayTitle = member.position || member.title;
 
             return `
             <tr data-id="${member.id}" data-position-id="${member.positionId}">
                 <td><span class="type-badge ${typeClass}">${typeLabel}</span></td>
-                <td>${AdminUtils.sanitizeHTML(member.title)}</td>
+                <td>${AdminUtils.sanitizeHTML(displayTitle)}</td>
                 <td>
                     <img src="${AdminUtils.sanitizeHTML(member.photo)}" alt="${AdminUtils.sanitizeHTML(member.name)}" class="member-photo" onerror="this.src='/assets/images/committee/placeholder.svg'">
                 </td>
                 <td>
-                    <input type="text" class="inline-edit-name" value="${AdminUtils.sanitizeHTML(member.name)}" placeholder="Enter name" data-id="${member.id}" aria-label="Edit name for ${AdminUtils.sanitizeHTML(member.title)}">
+                    <input type="text" class="inline-edit-name" value="${AdminUtils.sanitizeHTML(member.name)}" placeholder="Enter name" data-id="${member.id}" aria-label="Edit name for ${AdminUtils.sanitizeHTML(displayTitle)}">
                 </td>
                 <td>
                     <label class="toggle-switch" title="Toggle visibility on website">
-                        <input type="checkbox" class="visibility-toggle" data-id="${member.id}" data-type="monitoringCommittee" ${member.visible !== false ? 'checked' : ''} aria-label="Show ${AdminUtils.sanitizeHTML(member.name) || member.title} on website">
+                        <input type="checkbox" class="visibility-toggle" data-id="${member.id}" data-type="monitoringCommittee" ${member.visible !== false ? 'checked' : ''} aria-label="Show ${AdminUtils.sanitizeHTML(member.name) || displayTitle} on website">
                         <span class="toggle-slider"></span>
                     </label>
                 </td>

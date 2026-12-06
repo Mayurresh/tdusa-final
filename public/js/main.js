@@ -545,7 +545,8 @@ class ScrollAnimations {
 // ============================================================================
 class CommitteeManager {
     constructor() {
-        this.containers = document.querySelectorAll(CONFIG.selectors.committeeContainer);
+        // Select all year-specific containers
+        this.containers = document.querySelectorAll('[data-committee-container], [data-committee-container-2025], [data-committee-container-2024]');
         this.currentYear = this.getCurrentYear();
         this.data = null;
         this.init();
@@ -676,10 +677,17 @@ class CommitteeManager {
         const grouped = { '2026': [], '2025': [], '2024': [] };
         members.forEach(member => {
             const year = member.year || '2026';
+            // Normalize member data to ensure 'position' field exists
+            const normalizedMember = {
+                ...member,
+                position: member.position || member.title || member.positionId || 'Member',
+                // Ensure ID is consistent for visibility matching
+                id: member.id || `${(member.positionId || member.position || 'member').toLowerCase().replace(/\s+/g, '-')}-${year}`
+            };
             if (grouped[year]) {
-                grouped[year].push(member);
+                grouped[year].push(normalizedMember);
             } else {
-                grouped['2026'].push(member); // fallback to current year
+                grouped['2026'].push(normalizedMember); // fallback to current year
             }
         });
         return grouped;
@@ -753,14 +761,21 @@ class CommitteeManager {
             el.textContent = year;
         });
 
-        // Render committee members
-        this.containers.forEach(container => {
-            this.render(year, container);
-        });
+        // Render committee members for current year
+        this.render(year);
     }
 
     render(year, container = null) {
-        const targetContainer = container || this.containers[0];
+        // Find the container for the specific year
+        let targetContainer = container;
+        if (!targetContainer) {
+            const containerSelector = year === '2026' ? '[data-committee-container]' :
+                                     year === '2025' ? '[data-committee-container-2025]' :
+                                     '[data-committee-container-2024]';
+            targetContainer = document.querySelector(containerSelector);
+        }
+        if (!targetContainer) targetContainer = this.containers[0];
+
         const members = this.data[year] || [];
 
         // Get visibility settings from localStorage
