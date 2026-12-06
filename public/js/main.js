@@ -696,52 +696,53 @@ class CommitteeManager {
     getEmbeddedData() {
         // Embedded committee data with actual photos from assets
         // IDs must match admin panel default data for visibility controls to work
+        // positionId format matches admin panel: president, vice-president, secretary, etc.
         const members2026 = [
-            { id: '1-2026', name: 'Braveen Thuraisingam', position: 'President', photo: '/assets/images/committee/braveen.png', year: '2026' },
-            { id: '2-2026', name: 'Divejikan Sivakumar', position: 'Vice President', photo: '/assets/images/committee/divejikan.png', year: '2026' },
-            { id: '3-2026', name: 'Dusheepan Tharmalingam', position: 'Secretary', photo: '/assets/images/committee/dusheepan.png', year: '2026' },
-            { id: '4-2026', name: 'Gohethan Rajaratnam', position: 'Treasurer', photo: '/assets/images/committee/gohethan.png', year: '2026' },
-            { id: '5-2026', name: 'Lenin Prabhakaran', position: 'Academic Secretary', photo: '/assets/images/committee/lenin.png', year: '2026' },
-            { id: '6-2026', name: 'Sangeetha Mahendran', position: 'Events Coordinator', photo: '/assets/images/committee/sangeetha.png', year: '2026' },
-            { id: '7-2026', name: 'Santhosh Kumar', position: 'Sports Secretary', photo: '/assets/images/committee/santhosh.png', year: '2026' },
-            { id: '8-2026', name: 'Sathurshan Kanesalingam', position: 'Media Secretary', photo: '/assets/images/committee/sathurshan.png', year: '2026' },
-            { id: '9-2026', name: 'Sriyathurshan Navaratnam', position: 'Cultural Secretary', photo: '/assets/images/committee/sriyathurshan.png', year: '2026' },
-            { id: '10-2026', name: 'Umasuthan Thavakumar', position: 'Welfare Secretary', photo: '/assets/images/committee/umasuthan.png', year: '2026' },
-            { id: '11-2026', name: 'Vaikunthan Sivanesan', position: 'IT Secretary', photo: '/assets/images/committee/vaikunthan.png', year: '2026' },
-            { id: '12-2026', name: 'Vishagan Tharmarajah', position: 'External Affairs', photo: '/assets/images/committee/vishagan.png', year: '2026' },
-            { id: '13-2026', name: 'Harini Rajendran', position: 'Women\'s Representative', photo: '/assets/images/committee/harini.png', year: '2026' }
+            { id: 'president-2026', positionId: 'president', name: 'Braveen Thuraisingam', position: 'President', photo: '/assets/images/committee/braveen.png', year: '2026' },
+            { id: 'vice-president-2026', positionId: 'vice-president', name: 'Divejikan Sivakumar', position: 'Vice President', photo: '/assets/images/committee/divejikan.png', year: '2026' },
+            { id: 'secretary-2026', positionId: 'secretary', name: 'Dusheepan Tharmalingam', position: 'Secretary', photo: '/assets/images/committee/dusheepan.png', year: '2026' },
+            { id: 'treasurer-2026', positionId: 'treasurer', name: 'Gohethan Rajaratnam', position: 'Treasurer', photo: '/assets/images/committee/gohethan.png', year: '2026' },
+            { id: 'academic-secretary-2026', positionId: 'academic-secretary', name: 'Lenin Prabhakaran', position: 'Academic Secretary', photo: '/assets/images/committee/lenin.png', year: '2026' },
+            { id: 'events-coordinator-2026', positionId: 'events-coordinator', name: 'Sangeetha Mahendran', position: 'Events Coordinator', photo: '/assets/images/committee/sangeetha.png', year: '2026' },
+            { id: 'sports-secretary-2026', positionId: 'sports-secretary', name: 'Santhosh Kumar', position: 'Sports Secretary', photo: '/assets/images/committee/santhosh.png', year: '2026' },
+            { id: 'media-secretary-2026', positionId: 'media-secretary', name: 'Sathurshan Kanesalingam', position: 'Media Secretary', photo: '/assets/images/committee/sathurshan.png', year: '2026' },
+            { id: 'cultural-secretary-2026', positionId: 'cultural-secretary', name: 'Sriyathurshan Navaratnam', position: 'Cultural Secretary', photo: '/assets/images/committee/sriyathurshan.png', year: '2026' },
+            { id: 'welfare-secretary-2026', positionId: 'welfare-secretary', name: 'Umasuthan Thavakumar', position: 'Welfare Secretary', photo: '/assets/images/committee/umasuthan.png', year: '2026' },
+            { id: 'it-secretary-2026', positionId: 'it-secretary', name: 'Vaikunthan Sivanesan', position: 'IT Secretary', photo: '/assets/images/committee/vaikunthan.png', year: '2026' },
+            { id: 'external-affairs-2026', positionId: 'external-affairs', name: 'Vishagan Tharmarajah', position: 'External Affairs', photo: '/assets/images/committee/vishagan.png', year: '2026' },
+            { id: 'womens-representative-2026', positionId: 'womens-representative', name: 'Harini Rajendran', position: "Women's Representative", photo: '/assets/images/committee/harini.png', year: '2026' }
         ];
 
         const members2025 = [
-            { id: '1-2025', name: 'Arun Tharmalingam', position: 'President', photo: '/assets/images/committee/placeholder.svg', year: '2025' },
-            { id: '2-2025', name: 'Priya Sivakumar', position: 'Vice President', photo: '/assets/images/committee/placeholder.svg', year: '2025' },
-            { id: '3-2025', name: 'Kumar Rajaratnam', position: 'Secretary', photo: '/assets/images/committee/placeholder.svg', year: '2025' },
-            { id: '4-2025', name: 'Devi Navaratnam', position: 'Treasurer', photo: '/assets/images/committee/placeholder.svg', year: '2025' },
-            { id: '5-2025', name: 'Rajesh Kanesalingam', position: 'Academic Secretary', photo: '/assets/images/committee/placeholder.svg', year: '2025' },
-            { id: '6-2025', name: 'Anjali Mahendran', position: 'Events Coordinator', photo: '/assets/images/committee/placeholder.svg', year: '2025' },
-            { id: '7-2025', name: 'Suresh Kumar', position: 'Sports Secretary', photo: '/assets/images/committee/placeholder.svg', year: '2025' },
-            { id: '8-2025', name: 'Meera Kanesalingam', position: 'Media Secretary', photo: '/assets/images/committee/placeholder.svg', year: '2025' },
-            { id: '9-2025', name: 'Karthik Navaratnam', position: 'Cultural Secretary', photo: '/assets/images/committee/placeholder.svg', year: '2025' },
-            { id: '10-2025', name: 'Lakshmi Thavakumar', position: 'Welfare Secretary', photo: '/assets/images/committee/placeholder.svg', year: '2025' },
-            { id: '11-2025', name: 'Naveen Sivanesan', position: 'IT Secretary', photo: '/assets/images/committee/placeholder.svg', year: '2025' },
-            { id: '12-2025', name: 'Divya Tharmarajah', position: 'External Affairs', photo: '/assets/images/committee/placeholder.svg', year: '2025' },
-            { id: '13-2025', name: 'Shalini Rajendran', position: 'Women\'s Representative', photo: '/assets/images/committee/placeholder.svg', year: '2025' }
+            { id: 'president-2025', positionId: 'president', name: 'Arun Tharmalingam', position: 'President', photo: '/assets/images/committee/placeholder.svg', year: '2025' },
+            { id: 'vice-president-2025', positionId: 'vice-president', name: 'Priya Sivakumar', position: 'Vice President', photo: '/assets/images/committee/placeholder.svg', year: '2025' },
+            { id: 'secretary-2025', positionId: 'secretary', name: 'Kumar Rajaratnam', position: 'Secretary', photo: '/assets/images/committee/placeholder.svg', year: '2025' },
+            { id: 'treasurer-2025', positionId: 'treasurer', name: 'Devi Navaratnam', position: 'Treasurer', photo: '/assets/images/committee/placeholder.svg', year: '2025' },
+            { id: 'academic-secretary-2025', positionId: 'academic-secretary', name: 'Rajesh Kanesalingam', position: 'Academic Secretary', photo: '/assets/images/committee/placeholder.svg', year: '2025' },
+            { id: 'events-coordinator-2025', positionId: 'events-coordinator', name: 'Anjali Mahendran', position: 'Events Coordinator', photo: '/assets/images/committee/placeholder.svg', year: '2025' },
+            { id: 'sports-secretary-2025', positionId: 'sports-secretary', name: 'Suresh Kumar', position: 'Sports Secretary', photo: '/assets/images/committee/placeholder.svg', year: '2025' },
+            { id: 'media-secretary-2025', positionId: 'media-secretary', name: 'Meera Kanesalingam', position: 'Media Secretary', photo: '/assets/images/committee/placeholder.svg', year: '2025' },
+            { id: 'cultural-secretary-2025', positionId: 'cultural-secretary', name: 'Karthik Navaratnam', position: 'Cultural Secretary', photo: '/assets/images/committee/placeholder.svg', year: '2025' },
+            { id: 'welfare-secretary-2025', positionId: 'welfare-secretary', name: 'Lakshmi Thavakumar', position: 'Welfare Secretary', photo: '/assets/images/committee/placeholder.svg', year: '2025' },
+            { id: 'it-secretary-2025', positionId: 'it-secretary', name: 'Naveen Sivanesan', position: 'IT Secretary', photo: '/assets/images/committee/placeholder.svg', year: '2025' },
+            { id: 'external-affairs-2025', positionId: 'external-affairs', name: 'Divya Tharmarajah', position: 'External Affairs', photo: '/assets/images/committee/placeholder.svg', year: '2025' },
+            { id: 'womens-representative-2025', positionId: 'womens-representative', name: 'Shalini Rajendran', position: "Women's Representative", photo: '/assets/images/committee/placeholder.svg', year: '2025' }
         ];
 
         const members2024 = [
-            { id: '1-2024', name: 'Sivakumar Thuraisingam', position: 'President', photo: '/assets/images/committee/placeholder.svg', year: '2024' },
-            { id: '2-2024', name: 'Ganeshan Sivakumar', position: 'Vice President', photo: '/assets/images/committee/placeholder.svg', year: '2024' },
-            { id: '3-2024', name: 'Murugan Tharmalingam', position: 'Secretary', photo: '/assets/images/committee/placeholder.svg', year: '2024' },
-            { id: '4-2024', name: 'Ravichandran Rajaratnam', position: 'Treasurer', photo: '/assets/images/committee/placeholder.svg', year: '2024' },
-            { id: '5-2024', name: 'Balasubramaniam Prabhakaran', position: 'Academic Secretary', photo: '/assets/images/committee/placeholder.svg', year: '2024' },
-            { id: '6-2024', name: 'Kamala Mahendran', position: 'Events Coordinator', photo: '/assets/images/committee/placeholder.svg', year: '2024' },
-            { id: '7-2024', name: 'Ramesh Kumar', position: 'Sports Secretary', photo: '/assets/images/committee/placeholder.svg', year: '2024' },
-            { id: '8-2024', name: 'Sivanesan Kanesalingam', position: 'Media Secretary', photo: '/assets/images/committee/placeholder.svg', year: '2024' },
-            { id: '9-2024', name: 'Natarajan Navaratnam', position: 'Cultural Secretary', photo: '/assets/images/committee/placeholder.svg', year: '2024' },
-            { id: '10-2024', name: 'Lakshmanan Thavakumar', position: 'Welfare Secretary', photo: '/assets/images/committee/placeholder.svg', year: '2024' },
-            { id: '11-2024', name: 'Subramaniam Sivanesan', position: 'IT Secretary', photo: '/assets/images/committee/placeholder.svg', year: '2024' },
-            { id: '12-2024', name: 'Parvathi Tharmarajah', position: 'External Affairs', photo: '/assets/images/committee/placeholder.svg', year: '2024' },
-            { id: '13-2024', name: 'Saraswathi Rajendran', position: 'Women\'s Representative', photo: '/assets/images/committee/placeholder.svg', year: '2024' }
+            { id: 'president-2024', positionId: 'president', name: 'Sivakumar Thuraisingam', position: 'President', photo: '/assets/images/committee/placeholder.svg', year: '2024' },
+            { id: 'vice-president-2024', positionId: 'vice-president', name: 'Ganeshan Sivakumar', position: 'Vice President', photo: '/assets/images/committee/placeholder.svg', year: '2024' },
+            { id: 'secretary-2024', positionId: 'secretary', name: 'Murugan Tharmalingam', position: 'Secretary', photo: '/assets/images/committee/placeholder.svg', year: '2024' },
+            { id: 'treasurer-2024', positionId: 'treasurer', name: 'Ravichandran Rajaratnam', position: 'Treasurer', photo: '/assets/images/committee/placeholder.svg', year: '2024' },
+            { id: 'academic-secretary-2024', positionId: 'academic-secretary', name: 'Balasubramaniam Prabhakaran', position: 'Academic Secretary', photo: '/assets/images/committee/placeholder.svg', year: '2024' },
+            { id: 'events-coordinator-2024', positionId: 'events-coordinator', name: 'Kamala Mahendran', position: 'Events Coordinator', photo: '/assets/images/committee/placeholder.svg', year: '2024' },
+            { id: 'sports-secretary-2024', positionId: 'sports-secretary', name: 'Ramesh Kumar', position: 'Sports Secretary', photo: '/assets/images/committee/placeholder.svg', year: '2024' },
+            { id: 'media-secretary-2024', positionId: 'media-secretary', name: 'Sivanesan Kanesalingam', position: 'Media Secretary', photo: '/assets/images/committee/placeholder.svg', year: '2024' },
+            { id: 'cultural-secretary-2024', positionId: 'cultural-secretary', name: 'Natarajan Navaratnam', position: 'Cultural Secretary', photo: '/assets/images/committee/placeholder.svg', year: '2024' },
+            { id: 'welfare-secretary-2024', positionId: 'welfare-secretary', name: 'Lakshmanan Thavakumar', position: 'Welfare Secretary', photo: '/assets/images/committee/placeholder.svg', year: '2024' },
+            { id: 'it-secretary-2024', positionId: 'it-secretary', name: 'Subramaniam Sivanesan', position: 'IT Secretary', photo: '/assets/images/committee/placeholder.svg', year: '2024' },
+            { id: 'external-affairs-2024', positionId: 'external-affairs', name: 'Parvathi Tharmarajah', position: 'External Affairs', photo: '/assets/images/committee/placeholder.svg', year: '2024' },
+            { id: 'womens-representative-2024', positionId: 'womens-representative', name: 'Saraswathi Rajendran', position: "Women's Representative", photo: '/assets/images/committee/placeholder.svg', year: '2024' }
         ];
 
         return {
@@ -3324,27 +3325,72 @@ class PastPapersManager {
             arts: document.querySelector('[data-past-papers-container-arts]'),
             technology: document.querySelector('[data-past-papers-container-technology]')
         };
+        this.panels = {
+            'maths-bio': document.getElementById('panel-maths-bio'),
+            commerce: document.getElementById('panel-commerce'),
+            arts: document.getElementById('panel-arts'),
+            technology: document.getElementById('panel-technology')
+        };
+        this.tabs = {
+            'maths-bio': document.getElementById('tab-maths-bio'),
+            commerce: document.getElementById('tab-commerce'),
+            arts: document.getElementById('tab-arts'),
+            technology: document.getElementById('tab-technology')
+        };
         this.data = {};
         this.csvCache = new Map();
         this.loadingStates = new Set();
+        this.currentStream = 'maths-bio';
         this.init();
     }
 
     async init() {
         await this.loadData();
-        // Render ALL categories on load - 4 column grid layout
-        Object.keys(this.containers).forEach(cat => this.renderCategory(cat));
+        // Bind tab events
+        this.bindTabs();
+        // Render current stream
+        this.renderCategory(this.currentStream);
         // Listen for storage changes from admin panel (cross-tab sync)
         window.addEventListener('storage', (e) => {
             if (e.key === 'tdusa-past-papers') {
-                this.loadData().then(() => Object.keys(this.containers).forEach(cat => this.renderCategory(cat)));
+                this.loadData().then(() => this.renderCategory(this.currentStream));
             }
             if (e.key && e.key.startsWith('tdusa-visibility-')) {
-                Object.keys(this.containers).forEach(cat => this.renderCategory(cat));
+                this.renderCategory(this.currentStream);
             }
         });
         // Listen for BroadcastChannel messages from admin panel (same-tab sync)
         this.setupBroadcastListener();
+    }
+
+    bindTabs() {
+        Object.keys(this.tabs).forEach(stream => {
+            const tab = this.tabs[stream];
+            if (tab) {
+                tab.addEventListener('click', () => this.switchStream(stream));
+            }
+        });
+    }
+
+    switchStream(stream) {
+        if (!this.containers[stream]) return;
+
+        // Update tabs
+        Object.keys(this.tabs).forEach(s => {
+            const tab = this.tabs[s];
+            const panel = this.panels[s];
+            if (tab) {
+                tab.classList.toggle('active', s === stream);
+                tab.setAttribute('aria-selected', s === stream);
+            }
+            if (panel) {
+                panel.hidden = s !== stream;
+                panel.classList.toggle('active', s === stream);
+            }
+        });
+
+        this.currentStream = stream;
+        this.renderCategory(stream);
     }
 
     setupBroadcastListener() {
@@ -3354,10 +3400,10 @@ class PastPapersManager {
                 channel.onmessage = (event) => {
                     const { key } = event.data;
                     if (key === 'pastPapers') {
-                        this.loadData().then(() => Object.keys(this.containers).forEach(cat => this.renderCategory(cat)));
+                        this.loadData().then(() => this.renderCategory(this.currentStream));
                     }
                     if (key && key.startsWith('visibility-')) {
-                        Object.keys(this.containers).forEach(cat => this.renderCategory(cat));
+                        this.renderCategory(this.currentStream);
                     }
                 };
             }
@@ -3424,33 +3470,41 @@ class PastPapersManager {
     }
 
     getEmbeddedData() {
+        // Google Drive folder URLs from the website
+        const driveUrls = {
+            'maths-bio': 'https://drive.google.com/drive/folders/1ne2TmxnNiB7fgSJ_o0kJO3ED_MBiVl1w?usp=drive_link',
+            commerce: 'https://drive.google.com/drive/folders/1N5CwKS5Up-oHfCwzNxlBr_GBHkIN_2f-?usp=sharing',
+            arts: 'https://drive.google.com/drive/folders/1o2X5kIcM_1Xe8bo9s5lD75x7pn_iqH4B?usp=share_link',
+            technology: 'https://drive.google.com/drive/folders/1XJvGB0H_vkoGpLz9yN8aZG0JXTunqVbY?usp=share_link'
+        };
+
         return {
             'maths-bio': [
-                { id: 'maths-bio-2025', title: 'TDUSA Pilot Exam - Mathematics 2025', year: '2025', url: '/assets/past-papers/maths-2025.pdf', subject: 'Mathematics' },
-                { id: 'maths-bio-2024', title: 'TDUSA Pilot Exam - Biology 2025', year: '2025', url: '/assets/past-papers/bio-2025.pdf', subject: 'Biology' },
-                { id: 'maths-bio-2023', title: 'TDUSA Pilot Exam - Mathematics 2024', year: '2024', url: '/assets/past-papers/maths-2024.pdf', subject: 'Mathematics' },
-                { id: 'maths-bio-2022', title: 'TDUSA Pilot Exam - Biology 2024', year: '2024', url: '/assets/past-papers/bio-2024.pdf', subject: 'Biology' },
-                { id: 'maths-bio-2021', title: 'TDUSA Pilot Exam - Mathematics 2023', year: '2023', url: '/assets/past-papers/maths-2023.pdf', subject: 'Mathematics' },
-                { id: 'maths-bio-2020', title: 'TDUSA Pilot Exam - Biology 2023', year: '2023', url: '/assets/past-papers/bio-2023.pdf', subject: 'Biology' }
+                { id: 'maths-bio-2025', title: 'TDUSA Pilot Exam - Mathematics 2025', year: '2025', url: driveUrls['maths-bio'], subject: 'Mathematics', driveFolder: true },
+                { id: 'maths-bio-2024', title: 'TDUSA Pilot Exam - Biology 2025', year: '2025', url: driveUrls['maths-bio'], subject: 'Biology', driveFolder: true },
+                { id: 'maths-bio-2023', title: 'TDUSA Pilot Exam - Mathematics 2024', year: '2024', url: driveUrls['maths-bio'], subject: 'Mathematics', driveFolder: true },
+                { id: 'maths-bio-2022', title: 'TDUSA Pilot Exam - Biology 2024', year: '2024', url: driveUrls['maths-bio'], subject: 'Biology', driveFolder: true },
+                { id: 'maths-bio-2021', title: 'TDUSA Pilot Exam - Mathematics 2023', year: '2023', url: driveUrls['maths-bio'], subject: 'Mathematics', driveFolder: true },
+                { id: 'maths-bio-2020', title: 'TDUSA Pilot Exam - Biology 2023', year: '2023', url: driveUrls['maths-bio'], subject: 'Biology', driveFolder: true }
             ],
             commerce: [
-                { id: 'commerce-2025', title: 'TDUSA Pilot Exam - Commerce 2025', year: '2025', url: '/assets/past-papers/commerce-2025.pdf' },
-                { id: 'commerce-2024', title: 'TDUSA Pilot Exam - Commerce 2024', year: '2024', url: '/assets/past-papers/commerce-2024.pdf' },
-                { id: 'commerce-2023', title: 'TDUSA Pilot Exam - Commerce 2023', year: '2023', url: '/assets/past-papers/commerce-2023.pdf' },
-                { id: 'commerce-2022', title: 'TDUSA Pilot Exam - Commerce 2022', year: '2022', url: '/assets/past-papers/commerce-2022.pdf' }
+                { id: 'commerce-2025', title: 'TDUSA Pilot Exam - Commerce 2025', year: '2025', url: driveUrls.commerce, driveFolder: true },
+                { id: 'commerce-2024', title: 'TDUSA Pilot Exam - Commerce 2024', year: '2024', url: driveUrls.commerce, driveFolder: true },
+                { id: 'commerce-2023', title: 'TDUSA Pilot Exam - Commerce 2023', year: '2023', url: driveUrls.commerce, driveFolder: true },
+                { id: 'commerce-2022', title: 'TDUSA Pilot Exam - Commerce 2022', year: '2022', url: driveUrls.commerce, driveFolder: true }
             ],
             arts: [
-                { id: 'arts-2025', title: 'TDUSA Pilot Exam - Arts 2025', year: '2025', url: '/assets/past-papers/arts-2025.pdf' },
-                { id: 'arts-2024', title: 'TDUSA Pilot Exam - Arts 2024', year: '2024', url: '/assets/past-papers/arts-2024.pdf' },
-                { id: 'arts-2023', title: 'TDUSA Pilot Exam - Arts 2023', year: '2023', url: '/assets/past-papers/arts-2023.pdf' }
+                { id: 'arts-2025', title: 'TDUSA Pilot Exam - Arts 2025', year: '2025', url: driveUrls.arts, driveFolder: true },
+                { id: 'arts-2024', title: 'TDUSA Pilot Exam - Arts 2024', year: '2024', url: driveUrls.arts, driveFolder: true },
+                { id: 'arts-2023', title: 'TDUSA Pilot Exam - Arts 2023', year: '2023', url: driveUrls.arts, driveFolder: true }
             ],
             technology: [
-                { id: 'tech-2025', title: 'TDUSA Pilot Exam - Bio Technology 2025', year: '2025', url: '/assets/past-papers/biotech-2025.pdf', subject: 'Bio Technology' },
-                { id: 'tech-2024', title: 'TDUSA Pilot Exam - Engineering Technology 2025', year: '2025', url: '/assets/past-papers/etech-2025.pdf', subject: 'Engineering Technology' },
-                { id: 'tech-2023', title: 'TDUSA Pilot Exam - Bio Technology 2024', year: '2024', url: '/assets/past-papers/biotech-2024.pdf', subject: 'Bio Technology' },
-                { id: 'tech-2022', title: 'TDUSA Pilot Exam - Engineering Technology 2024', year: '2024', url: '/assets/past-papers/etech-2024.pdf', subject: 'Engineering Technology' },
-                { id: 'tech-2021', title: 'TDUSA Pilot Exam - Bio Technology 2023', year: '2023', url: '/assets/past-papers/biotech-2023.pdf', subject: 'Bio Technology' },
-                { id: 'tech-2020', title: 'TDUSA Pilot Exam - Engineering Technology 2023', year: '2023', url: '/assets/past-papers/etech-2023.pdf', subject: 'Engineering Technology' }
+                { id: 'tech-2025', title: 'TDUSA Pilot Exam - Bio Technology 2025', year: '2025', url: driveUrls.technology, subject: 'Bio Technology', driveFolder: true },
+                { id: 'tech-2024', title: 'TDUSA Pilot Exam - Engineering Technology 2025', year: '2025', url: driveUrls.technology, subject: 'Engineering Technology', driveFolder: true },
+                { id: 'tech-2023', title: 'TDUSA Pilot Exam - Bio Technology 2024', year: '2024', url: driveUrls.technology, subject: 'Bio Technology', driveFolder: true },
+                { id: 'tech-2022', title: 'TDUSA Pilot Exam - Engineering Technology 2024', year: '2024', url: driveUrls.technology, subject: 'Engineering Technology', driveFolder: true },
+                { id: 'tech-2021', title: 'TDUSA Pilot Exam - Bio Technology 2023', year: '2023', url: driveUrls.technology, subject: 'Bio Technology', driveFolder: true },
+                { id: 'tech-2020', title: 'TDUSA Pilot Exam - Engineering Technology 2023', year: '2023', url: driveUrls.technology, subject: 'Engineering Technology', driveFolder: true }
             ]
         };
     }

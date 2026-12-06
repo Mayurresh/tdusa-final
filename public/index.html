@@ -747,7 +747,7 @@
             </div>
         </section>
 
-        <!-- Past Papers - 4 Card Grid Layout (TDUSApre inspired) -->
+        <!-- Past Papers - Card Stack Layout (TDUSApre inspired with fan-out animation) -->
         <section id="past-papers" class="section past-papers" aria-labelledby="past-papers-title">
             <div class="container">
                 <div class="section-header" data-animate="fade-up">
@@ -756,63 +756,35 @@
                     <p class="section-description">Access past pilot exam papers and detailed explanations for all streams. Practice with real exam questions to boost your preparation.</p>
                 </div>
 
-                <div class="papers-grid" role="list" aria-label="Past papers by category" data-animate="fade-up" data-delay="100">
-                    <!-- Maths & Bio (combines Biology + Physical Science) -->
-                    <article class="paper-card" role="listitem" data-stream="maths-bio">
-                        <a href="https://drive.google.com/drive/folders/1ne2TmxnNiB7fgSJ_o0kJO3ED_MBiVl1w?usp=drive_link" target="_blank" rel="noopener noreferrer" class="paper-link" aria-label="Maths &amp; Bio Past Papers">
-                            <div class="paper-icon" aria-hidden="true">
-                                <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5">
-                                    <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
-                                </svg>
-                            </div>
-                            <h3 class="paper-title">Maths &amp; Bio</h3>
-                            <p class="paper-desc">Past papers &amp; explanations for Biology and Physical Science streams</p>
-                            <span class="paper-cta">Open Folder <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-                        </a>
-                    </article>
+                <!-- Stream Tabs -->
+                <div class="past-papers-tabs" role="tablist" aria-label="Past papers categories" data-animate="fade-up" data-delay="100">
+                    <button class="past-papers-tab active" role="tab" aria-selected="true" aria-controls="panel-maths-bio" id="tab-maths-bio" data-stream="maths-bio">Maths &amp; Bio</button>
+                    <button class="past-papers-tab" role="tab" aria-selected="false" aria-controls="panel-commerce" id="tab-commerce" data-stream="commerce">Commerce</button>
+                    <button class="past-papers-tab" role="tab" aria-selected="false" aria-controls="panel-arts" id="tab-arts" data-stream="arts">Arts</button>
+                    <button class="past-papers-tab" role="tab" aria-selected="false" aria-controls="panel-technology" id="tab-technology" data-stream="technology">Technology</button>
+                </div>
+
+                <!-- Tab Panels with Card Stacks -->
+                <div class="past-papers-panels">
+                    <!-- Maths & Bio -->
+                    <div role="tabpanel" id="panel-maths-bio" aria-labelledby="tab-maths-bio" class="past-papers-panel active">
+                        <div class="past-papers-stack" data-past-papers-container></div>
+                    </div>
 
                     <!-- Commerce -->
-                    <article class="paper-card" role="listitem" data-stream="commerce">
-                        <a href="https://drive.google.com/drive/folders/1N5CwKS5Up-oHfCwzNxlBr_GBHkIN_2f-?usp=sharing" target="_blank" rel="noopener noreferrer" class="paper-link" aria-label="Commerce Past Papers">
-                            <div class="paper-icon" aria-hidden="true">
-                                <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5">
-                                    <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
-                                </svg>
-                            </div>
-                            <h3 class="paper-title">Commerce</h3>
-                            <p class="paper-desc">Past papers &amp; explanations for Commerce stream</p>
-                            <span class="paper-cta">Open Folder <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-                        </a>
-                    </article>
+                    <div role="tabpanel" id="panel-commerce" aria-labelledby="tab-commerce" class="past-papers-panel" hidden>
+                        <div class="past-papers-stack" data-past-papers-container-commerce></div>
+                    </div>
 
                     <!-- Arts -->
-                    <article class="paper-card" role="listitem" data-stream="arts">
-                        <a href="https://drive.google.com/drive/folders/1o2X5kIcM_1Xe8bo9s5lD75x7pn_iqH4B?usp=share_link" target="_blank" rel="noopener noreferrer" class="paper-link" aria-label="Arts Past Papers">
-                            <div class="paper-icon" aria-hidden="true">
-                                <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5">
-                                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
-                                </svg>
-                            </div>
-                            <h3 class="paper-title">Arts</h3>
-                            <p class="paper-desc">Past papers &amp; explanations for Arts stream</p>
-                            <span class="paper-cta">Open Folder <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-                        </a>
-                    </article>
+                    <div role="tabpanel" id="panel-arts" aria-labelledby="tab-arts" class="past-papers-panel" hidden>
+                        <div class="past-papers-stack" data-past-papers-container-arts></div>
+                    </div>
 
-                    <!-- Technology (combines Bio Technology + Engineering Technology) -->
-                    <article class="paper-card" role="listitem" data-stream="technology">
-                        <a href="https://drive.google.com/drive/folders/1XJvGB0H_vkoGpLz9yN8aZG0JXTunqVbY?usp=share_link" target="_blank" rel="noopener noreferrer" class="paper-link" aria-label="Technology Past Papers">
-                            <div class="paper-icon" aria-hidden="true">
-                                <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5">
-                                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
-                                    <polyline points="9 22 9 12 15 12 15 22"/>
-                                </svg>
-                            </div>
-                            <h3 class="paper-title">Technology</h3>
-                            <p class="paper-desc">Past papers &amp; explanations for Bio Technology and Engineering Technology streams</p>
-                            <span class="paper-cta">Open Folder <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
-                        </a>
-                    </article>
+                    <!-- Technology -->
+                    <div role="tabpanel" id="panel-technology" aria-labelledby="tab-technology" class="past-papers-panel" hidden>
+                        <div class="past-papers-stack" data-past-papers-container-technology></div>
+                    </div>
                 </div>
 
                 <div class="papers-note" data-animate="fade-up" data-delay="200">

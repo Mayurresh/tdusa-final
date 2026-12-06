@@ -198,24 +198,24 @@ const ADMIN_CONFIG = {
         },
         pastPapers: {
             'maths-bio': [
-                { id: 'maths-bio-1', title: 'Mathematics Pilot Exam 2024', year: '2024', fileUrl: '/assets/papers/maths-2024.pdf', fileType: 'pdf', subject: 'Mathematics' },
-                { id: 'maths-bio-2', title: 'Biology Pilot Exam 2024', year: '2024', fileUrl: '/assets/papers/bio-2024.pdf', fileType: 'pdf', subject: 'Biology' },
-                { id: 'maths-bio-3', title: 'Mathematics Pilot Exam 2023', year: '2023', fileUrl: '/assets/papers/maths-2023.pdf', fileType: 'pdf', subject: 'Mathematics' },
-                { id: 'maths-bio-4', title: 'Biology Pilot Exam 2023', year: '2023', fileUrl: '/assets/papers/bio-2023.pdf', fileType: 'pdf', subject: 'Biology' }
+                { id: 'maths-bio-1', title: 'Mathematics Pilot Exam 2024', year: '2024', url: 'https://drive.google.com/drive/folders/1ne2TmxnNiB7fgSJ_o0kJO3ED_MBiVl1w?usp=drive_link', subject: 'Mathematics', driveFolder: true },
+                { id: 'maths-bio-2', title: 'Biology Pilot Exam 2024', year: '2024', url: 'https://drive.google.com/drive/folders/1ne2TmxnNiB7fgSJ_o0kJO3ED_MBiVl1w?usp=drive_link', subject: 'Biology', driveFolder: true },
+                { id: 'maths-bio-3', title: 'Mathematics Pilot Exam 2023', year: '2023', url: 'https://drive.google.com/drive/folders/1ne2TmxnNiB7fgSJ_o0kJO3ED_MBiVl1w?usp=drive_link', subject: 'Mathematics', driveFolder: true },
+                { id: 'maths-bio-4', title: 'Biology Pilot Exam 2023', year: '2023', url: 'https://drive.google.com/drive/folders/1ne2TmxnNiB7fgSJ_o0kJO3ED_MBiVl1w?usp=drive_link', subject: 'Biology', driveFolder: true }
             ],
             commerce: [
-                { id: 'commerce-1', title: 'Commerce Pilot Exam 2024', year: '2024', fileUrl: '/assets/papers/commerce-2024.pdf', fileType: 'pdf' },
-                { id: 'commerce-2', title: 'Commerce Pilot Exam 2023', year: '2023', fileUrl: '/assets/papers/commerce-2023.pdf', fileType: 'pdf' }
+                { id: 'commerce-1', title: 'Commerce Pilot Exam 2024', year: '2024', url: 'https://drive.google.com/drive/folders/1N5CwKS5Up-oHfCwzNxlBr_GBHkIN_2f-?usp=sharing', driveFolder: true },
+                { id: 'commerce-2', title: 'Commerce Pilot Exam 2023', year: '2023', url: 'https://drive.google.com/drive/folders/1N5CwKS5Up-oHfCwzNxlBr_GBHkIN_2f-?usp=sharing', driveFolder: true }
             ],
             arts: [
-                { id: 'arts-1', title: 'Arts Pilot Exam 2024', year: '2024', fileUrl: '/assets/papers/arts-2024.pdf', fileType: 'pdf' },
-                { id: 'arts-2', title: 'Arts Pilot Exam 2023', year: '2023', fileUrl: '/assets/papers/arts-2023.pdf', fileType: 'pdf' }
+                { id: 'arts-1', title: 'Arts Pilot Exam 2024', year: '2024', url: 'https://drive.google.com/drive/folders/1o2X5kIcM_1Xe8bo9s5lD75x7pn_iqH4B?usp=share_link', driveFolder: true },
+                { id: 'arts-2', title: 'Arts Pilot Exam 2023', year: '2023', url: 'https://drive.google.com/drive/folders/1o2X5kIcM_1Xe8bo9s5lD75x7pn_iqH4B?usp=share_link', driveFolder: true }
             ],
             technology: [
-                { id: 'tech-1', title: 'Bio Technology Pilot Exam 2024', year: '2024', fileUrl: '/assets/papers/biotech-2024.pdf', fileType: 'pdf', subject: 'Bio Technology' },
-                { id: 'tech-2', title: 'Engineering Technology Pilot Exam 2024', year: '2024', fileUrl: '/assets/papers/etech-2024.pdf', fileType: 'pdf', subject: 'Engineering Technology' },
-                { id: 'tech-3', title: 'Bio Technology Pilot Exam 2023', year: '2023', fileUrl: '/assets/papers/biotech-2023.pdf', fileType: 'pdf', subject: 'Bio Technology' },
-                { id: 'tech-4', title: 'Engineering Technology Pilot Exam 2023', year: '2023', fileUrl: '/assets/papers/etech-2023.pdf', fileType: 'pdf', subject: 'Engineering Technology' }
+                { id: 'tech-1', title: 'Bio Technology Pilot Exam 2024', year: '2024', url: 'https://drive.google.com/drive/folders/1XJvGB0H_vkoGpLz9yN8aZG0JXTunqVbY?usp=share_link', subject: 'Bio Technology', driveFolder: true },
+                { id: 'tech-2', title: 'Engineering Technology Pilot Exam 2024', year: '2024', url: 'https://drive.google.com/drive/folders/1XJvGB0H_vkoGpLz9yN8aZG0JXTunqVbY?usp=share_link', subject: 'Engineering Technology', driveFolder: true },
+                { id: 'tech-3', title: 'Bio Technology Pilot Exam 2023', year: '2023', url: 'https://drive.google.com/drive/folders/1XJvGB0H_vkoGpLz9yN8aZG0JXTunqVbY?usp=share_link', subject: 'Bio Technology', driveFolder: true },
+                { id: 'tech-4', title: 'Engineering Technology Pilot Exam 2023', year: '2023', url: 'https://drive.google.com/drive/folders/1XJvGB0H_vkoGpLz9yN8aZG0JXTunqVbY?usp=share_link', subject: 'Engineering Technology', driveFolder: true }
             ]
         }
     }
@@ -1063,7 +1063,6 @@ class SidebarManager {
             'monitoring-committee': 'Monitoring Committee & Auditor',
             events: 'Events & Gallery',
             'pilot-exam': 'Pilot Exam Results',
-            visibility: 'Visibility Controls',
             settings: 'Settings'
         };
         this.pageTitle.textContent = titles[sectionId] || 'Dashboard';
@@ -1377,27 +1376,43 @@ class ContentManager {
 }
 
 // ============================================================================
-// Committee Manager (Fixed 12 Positions)
+// Committee Manager (Fixed 13 Positions - matching main website)
 // ============================================================================
 class CommitteeManager {
     constructor(dataStore) {
         this.dataStore = dataStore;
-        // Fixed positions for Executive Committee (12 positions)
+        // Fixed positions for Executive Committee (13 positions - matching main website 2026)
         this.fixedPositions = [
-            { id: 'president', title: 'President', category: 'executive' },
-            { id: 'secretary', title: 'Secretary', category: 'executive' },
-            { id: 'treasurer', title: 'Treasurer', category: 'executive' },
-            { id: 'vice-president', title: 'Vice President', category: 'executive' },
-            { id: 'joint-secretary', title: 'Joint Secretary', category: 'executive' },
-            { id: 'editor-1', title: 'Editor', category: 'executive' },
-            { id: 'editor-2', title: 'Editor', category: 'executive' },
-            { id: 'member-1', title: 'Member', category: 'executive' },
-            { id: 'member-2', title: 'Member', category: 'executive' },
-            { id: 'member-3', title: 'Member', category: 'executive' },
-            { id: 'member-4', title: 'Member', category: 'executive' },
-            { id: 'mutur-east', title: 'Mutur East', category: 'executive' },
-            { id: 'mutur-west', title: 'Mutur West', category: 'executive' }
+            { id: 'president', title: 'President', category: 'executive', photo: '/assets/images/committee/braveen.png' },
+            { id: 'vice-president', title: 'Vice President', category: 'executive', photo: '/assets/images/committee/divejikan.png' },
+            { id: 'secretary', title: 'Secretary', category: 'executive', photo: '/assets/images/committee/dusheepan.png' },
+            { id: 'treasurer', title: 'Treasurer', category: 'executive', photo: '/assets/images/committee/gohethan.png' },
+            { id: 'academic-secretary', title: 'Academic Secretary', category: 'executive', photo: '/assets/images/committee/lenin.png' },
+            { id: 'events-coordinator', title: 'Events Coordinator', category: 'executive', photo: '/assets/images/committee/sangeetha.png' },
+            { id: 'sports-secretary', title: 'Sports Secretary', category: 'executive', photo: '/assets/images/committee/santhosh.png' },
+            { id: 'media-secretary', title: 'Media Secretary', category: 'executive', photo: '/assets/images/committee/sathurshan.png' },
+            { id: 'cultural-secretary', title: 'Cultural Secretary', category: 'executive', photo: '/assets/images/committee/sriyathurshan.png' },
+            { id: 'welfare-secretary', title: 'Welfare Secretary', category: 'executive', photo: '/assets/images/committee/umasuthan.png' },
+            { id: 'it-secretary', title: 'IT Secretary', category: 'executive', photo: '/assets/images/committee/vaikunthan.png' },
+            { id: 'external-affairs', title: 'External Affairs', category: 'executive', photo: '/assets/images/committee/vishagan.png' },
+            { id: 'womens-representative', title: 'Women\'s Representative', category: 'executive', photo: '/assets/images/committee/harini.png' }
         ];
+        // Default names for 2026 (from main website embedded data)
+        this.defaultNames2026 = {
+            'president': 'Braveen Thuraisingam',
+            'vice-president': 'Divejikan Sivakumar',
+            'secretary': 'Dusheepan Tharmalingam',
+            'treasurer': 'Gohethan Rajaratnam',
+            'academic-secretary': 'Lenin Prabhakaran',
+            'events-coordinator': 'Sangeetha Mahendran',
+            'sports-secretary': 'Santhosh Kumar',
+            'media-secretary': 'Sathurshan Kanesalingam',
+            'cultural-secretary': 'Sriyathurshan Navaratnam',
+            'welfare-secretary': 'Umasuthan Thavakumar',
+            'it-secretary': 'Vaikunthan Sivanesan',
+            'external-affairs': 'Vishagan Tharmarajah',
+            'womens-representative': 'Harini Rajendran'
+        };
         this.init();
     }
 
@@ -1473,14 +1488,17 @@ class CommitteeManager {
                 // Use consistent ID format matching main website expectations
                 const positionId = pos.id;
                 const memberId = `${positionId}-${this.currentYear}`;
+                // Use default name and photo for 2026, placeholder for other years
+                const defaultName = this.currentYear === '2026' ? (this.defaultNames2026[positionId] || '') : '';
+                const defaultPhoto = this.currentYear === '2026' ? (pos.photo || '/assets/images/committee/placeholder.svg') : '/assets/images/committee/placeholder.svg';
                 committee.push({
                     id: memberId,
                     positionId: positionId,
                     position: pos.title,  // Use 'position' field to match main website
                     title: pos.title,     // Keep 'title' for backward compatibility
                     category: pos.category,
-                    name: '',
-                    photo: '/assets/images/committee/placeholder.svg',
+                    name: defaultName,
+                    photo: defaultPhoto,
                     visible: true,
                     year: this.currentYear
                 });
@@ -1495,6 +1513,20 @@ class CommitteeManager {
                 // Ensure positionId is set
                 if (exists.positionId === undefined) {
                     exists.positionId = pos.id;
+                }
+                // Sync photo from fixed positions for 2026 if missing
+                if (this.currentYear === '2026' && (!exists.photo || exists.photo.includes('placeholder'))) {
+                    const fixedPos = this.fixedPositions.find(p => p.id === pos.id);
+                    if (fixedPos && fixedPos.photo) {
+                        exists.photo = fixedPos.photo;
+                    }
+                }
+                // Sync default name for 2026 if empty
+                if (this.currentYear === '2026' && (!exists.name || exists.name.trim() === '')) {
+                    const defaultName = this.defaultNames2026[pos.id];
+                    if (defaultName) {
+                        exists.name = defaultName;
+                    }
                 }
             }
         });
@@ -1542,12 +1574,6 @@ class CommitteeManager {
                 <td>
                     <input type="text" class="inline-edit-name" value="${AdminUtils.sanitizeHTML(member.name)}" placeholder="Enter name" data-id="${member.id}" aria-label="Edit name for ${AdminUtils.sanitizeHTML(member.position || member.title)}">
                 </td>
-                <td>
-                    <label class="toggle-switch" title="Toggle visibility on website">
-                        <input type="checkbox" class="visibility-toggle" data-id="${member.id}" data-type="committee" ${member.visible !== false ? 'checked' : ''} aria-label="Show ${AdminUtils.sanitizeHTML(member.name) || member.position || member.title} on website">
-                        <span class="toggle-slider"></span>
-                    </label>
-                </td>
             </tr>
         `).join('');
 
@@ -1589,16 +1615,16 @@ class MonitoringCommitteeManager {
         this.dataStore = dataStore;
         // Fixed positions for Monitoring Committee (9 positions) + Auditor (1 position)
         this.fixedPositions = [
-            { id: 'mc-1', title: 'Monitoring Committee Member 1', category: 'monitoring', type: 'monitoring' },
-            { id: 'mc-2', title: 'Monitoring Committee Member 2', category: 'monitoring', type: 'monitoring' },
-            { id: 'mc-3', title: 'Monitoring Committee Member 3', category: 'monitoring', type: 'monitoring' },
-            { id: 'mc-4', title: 'Monitoring Committee Member 4', category: 'monitoring', type: 'monitoring' },
-            { id: 'mc-5', title: 'Monitoring Committee Member 5', category: 'monitoring', type: 'monitoring' },
-            { id: 'mc-6', title: 'Monitoring Committee Member 6', category: 'monitoring', type: 'monitoring' },
-            { id: 'mc-7', title: 'Monitoring Committee Member 7', category: 'monitoring', type: 'monitoring' },
-            { id: 'mc-8', title: 'Monitoring Committee Member 8', category: 'monitoring', type: 'monitoring' },
-            { id: 'mc-9', title: 'Monitoring Committee Member 9', category: 'monitoring', type: 'monitoring' },
-            { id: 'auditor', title: 'Auditor', category: 'auditor', type: 'auditor' }
+            { id: 'mc-1', title: 'Monitoring Committee Member 1', category: 'monitoring', type: 'monitoring', photo: '/assets/images/committee/placeholder.svg' },
+            { id: 'mc-2', title: 'Monitoring Committee Member 2', category: 'monitoring', type: 'monitoring', photo: '/assets/images/committee/placeholder.svg' },
+            { id: 'mc-3', title: 'Monitoring Committee Member 3', category: 'monitoring', type: 'monitoring', photo: '/assets/images/committee/placeholder.svg' },
+            { id: 'mc-4', title: 'Monitoring Committee Member 4', category: 'monitoring', type: 'monitoring', photo: '/assets/images/committee/placeholder.svg' },
+            { id: 'mc-5', title: 'Monitoring Committee Member 5', category: 'monitoring', type: 'monitoring', photo: '/assets/images/committee/placeholder.svg' },
+            { id: 'mc-6', title: 'Monitoring Committee Member 6', category: 'monitoring', type: 'monitoring', photo: '/assets/images/committee/placeholder.svg' },
+            { id: 'mc-7', title: 'Monitoring Committee Member 7', category: 'monitoring', type: 'monitoring', photo: '/assets/images/committee/placeholder.svg' },
+            { id: 'mc-8', title: 'Monitoring Committee Member 8', category: 'monitoring', type: 'monitoring', photo: '/assets/images/committee/placeholder.svg' },
+            { id: 'mc-9', title: 'Monitoring Committee Member 9', category: 'monitoring', type: 'monitoring', photo: '/assets/images/committee/placeholder.svg' },
+            { id: 'auditor', title: 'Auditor', category: 'auditor', type: 'auditor', photo: '/assets/images/committee/placeholder.svg' }
         ];
         this.init();
     }
@@ -1628,7 +1654,7 @@ class MonitoringCommitteeManager {
                     category: pos.category,
                     type: pos.type,
                     name: '',
-                    photo: '/assets/images/committee/placeholder.svg',
+                    photo: pos.photo || '/assets/images/committee/placeholder.svg',
                     visible: true
                 });
             } else {
@@ -1638,6 +1664,12 @@ class MonitoringCommitteeManager {
                 }
                 if (exists.title === undefined && exists.position !== undefined) {
                     exists.title = exists.position;
+                }
+                // Sync photo from fixed positions if missing
+                if (!exists.photo || exists.photo.includes('placeholder')) {
+                    if (pos.photo) {
+                        exists.photo = pos.photo;
+                    }
                 }
             }
         });
@@ -1689,12 +1721,6 @@ class MonitoringCommitteeManager {
                 </td>
                 <td>
                     <input type="text" class="inline-edit-name" value="${AdminUtils.sanitizeHTML(member.name)}" placeholder="Enter name" data-id="${member.id}" aria-label="Edit name for ${AdminUtils.sanitizeHTML(displayTitle)}">
-                </td>
-                <td>
-                    <label class="toggle-switch" title="Toggle visibility on website">
-                        <input type="checkbox" class="visibility-toggle" data-id="${member.id}" data-type="monitoringCommittee" ${member.visible !== false ? 'checked' : ''} aria-label="Show ${AdminUtils.sanitizeHTML(member.name) || displayTitle} on website">
-                        <span class="toggle-slider"></span>
-                    </label>
                 </td>
             </tr>
         `}).join('');
@@ -1836,12 +1862,6 @@ class EventsManager {
                 <td><span class="category-badge ${event.category}">${AdminUtils.getCategoryBadge(event.category)}</span></td>
                 <td>${AdminUtils.formatDate(event.date)}</td>
                 <td>
-                    <label class="toggle-switch" title="Toggle visibility on website">
-                        <input type="checkbox" class="visibility-toggle" data-id="${event.id}" data-type="events" ${event.visible !== false ? 'checked' : ''} aria-label="Show ${AdminUtils.sanitizeHTML(event.title)} on website">
-                        <span class="toggle-slider"></span>
-                    </label>
-                </td>
-                <td>
                     <div class="table-actions">
                         <button class="btn-icon" data-edit="${event.id}" aria-label="Edit"><svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/></svg></button>
                         <button class="btn-icon delete" data-delete="${event.id}" aria-label="Delete"><svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12z"/></svg></button>
@@ -1855,10 +1875,6 @@ class EventsManager {
         });
         tbody.querySelectorAll('[data-delete]').forEach(btn => {
             btn.addEventListener('click', () => this.deleteEvent(btn.dataset.delete));
-        });
-
-        tbody.querySelectorAll('.visibility-toggle').forEach(toggle => {
-            toggle.addEventListener('change', (e) => this.toggleVisibility(e.target));
         });
     }
 
@@ -1880,12 +1896,6 @@ class EventsManager {
                 <td><img src="${AdminUtils.sanitizeHTML(item.image)}" alt="${AdminUtils.sanitizeHTML(item.caption)}" class="gallery-thumb" onerror="this.src='/assets/images/moments/placeholder.svg'"></td>
                 <td>${AdminUtils.sanitizeHTML(item.caption)}</td>
                 <td>
-                    <label class="toggle-switch" title="Toggle visibility on website">
-                        <input type="checkbox" class="visibility-toggle" data-id="${item.id}" data-type="gallery" ${item.visible !== false ? 'checked' : ''} aria-label="Show ${AdminUtils.sanitizeHTML(item.caption)} on website">
-                        <span class="toggle-slider"></span>
-                    </label>
-                </td>
-                <td>
                     <div class="table-actions">
                         <button class="btn-icon" data-edit="${item.id}" aria-label="Edit"><svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/></svg></button>
                         <button class="btn-icon delete" data-delete="${item.id}" aria-label="Delete"><svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12z"/></svg></button>
@@ -1900,33 +1910,6 @@ class EventsManager {
         tbody.querySelectorAll('[data-delete]').forEach(btn => {
             btn.addEventListener('click', () => this.deleteGallery(btn.dataset.delete));
         });
-
-        tbody.querySelectorAll('.visibility-toggle').forEach(toggle => {
-            toggle.addEventListener('change', (e) => this.toggleVisibility(e.target));
-        });
-    }
-
-    toggleVisibility(toggle) {
-        const id = toggle.dataset.id;
-        const type = toggle.dataset.type;
-        const visible = toggle.checked;
-
-        let storageKey;
-        switch (type) {
-            case 'events': storageKey = 'events'; break;
-            case 'gallery': storageKey = 'gallery'; break;
-            case 'committee': storageKey = 'committee'; break;
-        }
-
-        if (storageKey) {
-            const items = this.dataStore.get(storageKey) || [];
-            const item = items.find(m => m.id === id);
-            if (item) {
-                item.visible = visible;
-                this.dataStore.set(storageKey, items);
-                AdminUtils.showToast(`${type} visibility updated`, 'success');
-            }
-        }
     }
 
     openEventModal(id = null) {
