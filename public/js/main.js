@@ -3,6 +3,12 @@
  * Premium website functionality with modern ES6+ patterns
  */
 
+// VISIBLE DEBUG: Module starting execution
+const moduleStartDiv = document.createElement('div');
+moduleStartDiv.style.cssText = 'position:fixed;top:10px;left:10px;background:#00f;color:#fff;padding:10px;z-index:9999;font-family:monospace;font-size:12px;';
+moduleStartDiv.textContent = 'MODULE EXECUTING';
+document.body.appendChild(moduleStartDiv);
+
 // Global error handler to display errors on page
 window.addEventListener('error', (e) => {
     const errorDiv = document.createElement('div');
