@@ -545,8 +545,10 @@ class ScrollAnimations {
 // ============================================================================
 class CommitteeManager {
     constructor() {
+        console.log('CommitteeManager: constructor called');
         // Select all year-specific containers
         this.containers = document.querySelectorAll('[data-committee-container], [data-committee-container-2025], [data-committee-container-2024]');
+        console.log('CommitteeManager: containers found=', this.containers.length);
         this.currentYear = this.getCurrentYear();
         this.data = null;
         this.init();
@@ -767,6 +769,7 @@ class CommitteeManager {
     }
 
     render(year, container = null) {
+        console.log('CommitteeManager: render() called for year=', year);
         // Find the container for the specific year
         let targetContainer = container;
         if (!targetContainer) {
@@ -777,13 +780,17 @@ class CommitteeManager {
         }
         if (!targetContainer) targetContainer = this.containers[0];
 
+        console.log('CommitteeManager: targetContainer=', targetContainer);
+
         const members = this.data[year] || [];
+        console.log('CommitteeManager: members=', members);
 
         // Get visibility settings from localStorage
         const visibility = this.getVisibility('committee', {});
 
         // Filter members based on visibility
         const visibleMembers = members.filter(member => visibility[member.id] !== false);
+        console.log('CommitteeManager: visibleMembers=', visibleMembers);
 
         if (visibleMembers.length === 0) {
             targetContainer.innerHTML = `
@@ -3818,6 +3825,7 @@ class ServiceWorkerManager {
 // ============================================================================
 class TestimonialsManager {
     constructor() {
+        console.log('TestimonialsManager: constructor called');
         this.track = document.getElementById('testimonial-track');
         this.dotsContainer = document.getElementById('testimonial-dots');
         this.prevBtn = document.getElementById('testimonial-prev');
@@ -3828,14 +3836,18 @@ class TestimonialsManager {
         this.autoSlideDelay = 3000; // 3 seconds
         this.isAnimating = false;
 
+        console.log('TestimonialsManager: track=', this.track, 'dots=', this.dotsContainer);
+
         // Ensure elements exist, retry if needed
         if (!this.track || !this.dotsContainer) {
+            console.log('TestimonialsManager: elements not found, retrying in 100ms');
             // Retry after a short delay
             setTimeout(() => {
                 this.track = document.getElementById('testimonial-track');
                 this.dotsContainer = document.getElementById('testimonial-dots');
                 this.prevBtn = document.getElementById('testimonial-prev');
                 this.nextBtn = document.getElementById('testimonial-next');
+                console.log('TestimonialsManager: retry - track=', this.track, 'dots=', this.dotsContainer);
                 this.init();
             }, 100);
         } else {
@@ -3897,11 +3909,14 @@ class TestimonialsManager {
     }
 
     render() {
+        console.log('TestimonialsManager: render() called');
         // Re-find elements in case they weren't available at construction
         if (!this.track) this.track = document.getElementById('testimonial-track');
         if (!this.dotsContainer) this.dotsContainer = document.getElementById('testimonial-dots');
         if (!this.prevBtn) this.prevBtn = document.getElementById('testimonial-prev');
         if (!this.nextBtn) this.nextBtn = document.getElementById('testimonial-next');
+
+        console.log('TestimonialsManager: render - track=', this.track, 'dots=', this.dotsContainer);
 
         if (!this.track) {
             console.warn('TestimonialsManager: track element not found');
@@ -4087,29 +4102,32 @@ class TDUSAApp {
 
     boot() {
         console.log('🚀 TDUSA App initializing...');
+        console.log('🚀 document.readyState =', document.readyState);
 
         // Core modules
-        this.modules.theme = new ThemeManager();
-        this.modules.navigation = new NavigationManager();
-        this.modules.smoothScroll = new SmoothScroll();
-        this.modules.scrollAnimations = new ScrollAnimations();
-        this.modules.heroStats = new HeroStatsCounter();
-        this.modules.visualEffects = new VisualEffects();
-        this.modules.performance = new PerformanceMonitor();
-        this.modules.serviceWorker = new ServiceWorkerManager();
+        console.log('🚀 Initializing core modules...');
+        this.modules.theme = new ThemeManager(); console.log('✅ ThemeManager');
+        this.modules.navigation = new NavigationManager(); console.log('✅ NavigationManager');
+        this.modules.smoothScroll = new SmoothScroll(); console.log('✅ SmoothScroll');
+        this.modules.scrollAnimations = new ScrollAnimations(); console.log('✅ ScrollAnimations');
+        this.modules.heroStats = new HeroStatsCounter(); console.log('✅ HeroStatsCounter');
+        this.modules.visualEffects = new VisualEffects(); console.log('✅ VisualEffects');
+        this.modules.performance = new PerformanceMonitor(); console.log('✅ PerformanceMonitor');
+        this.modules.serviceWorker = new ServiceWorkerManager(); console.log('✅ ServiceWorkerManager');
 
         // Feature modules
-        this.modules.content = new ContentManager();
-        this.modules.committee = new CommitteeManager();
-        this.modules.monitoringCommittee = new MonitoringCommitteeManager();
-        this.modules.events = new EventsManager();
-        this.modules.gallery = new GalleryManager();
-        this.modules.pilotExam = new PilotExamManager();
-        this.modules.pastPapers = new PastPapersManager();
-        this.modules.testimonials = new TestimonialsManager();
-        this.modules.sectionVisibility = new SectionVisibilityManager();
-        this.modules.contactForm = new ContactFormManager();
-        this.modules.cookieConsent = new CookieConsentManager();
+        console.log('🚀 Initializing feature modules...');
+        this.modules.content = new ContentManager(); console.log('✅ ContentManager');
+        this.modules.committee = new CommitteeManager(); console.log('✅ CommitteeManager');
+        this.modules.monitoringCommittee = new MonitoringCommitteeManager(); console.log('✅ MonitoringCommitteeManager');
+        this.modules.events = new EventsManager(); console.log('✅ EventsManager');
+        this.modules.gallery = new GalleryManager(); console.log('✅ GalleryManager');
+        this.modules.pilotExam = new PilotExamManager(); console.log('✅ PilotExamManager');
+        this.modules.pastPapers = new PastPapersManager(); console.log('✅ PastPapersManager');
+        this.modules.testimonials = new TestimonialsManager(); console.log('✅ TestimonialsManager');
+        this.modules.sectionVisibility = new SectionVisibilityManager(); console.log('✅ SectionVisibilityManager');
+        this.modules.contactForm = new ContactFormManager(); console.log('✅ ContactFormManager');
+        this.modules.cookieConsent = new CookieConsentManager(); console.log('✅ CookieConsentManager');
 
         // Update footer year
         this.updateFooterYear();
