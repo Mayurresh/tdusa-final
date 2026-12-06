@@ -4121,30 +4121,42 @@ class TDUSAApp {
         console.log('🚀 TDUSA App initializing...');
         console.log('🚀 document.readyState =', document.readyState);
 
+        // Create visible debug indicator
+        const debugDiv = document.createElement('div');
+        debugDiv.id = 'debug-init-status';
+        debugDiv.style.cssText = 'position:fixed;bottom:10px;left:10px;background:#1a1a2e;color:#0f0;padding:10px;z-index:9999;font-family:monospace;font-size:11px;max-width:300px;border-radius:4px;border:1px solid #0f0;';
+        debugDiv.innerHTML = '🚀 TDUSA App initializing...<br>document.readyState = ' + document.readyState;
+        document.body.appendChild(debugDiv);
+
+        const logToDebug = (msg) => {
+            console.log(msg);
+            debugDiv.innerHTML += '<br>' + msg;
+        };
+
         // Core modules
-        console.log('🚀 Initializing core modules...');
-        this.modules.theme = new ThemeManager(); console.log('✅ ThemeManager');
-        this.modules.navigation = new NavigationManager(); console.log('✅ NavigationManager');
-        this.modules.smoothScroll = new SmoothScroll(); console.log('✅ SmoothScroll');
-        this.modules.scrollAnimations = new ScrollAnimations(); console.log('✅ ScrollAnimations');
-        this.modules.heroStats = new HeroStatsCounter(); console.log('✅ HeroStatsCounter');
-        this.modules.visualEffects = new VisualEffects(); console.log('✅ VisualEffects');
-        this.modules.performance = new PerformanceMonitor(); console.log('✅ PerformanceMonitor');
-        this.modules.serviceWorker = new ServiceWorkerManager(); console.log('✅ ServiceWorkerManager');
+        logToDebug('🚀 Initializing core modules...');
+        this.modules.theme = new ThemeManager(); logToDebug('✅ ThemeManager');
+        this.modules.navigation = new NavigationManager(); logToDebug('✅ NavigationManager');
+        this.modules.smoothScroll = new SmoothScroll(); logToDebug('✅ SmoothScroll');
+        this.modules.scrollAnimations = new ScrollAnimations(); logToDebug('✅ ScrollAnimations');
+        this.modules.heroStats = new HeroStatsCounter(); logToDebug('✅ HeroStatsCounter');
+        this.modules.visualEffects = new VisualEffects(); logToDebug('✅ VisualEffects');
+        this.modules.performance = new PerformanceMonitor(); logToDebug('✅ PerformanceMonitor');
+        this.modules.serviceWorker = new ServiceWorkerManager(); logToDebug('✅ ServiceWorkerManager');
 
         // Feature modules
-        console.log('🚀 Initializing feature modules...');
-        this.modules.content = new ContentManager(); console.log('✅ ContentManager');
-        this.modules.committee = new CommitteeManager(); console.log('✅ CommitteeManager');
-        this.modules.monitoringCommittee = new MonitoringCommitteeManager(); console.log('✅ MonitoringCommitteeManager');
-        this.modules.events = new EventsManager(); console.log('✅ EventsManager');
-        this.modules.gallery = new GalleryManager(); console.log('✅ GalleryManager');
-        this.modules.pilotExam = new PilotExamManager(); console.log('✅ PilotExamManager');
-        this.modules.pastPapers = new PastPapersManager(); console.log('✅ PastPapersManager');
-        this.modules.testimonials = new TestimonialsManager(); console.log('✅ TestimonialsManager');
-        this.modules.sectionVisibility = new SectionVisibilityManager(); console.log('✅ SectionVisibilityManager');
-        this.modules.contactForm = new ContactFormManager(); console.log('✅ ContactFormManager');
-        this.modules.cookieConsent = new CookieConsentManager(); console.log('✅ CookieConsentManager');
+        logToDebug('🚀 Initializing feature modules...');
+        this.modules.content = new ContentManager(); logToDebug('✅ ContentManager');
+        this.modules.committee = new CommitteeManager(); logToDebug('✅ CommitteeManager');
+        this.modules.monitoringCommittee = new MonitoringCommitteeManager(); logToDebug('✅ MonitoringCommitteeManager');
+        this.modules.events = new EventsManager(); logToDebug('✅ EventsManager');
+        this.modules.gallery = new GalleryManager(); logToDebug('✅ GalleryManager');
+        this.modules.pilotExam = new PilotExamManager(); logToDebug('✅ PilotExamManager');
+        this.modules.pastPapers = new PastPapersManager(); logToDebug('✅ PastPapersManager');
+        this.modules.testimonials = new TestimonialsManager(); logToDebug('✅ TestimonialsManager');
+        this.modules.sectionVisibility = new SectionVisibilityManager(); logToDebug('✅ SectionVisibilityManager');
+        this.modules.contactForm = new ContactFormManager(); logToDebug('✅ ContactFormManager');
+        this.modules.cookieConsent = new CookieConsentManager(); logToDebug('✅ CookieConsentManager');
 
         // Update footer year
         this.updateFooterYear();
@@ -4152,7 +4164,7 @@ class TDUSAApp {
         // Add spinner animation styles
         this.addGlobalStyles();
 
-        console.log('✅ TDUSA App initialized successfully');
+        logToDebug('✅ TDUSA App initialized successfully');
     }
 
     updateFooterYear() {
