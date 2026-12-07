@@ -352,7 +352,7 @@
     <script>
         (function() {
             try {
-                var theme = localStorage.getItem('tdusa-admin-theme') ||
+                var theme = localStorage.getItem('tdusa-theme') ||
                     (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
                 document.documentElement.setAttribute('data-theme', theme);
             } catch (e) {
