@@ -3705,38 +3705,29 @@ class PastPapersManager {
             return;
         }
 
-        // Build 4-tile grid HTML (TDUSApre style - separate tiles with gaps)
-        // Show max 4 papers per category in a responsive grid
+        // Build TDUSApre-style card carousel HTML
+        // 4 cards with progress bar, circle animation, hover fan-out effect
         const displayPapers = visiblePapers.slice(0, 4);
         container.innerHTML = displayPapers.map((paper, index) => {
             const isDriveLink = paper.url && paper.url.includes('drive.google.com');
-            const linkText = isDriveLink ? 'Open in Drive' : 'Download';
-            const linkIcon = isDriveLink
-                ? '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>'
-                : '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>';
-
-            const subjectDisplay = paper.subject ? `<span class="past-paper-subject">${Utils.sanitizeHTML(paper.subject)}</span>` : '';
+            const streamName = paper.subject || this.formatCategory(category);
 
             return `
-                <article class="past-paper-tile" style="animation-delay: ${index * 100}ms" data-animate="fade-up">
-                    <div class="past-paper-tile-header">
-                        <span class="past-paper-stream">${this.formatCategory(category)}</span>
-                        <span class="past-paper-year-badge">${Utils.sanitizeHTML(paper.year)}</span>
-                    </div>
-                    <div class="past-paper-tile-body">
-                        <h4 class="past-paper-title">${Utils.sanitizeHTML(paper.title)}</h4>
-                        ${subjectDisplay ? `<div class="past-paper-meta" style="margin-bottom: 0.5rem;">${subjectDisplay}</div>` : ''}
-                        <div class="past-paper-meta">
-                            <span><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11z"/></svg> ${Utils.sanitizeHTML(paper.year)}</span>
-                            ${paper.source === 'google-drive' ? '<span class="drive-badge"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg> Google Drive</span>' : ''}
+                <article class="past-paper-card" style="animation-delay: ${index * 100}ms; --card-index: ${index};" data-animate="fade-up" data-index="${index}">
+                    <a href="${Utils.sanitizeHTML(paper.url)}" class="past-paper-card-link" target="_blank" rel="noopener noreferrer" ${isDriveLink ? 'data-drive-link="true"' : ''}>
+                        <h3 class="past-paper-card-title">${Utils.sanitizeHTML(streamName)}</h3>
+                        <div class="past-paper-card-bar">
+                            <div class="past-paper-card-emptybar"></div>
+                            <div class="past-paper-card-filledbar"></div>
                         </div>
-                    </div>
-                    <footer class="past-paper-tile-footer">
-                        <a href="${Utils.sanitizeHTML(paper.url)}" class="past-paper-tile-link" target="_blank" rel="noopener noreferrer" ${isDriveLink ? 'data-drive-link="true"' : ''}>
-                            <span>${linkText}</span>
-                            ${linkIcon}
-                        </a>
-                    </footer>
+                        <div class="past-paper-card-circle">
+                            <svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+                                <circle class="past-paper-card-stroke" cx="60" cy="60" r="50" />
+                            </svg>
+                        </div>
+                        <span class="past-paper-card-year">${Utils.sanitizeHTML(paper.year)}</span>
+                        ${isDriveLink ? '<span class="past-paper-card-drive-badge"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg></span>' : ''}
+                    </a>
                 </article>
             `;
         }).join('');

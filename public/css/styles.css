@@ -2824,187 +2824,302 @@ address { font-style: normal; }
 
 /* --- Past Papers Tile Grid (TDUSApre style - 4 separate tiles with gaps) --- */
 .past-papers-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
     gap: 1.5rem;
-    align-items: stretch;
+    flex-wrap: nowrap;
+    padding: 1rem 0;
 }
 
 @media (max-width: 1400px) {
     .past-papers-grid {
-        grid-template-columns: repeat(4, 1fr);
         gap: 1.25rem;
     }
 }
 
 @media (max-width: 1200px) {
     .past-papers-grid {
-        grid-template-columns: repeat(3, 1fr);
-        gap: 1.25rem;
+        gap: 1rem;
     }
 }
 
 @media (max-width: 1024px) {
     .past-papers-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 1.25rem;
+        gap: 0.75rem;
     }
 }
 
 @media (max-width: 768px) {
     .past-papers-grid {
-        grid-template-columns: repeat(2, 1fr);
+        flex-direction: column;
         gap: 1rem;
+        align-items: center;
     }
 }
 
 @media (max-width: 600px) {
     .past-papers-grid {
-        grid-template-columns: 1fr;
+        flex-direction: column;
         gap: 1rem;
+        align-items: center;
     }
 }
 
-.past-paper-tile {
-    border-radius: var(--radius-xl);
-    background: linear-gradient(135deg, var(--color-bg-card), var(--color-bg-elevated));
-    border: 1px solid var(--color-border);
-    box-shadow: var(--shadow-md);
-    overflow: hidden;
-    transition: all var(--transition-spring);
+/* TDUSApre-style Past Paper Cards */
+.past-paper-card {
+    position: relative;
     display: flex;
     flex-direction: column;
-    height: 100%;
-    aspect-ratio: 1 / 1;
-    min-height: 320px;
+    align-items: center;
+    width: 200px;
+    height: 280px;
+    background-color: #17141d;
+    border-radius: 10px;
+    box-shadow: -1rem 0 3rem rgba(0, 0, 0, 0.4);
+    transition: transform 0.4s ease-out, box-shadow 0.4s ease-out;
+    cursor: pointer;
+    text-decoration: none;
+    color: inherit;
+    overflow: visible;
 }
 
-.past-paper-tile:hover {
-    transform: translateY(-8px) scale(1.02);
-    box-shadow: var(--shadow-xl), var(--shadow-glow);
-    border-color: var(--color-primary);
+.past-paper-card:hover {
+    transform: translateY(-20px);
+    box-shadow: -1rem 0 3rem rgba(0, 0, 0, 0.6), 0 20px 40px rgba(5, 83, 241, 0.2);
     z-index: 10;
 }
 
-.past-paper-tile-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 1.25rem 1.5rem;
-    background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+/* Fan-out effect on hover - cards spread apart */
+.past-paper-card:hover ~ .past-paper-card {
+    transform: translateX(50px);
+    transition: transform 0.4s ease-out;
+}
+
+/* Card Title */
+.past-paper-card-title {
     color: white;
-}
-
-.past-paper-stream {
-    font-weight: 600;
-    font-size: 0.9375rem;
+    font-weight: 300;
+    font-size: 1rem;
+    position: absolute;
+    left: 20px;
+    top: 15px;
+    margin: 0;
+    z-index: 2;
     white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 160px;
 }
 
-.past-paper-year-badge {
-    padding: 0.25rem 0.75rem;
-    font-size: 0.75rem;
-    font-weight: 600;
-    border-radius: var(--radius-full);
-    background: rgba(255, 255, 255, 0.2);
+/* Progress Bar */
+.past-paper-card-bar {
+    position: absolute;
+    top: 100px;
+    left: 20px;
+    height: 5px;
+    width: 160px;
+    z-index: 2;
 }
 
-.past-paper-tile-body {
-    padding: 1.5rem;
-    flex: 1;
-    display: flex;
-    flex-direction: column;
+.past-paper-card-emptybar {
+    background-color: #2e3033;
+    width: 100%;
+    height: 100%;
+    border-radius: 3px;
 }
 
-.past-paper-title {
-    font-size: 1.125rem;
-    font-weight: 600;
-    color: var(--color-text);
-    margin-bottom: 0.75rem;
-    line-height: 1.4;
+.past-paper-card-filledbar {
+    position: absolute;
+    top: 0px;
+    left: 0;
+    z-index: 3;
+    width: 0px;
+    height: 100%;
+    border-radius: 3px;
+    background: rgb(0, 154, 217);
+    background: linear-gradient(
+        90deg,
+        rgba(0, 154, 217, 1) 0%,
+        rgba(217, 147, 0, 1) 65%,
+        rgba(255, 186, 0, 1) 100%
+    );
+    transition: width 0.6s ease-out;
 }
 
-.past-paper-subject {
-    display: inline-block;
-    padding: 0.25rem 0.75rem;
-    font-size: 0.75rem;
-    font-weight: 600;
-    border-radius: var(--radius-full);
-    background: linear-gradient(135deg, rgba(5, 83, 241, 0.1), rgba(0, 212, 170, 0.1));
-    color: var(--color-primary);
-    margin-bottom: 0.75rem;
+.past-paper-card:hover .past-paper-card-filledbar {
+    width: 120px;
+    transition: width 0.4s ease-out;
 }
 
-[data-theme="dark"] .past-paper-subject {
-    background: linear-gradient(135deg, rgba(5, 83, 241, 0.2), rgba(0, 212, 170, 0.2));
-    color: var(--color-primary-light);
+/* Circle SVG Animation */
+.past-paper-card-circle {
+    position: absolute;
+    top: 150px;
+    left: calc(50% - 60px);
+    z-index: 2;
 }
 
-.past-paper-meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-    font-size: 0.8125rem;
-    color: var(--color-text-muted);
-    margin-top: auto;
+.past-paper-card-stroke {
+    stroke: white;
+    stroke-dasharray: 314; /* 2 * pi * 50 = 314 */
+    stroke-dashoffset: 314;
+    transition: stroke-dashoffset 0.6s ease-out;
+    stroke-width: 2px;
 }
 
-.past-paper-meta span {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.375rem;
+.past-paper-card-circle svg {
+    fill: #17141d;
+    width: 120px;
+    height: 120px;
 }
 
-.drive-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.375rem;
-    padding: 0.25rem 0.625rem;
-    font-size: 0.75rem;
-    font-weight: 600;
-    border-radius: var(--radius-full);
-    background: linear-gradient(135deg, rgba(66, 133, 244, 0.1), rgba(52, 168, 83, 0.1));
+.past-paper-card:hover .past-paper-card-stroke {
+    stroke-dashoffset: 87; /* ~72% of 314 = 226, so 314 - 226 = 88 */
+    transition: stroke-dashoffset 0.6s ease-out;
+}
+
+/* Year Badge */
+.past-paper-card-year {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.875rem;
+    font-weight: 500;
+    z-index: 2;
+}
+
+/* Drive Badge */
+.past-paper-card-drive-badge {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
     color: #4285f4;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    background: rgba(66, 133, 244, 0.1);
+    border-radius: 50%;
     border: 1px solid rgba(66, 133, 244, 0.2);
 }
 
-[data-theme="dark"] .drive-badge {
-    background: linear-gradient(135deg, rgba(66, 133, 244, 0.2), rgba(52, 168, 83, 0.2));
-    color: #8ab4f8;
-    border-color: rgba(66, 133, 244, 0.3);
+.past-paper-card:hover .past-paper-card-drive-badge {
+    background: rgba(66, 133, 244, 0.2);
+    transform: scale(1.1);
+    transition: all 0.3s ease-out;
 }
 
-.past-paper-tile-footer {
-    padding: 1rem 1.5rem;
-    border-top: 1px solid var(--color-border);
-    background: var(--color-bg-subtle);
-}
-
-.past-paper-tile-link {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
+/* Card Link - covers entire card */
+.past-paper-card-link {
+    display: block;
     width: 100%;
-    gap: 0.5rem;
-    padding: 0.75rem 1.5rem;
-    font-weight: 600;
-    font-size: 0.875rem;
-    color: white;
-    background: var(--color-primary);
-    border-radius: var(--radius-md);
+    height: 100%;
     text-decoration: none;
-    transition: all var(--transition-fast);
+    color: inherit;
 }
 
-.past-paper-tile-link:hover {
-    background: var(--color-primary-dark);
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-md);
+/* Responsive adjustments */
+@media (max-width: 1200px) {
+    .past-paper-card {
+        width: 180px;
+        height: 250px;
+    }
+    .past-paper-card-bar {
+        width: 140px;
+    }
+    .past-paper-card-title {
+        max-width: 140px;
+    }
+}
+
+@media (max-width: 1024px) {
+    .past-paper-card {
+        width: 160px;
+        height: 220px;
+    }
+    .past-paper-card-bar {
+        top: 80px;
+        width: 120px;
+    }
+    .past-paper-card-circle {
+        top: 120px;
+    }
+    .past-paper-card-title {
+        max-width: 120px;
+        font-size: 0.875rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .past-paper-card {
+        width: 100%;
+        max-width: 320px;
+        height: 180px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    }
+    .past-paper-card:hover {
+        transform: translateY(-10px);
+    }
+    .past-paper-card:hover ~ .past-paper-card {
+        transform: none;
+    }
+    .past-paper-card-bar {
+        top: 70px;
+        width: calc(100% - 40px);
+        left: 20px;
+    }
+    .past-paper-card-circle {
+        top: 100px;
+    }
+    .past-paper-card-title {
+        max-width: calc(100% - 60px);
+    }
+    .past-paper-card-year {
+        bottom: 15px;
+    }
+    .past-paper-card-drive-badge {
+        bottom: 15px;
+        right: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .past-paper-card {
+        height: 160px;
+    }
+    .past-paper-card-bar {
+        top: 60px;
+    }
+    .past-paper-card-circle {
+        top: 90px;
+    }
+    .past-paper-card-title {
+        font-size: 0.8125rem;
+        left: 15px;
+        top: 10px;
+    }
+    .past-paper-card-year {
+        bottom: 10px;
+        left: 15px;
+        font-size: 0.8125rem;
+    }
+    .past-paper-card-drive-badge {
+        bottom: 10px;
+        right: 15px;
+    }
 }
 
 /* Keep old card stack classes for backward compatibility but hide them */
 .past-papers-stack { display: none; }
-.past-paper-card { display: none; }
+.past-paper-tile { display: none; }
+.past-paper-tile-header { display: none; }
+.past-paper-tile-body { display: none; }
+.past-paper-tile-footer { display: none; }
 
 /* --- Past Papers Card Grid (TDUSApre inspired) --- */
 .papers-grid {
