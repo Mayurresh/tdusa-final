@@ -3,34 +3,42 @@
  * Offline caching and performance optimization
  */
 
-const CACHE_NAME = 'tdusa-v1.0.0';
-const STATIC_CACHE = 'tdusa-static-v1';
-const DYNAMIC_CACHE = 'tdusa-dynamic-v1';
-const IMAGE_CACHE = 'tdusa-images-v1';
+const VERSION = 'v2.0.0';
+const STATIC_CACHE = `tdusa-static-${VERSION}`;
+const DYNAMIC_CACHE = `tdusa-dynamic-${VERSION}`;
+const IMAGE_CACHE = `tdusa-images-${VERSION}`;
 
-// Assets to cache on install
+// Assets to cache on install (best-effort: a missing file never blocks installation)
 const STATIC_ASSETS = [
     '/',
     '/index.html',
-    '/admin.html',
     '/css/styles.css',
-    '/css/admin.css',
     '/js/main.js',
-    '/js/admin.js',
     '/manifest.json',
     '/assets/logo-icon.svg',
-    'https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap',
-    'https://cdn.sheetjs.com/xlsx-0.20.0/package/dist/xlsx.full.min.js'
+    '/data/content.json',
+    '/data/committee.json',
+    '/data/monitoring-committee.json',
+    '/data/patrons.json',
+    '/data/auditor.json',
+    '/data/events.json',
+    '/data/gallery.json',
+    '/data/past-papers.json',
+    '/data/vizhuthuhal.json',
+    '/data/event-slide.json'
 ];
 
 // Install event - cache static assets
 self.addEventListener('install', (event) => {
     event.waitUntil(
         caches.open(STATIC_CACHE)
-            .then((cache) => {
-                console.log('[SW] Caching static assets');
-                return cache.addAll(STATIC_ASSETS);
-            })
+            .then((cache) => Promise.all(
+                STATIC_ASSETS.map((asset) =>
+                    fetch(asset, { cache: 'reload' })
+                        .then((response) => (response && response.ok ? cache.put(asset, response) : undefined))
+                        .catch(() => undefined)
+                )
+            ))
             .then(() => self.skipWaiting())
     );
 });
@@ -39,37 +47,39 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
     event.waitUntil(
         caches.keys()
-            .then((cacheNames) => {
-                return Promise.all(
-                    cacheNames
-                        .filter((name) => name !== STATIC_CACHE && name !== DYNAMIC_CACHE && name !== IMAGE_CACHE)
-                        .map((name) => {
-                            console.log('[SW] Deleting old cache:', name);
-                            return caches.delete(name);
-                        })
-                );
-            })
+            .then((cacheNames) => Promise.all(
+                cacheNames
+                    .filter((name) => name !== STATIC_CACHE && name !== DYNAMIC_CACHE && name !== IMAGE_CACHE)
+                    .map((name) => caches.delete(name))
+            ))
             .then(() => self.clients.claim())
     );
 });
 
-// Fetch event - serve from cache with network fallback
+// Fetch event
 self.addEventListener('fetch', (event) => {
     const { request } = event;
     const url = new URL(request.url);
 
-    // Skip non-GET requests
+    // Only handle same-origin GET requests
     if (request.method !== 'GET') return;
-
-    // Skip chrome-extension and other non-http requests
     if (!url.protocol.startsWith('http')) return;
 
-    // Handle different types of requests
-    if (isStaticAsset(request)) {
-        event.respondWith(cacheFirst(request, STATIC_CACHE));
-    } else if (isImageRequest(request)) {
+    // Never intercept API calls, admin pages, or cross-origin requests (except fonts)
+    if (url.origin !== self.location.origin) {
+        if (isFontRequest(request)) {
+            event.respondWith(cacheFirst(request, STATIC_CACHE));
+        }
+        return;
+    }
+    if (url.pathname.startsWith('/api/') || url.pathname.startsWith('/admin')) {
+        return;
+    }
+
+    if (isImageRequest(request)) {
         event.respondWith(cacheFirst(request, IMAGE_CACHE));
-    } else if (isAPIRequest(request)) {
+    } else if (isContentRequest(request)) {
+        // HTML, JS, CSS, JSON data: always try the network first so admin edits show up immediately
         event.respondWith(networkFirst(request, DYNAMIC_CACHE));
     } else if (isFontRequest(request)) {
         event.respondWith(cacheFirst(request, STATIC_CACHE));
@@ -78,7 +88,7 @@ self.addEventListener('fetch', (event) => {
     }
 });
 
-// Cache-first strategy (for static assets, images, fonts)
+// Cache-first strategy (for images and fonts)
 async function cacheFirst(request, cacheName) {
     const cache = await caches.open(cacheName);
     const cached = await cache.match(request);
@@ -89,7 +99,7 @@ async function cacheFirst(request, cacheName) {
 
     try {
         const response = await fetch(request);
-        if (response.ok) {
+        if (response && response.ok) {
             cache.put(request, response.clone());
         }
         return response;
@@ -99,13 +109,13 @@ async function cacheFirst(request, cacheName) {
     }
 }
 
-// Network-first strategy (for API requests)
+// Network-first strategy (for HTML, JS, CSS and JSON data)
 async function networkFirst(request, cacheName) {
     const cache = await caches.open(cacheName);
 
     try {
         const response = await fetch(request);
-        if (response.ok) {
+        if (response && response.ok) {
             cache.put(request, response.clone());
         }
         return response;
@@ -114,42 +124,44 @@ async function networkFirst(request, cacheName) {
         if (cached) {
             return cached;
         }
-        return new Response(JSON.stringify({ error: 'Offline' }), {
-            status: 503,
-            headers: { 'Content-Type': 'application/json' }
-        });
+        if (request.mode === 'navigate') {
+            const shell = await caches.match('/index.html');
+            if (shell) return shell;
+        }
+        return new Response('Offline', { status: 503 });
     }
 }
 
-// Stale-while-revalidate (for HTML pages)
+// Stale-while-revalidate (for other same-origin resources)
 async function staleWhileRevalidate(request, cacheName) {
     const cache = await caches.open(cacheName);
     const cached = await cache.match(request);
 
     const fetchPromise = fetch(request).then((response) => {
-        if (response.ok) {
+        if (response && response.ok) {
             cache.put(request, response.clone());
         }
         return response;
-    }).catch(() => cached);
+    }).catch(() => cached || new Response('Offline', { status: 503 }));
 
     return cached || fetchPromise;
 }
 
 // Helper functions
-function isStaticAsset(request) {
+function isContentRequest(request) {
     const url = new URL(request.url);
-    return url.pathname.endsWith('.css') ||
+    if (request.mode === 'navigate') return true;
+    return url.pathname.endsWith('.html') ||
+           url.pathname.endsWith('.css') ||
            url.pathname.endsWith('.js') ||
-           url.pathname.endsWith('.html') ||
+           url.pathname.endsWith('.json') ||
            url.pathname === '/' ||
            url.pathname === '/manifest.json';
 }
 
 function isImageRequest(request) {
     const url = new URL(request.url);
-    return url.pathname.match(/\.(jpg|jpeg|png|gif|webp|svg|ico)$/i) ||
-           url.hostname.includes('googleapis.com') ||
+    return /\.(jpg|jpeg|png|gif|webp|svg|ico)$/i.test(url.pathname) ||
            url.pathname.includes('/assets/images/');
 }
 
@@ -157,81 +169,7 @@ function isFontRequest(request) {
     const url = new URL(request.url);
     return url.hostname.includes('fonts.gstatic.com') ||
            url.hostname.includes('fonts.googleapis.com') ||
-           url.pathname.match(/\.(woff|woff2|ttf|eot)$/i);
-}
-
-function isAPIRequest(request) {
-    const url = new URL(request.url);
-    return url.pathname.startsWith('/api/') ||
-           url.pathname.endsWith('.json');
-}
-
-// Background sync for form submissions
-self.addEventListener('sync', (event) => {
-    if (event.tag === 'contact-form') {
-        event.waitUntil(syncContactForms());
-    }
-});
-
-async function syncContactForms() {
-    // Implementation for offline form submission sync
-    console.log('[SW] Syncing contact forms');
-}
-
-// Push notifications (if needed in future)
-self.addEventListener('push', (event) => {
-    if (!event.data) return;
-
-    const data = event.data.json();
-    const options = {
-        body: data.body,
-        icon: '/assets/icon-192.png',
-        badge: '/assets/icon-72.png',
-        vibrate: [100, 50, 100],
-        data: {
-            url: data.url || '/'
-        },
-        actions: [
-            { action: 'open', title: 'Open' },
-            { action: 'close', title: 'Close' }
-        ]
-    };
-
-    event.waitUntil(
-        self.registration.showNotification(data.title, options)
-    );
-});
-
-self.addEventListener('notificationclick', (event) => {
-    event.notification.close();
-
-    if (event.action === 'open') {
-        event.waitUntil(
-            clients.openWindow(event.notification.data.url)
-        );
-    }
-});
-
-// Periodic background sync (for checking updates)
-self.addEventListener('periodicsync', (event) => {
-    if (event.tag === 'check-updates') {
-        event.waitUntil(checkForUpdates());
-    }
-});
-
-async function checkForUpdates() {
-    try {
-        const response = await fetch('/manifest.json', { cache: 'no-cache' });
-        if (response.ok) {
-            // Notify clients of update
-            const clients = await self.clients.matchAll();
-            clients.forEach(client => {
-                client.postMessage({ type: 'UPDATE_AVAILABLE' });
-            });
-        }
-    } catch (error) {
-        console.error('[SW] Update check failed:', error);
-    }
+           /\.(woff|woff2|ttf|eot)$/i.test(url.pathname);
 }
 
 // Message handling from clients
@@ -241,8 +179,8 @@ self.addEventListener('message', (event) => {
     }
 
     if (event.data === 'clearCache') {
-        caches.keys().then(names => {
-            names.forEach(name => caches.delete(name));
+        caches.keys().then((names) => {
+            names.forEach((name) => caches.delete(name));
         });
     }
 });

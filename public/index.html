@@ -7,16 +7,13 @@
     <title>TDUSA | Trincomalee District University Students' Association</title>
     <meta name="description" content="TDUSA - Studies Determine Future. Empowering Trincomalee district university students through education, leadership, community engagement, and pilot exam preparation.">
     <link rel="icon" type="image/svg+xml" href="/assets/logo-icon.svg">
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#0553f1">
+    <link rel="apple-touch-icon" href="/assets/icon-192.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"></noscript>
-    <!-- PapaParse for CSV parsing from Google Drive -->
-    <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
-    <script src="https://cdn.sheetjs.com/xlsx-0.20.0/package/dist/xlsx.full.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/tsparticles@2.12.0/tsparticles.min.js"></script>
-    <!-- Alpine.js for lightweight reactivity (UI optimization) -->
-    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.1/dist/cdn.min.js"></script>
     <style>
         :root {
             --color-primary: #0553f1;
@@ -164,7 +161,7 @@
         .header { position: fixed; top: 0; left: 0; right: 0; height: var(--header-height); background: rgba(250, 250, 250, 0.85); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-bottom: 1px solid var(--color-border); z-index: var(--z-fixed); transition: background var(--transition-base), border-color var(--transition-base), box-shadow var(--transition-base); }
         [data-theme="dark"] .header { background: rgba(10, 10, 20, 0.85); }
         .header.scrolled { box-shadow: var(--shadow-md); }
-        .header-inner { display: flex; align-items: center; justify-content: space-between; height: 100%; }
+        .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; height: 100%; max-width: var(--container-max); margin: 0 auto; padding: 0 var(--container-padding); }
         .logo { display: flex; align-items: center; gap: 0.75rem; text-decoration: none; color: var(--color-text); }
         .logo:hover { color: var(--color-text); }
         .logo-icon { flex-shrink: 0; transition: transform var(--transition-base); }
@@ -198,7 +195,7 @@
         [data-theme="dark"] .theme-toggle .icon-moon { display: none; }
         .nav-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.5); backdrop-filter: blur(4px); opacity: 0; visibility: hidden; transition: opacity var(--transition-base), visibility var(--transition-base); z-index: var(--z-dropdown); }
         .nav-backdrop.visible { opacity: 1; visibility: visible; }
-        @media (max-width: 768px) { .nav-toggle { display: flex; } .nav { position: fixed; top: var(--header-height); left: 0; right: 0; bottom: 0; background: var(--color-bg-elevated); padding: 2rem; flex-direction: column; transform: translateX(100%); transition: transform var(--transition-base); overflow-y: auto; } .nav.open { transform: translateX(0); } .nav-menu { flex-direction: column; width: 100%; gap: 0.25rem; } .nav-link { width: 100%; justify-content: flex-start; } .nav-cta { justify-content: center; } }
+        @media (max-width: 768px) { .nav-toggle { display: flex; } .nav { position: static; } .nav-backdrop { display: none; } .nav-menu { position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0.25rem; padding: 0.75rem var(--container-padding) 1rem; background: var(--color-bg-elevated); border-bottom: 1px solid var(--color-border); box-shadow: var(--shadow-lg); max-height: calc(100vh - var(--header-height)); overflow-y: auto; opacity: 0; visibility: hidden; transform: translateY(-8px); transition: opacity var(--transition-fast), transform var(--transition-fast), visibility var(--transition-fast); z-index: var(--z-dropdown); } .nav-menu.open { opacity: 1; visibility: visible; transform: translateY(0); } .nav-link { width: 100%; justify-content: flex-start; } .nav-cta { justify-content: center; } }
 
         /* Hero */
         .hero { position: relative; min-height: 100vh; display: flex; align-items: center; padding-top: var(--header-height); overflow: hidden; }
@@ -211,7 +208,7 @@
         .orb-2 { width: 300px; height: 300px; background: radial-gradient(circle, rgba(0, 212, 170, 0.15) 0%, transparent 70%); bottom: 20%; left: -50px; animation-delay: -7s; }
         .orb-3 { width: 200px; height: 200px; background: radial-gradient(circle, rgba(255, 107, 53, 0.1) 0%, transparent 70%); top: 40%; right: 10%; animation-delay: -14s; }
         @keyframes orbFloat { 0%, 100% { transform: translate(0, 0) scale(1); } 25% { transform: translate(30px, -30px) scale(1.05); } 50% { transform: translate(-20px, 20px) scale(0.95); } 75% { transform: translate(20px, 30px) scale(1.02); } }
-        .hero-content { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; padding: clamp(2rem, 4vw, 4rem) 0; }
+        .hero-content { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; padding-top: clamp(2rem, 4vw, 4rem); padding-bottom: clamp(2rem, 4vw, 4rem); }
         .hero-badge { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1rem; font-size: 0.8125rem; font-weight: 600; color: var(--color-primary); background: rgba(5, 83, 241, 0.1); border-radius: var(--radius-full); }
         #hero-title { font-family: var(--font-heading); font-size: clamp(2.5rem, 5vw, 4.5rem); font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; color: var(--color-text); margin-top: 1rem; }
         #hero-title .text-gradient { display: inline-block; margin-left: 0.15em; }
@@ -245,8 +242,8 @@
         .illustration-card.card-2 { grid-column: 2; grid-row: 1; }
         .illustration-card.card-3 { grid-column: 1 / -1; grid-row: 2; max-width: 100%; justify-self: center; width: calc(50% + 0.75rem); }
         .illustration-accent { position: absolute; bottom: -20px; left: 50%; transform: translateX(-50%); width: 100px; height: 100px; background: linear-gradient(135deg, rgba(5, 83, 241, 0.1), rgba(0, 212, 170, 0.1)); border-radius: 50%; z-index: -1; filter: blur(40px); }
-        @media (max-width: 900px) { .hero-content { grid-template-columns: 1fr; text-align: center; } .hero-visual { order: -1; } .hero-illustration { max-width: 100%; aspect-ratio: 4/5; } .illustration-content { grid-template-columns: 1fr; grid-template-rows: auto auto auto; gap: 1rem; padding: 0.5rem; } .illustration-card.card-3 { width: 100%; grid-column: 1; grid-row: 3; } .illustration-shape { display: none; } .hero-actions { justify-content: center; } .hero-stats { justify-content: center; } }
-        @media (max-width: 600px) { .hero-illustration { aspect-ratio: 3/4; } .illustration-card { padding: 1rem; gap: 0.75rem; } .illustration-card .card-icon { width: 48px; height: 48px; } }
+        @media (max-width: 900px) { .hero { min-height: auto; padding-bottom: 2rem; } .hero-content { grid-template-columns: 1fr; text-align: center; padding-top: 1.5rem; padding-bottom: 2rem; } .hero-visual { display: none; } .hero-scroll { display: none; } .hero-actions { justify-content: center; } .hero-stats { justify-content: center; } }
+        @media (max-width: 600px) { .hero { padding-top: calc(var(--header-height) + 1rem); } }
         .hero-scroll { position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 0.5rem; color: var(--color-text-light); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; animation: scrollBounce 2s ease-in-out infinite; }
         @keyframes scrollBounce { 0%, 100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(8px); } }
 
@@ -322,7 +319,7 @@
         .event-title { font-size: 1.125rem; font-weight: 600; margin-bottom: 0.5rem; }
         .event-date { display: inline-flex; align-items: center; gap: 0.375rem; font-size: 0.8125rem; color: var(--color-text-muted); }
         .event-date svg { width: 16px; height: 16px; }
-        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; }
+        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; }
         @media (max-width: 600px) { .gallery-grid { grid-template-columns: repeat(2, 1fr); } }
         @media (max-width: 480px) { .gallery-grid { grid-template-columns: 1fr; } }
         .gallery-item { position: relative; aspect-ratio: 4/3; border-radius: var(--radius-lg); overflow: hidden; cursor: zoom-in; }
@@ -489,8 +486,8 @@
 
         /* Responsive */
         @media (max-width: 1024px) { .benefits-grid { grid-template-columns: repeat(2, 1fr); } .footer-grid { grid-template-columns: 1fr 1fr; } .footer-brand { grid-column: 1 / -1; } }
-        @media (max-width: 768px) { :root { --header-height: var(--header-height-mobile); } .nav-toggle { display: flex; } .nav { position: fixed; top: var(--header-height); left: 0; right: 0; bottom: 0; background: var(--color-bg-elevated); padding: 2rem; flex-direction: column; transform: translateX(100%); transition: transform var(--transition-base); overflow-y: auto; } .nav.open { transform: translateX(0); } .nav-menu { flex-direction: column; width: 100%; gap: 0.25rem; } .nav-link { width: 100%; justify-content: flex-start; } .nav-cta { justify-content: center; } .hero-content { grid-template-columns: 1fr; text-align: center; } .hero-visual { order: -1; } .hero-actions { justify-content: center; } .hero-stats { justify-content: center; } .about-grid { grid-template-columns: 1fr; } .about-values { grid-template-columns: 1fr; } .benefits-grid { grid-template-columns: 1fr; } .contact-grid { grid-template-columns: 1fr; } .form-row { grid-template-columns: 1fr; } .footer-grid { grid-template-columns: 1fr; } .footer-nav-col { text-align: center; } .footer-nav-col ul { align-items: center; } .footer-brand { text-align: center; } .footer-brand .logo { justify-content: center; } .social-links { justify-content: center; } .footer-bottom { flex-direction: column; text-align: center; } .pilot-exam-card { padding: 2rem 1.5rem; } .result-grid { grid-template-columns: 1fr; } .modal-result-grid { grid-template-columns: 1fr; } .modal-content { max-width: calc(100% - 2rem); margin: 1rem; } .events-grid { grid-template-columns: 1fr; } .gallery-grid { grid-template-columns: repeat(2, 1fr); } .committee-grid { grid-template-columns: 1fr; } .events-filter { gap: 0.375rem; } .filter-btn { padding: 0.5rem 1rem; font-size: 0.8125rem; } .toast-container { left: 1rem; right: 1rem; bottom: 1rem; } .toast { max-width: none; } .benefit-card { padding: 1.5rem; } .committee-member .member-info { padding: 1.25rem; } .event-content { padding: 1.25rem; } }
-        @media (max-width: 480px) { :root { --container-padding: 1rem; } .gallery-grid { grid-template-columns: 1fr; } .hero-stats { gap: 1rem; } .stat { min-width: 80px; } .stat-value { font-size: clamp(2rem, 5vw, 2.5rem); } .hero-badge { font-size: 0.75rem; padding: 0.375rem 0.75rem; } .section { padding: clamp(2.5rem, 6vw, 4rem) 0; } .section-header { margin-bottom: clamp(2rem, 4vw, 3rem); } .benefit-card { padding: 1.25rem; } .benefit-icon { width: 48px; height: 48px; } .contact-form { padding: 1.5rem; } .contact-card { padding: 1.5rem; } .event-card { border-radius: var(--radius-lg); } .gallery-item { border-radius: var(--radius-md); } .footer { padding: 2rem 0 1.5rem; } .footer-grid { gap: 1.5rem; } .hero-stats { flex-direction: column; align-items: center; gap: 1rem; } }
+        @media (max-width: 768px) { :root { --header-height: var(--header-height-mobile); } .hero-content { grid-template-columns: 1fr; text-align: center; } .hero-actions { justify-content: center; } .hero-stats { justify-content: center; } .about-grid { grid-template-columns: 1fr; } .about-values { grid-template-columns: 1fr; } .benefits-grid { grid-template-columns: 1fr; } .contact-grid { grid-template-columns: 1fr; } .form-row { grid-template-columns: 1fr; } .footer-grid { grid-template-columns: 1fr; } .footer-nav-col { text-align: center; } .footer-nav-col ul { align-items: center; } .footer-brand { text-align: center; } .footer-brand .logo { justify-content: center; } .social-links { justify-content: center; } .footer-bottom { flex-direction: column; text-align: center; } .pilot-exam-card { padding: 2rem 1.5rem; } .result-grid { grid-template-columns: 1fr; } .modal-result-grid { grid-template-columns: 1fr; } .modal-content { max-width: calc(100% - 2rem); margin: 1rem; } .events-grid { grid-template-columns: 1fr; } .gallery-grid { grid-template-columns: repeat(2, 1fr); } .committee-grid { grid-template-columns: 1fr; } .events-filter { gap: 0.375rem; } .filter-btn { padding: 0.5rem 1rem; font-size: 0.8125rem; } .toast-container { left: 1rem; right: 1rem; bottom: 1rem; } .toast { max-width: none; } .benefit-card { padding: 1.5rem; } .committee-member .member-info { padding: 1.25rem; } .event-content { padding: 1.25rem; } }
+        @media (max-width: 480px) { :root { --container-padding: 1rem; } .logo-icon { width: 38px; height: 48px; } .logo-tagline { display: none; } .logo-main { font-size: 1.25rem; } .header-inner { gap: 0.5rem; } .header-actions { gap: 0.25rem; } .admin-link, .theme-toggle, .nav-toggle { width: 40px; height: 40px; } .gallery-grid { grid-template-columns: 1fr; } .hero-stats { gap: 1rem; } .stat { min-width: 80px; } .stat-value { font-size: clamp(2rem, 5vw, 2.5rem); } .hero-badge { font-size: 0.75rem; padding: 0.375rem 0.75rem; } .section { padding: clamp(2.5rem, 6vw, 4rem) 0; } .section-header { margin-bottom: clamp(2rem, 4vw, 3rem); } .benefit-card { padding: 1.25rem; } .benefit-icon { width: 48px; height: 48px; } .contact-form { padding: 1.5rem; } .contact-card { padding: 1.5rem; } .event-card { border-radius: var(--radius-lg); } .gallery-item { border-radius: var(--radius-md); } .footer { padding: 2rem 0 1.5rem; } .footer-grid { gap: 1.5rem; } .hero-stats { flex-direction: column; align-items: center; gap: 1rem; } }
         @media (min-width: 1400px) { :root { --container-max: 1400px; } .hero-content { gap: 5rem; } .hero-illustration { max-width: 580px; } .benefits-grid { gap: 2rem; } .benefit-card { padding: 2.5rem; } .events-grid { grid-template-columns: repeat(4, 1fr); } .gallery-grid { grid-template-columns: repeat(4, 1fr); } .committee-grid { grid-template-columns: repeat(4, 1fr); } .about-grid { gap: 5rem; } .about-values { grid-template-columns: repeat(4, 1fr); } }
 
         /* Print */
@@ -520,6 +517,1115 @@
         /* Spinner */
         @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
         .spinner { animation: spin 1s linear infinite; }
+
+        /* ======================================================================
+           Homepage section styling fixes (structure, timeline, magazine,
+           past papers, testimonials, hero typewriter)
+           ====================================================================== */
+
+        /* Header navigation: single-line links on desktop, drawer on tablets */
+        .nav-link, .nav-cta, .logo-main { white-space: nowrap; }
+        @media (min-width: 961px) and (max-width: 1320px) {
+            .logo-tagline { display: none; }
+            .nav-menu { gap: 0.25rem; }
+            .nav-link { padding: 0.5rem 0.75rem; font-size: 0.875rem; }
+            .nav-cta { padding: 0.5rem 1rem; }
+            .header-actions { gap: 0.25rem; }
+        }
+        @media (min-width: 961px) and (max-width: 1080px) {
+            .nav-menu { gap: 0; }
+            .nav-link { padding: 0.375rem 0.5rem; font-size: 0.8125rem; }
+            .nav-cta { padding: 0.5rem 0.75rem; }
+        }
+        @media (max-width: 960px) {
+            .nav-toggle { display: flex; }
+            .nav { position: static; }
+            .nav-backdrop { display: none; }
+            .nav-menu {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0.25rem;
+                padding: 0.75rem var(--container-padding) 1rem;
+                background: var(--color-bg-elevated);
+                border-bottom: 1px solid var(--color-border);
+                box-shadow: var(--shadow-lg);
+                max-height: calc(100vh - var(--header-height));
+                overflow-y: auto;
+                opacity: 0;
+                visibility: hidden;
+                transform: translateY(-8px);
+                transition: opacity var(--transition-fast), transform var(--transition-fast), visibility var(--transition-fast);
+                z-index: var(--z-dropdown);
+            }
+            .nav-menu.open { opacity: 1; visibility: visible; transform: translateY(0); }
+            .nav-link { width: 100%; justify-content: flex-start; padding: 0.625rem 1rem; font-size: 0.9375rem; }
+            .nav-cta { justify-content: center; }
+        }
+
+        /* Hero illustration cards: let titles wrap instead of truncating */
+        .illustration-card { padding: 1.25rem; gap: 0.875rem; }
+        .illustration-card .card-icon { width: 48px; height: 48px; }
+        .illustration-card .card-text h4 { white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.25; }
+
+        /* Hero typewriter line */
+        .hero-typewriter {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.4rem;
+            margin-bottom: 1.25rem;
+            font-family: var(--font-mono);
+            font-size: clamp(0.875rem, 0.8rem + 0.4vw, 1.0625rem);
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--color-text-muted);
+        }
+        .typewriter-static { color: var(--color-text-muted); }
+        .typewriter-text {
+            position: relative;
+            padding-right: 0.55em;
+            color: var(--color-primary);
+        }
+        .typewriter-text::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 0.1em;
+            bottom: 0.1em;
+            width: 2px;
+            background: var(--color-primary);
+            animation: typewriterCaret 1s steps(2, start) infinite;
+        }
+        @keyframes typewriterCaret { to { visibility: hidden; } }
+        @media (max-width: 900px) {
+            .hero-typewriter { justify-content: center; }
+        }
+
+        /* Shared avatar component */
+        .avatar {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: var(--color-primary-light);
+            background-size: cover;
+            background-position: center;
+            border-radius: 50%;
+            flex-shrink: 0;
+            overflow: hidden;
+        }
+        .avatar-lg { width: 80px; height: 80px; }
+        .avatar-ring {
+            border: 3px solid var(--color-primary);
+            box-shadow: 0 0 0 4px var(--color-bg);
+        }
+        .avatar span,
+        .avatar-initial {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+            font-size: 1.75rem;
+            font-weight: 700;
+            line-height: 1;
+            color: var(--color-primary);
+            text-transform: uppercase;
+        }
+        .avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+        [data-theme="dark"] .avatar { background-color: var(--color-primary); }
+        [data-theme="dark"] .avatar span,
+        [data-theme="dark"] .avatar-initial { color: var(--color-bg); }
+        [data-theme="dark"] .avatar-ring { box-shadow: 0 0 0 4px var(--color-bg); }
+
+        /* Committee members */
+        .committee-member {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 1.75rem 1.25rem;
+            text-align: center;
+            overflow: visible;
+        }
+        .member-avatar {
+            width: 92px;
+            height: 92px;
+            margin: 0 auto 1rem;
+        }
+        .committee-member .member-name {
+            margin-bottom: 0.3rem;
+            color: var(--color-text);
+        }
+        .member-role {
+            margin: 0;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--color-primary);
+        }
+        .type-badge {
+            display: inline-block;
+            margin-top: 0.5rem;
+            padding: 0.25rem 0.75rem;
+            font-size: 0.6875rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            border-radius: var(--radius-full);
+        }
+        .type-monitoring {
+            background: rgba(5, 83, 241, 0.1);
+            color: var(--color-primary);
+            border: 1px solid rgba(5, 83, 241, 0.2);
+        }
+        .type-auditor {
+            background: rgba(220, 38, 38, 0.1);
+            color: var(--color-error);
+            border: 1px solid rgba(220, 38, 38, 0.2);
+        }
+        [data-theme="dark"] .type-monitoring {
+            background: rgba(61, 124, 255, 0.2);
+            color: var(--color-primary-light);
+            border-color: rgba(61, 124, 255, 0.3);
+        }
+        [data-theme="dark"] .type-auditor {
+            background: rgba(239, 68, 68, 0.2);
+            color: #fca5a5;
+            border-color: rgba(239, 68, 68, 0.3);
+        }
+        .monitoring-committee-section { margin-top: 3.5rem; }
+
+        /* Structure section headings & layout */
+        .structureContainer { margin-top: 1rem; }
+        .structure-section { margin-top: 3.5rem; }
+        .structure-section:first-child { margin-top: 0; }
+        .structure-header {
+            position: relative;
+            margin-bottom: 1.75rem;
+            padding-bottom: 0.75rem;
+            font-family: var(--font-heading);
+            font-size: clamp(1.375rem, 1.1rem + 1vw, 1.875rem);
+            font-weight: 700;
+            color: var(--color-text);
+            text-align: center;
+        }
+        .structure-header::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            bottom: 0;
+            width: 56px;
+            height: 4px;
+            border-radius: var(--radius-full);
+            background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
+            transform: translateX(-50%);
+        }
+
+        /* Structure statistics cards */
+        .structure-card-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: stretch;
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto 3rem;
+            flex-wrap: wrap;
+            perspective: 1000px;
+        }
+        .structure-stat-card {
+            position: relative;
+            flex: 1 1 240px;
+            min-width: 240px;
+            max-width: 320px;
+            min-height: 220px;
+            border-radius: var(--radius-xl);
+            background: var(--color-bg-card);
+            border: 2px solid var(--color-primary);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            box-shadow: var(--shadow-lg), var(--shadow-glow);
+            transition: all var(--transition-spring);
+            transform-style: preserve-3d;
+        }
+        .structure-stat-card:hover {
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: var(--shadow-xl), var(--shadow-glow-strong);
+            border-color: var(--color-primary-light);
+        }
+        .structure-stat-inner {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            background: linear-gradient(135deg, var(--color-bg-card) 0%, var(--color-bg-elevated) 100%);
+            border-radius: calc(var(--radius-xl) - 2px);
+        }
+        .stat-icon-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 80px;
+            height: 80px;
+            margin-bottom: 1.25rem;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(5, 83, 241, 0.15), rgba(0, 212, 170, 0.15));
+            border: 2px solid var(--color-primary);
+            color: var(--color-primary);
+            transition: all var(--transition-base);
+        }
+        .structure-stat-card:hover .stat-icon-wrapper {
+            transform: scale(1.15) rotate(5deg);
+            background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+            border-color: transparent;
+            color: white;
+            box-shadow: var(--shadow-glow);
+        }
+        .stat-content {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        .structure-stat-card .stat-value {
+            font-family: var(--font-heading);
+            font-size: clamp(2.5rem, 3vw, 3.5rem);
+            font-weight: 700;
+            line-height: 1;
+            color: var(--color-text);
+        }
+        .structure-stat-card .stat-label {
+            font-size: 0.875rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--color-primary);
+        }
+        .stat-back-card {
+            position: absolute;
+            inset: -4px;
+            z-index: 1;
+            border-radius: var(--radius-xl);
+            background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+            opacity: 0.15;
+            filter: blur(20px);
+            transition: all var(--transition-base);
+        }
+        .structure-stat-card:hover .stat-back-card {
+            opacity: 0.3;
+            transform: scale(1.1);
+            filter: blur(30px);
+        }
+        @media (max-width: 768px) {
+            .structure-card-wrapper { gap: 1.5rem; margin-bottom: 2.5rem; }
+            .structure-stat-card { min-width: 220px; min-height: 200px; }
+            .stat-icon-wrapper { width: 64px; height: 64px; margin-bottom: 1rem; }
+            .structure-stat-card .stat-value { font-size: clamp(2rem, 5vw, 3rem); }
+        }
+        @media (max-width: 480px) {
+            .structure-card-wrapper { flex-direction: column; align-items: center; }
+            .structure-stat-card { width: 100%; max-width: 320px; }
+        }
+
+        /* Patrons */
+        .patrons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 280px));
+            justify-content: center;
+            gap: 1.5rem;
+        }
+        .patron-card {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            background: var(--color-bg-card);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-xl);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: var(--shadow-sm);
+            transition: all var(--transition-base);
+        }
+        .patron-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-xl);
+            border-color: var(--color-border-strong);
+        }
+        .patron-avatar {
+            width: 96px;
+            height: 96px;
+            margin-bottom: 1rem;
+        }
+        .patron-name {
+            margin-bottom: 0.3rem;
+            font-size: 1.0625rem;
+            font-weight: 600;
+            color: var(--color-text);
+        }
+        .patron-position {
+            margin: 0;
+            max-width: none;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--color-primary);
+        }
+
+        /* Auditor */
+        .auditor-container {
+            display: flex;
+            justify-content: center;
+        }
+        .auditor-card {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+            width: 100%;
+            max-width: 420px;
+            padding: 1.5rem 2rem;
+            background: var(--color-bg-card);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-xl);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: var(--shadow-md);
+            transition: all var(--transition-base);
+        }
+        .auditor-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-xl);
+            border-color: var(--color-border-strong);
+        }
+        .auditor-avatar {
+            width: 84px;
+            height: 84px;
+            flex-shrink: 0;
+        }
+        .auditor-info { min-width: 0; }
+        .auditor-name {
+            margin-bottom: 0.25rem;
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: var(--color-text);
+        }
+        .auditor-role {
+            margin: 0;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--color-primary);
+        }
+        .auditor-empty {
+            width: 100%;
+            padding: 2rem;
+            text-align: center;
+            color: var(--color-text-muted);
+        }
+        @media (max-width: 480px) {
+            .auditor-card { padding: 1.25rem 1.5rem; gap: 1rem; }
+            .auditor-avatar { width: 72px; height: 72px; }
+        }
+
+        /* Events timeline */
+        .events-timeline .section-header { margin-bottom: 2rem; }
+        .timeline-roadmap { width: 100%; }
+        .timeline-founding {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto 2.5rem;
+            padding: 2rem;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(5, 83, 241, 0.08), rgba(0, 212, 170, 0.08));
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+        }
+        .timeline-founding::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(to right, var(--color-primary), var(--color-accent));
+        }
+        .timeline-founding-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 80px;
+            height: 80px;
+            margin-bottom: 1rem;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+            color: white;
+            box-shadow: 0 0 30px rgba(5, 83, 241, 0.3);
+        }
+        .timeline-founding-year {
+            margin-bottom: 0.5rem;
+            font-family: var(--font-heading);
+            font-size: 3rem;
+            font-weight: 800;
+            line-height: 1.1;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .timeline-founding-title {
+            margin-bottom: 0.5rem;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--color-text);
+        }
+        .timeline-founding-description {
+            max-width: 600px;
+            margin: 0 auto;
+            color: var(--color-text-muted);
+            line-height: 1.7;
+        }
+        .timeline {
+            position: relative;
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 2.5rem 0 2rem;
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 4px;
+            border-radius: 2px;
+            background: linear-gradient(to bottom, var(--color-primary), var(--color-accent), var(--color-primary));
+            transform: translateX(-50%);
+        }
+        .timeline-item {
+            position: relative;
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 2.5rem;
+        }
+        .timeline-item:last-child { margin-bottom: 0; }
+        .timeline-item:nth-child(odd) {
+            flex-direction: row;
+            padding-right: calc(50% + 2rem);
+        }
+        .timeline-item:nth-child(even) {
+            flex-direction: row-reverse;
+            padding-left: calc(50% + 2rem);
+        }
+        .timeline-item:nth-child(even) .timeline-content { text-align: right; }
+        .timeline-marker {
+            position: absolute;
+            top: 0.5rem;
+            left: 50%;
+            z-index: 2;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--color-bg);
+            border: 4px solid var(--color-primary);
+            box-shadow: 0 0 0 4px var(--color-bg), 0 0 20px rgba(5, 83, 241, 0.4);
+            transform: translateX(-50%);
+            transition: all var(--transition-base);
+        }
+        .timeline-item:hover .timeline-marker {
+            transform: translateX(-50%) scale(1.2);
+            box-shadow: 0 0 0 4px var(--color-bg), 0 0 30px rgba(5, 83, 241, 0.6);
+            border-color: var(--color-accent);
+        }
+        .timeline-year {
+            position: absolute;
+            top: -1.9rem;
+            left: 50%;
+            z-index: 1;
+            padding: 0.25rem 0.75rem;
+            font-family: var(--font-heading);
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--color-primary);
+            background: var(--color-bg);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-full);
+            white-space: nowrap;
+            transform: translateX(-50%);
+        }
+        .timeline-content {
+            flex: 1;
+            max-width: 370px;
+            padding: 1.5rem;
+            background: var(--color-bg-card);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-xl);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            transition: all var(--transition-base);
+        }
+        .timeline-item:nth-child(odd) .timeline-content { margin-left: auto; }
+        .timeline-item:nth-child(even) .timeline-content { margin-right: auto; }
+        .timeline-content:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-xl);
+            border-color: var(--color-border-strong);
+        }
+        .timeline-content.has-image { overflow: hidden; }
+        .timeline-image {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            margin-bottom: 1rem;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+        }
+        .timeline-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform var(--transition-slow);
+        }
+        .timeline-content:hover .timeline-image img { transform: scale(1.05); }
+        .timeline-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-bottom: 0.75rem;
+        }
+        .timeline-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: var(--color-text);
+        }
+        .timeline-category {
+            flex-shrink: 0;
+            padding: 0.25rem 0.75rem;
+            font-size: 0.6875rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            border-radius: var(--radius-full);
+            white-space: nowrap;
+        }
+        .timeline-category.pilot { background: rgba(5, 83, 241, 0.15); color: var(--color-primary); }
+        .timeline-category.academic { background: rgba(0, 212, 170, 0.15); color: var(--color-success); }
+        .timeline-category.social { background: rgba(249, 115, 22, 0.15); color: var(--color-warning); }
+        .timeline-category.service { background: rgba(236, 72, 153, 0.15); color: #ec4899; }
+        [data-theme="dark"] .timeline-category.pilot { color: var(--color-primary-light); }
+        .timeline-date {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.375rem;
+            margin-bottom: 0.75rem;
+            font-size: 0.8125rem;
+            color: var(--color-text-muted);
+        }
+        .timeline-date svg { width: 14px; height: 14px; }
+        .timeline-description {
+            margin: 0;
+            max-width: none;
+            font-size: 0.875rem;
+            line-height: 1.6;
+            color: var(--color-text-muted);
+        }
+        .timeline-scroll-indicator {
+            padding: 1.5rem;
+            text-align: center;
+            font-size: 0.875rem;
+            color: var(--color-text-muted);
+            animation: bounce 2s infinite;
+        }
+        .timeline-scroll-indicator p { margin: 0 auto; }
+        .timeline-scroll-indicator svg {
+            display: inline-block;
+            width: 24px;
+            height: 24px;
+            margin-top: 0.5rem;
+        }
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+        @media (max-width: 768px) {
+            .timeline::before { left: 20px; }
+            .timeline-item,
+            .timeline-item:nth-child(odd),
+            .timeline-item:nth-child(even) {
+                flex-direction: column;
+                padding-left: 60px;
+                padding-right: 0;
+                text-align: left;
+            }
+            .timeline-item:nth-child(odd) .timeline-content,
+            .timeline-item:nth-child(even) .timeline-content {
+                margin-left: 0;
+                margin-right: 0;
+                max-width: none;
+                text-align: left;
+            }
+            .timeline-marker { left: 20px; }
+            .timeline-year { display: none; }
+            .timeline-founding { padding: 1.5rem 1.25rem; }
+            .timeline-founding-icon { width: 64px; height: 64px; }
+            .timeline-founding-year { font-size: 2.5rem; }
+            .timeline-founding-title { font-size: 1.25rem; }
+            .timeline-header { flex-wrap: wrap; gap: 0.5rem; }
+        }
+        .gallery-section {
+            margin-top: 4rem;
+            padding-top: 3rem;
+            border-top: 1px solid var(--color-border);
+        }
+
+        /* Magazine (Vizhuthuhal) */
+        .vizhuthuhal {
+            position: relative;
+            padding: clamp(4rem, 8vw, 6rem) 0;
+            background: radial-gradient(ellipse at top, rgba(5, 83, 241, 0.08), transparent 62%);
+        }
+        .vizhuthuhal-content {
+            max-width: 720px;
+            margin: 0 auto;
+            padding: clamp(2rem, 5vw, 3rem) clamp(1.25rem, 4vw, 2.5rem);
+            text-align: center;
+            background: var(--color-bg-card);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-xl);
+            box-shadow: var(--shadow-lg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+        .vizhuthuhal-title {
+            margin-bottom: 0.75rem;
+            font-size: clamp(2rem, 1.5rem + 2.5vw, 3rem);
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .vizhuthuhal-content > p {
+            max-width: 55ch;
+            margin: 0 auto 2rem;
+            color: var(--color-text-muted);
+        }
+        .vizhuthuhal-book {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+        }
+        .vizhuthuhal-book img {
+            width: auto;
+            max-width: 100%;
+            max-height: 340px;
+            height: auto;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-2xl);
+            transition: transform var(--transition-base);
+        }
+        .vizhuthuhal-book img:hover { transform: translateY(-6px) rotate(-1deg); }
+        .vizhuthuhal-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.625rem;
+            padding: 0.875rem 1.75rem;
+            font-size: 0.9375rem;
+            font-weight: 600;
+            color: white;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+            border-radius: var(--radius-full);
+            box-shadow: var(--shadow-md), var(--shadow-glow);
+            transition: all var(--transition-base);
+        }
+        .vizhuthuhal-link:hover {
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg), var(--shadow-glow-strong);
+        }
+        @media (max-width: 480px) {
+            .vizhuthuhal-book img { max-height: 260px; }
+        }
+
+        /* Past papers tabs & cards */
+        .past-papers-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+        }
+        .past-papers-tab {
+            padding: 0.75rem 1.5rem;
+            font-family: var(--font-heading);
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--color-text-muted);
+            background: var(--color-bg-elevated);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-full);
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all var(--transition-fast);
+        }
+        .past-papers-tab:hover {
+            color: var(--color-primary);
+            border-color: var(--color-primary);
+            background: var(--color-bg-card);
+        }
+        .past-papers-tab.active {
+            color: white;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+            border-color: transparent;
+            box-shadow: var(--shadow-md), var(--shadow-glow);
+        }
+        .past-papers-tab:focus-visible {
+            outline: 2px solid var(--color-focus);
+            outline-offset: 3px;
+        }
+        .past-papers-panel { animation: pastPapersFadeIn 0.3s ease-out; }
+        .past-papers-panel.active { display: block; }
+        @keyframes pastPapersFadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .past-papers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 360px));
+            justify-content: center;
+            gap: 1.5rem;
+            padding: 0.5rem 0 0;
+        }
+        .past-papers-grid .past-paper-card {
+            position: relative;
+            width: 100%;
+            max-width: none;
+            margin: 0;
+            border-radius: var(--radius-xl);
+            background: var(--color-bg-card);
+            border: 1px solid var(--color-border);
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            transform-origin: center;
+            transition: transform var(--transition-base), box-shadow var(--transition-base), border-color var(--transition-base);
+        }
+        .past-papers-grid .past-paper-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
+        }
+        .past-papers-grid .past-paper-card:nth-child(n) {
+            z-index: auto;
+            opacity: 1;
+            transform: none;
+        }
+        .past-papers-grid .past-paper-card:hover {
+            z-index: auto;
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-xl), var(--shadow-glow);
+            border-color: var(--color-primary);
+        }
+        .past-paper-card-link {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.875rem;
+            width: 100%;
+            padding: 2rem 1.5rem 1.75rem;
+            text-align: center;
+            color: var(--color-text);
+        }
+        .past-paper-card-link:hover { color: var(--color-text); }
+        .past-paper-card-title {
+            font-family: var(--font-heading);
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: var(--color-text);
+        }
+        .past-paper-card-bar,
+        .past-paper-card-circle { display: none; }
+        .past-paper-card-year {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--color-primary);
+            background: rgba(5, 83, 241, 0.1);
+            border-radius: var(--radius-full);
+        }
+        .past-paper-card-footer {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            margin-top: 0.25rem;
+            padding: 0;
+            background: transparent;
+            border-top: none;
+        }
+        .past-paper-card-drive-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: rgba(5, 83, 241, 0.1);
+            color: var(--color-primary);
+            transition: all var(--transition-base);
+        }
+        .past-paper-card-cta {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--color-primary);
+            transition: color var(--transition-base);
+        }
+        .past-paper-card:hover .past-paper-card-drive-badge {
+            background: var(--color-primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+        .past-paper-card:hover .past-paper-card-cta { color: var(--color-primary-dark); }
+        [data-theme="dark"] .past-paper-card-year,
+        [data-theme="dark"] .past-paper-card-drive-badge { background: rgba(61, 124, 255, 0.2); color: var(--color-primary-light); }
+        [data-theme="dark"] .past-paper-card:hover .past-paper-card-drive-badge { background: var(--color-primary); color: white; }
+        [data-theme="dark"] .past-paper-card:hover .past-paper-card-cta { color: var(--color-primary-light); }
+        @media (max-width: 600px) {
+            .past-papers-grid { grid-template-columns: 1fr; }
+            .past-papers-grid .past-paper-card { max-width: 420px; margin: 0 auto; }
+        }
+        .papers-note {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            max-width: 800px;
+            margin: 2rem auto 0;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, rgba(5, 83, 241, 0.05), rgba(0, 212, 170, 0.05));
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-lg);
+        }
+        .papers-note svg {
+            flex-shrink: 0;
+            margin-top: 0.125rem;
+            color: var(--color-primary);
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+        .papers-note p {
+            margin: 0;
+            max-width: none;
+            font-size: 0.9375rem;
+            line-height: 1.6;
+            color: var(--color-text-muted);
+        }
+
+        /* Testimonials carousel */
+        .testimonial-carousel {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+            overflow: hidden;
+        }
+        .testimonial-track {
+            display: flex;
+            transition: transform var(--transition-slow);
+            will-change: transform;
+        }
+        .testimonial-slide {
+            display: flex;
+            flex: 0 0 100%;
+            min-width: 100%;
+            padding: 0 1rem;
+            box-sizing: border-box;
+        }
+        .testimonial-card {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            background: var(--color-bg-card);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            transition: all var(--transition-base);
+        }
+        .testimonial-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
+        }
+        [data-theme="dark"] .testimonial-card {
+            border-color: var(--color-border-strong);
+            box-shadow: var(--shadow-lg);
+        }
+        .testimonial-avatar {
+            width: 72px;
+            height: 72px;
+            margin: 0 auto 1.5rem;
+            padding: 3px;
+            border: 3px solid var(--color-primary);
+            border-radius: 50%;
+            background: var(--color-bg-elevated);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+        }
+        .testimonial-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+        .testimonial-content { text-align: center; }
+        .testimonial-content > p:not(.testimonial-cite) {
+            max-width: none;
+            margin: 0 auto 1.5rem;
+            font-size: 1.0625rem;
+            font-style: italic;
+            line-height: 1.8;
+            color: var(--color-text);
+        }
+        .testimonial-cite {
+            max-width: none;
+            margin: 0;
+            font-size: 0.875rem;
+            font-weight: 600;
+            line-height: 1.5;
+            color: var(--color-text);
+        }
+        .testimonial-cite strong {
+            display: block;
+            margin-bottom: 0.25rem;
+            color: var(--color-text);
+        }
+        .testimonial-cite span {
+            font-weight: 400;
+            color: var(--color-text-muted);
+        }
+        .testimonial-nav {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        .testimonial-nav-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            color: var(--color-text);
+            background: var(--color-bg-card);
+            border: 1px solid var(--color-border);
+            transition: all var(--transition-fast);
+        }
+        .testimonial-nav-btn:hover {
+            color: white;
+            background: var(--color-primary);
+            border-color: var(--color-primary);
+            transform: scale(1.1);
+        }
+        .testimonial-nav-btn:focus-visible {
+            outline: 2px solid var(--color-focus);
+            outline-offset: 3px;
+        }
+        [data-theme="dark"] .testimonial-nav-btn {
+            background: var(--color-bg-elevated);
+            border-color: var(--color-border-strong);
+        }
+        .testimonial-dots {
+            display: flex;
+            gap: 0.5rem;
+        }
+        .testimonial-dot {
+            width: 10px;
+            height: 10px;
+            padding: 0;
+            border: none;
+            border-radius: 50%;
+            background: var(--color-border-strong);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+        .testimonial-dot:hover { background: var(--color-primary); transform: scale(1.2); }
+        .testimonial-dot.active { background: var(--color-primary); transform: scale(1.3); }
+        .testimonial-dot:focus-visible {
+            outline: 2px solid var(--color-focus);
+            outline-offset: 3px;
+        }
+        @media (max-width: 768px) {
+            .testimonial-card { padding: 2rem 1.25rem; }
+            .testimonial-content > p:not(.testimonial-cite) { font-size: 1rem; line-height: 1.7; }
+            .testimonial-avatar { width: 64px; height: 64px; }
+            .testimonial-nav-btn { width: 42px; height: 42px; }
+        }
+        @media (max-width: 480px) {
+            .testimonial-slide { padding: 0 0.5rem; }
+            .testimonial-card { padding: 1.75rem 1rem; }
+            .testimonial-content > p:not(.testimonial-cite) { font-size: 0.9375rem; }
+            .testimonial-nav { gap: 1rem; margin-top: 1.5rem; }
+            .testimonial-nav-btn { width: 38px; height: 38px; }
+            .testimonial-dot { width: 8px; height: 8px; }
+        }
+
+        /* Form validation helpers */
+        .required { color: var(--color-error); }
+        .form-error {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+        }
+        .form-error-message { flex: 1; }
+        .form-error-close {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            width: 20px;
+            height: 20px;
+            color: inherit;
+            border-radius: 50%;
+            transition: background var(--transition-fast);
+        }
+        .form-error-close:hover { background: rgba(220, 38, 38, 0.1); }
     </style>
     <!-- Inline theme initialization to prevent FOUC -->
     <script>
@@ -537,7 +1643,6 @@
 <body>
     <a href="#main-content" class="skip-link">Skip to main content</a>
     <div class="theme-transition" aria-hidden="true"></div>
-    <div id="tsparticles" aria-hidden="true"></div>
     <header class="header" role="banner" data-header>
         <div class="header-inner">
             <a href="/" class="logo" aria-label="TDUSA - Home">
@@ -570,14 +1675,14 @@
             <div class="hero-bg" aria-hidden="true"><div class="hero-gradient"></div><div class="hero-grid" aria-hidden="true"></div><div class="hero-orbs" aria-hidden="true"><div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div></div></div>
             <div class="container hero-content">
                 <div class="hero-text" data-animate="fade-up">
-                    <p class="hero-badge" data-animate="fade-up" data-delay="100"><span class="badge-dot" aria-hidden="true"></span>Non-Profit Organization · Est. 1994 · Trincomalee District</p>
-                    <h1 id="hero-title" data-animate="fade-up" data-delay="200">Trincomalee District University Students' <span class="text-gradient">Association</span></h1>
+                    <p class="hero-badge" data-animate="fade-up" data-delay="100"><span class="badge-dot" aria-hidden="true"></span>Non-Profit Organization · Est. 1995 · Trincomalee District</p>
+                    <h1 id="hero-title" data-animate="fade-up" data-delay="200">Trincomalee District<br>University Students'<br>Association</h1>
                     <div class="hero-typewriter" data-animate="fade-up" data-delay="300" aria-live="polite">
-                        <span class="typewriter-static">32 YEARS OF </span><span class="typewriter-text" id="typewriter-text">EXCELLENCE</span>
+                        <span class="typewriter-static">31 YEARS OF </span><span class="typewriter-text" id="typewriter-text">EXCELLENCE</span>
                     </div>
                     <p class="hero-subtitle" data-animate="fade-up" data-delay="400">Empowering youth from Trincomalee through education, leadership development, community engagement, and pilot exam preparation. Building bridges between university students and opportunities.</p>
                     <div class="hero-actions" data-animate="fade-up" data-delay="500"><a href="#pilot-exam" class="btn btn-primary btn-lg" id="check-results-btn"><span>Check Pilot Exam Results</span><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M9 11l3 3L22 4"/></svg></a><a href="#about" class="btn btn-outline btn-lg"><span>Why Join TDUSA</span><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M5 12h14M12 5l7 7-7 7"/></svg></a></div>
-                    <div class="hero-stats" data-animate="fade-up" data-delay="600" role="list" aria-label="Key statistics"><div class="stat" role="listitem"><span class="stat-value" data-count="500">0</span><span class="stat-label">Active Members</span></div><div class="stat" role="listitem"><span class="stat-value" data-count="50">0</span><span class="stat-label">Events Hosted</span></div><div class="stat" role="listitem"><span class="stat-value" data-count="15">0</span><span class="stat-label">Universities</span></div><div class="stat" role="listitem"><span class="stat-value" data-count="10">0</span><span class="stat-label">Years of Service</span></div></div>
+                    <div class="hero-stats" data-animate="fade-up" data-delay="600" role="list" aria-label="Key statistics"><div class="stat" role="listitem"><span class="stat-value" data-count="800" data-suffix="+">0</span><span class="stat-label">Active Members</span></div><div class="stat" role="listitem"><span class="stat-value" data-count="25" data-suffix="+">0</span><span class="stat-label">Annual Events</span></div><div class="stat" role="listitem"><span class="stat-value" data-count="15" data-suffix="+">0</span><span class="stat-label">Universities</span></div><div class="stat" role="listitem"><span class="stat-value" data-count="30" data-suffix="+">0</span><span class="stat-label">Years of Service</span></div></div>
                 </div>
                 <div class="hero-visual" data-animate="fade-up" data-delay="300" aria-hidden="true">
                     <div class="hero-illustration"><div class="illustration-bg"><div class="illustration-shape shape-1"></div><div class="illustration-shape shape-2"></div><div class="illustration-shape shape-3"></div></div><div class="illustration-content"><div class="illustration-card card-1"><div class="card-icon"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M12 3L1 9l11 6 9-4.91V17h2V9L12 3z"/></svg></div><div class="card-text"><h4>Leadership Programs</h4><p>Developing future leaders</p></div></div><div class="illustration-card card-2"><div class="card-icon"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path fill="none" stroke="currentColor" stroke-width="2" d="M23 21v-2a4 4 0 0 0-3-3.87"/><path fill="none" stroke="currentColor" stroke-width="2" d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><div class="card-text"><h4>Student Network</h4><p>Connect across 15+ universities</p></div></div><div class="illustration-card card-3"><div class="card-icon"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path fill="currentColor" d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline fill="none" stroke="currentColor" stroke-width="2" points="22 4 12 14.01 9 11.01"/></svg></div><div class="card-text"><h4>Pilot Exam Prep</h4><p>Results, guidance &amp; resources</p></div></div></div><div class="illustration-accent"></div></div>
@@ -588,14 +1693,14 @@
 
         <!-- About Section -->
         <section id="about" class="section about" aria-labelledby="about-title">
-            <div class="container"><div class="section-header" data-animate="fade-up"><span class="section-tag">Who We Are</span><h2 id="about-title" class="section-title">Empowering Trincomalee's<br>University Students</h2><p class="section-description">TDUSA is a non-profit organization dedicated to uniting and empowering university students from Trincomalee District, Sri Lanka. <strong>Established in 1994</strong> — <span class="highlight">32 years of excellence</span> in bridging gaps and creating opportunities for students.</p></div>
-                <div class="about-grid"><div class="about-content" data-animate="fade-up" data-delay="100"><div class="about-text"><h3>Our Mission</h3><p>To create a vibrant community where every university student from Trincomalee District can access quality education resources, leadership opportunities, and a supportive network that extends beyond graduation.</p><p>We believe that <strong>education is the catalyst for transformation</strong>. By fostering collaboration between students, alumni, and institutions, we're building pathways to success for the next generation of leaders from our district.</p><h3 style="margin-top: 2rem;">What We Do</h3><ul style="margin-top: 1rem;"><li><strong>Pilot Exam Support:</strong> Conduct pilot exams and publish results for A/L students</li><li><strong>Leadership Development:</strong> Workshops, seminars, and mentorship programs</li><li><strong>Career Guidance:</strong> Job fairs, CV workshops, and alumni networking</li><li><strong>Community Service:</strong> Blood donations, environmental drives, social services</li><li><strong>Cultural Preservation:</strong> Events celebrating Trincomalee's heritage</li><li><strong>Academic Excellence:</strong> Study groups, resource sharing, exam preparation</li></ul></div><div class="about-values" role="list" aria-label="Core values"><article class="value-card" role="listitem" data-animate="fade-up" data-delay="200"><div class="value-icon"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></div><h4>Compassion</h4><p>We care deeply about every student's journey and well-being</p></article><article class="value-card" role="listitem" data-animate="fade-up" data-delay="300"><div class="value-icon"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div><h4>Excellence</h4><p>Striving for the highest standards in everything we do</p></article><article class="value-card" role="listitem" data-animate="fade-up" data-delay="400"><div class="value-icon"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><h4>Community</h4><p>Building lasting connections that span generations</p></article><article class="value-card" role="listitem" data-animate="fade-up" data-delay="500"><div class="value-icon"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div><h4>Innovation</h4><p>Embracing new ideas to solve old challenges</p></article></div></div><div class="about-visual" data-animate="fade-up" data-delay="200" aria-hidden="true"><div class="about-image-wrapper"><div class="about-image-bg"></div><img src="/assets/about-illustration.svg" alt="TDUSA community illustration" class="about-image" loading="lazy"><div class="about-float-card float-card-1"><span class="float-number">500+</span><span class="float-text">Active Members</span></div><div class="about-float-card float-card-2"><span class="float-number">15</span><span class="float-text">Universities</span></div><div class="about-float-card float-card-3"><span class="float-number">10+</span><span class="float-text">Years Impact</span></div></div></div></div></div>
+            <div class="container"><div class="section-header" data-animate="fade-up"><span class="section-tag">Who We Are</span><h2 id="about-title" class="section-title">Empowering Trincomalee's<br>University Students</h2><p class="section-description">TDUSA is a non-profit organization dedicated to uniting and empowering university students from Trincomalee District, Sri Lanka. Since our establishment, we have been bridging gaps and creating opportunities for students across the district.</p></div>
+                <div class="about-grid"><div class="about-content" data-animate="fade-up" data-delay="100"><div class="about-text"><h3>Our Mission</h3><p>To create a vibrant community where every university student from Trincomalee District can access quality education resources, leadership opportunities, and a supportive network that extends beyond graduation.</p><p>We believe that <strong>education is the catalyst for transformation</strong>. By fostering collaboration between students, alumni, and institutions, we're building pathways to success for the next generation of leaders from our district.</p><h3 style="margin-top: 2rem;">What We Do</h3><ul style="margin-top: 1rem;"><li><strong>Pilot Exam Support:</strong> Conduct pilot exams and publish results for A/L students</li><li><strong>O/L Seminar Series:</strong> Weekend seminars for rural schools before the O/L examination</li><li><strong>Vizhithiru:</strong> Teaching sessions for Grade 10 and 11 students in rural schools</li><li><strong>Community Service:</strong> Blood donation camps, environmental drives, and social services</li><li><strong>Cultural Events:</strong> Pongal Vizha, Kurunahai Ula, and annual get-togethers</li><li><strong>Vizhuthugal:</strong> Financial support for students facing hardship</li></ul></div><div class="about-values" role="list" aria-label="Core values"><article class="value-card" role="listitem" data-animate="fade-up" data-delay="200"><div class="value-icon"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></div><h4>Compassion</h4><p>We care deeply about every student's journey and well-being</p></article><article class="value-card" role="listitem" data-animate="fade-up" data-delay="300"><div class="value-icon"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div><h4>Excellence</h4><p>Striving for the highest standards in everything we do</p></article><article class="value-card" role="listitem" data-animate="fade-up" data-delay="400"><div class="value-icon"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><h4>Community</h4><p>Building lasting connections that span generations</p></article><article class="value-card" role="listitem" data-animate="fade-up" data-delay="500"><div class="value-icon"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div><h4>Innovation</h4><p>Embracing new ideas to solve old challenges</p></article></div></div><div class="about-visual" data-animate="fade-up" data-delay="200" aria-hidden="true"><div class="about-image-wrapper"><div class="about-image-bg"></div><img src="/assets/about-illustration.svg" alt="TDUSA community illustration" class="about-image" loading="lazy"><div class="about-float-card float-card-1"><span class="float-number">800+</span><span class="float-text">Active Members</span></div><div class="about-float-card float-card-2"><span class="float-number">15</span><span class="float-text">Universities</span></div><div class="about-float-card float-card-3"><span class="float-number">30+</span><span class="float-text">Years of Service</span></div></div></div></div></div>
         </section>
 
         <!-- Pilot Exam Results Section -->
         <section id="pilot-exam" class="section pilot-exam" aria-labelledby="pilot-title">
-            <div class="container"><div class="section-header" data-animate="fade-up"><span class="section-tag">Results</span><h2 id="pilot-title" class="section-title">TDUSA Pilot Exam Results</h2><p class="section-description">Check your pilot exam results by selecting your stream and entering your index number. Results include marks, Z-Score, and Rank.</p></div>
-                <div class="pilot-exam-card" data-animate="fade-up" data-delay="100"><div class="pilot-exam-header"><div class="pilot-exam-icon"><svg viewBox="0 0 24 24" width="48" height="48" aria-hidden="true"><path fill="currentColor" d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline fill="none" stroke="currentColor" stroke-width="2" points="14 2 14 8 20 8"/><line fill="none" stroke="currentColor" stroke-width="2" x1="16" y1="13" x2="8" y2="13"/><line fill="none" stroke="currentColor" stroke-width="2" x1="16" y1="17" x2="8" y2="17"/><polyline fill="none" stroke="currentColor" stroke-width="2" points="10 9 9 9 8 9"/></svg></div><h3>TDUSA Pilot Exam <span data-pilot-exam-year>2025</span></h3><p>Select your stream and enter your index number to view your results</p></div><form class="pilot-exam-form" id="pilot-exam-form" novalidate><div class="form-row"><div class="form-group"><label for="exam-stream">Stream <span class="required" aria-hidden="true">*</span></label><select id="exam-stream" name="examStream" required><option value="">Select your stream</option><option value="Bio">Biology</option><option value="Maths">Physical Science</option><option value="Commerce">Commerce</option><option value="BioTechnology">Bio Technology</option><option value="ETechnology">Engineering Technology</option><option value="Arts">Arts</option></select><span class="form-error" aria-live="polite"></span></div><div class="form-group"><label for="index-number">Index Number <span class="required" aria-hidden="true">*</span></label><input type="text" id="index-number" name="indexNumber" required inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" placeholder="Enter your index number (e.g., 20251234)"><span class="form-error" aria-live="polite"></span></div></div><button type="submit" class="btn btn-primary btn-lg btn-full" id="check-results-submit"><span>Check Results</span><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M9 11l3 3L22 4"/></svg></button></form><div class="pilot-exam-result" id="pilot-exam-result" hidden></div><div class="pilot-exam-info"><h4>About TDUSA Pilot Exams</h4><ul><li>Conducted annually for A/L students in Trincomalee District</li><li>Covers streams: Biology, Physical Science, Commerce, Bio Technology, Engineering Technology, Arts</li><li>Results include marks, Z-Score calculation, and district ranking</li><li>Helps students gauge their preparation for final exams</li><li>Free for all TDUSA members</li></ul></div>
+            <div class="container"><div class="section-header" data-animate="fade-up"><span class="section-tag">Results</span><h2 id="pilot-title" class="section-title">TDUSA Pilot Exam Results</h2><p class="section-description">Check your pilot exam results by selecting your stream and entering your index number. Results include subject grades, Z-Score, and District Rank.</p></div>
+                <div class="pilot-exam-card" data-animate="fade-up" data-delay="100"><div class="pilot-exam-header"><div class="pilot-exam-icon"><svg viewBox="0 0 24 24" width="48" height="48" aria-hidden="true"><path fill="currentColor" d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline fill="none" stroke="currentColor" stroke-width="2" points="14 2 14 8 20 8"/><line fill="none" stroke="currentColor" stroke-width="2" x1="16" y1="13" x2="8" y2="13"/><line fill="none" stroke="currentColor" stroke-width="2" x1="16" y1="17" x2="8" y2="17"/><polyline fill="none" stroke="currentColor" stroke-width="2" points="10 9 9 9 8 9"/></svg></div><h3>TDUSA Pilot Exam <span data-pilot-exam-year>2025</span></h3><p>Select your stream and enter your index number to view your results</p></div><form class="pilot-exam-form" id="pilot-exam-form" novalidate><div class="form-row"><div class="form-group"><label for="exam-stream">Stream <span class="required" aria-hidden="true">*</span></label><select id="exam-stream" name="examStream" required><option value="">Select your stream</option><option value="Bio">Biology</option><option value="Maths">Physical Science</option><option value="Commerce">Commerce</option><option value="BioTechnology">Bio Technology</option><option value="ETechnology">Engineering Technology</option><option value="Arts">Arts</option></select><span class="form-error" aria-live="polite"></span></div><div class="form-group"><label for="index-number">Index Number <span class="required" aria-hidden="true">*</span></label><input type="text" id="index-number" name="indexNumber" required inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" placeholder="Enter your index number (e.g., 24602)"><span class="form-error" aria-live="polite"></span></div></div><button type="submit" class="btn btn-primary btn-lg btn-full" id="check-results-submit"><span>Check Results</span><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M9 11l3 3L22 4"/></svg></button></form><div class="pilot-exam-result" id="pilot-exam-result" hidden></div><div class="pilot-exam-info"><h4>About TDUSA Pilot Exams</h4><ul><li>Conducted annually for A/L students in Trincomalee District</li><li>Covers streams: Biology, Physical Science, Commerce, Bio Technology, Engineering Technology, Arts</li><li>Results include subject grades, Z-Score calculation, and district ranking</li><li>Helps students gauge their preparation for final exams</li><li>Free for all TDUSA members</li></ul></div>
                 <div class="pilot-exam-folder-note" data-animate="fade-up" data-delay="200">
                     <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline fill="none" stroke="currentColor" stroke-width="2" points="14 2 14 8 20 8"/></svg>
                     <p><strong>Pilot Exam Past Papers Folders:</strong> Add past papers to the respective Google Drive folders in the <a href="#past-papers">Past Papers section</a> above — each category (Maths &amp; Bio, Commerce, Arts, Technology) has its own dedicated folder.</p>
@@ -635,7 +1740,7 @@
                             </div>
                             <div class="form-group">
                                 <label for="modal-index-number">Index Number <span class="required" aria-hidden="true">*</span></label>
-                                <input type="text" id="modal-index-number" name="indexNumber" required inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" placeholder="Enter your index number (e.g., 20251234)">
+                                <input type="text" id="modal-index-number" name="indexNumber" required inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" placeholder="Enter your index number (e.g., 24602)">
                                 <span class="form-error" aria-live="polite"></span>
                             </div>
                             <button type="submit" class="btn btn-primary btn-lg btn-full"><span>Check Results</span><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M9 11l3 3L22 4"/></svg></button>
@@ -647,9 +1752,9 @@
             </div>
         </div>
 
-        <!-- Events - Vertical Timeline/Roadmap (1994 to Present) -->
+        <!-- Events - Vertical Timeline/Roadmap (1995 to Present) -->
         <section id="events" class="section events-timeline" aria-labelledby="events-title">
-            <div class="container"><div class="section-header" data-animate="fade-up"><span class="section-tag">Our Journey</span><h2 id="events-title" class="section-title">Events Timeline</h2><p class="section-description">From our founding in 1994 to today — explore the milestones, events, and memories that shaped TDUSA's journey over three decades.</p></div>
+            <div class="container"><div class="section-header" data-animate="fade-up"><span class="section-tag">Our Journey</span><h2 id="events-title" class="section-title">Events Timeline</h2><p class="section-description">From our founding in 1995 to today — explore the milestones, events, and memories that shaped TDUSA's journey over three decades.</p></div>
                 <div class="timeline-roadmap" role="list" aria-label="Events timeline roadmap" data-events-container></div>
                 <div class="gallery-section" data-animate="fade-up" data-delay="200"><h3 style="text-align: center; margin-bottom: 2rem; font-size: var(--text-2xl);">Photo Gallery</h3><div class="gallery-grid" role="list" data-gallery></div></div></div>
         </section>
@@ -665,7 +1770,7 @@
                                 <svg viewBox="0 0 24 24" width="32" height="32" aria-hidden="true"><path fill="currentColor" d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
                             </div>
                             <div class="stat-content">
-                                <span class="stat-value" data-count="800">0</span>
+                                <span class="stat-value" data-count="800" data-suffix="+">0</span>
                                 <span class="stat-label">MEMBERS</span>
                             </div>
                         </div>
@@ -677,7 +1782,7 @@
                                 <svg viewBox="0 0 24 24" width="32" height="32" aria-hidden="true"><path fill="currentColor" d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
                             </div>
                             <div class="stat-content">
-                                <span class="stat-value" data-count="25">0</span>
+                                <span class="stat-value" data-count="25" data-suffix="+">0</span>
                                 <span class="stat-label">ANNUAL EVENTS</span>
                             </div>
                         </div>
@@ -689,7 +1794,7 @@
                                 <svg viewBox="0 0 24 24" width="32" height="32" aria-hidden="true"><path fill="currentColor" d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
                             </div>
                             <div class="stat-content">
-                                <span class="stat-value" data-count="1994">1994</span>
+                                <span class="stat-value">1995</span>
                                 <span class="stat-label">SINCE</span>
                             </div>
                         </div>
@@ -709,25 +1814,25 @@
                     <!-- Executive Committee -->
                     <div class="structure-section">
                         <h3 class="structure-header">Executive Committee</h3>
-                        <div class="committee-tabs" role="tablist" aria-label="Committee years" style="margin-bottom: 1.5rem;"><button class="committee-tab active" role="tab" aria-selected="true" aria-controls="panel-exec-2026" data-year="2026">2026</button><button class="committee-tab" role="tab" aria-selected="false" aria-controls="panel-exec-2025" data-year="2025">2025</button><button class="committee-tab" role="tab" aria-selected="false" aria-controls="panel-exec-2024" data-year="2024">2024</button></div>
-                        <div class="committee-grid" role="tabpanel" id="panel-exec-2026" aria-label="2026 Executive Committee" data-committee-container></div>
-                        <div class="committee-grid" role="tabpanel" id="panel-exec-2025" aria-label="2025 Executive Committee" data-committee-container-2025 hidden></div>
+                        <div class="committee-tabs" role="tablist" aria-label="Committee years" style="margin-bottom: 1.5rem;"><button class="committee-tab active" role="tab" aria-selected="true" aria-controls="panel-exec-2025" data-year="2025">2025</button><button class="committee-tab" role="tab" aria-selected="false" aria-controls="panel-exec-2026" data-year="2026" hidden>2026</button><button class="committee-tab" role="tab" aria-selected="false" aria-controls="panel-exec-2024" data-year="2024" hidden>2024</button></div>
+                        <div class="committee-grid" role="tabpanel" id="panel-exec-2025" aria-label="2025 Executive Committee" data-committee-container-2025></div>
+                        <div class="committee-grid" role="tabpanel" id="panel-exec-2026" aria-label="2026 Executive Committee" data-committee-container hidden></div>
                         <div class="committee-grid" role="tabpanel" id="panel-exec-2024" aria-label="2024 Executive Committee" data-committee-container-2024 hidden></div>
                     </div>
 
                     <!-- Monitoring Committee & Auditor -->
                     <div class="structure-section monitoring-committee-section">
                         <h3 class="structure-header">Monitoring Committee &amp; Auditor</h3>
-                        <div class="committee-tabs" role="tablist" aria-label="Monitoring Committee years" style="margin-bottom: 1.5rem;"><button class="committee-tab active" role="tab" aria-selected="true" aria-controls="panel-mc-2026" data-year="2026" data-committee-type="monitoring">2026</button><button class="committee-tab" role="tab" aria-selected="false" aria-controls="panel-mc-2025" data-year="2025" data-committee-type="monitoring">2025</button><button class="committee-tab" role="tab" aria-selected="false" aria-controls="panel-mc-2024" data-year="2024" data-committee-type="monitoring">2024</button></div>
-                        <div class="committee-grid" role="tabpanel" id="panel-mc-2026" aria-label="2026 Monitoring Committee" data-monitoring-container></div>
-                        <div class="committee-grid" role="tabpanel" id="panel-mc-2025" aria-label="2025 Monitoring Committee" data-monitoring-container-2025 hidden></div>
+                        <div class="committee-tabs" role="tablist" aria-label="Monitoring Committee years" style="margin-bottom: 1.5rem;"><button class="committee-tab active" role="tab" aria-selected="true" aria-controls="panel-mc-2025" data-year="2025" data-committee-type="monitoring">2025</button><button class="committee-tab" role="tab" aria-selected="false" aria-controls="panel-mc-2026" data-year="2026" data-committee-type="monitoring" hidden>2026</button><button class="committee-tab" role="tab" aria-selected="false" aria-controls="panel-mc-2024" data-year="2024" data-committee-type="monitoring" hidden>2024</button></div>
+                        <div class="committee-grid" role="tabpanel" id="panel-mc-2025" aria-label="2025 Monitoring Committee" data-monitoring-container-2025></div>
+                        <div class="committee-grid" role="tabpanel" id="panel-mc-2026" aria-label="2026 Monitoring Committee" data-monitoring-container hidden></div>
                         <div class="committee-grid" role="tabpanel" id="panel-mc-2024" aria-label="2024 Monitoring Committee" data-monitoring-container-2024 hidden></div>
                     </div>
 
                     <!-- Auditor -->
                     <div class="structure-section auditor-section">
                         <h3 class="structure-header">Auditor</h3>
-                        <div class="auditor-card" data-auditor-container></div>
+                        <div class="auditor-container" data-auditor-container></div>
                     </div>
                 </div>
             </div>
@@ -740,7 +1845,7 @@
                     <h2 id="vizhuthuhal-title" class="vizhuthuhal-title">THIGAZHOZHI</h2>
                     <p style="font-size: var(--text-lg); color: var(--color-text-muted); margin-bottom: 2rem;">TDUSA's Annual Magazine - A collection of memories, achievements, and student voices</p>
                     <div class="vizhuthuhal-book">
-                        <img src="https://tdusaimages.blob.core.windows.net/eventimgs/book.gif" alt="TDUSA Magazine" loading="lazy" onerror="this.style.display='none';">
+                        <img src="/assets/images/magazine-cover.svg" alt="TDUSA Magazine" loading="lazy" onerror="this.style.display='none';">
                         <a href="https://drive.google.com/drive/folders/1M9Naha--CE4kdcpD_5UbjW8R2kJRGe3W?usp=sharing" target="_blank" rel="noopener noreferrer" class="vizhuthuhal-link"><span>GET YOUR E-BOOK HERE</span><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline fill="none" stroke="currentColor" stroke-width="2" points="14 2 14 8 20 8"/></svg></a>
                     </div>
                 </div>
@@ -815,13 +1920,13 @@
 
         <!-- Contact Section -->
         <section id="contact" class="section contact" aria-labelledby="contact-title">
-            <div class="container"><div class="section-header" data-animate="fade-up"><span class="section-tag">Connect</span><h2 id="contact-title" class="section-title">Get In Touch</h2><p class="section-description">Have questions? Want to collaborate? We'd love to hear from you. Reach out and let's start a conversation.</p></div><div class="contact-grid"><div class="contact-info" data-animate="fade-up" data-delay="100"><div class="contact-card"><div class="contact-icon"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><h4>Visit Us</h4><address>TDUSA Office<br>Trincomalee District Secretariat<br>Inner Harbour Road<br>Trincomalee 31000, Sri Lanka</address></div><div class="contact-card"><div class="contact-icon"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div><h4>Call Us</h4><p><a href="tel:+94771234567">+94 77 123 4567</a><br><a href="tel:+94262223344">+94 26 222 3344</a></p></div><div class="contact-card"><div class="contact-icon"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline fill="none" stroke="currentColor" stroke-width="2" points="22,6 12,13 2,6"/></svg></div><h4>Email Us</h4><p><a href="mailto:info@tdusasl.com">info@tdusasl.com</a><br><a href="mailto:pilotexam@tdusasl.com">pilotexam@tdusasl.com</a></p></div><div class="contact-card map-card"><div class="contact-icon"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><h4>Our Location</h4><div class="map-embed"><iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3960.5!2d81.23!3d8.57!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ae5e8b8b8b8b8b%3A0x123456789!2sTrincomalee%20District%20Secretariat!5e0!3m2!1sen!2slk!4v123456789" width="100%" height="200" style="border:0; border-radius: var(--radius-md);" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="TDUSA Office Location - Trincomalee District Secretariat"></iframe></div></div></div><form class="contact-form" id="contact-form" data-animate="fade-up" data-delay="200" novalidate><div class="form-row"><div class="form-group"><label for="name">Full Name <span class="required" aria-hidden="true">*</span></label><input type="text" id="name" name="name" required autocomplete="name" placeholder="Your name" inputmode="text"><span class="form-error" aria-live="polite"></span></div><div class="form-group"><label for="email">Email Address <span class="required" aria-hidden="true">*</span></label><input type="email" id="email" name="email" required autocomplete="email" placeholder="you@university.edu"><span class="form-error" aria-live="polite"></span></div></div><div class="form-row"><div class="form-group"><label for="phone">Phone Number</label><input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="+94 XX XXX XXXX" inputmode="tel"><span class="form-error" aria-live="polite"></span></div><div class="form-group"><label for="university">University</label><select id="university" name="university" class="form-select" autocomplete="off"><option value="">Select your university</option><option value="eastern">Eastern University, Sri Lanka</option><option value="ruhuna">University of Ruhuna</option><option value="peradeniya">University of Peradeniya</option><option value="colombo">University of Colombo</option><option value="moratuwa">University of Moratuwa</option><option value="jayewardenepura">University of Sri Jayewardenepura</option><option value="kelaniya">University of Kelaniya</option><option value="sabaragamuwa">Sabaragamuwa University</option><option value="wayamba">Wayamba University</option><option value="rajrata">Rajarata University</option><option value="uvawellassa">Uva Wellassa University</option><option value="visual">University of the Visual &amp; Performing Arts</option><option value="other">Other</option></select><span class="form-error" aria-live="polite"></span></div></div><div class="form-group"><label for="subject">Subject <span class="required" aria-hidden="true">*</span></label><select id="subject" name="subject" class="form-select" required><option value="">Select a topic</option><option value="membership">Membership Inquiry</option><option value="pilot-exam">Pilot Exam Results</option><option value="events">Events &amp; Programs</option><option value="partnership">Partnership &amp; Sponsorship</option><option value="volunteer">Volunteer Opportunities</option><option value="media">Media &amp; Press</option><option value="other">Other</option></select><span class="form-error" aria-live="polite"></span></div><div class="form-group"><label for="message">Message <span class="required" aria-hidden="true">*</span></label><textarea id="message" name="message" class="form-textarea" rows="5" required placeholder="Tell us how we can help..."></textarea><span class="form-error" aria-live="polite"></span></div><button type="submit" class="btn btn-primary btn-lg btn-full"><span>Send Message</span><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></button><p class="form-note">We typically respond within 24-48 hours</p></form></div></div>
+            <div class="container"><div class="section-header" data-animate="fade-up"><span class="section-tag">Connect</span><h2 id="contact-title" class="section-title">Get In Touch</h2><p class="section-description">Have questions? Want to collaborate? We'd love to hear from you. Reach out and let's start a conversation.</p></div><div class="contact-grid"><div class="contact-info" data-animate="fade-up" data-delay="100"><div class="contact-card"><div class="contact-icon"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><h4>Visit Us</h4><address data-contact-address>Town Hall Premises<br>Dockyard Road<br>Trincomalee<br>Sri Lanka</address></div><div class="contact-card"><div class="contact-icon"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div><h4>Call Us</h4><p data-contact-phones><a href="tel:+94760075370">+94 76 007 5370</a></p></div><div class="contact-card"><div class="contact-icon"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline fill="none" stroke="currentColor" stroke-width="2" points="22,6 12,13 2,6"/></svg></div><h4>Email Us</h4><p data-contact-emails><a href="mailto:tdusa.sl@gmail.com">tdusa.sl@gmail.com</a></p></div><div class="contact-card map-card"><div class="contact-icon"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><h4>Our Location</h4><div class="map-embed"><iframe src="https://www.google.com/maps?q=Town+Hall+Premises,+Dockyard+Road,+Trincomalee,+Sri+Lanka&output=embed" width="100%" height="200" style="border:0; border-radius: var(--radius-md);" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="TDUSA Location - Town Hall Premises, Dockyard Road, Trincomalee" data-contact-map></iframe></div></div></div><form class="contact-form" id="contact-form" data-animate="fade-up" data-delay="200" novalidate><div class="form-row"><div class="form-group"><label for="name">Full Name <span class="required" aria-hidden="true">*</span></label><input type="text" id="name" name="name" required autocomplete="name" placeholder="Your name" inputmode="text"><span class="form-error" aria-live="polite"></span></div><div class="form-group"><label for="email">Email Address <span class="required" aria-hidden="true">*</span></label><input type="email" id="email" name="email" required autocomplete="email" placeholder="you@university.edu"><span class="form-error" aria-live="polite"></span></div></div><div class="form-row"><div class="form-group"><label for="phone">Phone Number</label><input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="+94 XX XXX XXXX" inputmode="tel"><span class="form-error" aria-live="polite"></span></div><div class="form-group"><label for="university">University</label><select id="university" name="university" class="form-select" autocomplete="off"><option value="">Select your university</option><option value="eastern">Eastern University, Sri Lanka</option><option value="ruhuna">University of Ruhuna</option><option value="peradeniya">University of Peradeniya</option><option value="colombo">University of Colombo</option><option value="moratuwa">University of Moratuwa</option><option value="jayewardenepura">University of Sri Jayewardenepura</option><option value="kelaniya">University of Kelaniya</option><option value="sabaragamuwa">Sabaragamuwa University</option><option value="wayamba">Wayamba University</option><option value="rajrata">Rajarata University</option><option value="uvawellassa">Uva Wellassa University</option><option value="visual">University of the Visual &amp; Performing Arts</option><option value="other">Other</option></select><span class="form-error" aria-live="polite"></span></div></div><div class="form-group"><label for="subject">Subject <span class="required" aria-hidden="true">*</span></label><select id="subject" name="subject" class="form-select" required><option value="">Select a topic</option><option value="membership">Membership Inquiry</option><option value="pilot-exam">Pilot Exam Results</option><option value="events">Events &amp; Programs</option><option value="partnership">Partnership &amp; Sponsorship</option><option value="volunteer">Volunteer Opportunities</option><option value="media">Media &amp; Press</option><option value="other">Other</option></select><span class="form-error" aria-live="polite"></span></div><div class="form-group"><label for="message">Message <span class="required" aria-hidden="true">*</span></label><textarea id="message" name="message" class="form-textarea" rows="5" required placeholder="Tell us how we can help..."></textarea><span class="form-error" aria-live="polite"></span></div><button type="submit" class="btn btn-primary btn-lg btn-full"><span>Send Message</span><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg></button><p class="form-note">We typically respond within 24-48 hours</p></form></div></div>
         </section>
 
             </main>
-    <footer class="footer" role="contentinfo"><div class="container"><div class="footer-grid"><div class="footer-brand" data-animate="fade-up"><a href="/" class="logo" aria-label="TDUSA - Home"><svg class="logo-icon" viewBox="0 0 244 307" aria-hidden="true" width="48" height="60"><path fill="currentColor" d="M20,15 a15,15 0 0 0 -13,8 h13 v0 a7,7 0 0 1 6,4 h9 a15,15 0 0 0 -14,-12 z m -14,10 a15,15 0 0 0 -1,4 15,15 0 0 0 1,4 h9 a7,7 0 0 1 -2,-4 7,7 0 0 1 2,-4 z m 20,6 a7,7 0 0 1 -6,4 7,7 0 0 1 0,0 h -13 a15,15 0 0 0 13,8 15,15 0 0 0 14,-12 z"/><path fill="currentColor" d="M65,15 a15,15 0 0 0 -13,8 h13 v0 a7,7 0 0 1 6,4 h9 a15,15 0 0 0 -14,-12 z m -14,10 a15,15 0 0 0 -1,4 15,15 0 0 0 1,4 h9 a7,7 0 0 1 -2,-4 7,7 0 0 1 2,-4 z m 20,6 a7,7 0 0 1 -6,4 7,7 0 0 1 0,0 h -13 a15,15 0 0 0 13,8 15,15 0 0 0 14,-12 z"/><path fill="currentColor" d="M110,15 a15,15 0 0 0 -13,8 h13 v0 a7,7 0 0 1 6,4 h9 a15,15 0 0 0 -14,-12 z m -14,10 a15,15 0 0 0 -1,4 15,15 0 0 0 1,4 h9 a7,7 0 0 1 -2,-4 7,7 0 0 1 2,-4 z m 20,6 a7,7 0 0 1 -6,4 7,7 0 0 1 0,0 h -13 a15,15 0 0 0 13,8 15,15 0 0 0 14,-12 z"/></svg><span class="logo-text"><span class="logo-main">TDUSA</span><span class="logo-tagline">Studies Determine Future</span></span></a><p>Empowering university students from Trincomalee District since 1994. Building leaders, creating opportunities, fostering community.</p><div class="social-links" role="list" aria-label="Social media links"><a href="https://facebook.com/tdusa" class="social-link" role="listitem" aria-label="Facebook" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a><a href="https://instagram.com/tdusasl" class="social-link" role="listitem" aria-label="Instagram" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 1 1 16 11.37z"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a><a href="https://linkedin.com/company/tdusa" class="social-link" role="listitem" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12" fill="currentColor"/><circle cx="4" cy="4" r="2" fill="currentColor"/></svg></a><a href="https://youtube.com/@tdusasl" class="social-link" role="listitem" aria-label="YouTube" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.33 29 29 0 0 0-.46-5.33z"/><polygon fill="currentColor" points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></svg></a><a href="https://github.com/tdusasl" class="social-link" role="listitem" aria-label="GitHub" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg></a></div></div><nav class="footer-nav" aria-label="Footer navigation"><div class="footer-nav-col" data-animate="fade-up" data-delay="100"><h4>Quick Links</h4><ul><li><a href="#about">About Us</a></li><li><a href="#structure">Committee</a></li><li><a href="#events">Events</a></li><li><a href="#past-papers">Past Papers</a></li><li><a href="#vizhuthuhal">Magazine</a></li><li><a href="#pilot-exam">Pilot Exam Results</a></li></ul></div><div class="footer-nav-col" data-animate="fade-up" data-delay="200"><h4>Resources</h4><ul><li><a href="#pilot-exam">Check Results</a></li><li><a href="#contact">Contact Us</a></li><li><a href="/admin.html">Admin Panel</a></li></ul></div><div class="footer-nav-col" data-animate="fade-up" data-delay="300"><h4>Legal</h4><ul><li><a href="/privacy">Privacy Policy</a></li><li><a href="/terms">Terms of Service</a></li><li><a href="/accessibility">Accessibility</a></li></ul></div></nav></div><div class="footer-bottom"><div class="footer-bottom-left" data-animate="fade-up"><p>&copy; <span data-footer-year>2025</span> TDUSA. All rights reserved. | Est. 1994 — 32 Years of Excellence</p><p class="footer-credit">Made with <span aria-hidden="true">♥</span> for Trincomalee students</p></div><div class="footer-bottom-right" data-animate="fade-up"><a href="https://github.com/tdusasl" target="_blank" rel="noopener noreferrer" class="github-link" aria-label="View on GitHub"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg><span>Open Source</span></a></div></div></footer>
+    <footer class="footer" role="contentinfo"><div class="container"><div class="footer-grid"><div class="footer-brand" data-animate="fade-up"><a href="/" class="logo" aria-label="TDUSA - Home"><svg class="logo-icon" viewBox="0 0 244 307" aria-hidden="true" width="48" height="60"><path fill="currentColor" d="M20,15 a15,15 0 0 0 -13,8 h13 v0 a7,7 0 0 1 6,4 h9 a15,15 0 0 0 -14,-12 z m -14,10 a15,15 0 0 0 -1,4 15,15 0 0 0 1,4 h9 a7,7 0 0 1 -2,-4 7,7 0 0 1 2,-4 z m 20,6 a7,7 0 0 1 -6,4 7,7 0 0 1 0,0 h -13 a15,15 0 0 0 13,8 15,15 0 0 0 14,-12 z"/><path fill="currentColor" d="M65,15 a15,15 0 0 0 -13,8 h13 v0 a7,7 0 0 1 6,4 h9 a15,15 0 0 0 -14,-12 z m -14,10 a15,15 0 0 0 -1,4 15,15 0 0 0 1,4 h9 a7,7 0 0 1 -2,-4 7,7 0 0 1 2,-4 z m 20,6 a7,7 0 0 1 -6,4 7,7 0 0 1 0,0 h -13 a15,15 0 0 0 13,8 15,15 0 0 0 14,-12 z"/><path fill="currentColor" d="M110,15 a15,15 0 0 0 -13,8 h13 v0 a7,7 0 0 1 6,4 h9 a15,15 0 0 0 -14,-12 z m -14,10 a15,15 0 0 0 -1,4 15,15 0 0 0 1,4 h9 a7,7 0 0 1 -2,-4 7,7 0 0 1 2,-4 z m 20,6 a7,7 0 0 1 -6,4 7,7 0 0 1 0,0 h -13 a15,15 0 0 0 13,8 15,15 0 0 0 14,-12 z"/></svg><span class="logo-text"><span class="logo-main">TDUSA</span><span class="logo-tagline">Studies Determine Future</span></span></a><p>Empowering university students from Trincomalee District since 1995. Building leaders, creating opportunities, fostering community.</p><div class="social-links" role="list" aria-label="Social media links"><a href="https://www.facebook.com/tdusa" class="social-link" role="listitem" aria-label="Facebook" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a><a href="https://www.youtube.com/@learnthroughtdusa4758" class="social-link" role="listitem" aria-label="YouTube" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.33 29 29 0 0 0-.46-5.33z"/><polygon fill="currentColor" points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></svg></a></div></div><nav class="footer-nav" aria-label="Footer navigation"><div class="footer-nav-col" data-animate="fade-up" data-delay="100"><h4>Quick Links</h4><ul><li><a href="#about">About Us</a></li><li><a href="#structure">Committee</a></li><li><a href="#events">Events</a></li><li><a href="#past-papers">Past Papers</a></li><li><a href="#vizhuthuhal">Magazine</a></li><li><a href="#pilot-exam">Pilot Exam Results</a></li></ul></div><div class="footer-nav-col" data-animate="fade-up" data-delay="200"><h4>Resources</h4><ul><li><a href="#pilot-exam">Check Results</a></li><li><a href="#contact">Contact Us</a></li><li><a href="/admin.html">Admin Panel</a></li></ul></div><div class="footer-nav-col" data-animate="fade-up" data-delay="300"><h4>Legal</h4><ul><li><a href="/privacy">Privacy Policy</a></li><li><a href="/terms">Terms of Service</a></li><li><a href="/accessibility">Accessibility</a></li></ul></div></nav></div><div class="footer-bottom"><div class="footer-bottom-left" data-animate="fade-up"><p>&copy; <span data-footer-year>2025</span> TDUSA. All rights reserved. | Est. 1995 — 31 Years of Excellence</p><p class="footer-credit">Made with <span aria-hidden="true">♥</span> for Trincomalee students</p></div></div></footer>
     <div class="toast-container" role="region" aria-label="Notifications" aria-live="polite" data-toast-container></div>
     <script type="module" src="/js/main.js"></script>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"NonprofitOrganization","name":"Trincomalee District University Students' Association","alternateName":"TDUSA","url":"https://tdusasl.com","logo":"https://tdusasl.com/assets/logo-icon.svg","description":"Non-profit organization empowering university students from Trincomalee District, Sri Lanka through education, leadership, community engagement, and pilot exam preparation.","foundingDate":"1994","address":{"@type":"PostalAddress","streetAddress":"Trincomalee District Secretariat, Inner Harbour Road","addressLocality":"Trincomalee","postalCode":"31000","addressCountry":"LK"},"contactPoint":[{"@type":"ContactPoint","telephone":"+94-77-123-4567","contactType":"customer service","availableLanguage":["English","Tamil","Sinhala"]},{"@type":"ContactPoint","telephone":"+94-26-222-3344","contactType":"office","availableLanguage":["English","Tamil","Sinhala"]}],"email":"info@tdusasl.com","sameAs":["https://facebook.com/tdusa","https://instagram.com/tdusasl","https://linkedin.com/company/tdusa","https://youtube.com/@tdusasl","https://github.com/tdusasl"],"areaServed":"Trincomalee District, Sri Lanka","slogan":"Studies Determine Future"}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"NonprofitOrganization","name":"Trincomalee District University Students' Association","alternateName":"TDUSA","url":"https://tdusasl.com","logo":"https://tdusasl.com/assets/logo-icon.svg","description":"Non-profit organization empowering university students from Trincomalee District, Sri Lanka through education, leadership, community engagement, and pilot exam preparation.","foundingDate":"1995","address":{"@type":"PostalAddress","streetAddress":"Town Hall Premises, Dockyard Road","addressLocality":"Trincomalee","addressCountry":"LK"},"contactPoint":[{"@type":"ContactPoint","telephone":"+94-76-007-5370","contactType":"customer service","email":"tdusa.sl@gmail.com","availableLanguage":["English","Tamil","Sinhala"]}],"email":"tdusa.sl@gmail.com","sameAs":["https://www.facebook.com/tdusa","https://www.youtube.com/@learnthroughtdusa4758"],"areaServed":"Trincomalee District, Sri Lanka","slogan":"Studies Determine Future"}</script>
 </body>
 </html>

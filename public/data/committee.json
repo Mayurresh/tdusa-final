@@ -1,0 +1,119 @@
+[
+  {
+    "id": "president-2025",
+    "positionId": "president",
+    "name": "S.Vishagan",
+    "position": "President",
+    "title": "President",
+    "photo": "/assets/images/committee/vishagan.png",
+    "year": "2025"
+  },
+  {
+    "id": "secretary-2025",
+    "positionId": "secretary",
+    "name": "S.Braveena",
+    "position": "Secretary",
+    "title": "Secretary",
+    "photo": "/assets/images/committee/braveen.png",
+    "year": "2025"
+  },
+  {
+    "id": "treasurer-2025",
+    "positionId": "treasurer",
+    "name": "N.Santhosh",
+    "position": "Treasurer",
+    "title": "Treasurer",
+    "photo": "/assets/images/committee/santhosh.png",
+    "year": "2025"
+  },
+  {
+    "id": "vice-president-2025",
+    "positionId": "vice-president",
+    "name": "U.Sangeetha",
+    "position": "Vice President",
+    "title": "Vice President",
+    "photo": "/assets/images/committee/sangeetha.png",
+    "year": "2025"
+  },
+  {
+    "id": "joint-secretary-2025",
+    "positionId": "joint-secretary",
+    "name": "Y.Divejikan",
+    "position": "Joint Secretary",
+    "title": "Joint Secretary",
+    "photo": "/assets/images/committee/divejikan.png",
+    "year": "2025"
+  },
+  {
+    "id": "editor-2025",
+    "positionId": "editor",
+    "name": "K.Sriyathurshan",
+    "position": "Editor",
+    "title": "Editor",
+    "photo": "/assets/images/committee/sriyathurshan.png",
+    "year": "2025"
+  },
+  {
+    "id": "editor-2-2025",
+    "positionId": "editor-2",
+    "name": "K.Sathursan",
+    "position": "Editor",
+    "title": "Editor",
+    "photo": "/assets/images/committee/sathurshan.png",
+    "year": "2025"
+  },
+  {
+    "id": "member-2025",
+    "positionId": "member",
+    "name": "P.Dusheepan",
+    "position": "Member",
+    "title": "Member",
+    "photo": "/assets/images/committee/dusheepan.png",
+    "year": "2025"
+  },
+  {
+    "id": "member-2-2025",
+    "positionId": "member-2",
+    "name": "S.Harini",
+    "position": "Member",
+    "title": "Member",
+    "photo": "/assets/images/committee/harini.png",
+    "year": "2025"
+  },
+  {
+    "id": "member-3-2025",
+    "positionId": "member-3",
+    "name": "P.Lenin",
+    "position": "Member",
+    "title": "Member",
+    "photo": "/assets/images/committee/lenin.png",
+    "year": "2025"
+  },
+  {
+    "id": "member-4-2025",
+    "positionId": "member-4",
+    "name": "G.Gohethan",
+    "position": "Member",
+    "title": "Member",
+    "photo": "/assets/images/committee/gohethan.png",
+    "year": "2025"
+  },
+  {
+    "id": "mutur-east-2025",
+    "positionId": "mutur-east",
+    "name": "S.Umsuthan",
+    "position": "Mutur East",
+    "title": "Mutur East",
+    "photo": "/assets/images/committee/umasuthan.png",
+    "year": "2025"
+  },
+  {
+    "id": "mutur-west-2025",
+    "positionId": "mutur-west",
+    "name": "S.Vaikunthan",
+    "position": "Mutur West",
+    "title": "Mutur West",
+    "photo": "/assets/images/committee/vaikunthan.png",
+    "year": "2025"
+  }
+]

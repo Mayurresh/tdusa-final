@@ -1,0 +1,14 @@
+[
+  {
+    "id": "p1",
+    "name": "Mr.M.Rajaretnam",
+    "position": "Patron",
+    "photo": "/assets/images/patron/patron1.jpg"
+  },
+  {
+    "id": "p2",
+    "name": "Dr.R.Ratnaranjith",
+    "position": "Patron",
+    "photo": "/assets/images/patron/patron2.jpg"
+  }
+]

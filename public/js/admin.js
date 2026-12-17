@@ -12,6 +12,8 @@ const ADMIN_CONFIG = {
         theme: 'tdusa-theme',
         content: 'tdusa-content',
         committee: 'tdusa-committee',
+        committeeYear: 'tdusa-committee-year',
+        monitoringCommittee: 'tdusa-monitoringCommittee',
         patrons: 'tdusa-patrons',
         auditor: 'tdusa-auditor',
         vizhuthuhal: 'tdusa-vizhuthuhal',
@@ -20,20 +22,27 @@ const ADMIN_CONFIG = {
         events: 'tdusa-events',
         gallery: 'tdusa-gallery',
         pilotExam: 'tdusa-pilot-exam',
-        activity: 'tdusa-activity',
-        adminUsers: 'tdusa-admin-users'
+        pilotExamYear: 'tdusa-pilot-exam-year',
+        activity: 'tdusa-activity'
     },
-    // Fixed admin email - cannot be removed
-    FIXED_ADMIN_EMAIL: 'smayurresh@gmail.com',
-    // Default admin password (should be changed on first login)
-    DEFAULT_ADMIN_PASSWORD: 'tdusa2024',
-    // Maximum total admin users (1 fixed + configurable)
-    MAX_ADMIN_USERS: 6,
-    // Password requirements
-    PASSWORD_MIN_LENGTH: 8,
-    // Session duration (24 hours)
-    SESSION_DURATION: 24 * 60 * 60 * 1000,
-    // Selectors for new credentials-based login
+    // Keys whose values are plain strings (years) rather than JSON documents
+    yearKeys: ['committeeYear', 'pilotExamYear'],
+    // Static JSON fallbacks (used when a key has not been saved to the server yet)
+    staticUrls: {
+        content: '/data/content.json',
+        committee: '/data/committee.json',
+        monitoringCommittee: '/data/monitoring-committee.json',
+        events: '/data/events.json',
+        gallery: '/data/gallery.json',
+        pilotExam: '/data/pilot-exam-results.json',
+        pastPapers: '/data/past-papers.json',
+        patrons: '/data/patrons.json',
+        auditor: '/data/auditor.json',
+        vizhuthuhal: '/data/vizhuthuhal.json',
+        eventSlide: '/data/event-slide.json'
+    },
+    defaultYear: '2025',
+    // Selectors for credentials-based login
     selectors: {
         loginScreen: '#login-screen',
         adminApp: '#admin-app',
@@ -58,23 +67,29 @@ const ADMIN_CONFIG = {
     defaultData: {
         content: {
             hero: {
-                badge: 'Non-Profit Organization · Est. 1994 · Trincomalee District',
+                badge: 'Non-Profit Organization · Est. 1995 · Trincomalee District',
                 title: 'Trincomalee District<br>University Students\'<br>Association',
                 subtitle: 'Empowering youth from Trincomalee through education, leadership development, community engagement, and pilot exam preparation. Building bridges between university students and opportunities.',
                 btnPrimary: 'Check Pilot Exam Results',
-                btnSecondary: 'Why Join TDUSA'
+                btnSecondary: 'Why Join TDUSA',
+                stats: [
+                    { label: 'Active Members', value: '800+' },
+                    { label: 'Annual Events', value: '25+' },
+                    { label: 'Universities', value: '15+' },
+                    { label: 'Years of Service', value: '30+' }
+                ]
             },
             about: {
                 title: 'Empowering Trincomalee\'s University Students',
-                description: 'TDUSA is a non-profit organization dedicated to uniting and empowering university students from Trincomalee District, Sri Lanka. Since our establishment in 1994, we\'ve been bridging gaps and creating opportunities.',
+                description: 'TDUSA is a non-profit organization dedicated to uniting and empowering university students from Trincomalee District, Sri Lanka. Since our establishment, we have been bridging gaps and creating opportunities for students across the district.',
                 mission: 'To create a vibrant community where every university student from Trincomalee District can access quality education resources, leadership opportunities, and a supportive network that extends beyond graduation.',
                 activities: [
                     'Pilot Exam Support: Conduct pilot exams and publish results for A/L students',
-                    'Leadership Development: Workshops, seminars, and mentorship programs',
-                    'Career Guidance: Job fairs, CV workshops, and alumni networking',
-                    'Community Service: Blood donations, environmental drives, social services',
-                    'Cultural Preservation: Events celebrating Trincomalee\'s heritage',
-                    'Academic Excellence: Study groups, resource sharing, exam preparation'
+                    'O/L Seminar Series: Weekend seminars for rural schools before the O/L examination',
+                    'Vizhithiru: Teaching sessions for Grade 10 and 11 students in rural schools',
+                    'Community Service: Blood donation camps, environmental drives, and social services',
+                    'Cultural Events: Pongal Vizha, Kurunahai Ula, and annual get-togethers',
+                    'Vizhuthugal: Financial support for students facing hardship'
                 ],
                 values: [
                     { icon: 'heart', title: 'Compassion', description: 'We care deeply about every student\'s journey and well-being' },
@@ -84,142 +99,83 @@ const ADMIN_CONFIG = {
                 ]
             },
             contact: {
-                address: 'TDUSA Office\nTrincomalee District Secretariat\nInner Harbour Road\nTrincomalee 31000, Sri Lanka',
-                phones: ['+94 77 123 4567', '+94 26 222 3344'],
-                emails: ['info@tdusasl.com', 'pilotexam@tdusasl.com'],
-                mapUrl: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3960.5!2d81.23!3d8.57!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ae5e8b8b8b8b8b%3A0x123456789!2sTrincomalee%20District%20Secretariat!5e0!3m2!1sen!2slk!4v123456789'
-            }
+                address: 'Town Hall Premises\nDockyard Road\nTrincomalee\nSri Lanka',
+                phones: ['+94 76 007 5370'],
+                emails: ['tdusa.sl@gmail.com'],
+                mapUrl: 'https://www.google.com/maps?q=Town+Hall+Premises,+Dockyard+Road,+Trincomalee,+Sri+Lanka&output=embed'
+            },
+            pilotExam: { year: '2025' }
         },
         committee: [
-            // 2026 Committee (Current)
-            { id: '1-2026', name: 'Braveen Thuraisingam', position: 'President', photo: '/assets/images/committee/braveen.png', year: '2026' },
-            { id: '2-2026', name: 'Divejikan Sivakumar', position: 'Vice President', photo: '/assets/images/committee/divejikan.png', year: '2026' },
-            { id: '3-2026', name: 'Dusheepan Tharmalingam', position: 'Secretary', photo: '/assets/images/committee/dusheepan.png', year: '2026' },
-            { id: '4-2026', name: 'Gohethan Rajaratnam', position: 'Treasurer', photo: '/assets/images/committee/gohethan.png', year: '2026' },
-            { id: '5-2026', name: 'Lenin Prabhakaran', position: 'Academic Secretary', photo: '/assets/images/committee/lenin.png', year: '2026' },
-            { id: '6-2026', name: 'Sangeetha Mahendran', position: 'Events Coordinator', photo: '/assets/images/committee/sangeetha.png', year: '2026' },
-            { id: '7-2026', name: 'Santhosh Kumar', position: 'Sports Secretary', photo: '/assets/images/committee/santhosh.png', year: '2026' },
-            { id: '8-2026', name: 'Sathurshan Kanesalingam', position: 'Media Secretary', photo: '/assets/images/committee/sathurshan.png', year: '2026' },
-            { id: '9-2026', name: 'Sriyathurshan Navaratnam', position: 'Cultural Secretary', photo: '/assets/images/committee/sriyathurshan.png', year: '2026' },
-            { id: '10-2026', name: 'Umasuthan Thavakumar', position: 'Welfare Secretary', photo: '/assets/images/committee/umasuthan.png', year: '2026' },
-            { id: '11-2026', name: 'Vaikunthan Sivanesan', position: 'IT Secretary', photo: '/assets/images/committee/vaikunthan.png', year: '2026' },
-            { id: '12-2026', name: 'Vishagan Tharmarajah', position: 'External Affairs', photo: '/assets/images/committee/vishagan.png', year: '2026' },
-            { id: '13-2026', name: 'Harini Rajendran', position: 'Women\'s Representative', photo: '/assets/images/committee/harini.png', year: '2026' },
-            // 2025 Committee (Past)
-            { id: '1-2025', name: 'Arun Tharmalingam', position: 'President', photo: '/assets/images/committee/placeholder.svg', year: '2025' },
-            { id: '2-2025', name: 'Priya Sivakumar', position: 'Vice President', photo: '/assets/images/committee/placeholder.svg', year: '2025' },
-            { id: '3-2025', name: 'Kumar Rajaratnam', position: 'Secretary', photo: '/assets/images/committee/placeholder.svg', year: '2025' },
-            { id: '4-2025', name: 'Devi Navaratnam', position: 'Treasurer', photo: '/assets/images/committee/placeholder.svg', year: '2025' },
-            { id: '5-2025', name: 'Rajesh Kanesalingam', position: 'Academic Secretary', photo: '/assets/images/committee/placeholder.svg', year: '2025' },
-            { id: '6-2025', name: 'Anjali Mahendran', position: 'Events Coordinator', photo: '/assets/images/committee/placeholder.svg', year: '2025' },
-            { id: '7-2025', name: 'Suresh Kumar', position: 'Sports Secretary', photo: '/assets/images/committee/placeholder.svg', year: '2025' },
-            { id: '8-2025', name: 'Meera Kanesalingam', position: 'Media Secretary', photo: '/assets/images/committee/placeholder.svg', year: '2025' },
-            { id: '9-2025', name: 'Karthik Navaratnam', position: 'Cultural Secretary', photo: '/assets/images/committee/placeholder.svg', year: '2025' },
-            { id: '10-2025', name: 'Lakshmi Thavakumar', position: 'Welfare Secretary', photo: '/assets/images/committee/placeholder.svg', year: '2025' },
-            { id: '11-2025', name: 'Naveen Sivanesan', position: 'IT Secretary', photo: '/assets/images/committee/placeholder.svg', year: '2025' },
-            { id: '12-2025', name: 'Divya Tharmarajah', position: 'External Affairs', photo: '/assets/images/committee/placeholder.svg', year: '2025' },
-            { id: '13-2025', name: 'Shalini Rajendran', position: 'Women\'s Representative', photo: '/assets/images/committee/placeholder.svg', year: '2025' },
-            // 2024 Committee (Past)
-            { id: '1-2024', name: 'Sivakumar Thuraisingam', position: 'President', photo: '/assets/images/committee/placeholder.svg', year: '2024' },
-            { id: '2-2024', name: 'Ganeshan Sivakumar', position: 'Vice President', photo: '/assets/images/committee/placeholder.svg', year: '2024' },
-            { id: '3-2024', name: 'Murugan Tharmalingam', position: 'Secretary', photo: '/assets/images/committee/placeholder.svg', year: '2024' },
-            { id: '4-2024', name: 'Ravichandran Rajaratnam', position: 'Treasurer', photo: '/assets/images/committee/placeholder.svg', year: '2024' },
-            { id: '5-2024', name: 'Balasubramaniam Prabhakaran', position: 'Academic Secretary', photo: '/assets/images/committee/placeholder.svg', year: '2024' },
-            { id: '6-2024', name: 'Kamala Mahendran', position: 'Events Coordinator', photo: '/assets/images/committee/placeholder.svg', year: '2024' },
-            { id: '7-2024', name: 'Ramesh Kumar', position: 'Sports Secretary', photo: '/assets/images/committee/placeholder.svg', year: '2024' },
-            { id: '8-2024', name: 'Sivanesan Kanesalingam', position: 'Media Secretary', photo: '/assets/images/committee/placeholder.svg', year: '2024' },
-            { id: '9-2024', name: 'Natarajan Navaratnam', position: 'Cultural Secretary', photo: '/assets/images/committee/placeholder.svg', year: '2024' },
-            { id: '10-2024', name: 'Lakshmanan Thavakumar', position: 'Welfare Secretary', photo: '/assets/images/committee/placeholder.svg', year: '2024' },
-            { id: '11-2024', name: 'Subramaniam Sivanesan', position: 'IT Secretary', photo: '/assets/images/committee/placeholder.svg', year: '2024' },
-            { id: '12-2024', name: 'Parvathi Tharmarajah', position: 'External Affairs', photo: '/assets/images/committee/placeholder.svg', year: '2024' },
-            { id: '13-2024', name: 'Saraswathi Rajendran', position: 'Women\'s Representative', photo: '/assets/images/committee/placeholder.svg', year: '2024' }
+            { id: 'president-2025', positionId: 'president', name: 'S.Vishagan', position: 'President', title: 'President', photo: '/assets/images/committee/vishagan.png', year: '2025' },
+            { id: 'secretary-2025', positionId: 'secretary', name: 'S.Braveena', position: 'Secretary', title: 'Secretary', photo: '/assets/images/committee/braveen.png', year: '2025' },
+            { id: 'treasurer-2025', positionId: 'treasurer', name: 'N.Santhosh', position: 'Treasurer', title: 'Treasurer', photo: '/assets/images/committee/santhosh.png', year: '2025' },
+            { id: 'vice-president-2025', positionId: 'vice-president', name: 'U.Sangeetha', position: 'Vice President', title: 'Vice President', photo: '/assets/images/committee/sangeetha.png', year: '2025' },
+            { id: 'joint-secretary-2025', positionId: 'joint-secretary', name: 'Y.Divejikan', position: 'Joint Secretary', title: 'Joint Secretary', photo: '/assets/images/committee/divejikan.png', year: '2025' },
+            { id: 'editor-2025', positionId: 'editor', name: 'K.Sriyathurshan', position: 'Editor', title: 'Editor', photo: '/assets/images/committee/sriyathurshan.png', year: '2025' },
+            { id: 'editor-2-2025', positionId: 'editor-2', name: 'K.Sathursan', position: 'Editor', title: 'Editor', photo: '/assets/images/committee/sathurshan.png', year: '2025' },
+            { id: 'member-2025', positionId: 'member', name: 'P.Dusheepan', position: 'Member', title: 'Member', photo: '/assets/images/committee/dusheepan.png', year: '2025' },
+            { id: 'member-2-2025', positionId: 'member-2', name: 'S.Harini', position: 'Member', title: 'Member', photo: '/assets/images/committee/harini.png', year: '2025' },
+            { id: 'member-3-2025', positionId: 'member-3', name: 'P.Lenin', position: 'Member', title: 'Member', photo: '/assets/images/committee/lenin.png', year: '2025' },
+            { id: 'member-4-2025', positionId: 'member-4', name: 'G.Gohethan', position: 'Member', title: 'Member', photo: '/assets/images/committee/gohethan.png', year: '2025' },
+            { id: 'mutur-east-2025', positionId: 'mutur-east', name: 'S.Umsuthan', position: 'Mutur East', title: 'Mutur East', photo: '/assets/images/committee/umasuthan.png', year: '2025' },
+            { id: 'mutur-west-2025', positionId: 'mutur-west', name: 'S.Vaikunthan', position: 'Mutur West', title: 'Mutur West', photo: '/assets/images/committee/vaikunthan.png', year: '2025' }
         ],
-        events: [
-            { id: '1', title: 'TDUSA Pilot Exam 2025', category: 'pilot', date: '2025-08-15', description: 'Annual pilot examination for A/L students across Trincomalee District', image: '/assets/images/events/pilot-exam-2025.jpg', gallery: ['/assets/images/events/pilot-1.jpg', '/assets/images/events/pilot-2.jpg', '/assets/images/events/pilot-3.jpg'] },
-            { id: '2', title: 'Leadership Workshop 2025', category: 'academic', date: '2025-06-20', description: 'Three-day leadership development workshop with industry experts', image: '/assets/images/events/leadership-2025.jpg', gallery: ['/assets/images/events/leadership-1.jpg', '/assets/images/events/leadership-2.jpg'] },
-            { id: '3', title: 'Cultural Night 2025', category: 'social', date: '2025-04-12', description: 'Celebration of Trincomalee heritage with music, dance, and food', image: '/assets/images/events/cultural-2025.jpg', gallery: ['/assets/images/events/cultural-1.jpg', '/assets/images/events/cultural-2.jpg', '/assets/images/events/cultural-3.jpg'] },
-            { id: '4', title: 'Blood Donation Drive 2025', category: 'service', date: '2025-03-08', description: 'Community service blood donation campaign at Trincomalee Hospital', image: '/assets/images/events/blood-donation-2025.jpg', gallery: ['/assets/images/events/blood-1.jpg', '/assets/images/events/blood-2.jpg'] },
-            { id: '5', title: 'Career Guidance Fair 2024', category: 'academic', date: '2024-11-25', description: 'University and career guidance fair with 20+ institutions', image: '/assets/images/events/career-fair-2024.jpg', gallery: [] },
-            { id: '6', title: 'Annual General Meeting 2024', category: 'academic', date: '2024-09-15', description: 'AGM with election of new committee members for 2025', image: '/assets/images/events/agm-2024.jpg', gallery: [] },
-            { id: '7', title: 'TDUSA Sports Tournament 2024', category: 'social', date: '2024-07-20', description: 'Inter-university sports tournament - cricket, football, volleyball', image: '/assets/images/events/sports-2024.jpg', gallery: ['/assets/images/events/sports-1.jpg', '/assets/images/events/sports-2.jpg'] },
-            { id: '8', title: 'Environmental Cleanup 2024', category: 'service', date: '2024-05-05', description: 'Beach cleanup at Nilaveli and Uppuveli beaches', image: '/assets/images/events/cleanup-2024.jpg', gallery: [] }
+        monitoringCommittee: [
+            { id: 'mc-1-2025', positionId: 'mc-1', position: 'Monitoring Committee Member 1', title: 'Monitoring Committee Member 1', category: 'monitoring', type: 'monitoring', name: 'Dr.A.Saravanabavan', photo: '/assets/images/patron/mon1.jpg', year: '2025', visible: true },
+            { id: 'mc-2-2025', positionId: 'mc-2', position: 'Monitoring Committee Member 2', title: 'Monitoring Committee Member 2', category: 'monitoring', type: 'monitoring', name: 'Mr.Sivarooban', photo: '/assets/images/patron/mon2.jpg', year: '2025', visible: true },
+            { id: 'mc-3-2025', positionId: 'mc-3', position: 'Monitoring Committee Member 3', title: 'Monitoring Committee Member 3', category: 'monitoring', type: 'monitoring', name: 'Mr.C.Thuvaragan', photo: '/assets/images/committee/placeholder.svg', year: '2025', visible: true },
+            { id: 'mc-4-2025', positionId: 'mc-4', position: 'Monitoring Committee Member 4', title: 'Monitoring Committee Member 4', category: 'monitoring', type: 'monitoring', name: 'Dr.Ganesh Vasantharaja', photo: '/assets/images/patron/mon4.jpg', year: '2025', visible: true },
+            { id: 'mc-5-2025', positionId: 'mc-5', position: 'Monitoring Committee Member 5', title: 'Monitoring Committee Member 5', category: 'monitoring', type: 'monitoring', name: 'Mr.Nesatharshan', photo: '/assets/images/patron/mon5.jpg', year: '2025', visible: true },
+            { id: 'mc-6-2025', positionId: 'mc-6', position: 'Monitoring Committee Member 6', title: 'Monitoring Committee Member 6', category: 'monitoring', type: 'monitoring', name: 'Mr.Araniyan Sivanesarajah', photo: '/assets/images/patron/mon6.jpg', year: '2025', visible: true },
+            { id: 'mc-7-2025', positionId: 'mc-7', position: 'Monitoring Committee Member 7', title: 'Monitoring Committee Member 7', category: 'monitoring', type: 'monitoring', name: 'Mrs.Saranya Sutharsan', photo: '/assets/images/patron/mon7.jpg', year: '2025', visible: true },
+            { id: 'mc-8-2025', positionId: 'mc-8', position: 'Monitoring Committee Member 8', title: 'Monitoring Committee Member 8', category: 'monitoring', type: 'monitoring', name: 'Mr.Bharathinathan', photo: '/assets/images/committee/placeholder.svg', year: '2025', visible: true },
+            { id: 'mc-9-2025', positionId: 'mc-9', position: 'Monitoring Committee Member 9', title: 'Monitoring Committee Member 9', category: 'monitoring', type: 'monitoring', name: 'Mr.Sritharan', photo: '/assets/images/committee/placeholder.svg', year: '2025', visible: true }
         ],
-        gallery: [
-            { id: '1', caption: 'TDUSA Annual Conference 2025', image: '/assets/images/moments/moment-1.jpg' },
-            { id: '2', caption: 'Leadership Workshop Participants', image: '/assets/images/moments/moment-2.jpg' },
-            { id: '3', caption: 'Cultural Night Performance', image: '/assets/images/moments/moment-3.jpg' },
-            { id: '4', caption: 'Blood Donation Drive', image: '/assets/images/moments/moment-4.jpg' },
-            { id: '5', caption: 'Sports Tournament Winners', image: '/assets/images/moments/moment-5.jpg' },
-            { id: '6', caption: 'Beach Cleanup Volunteers', image: '/assets/images/moments/moment-6.jpg' },
-            { id: '7', caption: 'Career Fair Networking', image: '/assets/images/moments/moment-7.jpg' },
-            { id: '8', caption: 'Committee Meeting 2025', image: '/assets/images/moments/moment-8.jpg' },
-            { id: '9', caption: 'Alumni Reunion 2024', image: '/assets/images/moments/moment-9.jpg' },
-            { id: '10', caption: 'Pilot Exam Preparation Session', image: '/assets/images/moments/moment-10.jpg' },
-            { id: '11', caption: 'Community Service Project', image: '/assets/images/moments/moment-11.jpg' },
-            { id: '12', caption: 'Graduation Celebration', image: '/assets/images/moments/moment-12.jpg' }
-        ],
-        pilotExam: {
-            "20251234": { maths: 85, physics: 78, chemistry: 92, zscore: 1.847, rank: 12, examYear: '2025' },
-            "20251235": { maths: 92, physics: 88, chemistry: 85, zscore: 2.103, rank: 5, examYear: '2025' },
-            "20251236": { maths: 78, physics: 82, chemistry: 75, zscore: 0.923, rank: 45, examYear: '2025' },
-            "20251237": { maths: 88, physics: 91, chemistry: 89, zscore: 2.341, rank: 3, examYear: '2025' },
-            "20251238": { maths: 72, physics: 68, chemistry: 70, zscore: 0.456, rank: 78, examYear: '2025' },
-            "20251239": { maths: 95, physics: 94, chemistry: 96, zscore: 2.876, rank: 1, examYear: '2025' },
-            "20251240": { maths: 81, physics: 79, chemistry: 83, zscore: 1.234, rank: 28, examYear: '2025' },
-            "20251241": { maths: 69, physics: 71, chemistry: 65, zscore: 0.123, rank: 112, examYear: '2025' },
-            "20251242": { maths: 87, physics: 85, chemistry: 90, zscore: 2.012, rank: 8, examYear: '2025' },
-            "20251243": { maths: 76, physics: 74, chemistry: 78, zscore: 0.678, rank: 62, examYear: '2025' }
-        },
+        events: [],
+        gallery: [],
+        pilotExam: {},
         patrons: [
-            { id: 'p1', name: 'Prof. S. Srisatkunarajah', position: 'Vice Chancellor, Eastern University', photo: '/assets/images/patron/patron1.jpg' },
-            { id: 'p2', name: 'Prof. V. Kanagasingam', position: 'Dean, Faculty of Science', photo: '/assets/images/patron/patron2.jpg' },
-            { id: 'p3', name: 'Prof. T. Mugunthan', position: 'Dean, Faculty of Commerce', photo: '/assets/images/patron/placeholder.svg' },
-            { id: 'p4', name: 'Dr. S. Tharmalingam', position: 'Senior Lecturer, Dept. of Physics', photo: '/assets/images/patron/placeholder.svg' }
+            { id: 'p1', name: 'Mr.M.Rajaretnam', position: 'Patron', photo: '/assets/images/patron/patron1.jpg' },
+            { id: 'p2', name: 'Dr.R.Ratnaranjith', position: 'Patron', photo: '/assets/images/patron/patron2.jpg' }
         ],
         auditor: {
             id: 'aud-1',
-            name: 'Mr. S. Thavakumar',
+            name: 'Mr.Pratheepan',
             position: 'Auditor',
             photo: '/assets/images/patron/auditor.jpg'
         },
         vizhuthuhal: {
             title: 'THIGAZHOZHI',
             subtitle: 'TDUSA\'s Annual Magazine - A collection of memories, achievements, and student voices',
-            coverImage: 'https://tdusaimages.blob.core.windows.net/eventimgs/book.gif',
+            coverImage: '/assets/images/magazine-cover.svg',
             downloadUrl: 'https://drive.google.com/drive/folders/1M9Naha--CE4kdcpD_5UbjW8R2kJRGe3W?usp=sharing',
             downloadText: 'GET YOUR E-BOOK HERE'
         },
         eventSlide: {
             title: 'Upcoming Event',
             description: 'Stay tuned for our next major event. We\'re planning something exciting for the TDUSA community!',
-            image: '/assets/images/events/event-slide.jpg',
+            image: '/assets/images/events/pilot-exam-2025.jpg',
             ctaText: 'View All Events',
             ctaLink: '#events'
         },
         pastPapers: {
             'maths-bio': [
-                { id: 'maths-bio-1', title: 'Mathematics Pilot Exam 2024', year: '2024', url: 'https://drive.google.com/drive/folders/1ne2TmxnNiB7fgSJ_o0kJO3ED_MBiVl1w?usp=drive_link', subject: 'Mathematics', driveFolder: true },
-                { id: 'maths-bio-2', title: 'Biology Pilot Exam 2024', year: '2024', url: 'https://drive.google.com/drive/folders/1ne2TmxnNiB7fgSJ_o0kJO3ED_MBiVl1w?usp=drive_link', subject: 'Biology', driveFolder: true },
-                { id: 'maths-bio-3', title: 'Mathematics Pilot Exam 2023', year: '2023', url: 'https://drive.google.com/drive/folders/1ne2TmxnNiB7fgSJ_o0kJO3ED_MBiVl1w?usp=drive_link', subject: 'Mathematics', driveFolder: true },
-                { id: 'maths-bio-4', title: 'Biology Pilot Exam 2023', year: '2023', url: 'https://drive.google.com/drive/folders/1ne2TmxnNiB7fgSJ_o0kJO3ED_MBiVl1w?usp=drive_link', subject: 'Biology', driveFolder: true }
+                { id: 'maths-bio-1', title: 'Maths & Bio Past Papers', year: 'All years', url: 'https://drive.google.com/drive/folders/1ne2TmxnNiB7fgSJ_o0kJO3ED_MBiVl1w?usp=drive_link', subject: 'Biology & Mathematics', driveFolder: true }
             ],
             commerce: [
-                { id: 'commerce-1', title: 'Commerce Pilot Exam 2024', year: '2024', url: 'https://drive.google.com/drive/folders/1N5CwKS5Up-oHfCwzNxlBr_GBHkIN_2f-?usp=sharing', driveFolder: true },
-                { id: 'commerce-2', title: 'Commerce Pilot Exam 2023', year: '2023', url: 'https://drive.google.com/drive/folders/1N5CwKS5Up-oHfCwzNxlBr_GBHkIN_2f-?usp=sharing', driveFolder: true }
+                { id: 'commerce-1', title: 'Commerce Past Papers', year: 'All years', url: 'https://drive.google.com/drive/folders/1N5CwKS5Up-oHfCwzNxlBr_GBHkIN_2f-?usp=sharing', subject: 'Commerce', driveFolder: true }
             ],
             arts: [
-                { id: 'arts-1', title: 'Arts Pilot Exam 2024', year: '2024', url: 'https://drive.google.com/drive/folders/1o2X5kIcM_1Xe8bo9s5lD75x7pn_iqH4B?usp=share_link', driveFolder: true },
-                { id: 'arts-2', title: 'Arts Pilot Exam 2023', year: '2023', url: 'https://drive.google.com/drive/folders/1o2X5kIcM_1Xe8bo9s5lD75x7pn_iqH4B?usp=share_link', driveFolder: true }
+                { id: 'arts-1', title: 'Arts Past Papers', year: 'All years', url: 'https://drive.google.com/drive/folders/1o2X5kIcM_1Xe8bo9s5lD75x7pn_iqH4B?usp=share_link', subject: 'Arts', driveFolder: true }
             ],
             technology: [
-                { id: 'tech-1', title: 'Bio Technology Pilot Exam 2024', year: '2024', url: 'https://drive.google.com/drive/folders/1XJvGB0H_vkoGpLz9yN8aZG0JXTunqVbY?usp=share_link', subject: 'Bio Technology', driveFolder: true },
-                { id: 'tech-2', title: 'Engineering Technology Pilot Exam 2024', year: '2024', url: 'https://drive.google.com/drive/folders/1XJvGB0H_vkoGpLz9yN8aZG0JXTunqVbY?usp=share_link', subject: 'Engineering Technology', driveFolder: true },
-                { id: 'tech-3', title: 'Bio Technology Pilot Exam 2023', year: '2023', url: 'https://drive.google.com/drive/folders/1XJvGB0H_vkoGpLz9yN8aZG0JXTunqVbY?usp=share_link', subject: 'Bio Technology', driveFolder: true },
-                { id: 'tech-4', title: 'Engineering Technology Pilot Exam 2023', year: '2023', url: 'https://drive.google.com/drive/folders/1XJvGB0H_vkoGpLz9yN8aZG0JXTunqVbY?usp=share_link', subject: 'Engineering Technology', driveFolder: true }
+                { id: 'tech-1', title: 'Technology Past Papers', year: 'All years', url: 'https://drive.google.com/drive/folders/1XJvGB0H_vkoGpLz9yN8aZG0JXTunqVbY?usp=share_link', subject: 'Technology', driveFolder: true }
             ]
         }
     }
 };
+
 
 // ============================================================================
 // Utility Functions
@@ -356,14 +312,16 @@ const AdminUtils = {
         return name.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2);
     }
 };
-
 // ============================================================================
-// Data Store
+// Data Store (Cloudflare KV via /api/content, with static JSON fallbacks)
 // ============================================================================
 class DataStore {
     constructor() {
         this.data = {};
         this.listeners = new Map();
+        this.kvEnabled = false;
+        this.serverReachable = false;
+        this._unauthorizedNotified = false;
     }
 
     /**
@@ -374,7 +332,7 @@ class DataStore {
     cleanupOldCommitteeData(committeeData) {
         if (!Array.isArray(committeeData)) return committeeData;
 
-        const currentYear = parseInt(localStorage.getItem('tdusa-committee-year') || '2026', 10);
+        const currentYear = parseInt(localStorage.getItem(ADMIN_CONFIG.storage.committeeYear) || ADMIN_CONFIG.defaultYear, 10);
         const cutoffYear = currentYear - 2; // Keep current year and 2 previous years
 
         return committeeData.filter(member => {
@@ -383,68 +341,97 @@ class DataStore {
         });
     }
 
-    async init() {
-        // Load all data from localStorage
-        for (const [key, storageKey] of Object.entries(ADMIN_CONFIG.storage)) {
-            // Skip keys that are handled separately (auth, theme, adminUsers)
-            if (key === 'auth' || key === 'theme' || key === 'adminUsers') continue;
-
-            try {
-                const stored = localStorage.getItem(storageKey);
-                let data;
-
-                if (stored) {
-                    data = JSON.parse(stored);
-
-                    // Special handling for committee: ensure data exists for current year AND cleanup old data
-                    if (key === 'committee') {
-                        // First, clean up old data (older than 2 years)
-                        data = this.cleanupOldCommitteeData(data);
-
-                        const currentYear = localStorage.getItem('tdusa-committee-year') || '2026';
-                        const hasCurrentYear = Array.isArray(data) && data.some(m => m.year === currentYear);
-                        if (!hasCurrentYear) {
-                            // Generate default members for current year and merge
-                            const defaultMembers = (ADMIN_CONFIG.defaultData.committee || []).map(member => ({
-                                ...member,
-                                id: `${member.id}-${currentYear}`,
-                                year: currentYear
-                            }));
-                            data = [...(Array.isArray(data) ? data : []), ...defaultMembers];
-                            // Save updated data back to localStorage
-                            await this.saveCommitteeData(data);
-                        }
-                    }
-                } else {
-                    // No stored data - use defaults with current year
-                    let defaultData = ADMIN_CONFIG.defaultData[key] || [];
-                    if (key === 'committee') {
-                        const currentYear = localStorage.getItem('tdusa-committee-year') || '2026';
-                        defaultData = defaultData.map(member => ({
-                            ...member,
-                            year: currentYear
-                        }));
-                    }
-                    data = defaultData;
-                    await this.save(key);
-                }
-
-                this.data[key] = data;
-                console.log(`✅ DataStore: Loaded ${key} (${storageKey})`);
-            } catch (e) {
-                console.warn(`⚠️ DataStore: Failed to load ${key}, using defaults:`, e);
-                this.data[key] = ADMIN_CONFIG.defaultData[key] || [];
-            }
+    _pickYear(key, serverData, storageKey) {
+        if (Object.prototype.hasOwnProperty.call(serverData, key)) {
+            const val = String(serverData[key]).trim();
+            if (/^\d{4}$/.test(val)) return val;
         }
-        console.log('✅ DataStore initialization complete');
+        try {
+            const cached = (localStorage.getItem(storageKey) || '').trim();
+            if (/^\d{4}$/.test(cached)) return cached;
+        } catch (e) { /* ignore */ }
+        return ADMIN_CONFIG.defaultYear;
     }
 
-    // Helper to save committee data
-    async saveCommitteeData(data) {
-        const storageKey = ADMIN_CONFIG.storage.committee;
-        if (storageKey) {
-            localStorage.setItem(storageKey, JSON.stringify(data));
+    async _fetchStatic(key) {
+        const url = ADMIN_CONFIG.staticUrls[key];
+        if (!url) return null;
+        try {
+            const res = await fetch(url, { cache: 'no-store' });
+            if (!res.ok) return null;
+            return await res.json();
+        } catch (e) {
+            return null;
         }
+    }
+
+    async init() {
+        let serverData = {};
+        try {
+            const res = await fetch('/api/content', { cache: 'no-store', credentials: 'same-origin' });
+            if (res.ok) {
+                const payload = await res.json();
+                if (payload && payload.data && typeof payload.data === 'object') serverData = payload.data;
+                this.kvEnabled = !!(payload && payload.kv);
+                this.serverReachable = true;
+            }
+        } catch (e) {
+            console.warn('⚠️ DataStore: Server content API unavailable, using static files:', e);
+        }
+
+        for (const [key, storageKey] of Object.entries(ADMIN_CONFIG.storage)) {
+            // Skip keys handled separately
+            if (key === 'auth' || key === 'theme' || key === 'activity') continue;
+
+            if (ADMIN_CONFIG.yearKeys.includes(key)) {
+                const value = this._pickYear(key, serverData, storageKey);
+                this.data[key] = value;
+                try { localStorage.setItem(storageKey, value); } catch (e) { /* ignore */ }
+                continue;
+            }
+
+            let data;
+            let source = 'default';
+            try {
+                if (Object.prototype.hasOwnProperty.call(serverData, key)) {
+                    data = serverData[key];
+                    source = 'server';
+                } else {
+                    const staticData = await this._fetchStatic(key);
+                    if (staticData !== null && staticData !== undefined) {
+                        data = staticData;
+                        source = 'static';
+                    }
+                }
+            } catch (e) {
+                console.warn(`⚠️ DataStore: Failed to load ${key}:`, e);
+            }
+
+            if (data === undefined || data === null) {
+                try {
+                    const cached = localStorage.getItem(storageKey);
+                    if (cached) {
+                        data = JSON.parse(cached);
+                        source = 'cache';
+                    }
+                } catch (e) { /* ignore */ }
+            }
+
+            if (data === undefined || data === null) {
+                const fallback = ADMIN_CONFIG.defaultData[key];
+                data = fallback !== undefined ? JSON.parse(JSON.stringify(fallback)) : {};
+                source = 'default';
+            }
+
+            this.data[key] = data;
+            try {
+                localStorage.setItem(storageKey, JSON.stringify(data));
+            } catch (e) {
+                console.warn(`localStorage cache failed for ${key}:`, e);
+            }
+            console.log(`✅ DataStore: Loaded ${key} (${source})`);
+        }
+        console.log(`✅ DataStore initialization complete (KV ${this.kvEnabled ? 'enabled' : 'not configured'})`);
     }
 
     get(key) {
@@ -452,17 +439,67 @@ class DataStore {
     }
 
     set(key, value) {
-        this.data[key] = value;
-        this.save(key);
-        this.notify(key, value);
+        return this.save(key, value);
     }
 
-    async save(key) {
+    /**
+     * Save a value locally (cache + cross-tab broadcast) and to the server (Cloudflare KV).
+     * Accepts an optional second argument so callers can do save(key, value) or mutate then save(key).
+     */
+    async save(key, value) {
+        if (value !== undefined) {
+            this.data[key] = value;
+        }
+        const data = this.data[key];
         const storageKey = ADMIN_CONFIG.storage[key];
+        const isYear = ADMIN_CONFIG.yearKeys.includes(key);
+
         if (storageKey) {
-            localStorage.setItem(storageKey, JSON.stringify(this.data[key]));
-            // Broadcast change to other tabs (including main website)
-            this.broadcastChange(key, this.data[key]);
+            try {
+                localStorage.setItem(storageKey, isYear ? String(data) : JSON.stringify(data));
+            } catch (e) {
+                console.warn(`localStorage cache failed for ${key}:`, e);
+            }
+        }
+
+        this.broadcastChange(key, data);
+        this.notify(key, data);
+
+        // Persist to Cloudflare KV through the Pages Function API
+        try {
+            const res = await fetch('/api/content', {
+                method: 'PUT',
+                credentials: 'same-origin',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ key, value: data })
+            });
+
+            if (res.status === 401) {
+                if (!this._unauthorizedNotified) {
+                    this._unauthorizedNotified = true;
+                    window.dispatchEvent(new CustomEvent('tdusa:unauthorized'));
+                    setTimeout(() => { this._unauthorizedNotified = false; }, 3000);
+                }
+                return { ok: false, error: 'Not authenticated' };
+            }
+
+            if (!res.ok) {
+                let msg = `Save failed (${res.status})`;
+                try {
+                    const err = await res.json();
+                    if (err && err.error) msg = err.error;
+                } catch (e) { /* ignore */ }
+                AdminUtils.showToast(`Could not save to server: ${msg}`, 'error', 6000);
+                return { ok: false, error: msg };
+            }
+
+            this.serverReachable = true;
+            this.kvEnabled = true;
+            return { ok: true };
+        } catch (e) {
+            console.warn('Save to server failed:', e);
+            AdminUtils.showToast('Could not reach the server. This change is only saved in this browser for now.', 'warning', 6000);
+            return { ok: false, error: 'Network error' };
         }
     }
 
@@ -495,20 +532,18 @@ class DataStore {
 }
 
 // ============================================================================
-// Auth Manager - Credentials Authentication (Email/Password)
+// Auth Manager - Server-side sessions (Cloudflare Pages Functions)
 // ============================================================================
 class AuthManager {
     constructor(dataStore) {
         this.dataStore = dataStore;
         this.isAuthenticated = false;
         this.currentUserEmail = null;
+        this.currentUserName = null;
         this.init();
     }
 
-    init() {
-        // Check for existing session
-        this.checkSession();
-
+    async init() {
         // Bind login form events
         this.bindLoginEvents();
 
@@ -518,24 +553,35 @@ class AuthManager {
         // Bind password toggle
         document.querySelector(ADMIN_CONFIG.selectors.togglePassword)?.addEventListener('click', (e) => this.togglePasswordVisibility(e));
 
-        console.log('✅ AuthManager initialized (Credentials-based)');
+        // React to expired sessions reported by the data store
+        window.addEventListener('tdusa:unauthorized', () => {
+            if (!this.isAuthenticated) return;
+            this.isAuthenticated = false;
+            this.currentUserEmail = null;
+            this.currentUserName = null;
+            this.showLoginScreen();
+            AdminUtils.showToast('Your session has expired. Please sign in again.', 'warning', 6000);
+        });
+
+        await this.checkSession();
+        console.log('✅ AuthManager initialized (server sessions)');
     }
 
-    checkSession() {
+    async checkSession() {
         try {
-            const authData = localStorage.getItem(ADMIN_CONFIG.storage.auth);
-            if (authData) {
-                const session = JSON.parse(authData);
-                // Check if session is still valid (24 hours)
-                if (session.expiresAt > Date.now()) {
+            const res = await fetch('/api/session', {
+                cache: 'no-store',
+                credentials: 'same-origin'
+            });
+            if (res.ok) {
+                const data = await res.json();
+                if (data && data.authenticated && data.user) {
                     this.isAuthenticated = true;
-                    this.currentUserEmail = session.email;
+                    this.currentUserEmail = data.user.email || null;
+                    this.currentUserName = data.user.name || null;
                     this.showAdminApp();
                     this.updateUserDisplay();
                     return;
-                } else {
-                    // Session expired
-                    localStorage.removeItem(ADMIN_CONFIG.storage.auth);
                 }
             }
         } catch (e) {
@@ -545,7 +591,7 @@ class AuthManager {
         this.showLoginScreen();
     }
 
-    async bindLoginEvents() {
+    bindLoginEvents() {
         // Login form submission
         const loginForm = document.querySelector(ADMIN_CONFIG.selectors.loginForm);
         loginForm?.addEventListener('submit', (e) => this.handleLogin(e));
@@ -580,6 +626,7 @@ class AuthManager {
 
         const email = emailInput.value.trim().toLowerCase();
         const password = passwordInput.value;
+        const remember = !!document.querySelector(ADMIN_CONFIG.selectors.rememberMe)?.checked;
 
         // Clear previous errors
         this.hideError(errorEl);
@@ -599,96 +646,47 @@ class AuthManager {
         this.setButtonLoading(loginBtn, true);
 
         try {
-            // Verify credentials
-            const users = this.getAdminUsers();
-            const user = users.find(u => u.email.toLowerCase() === email);
+            const res = await fetch('/api/login', {
+                method: 'POST',
+                credentials: 'same-origin',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email, password, remember })
+            });
 
-            if (!user) {
-                throw new Error('Invalid email or password');
-            }
+            let data = {};
+            try { data = await res.json(); } catch (e) { /* ignore */ }
 
-            // Verify password
-            const isValid = await this.verifyPassword(password, user.passwordHash, user.salt);
-            if (!isValid) {
-                throw new Error('Invalid email or password');
-            }
-
-            // Check if user is active
-            if (user.active === false) {
-                throw new Error('This account has been deactivated. Contact the administrator.');
+            if (!res.ok) {
+                throw new Error(data.error || (res.status === 503
+                    ? 'Admin login is not configured on the server yet.'
+                    : 'Invalid email or password.'));
             }
 
             this.setButtonLoading(loginBtn, false);
 
-            // Create session
-            this.createSession(email, document.querySelector(ADMIN_CONFIG.selectors.rememberMe)?.checked);
+            this.isAuthenticated = true;
+            this.currentUserEmail = (data.user && data.user.email) || email;
+            this.currentUserName = (data.user && data.user.name) || 'TDUSA Admin';
 
             // Show admin app
             this.showAdminApp();
             this.updateUserDisplay();
+            passwordInput.value = '';
 
             AdminUtils.showToast('Welcome to TDUSA Admin Panel!', 'success');
 
         } catch (error) {
             console.error('Login error:', error);
             this.setButtonLoading(loginBtn, false);
-            this.showError(errorEl, error.message || 'Login failed. Please try again.');
+            const message = (error && error.message === 'Failed to fetch')
+                ? 'Could not reach the server. Please try again.'
+                : (error.message || 'Login failed. Please try again.');
+            this.showError(errorEl, message);
 
             // Clear password field on error
             passwordInput.value = '';
             passwordInput.focus();
         }
-    }
-
-    // Password hashing using PBKDF2 (Web Crypto API)
-    async hashPassword(password) {
-        const encoder = new TextEncoder();
-        const salt = crypto.getRandomValues(new Uint8Array(16));
-        const keyMaterial = await crypto.subtle.importKey(
-            'raw',
-            encoder.encode(password),
-            'PBKDF2',
-            false,
-            ['deriveBits']
-        );
-        const hash = await crypto.subtle.deriveBits(
-            {
-                name: 'PBKDF2',
-                salt: salt,
-                iterations: 100000,
-                hash: 'SHA-256'
-            },
-            keyMaterial,
-            256
-        );
-        return {
-            hash: Array.from(new Uint8Array(hash)).map(b => b.toString(16).padStart(2, '0')).join(''),
-            salt: Array.from(salt).map(b => b.toString(16).padStart(2, '0')).join('')
-        };
-    }
-
-    async verifyPassword(password, storedHash, storedSalt) {
-        const encoder = new TextEncoder();
-        const salt = new Uint8Array(storedSalt.match(/.{1,2}/g).map(byte => parseInt(byte, 16)));
-        const keyMaterial = await crypto.subtle.importKey(
-            'raw',
-            encoder.encode(password),
-            'PBKDF2',
-            false,
-            ['deriveBits']
-        );
-        const hash = await crypto.subtle.deriveBits(
-            {
-                name: 'PBKDF2',
-                salt: salt,
-                iterations: 100000,
-                hash: 'SHA-256'
-            },
-            keyMaterial,
-            256
-        );
-        const computedHash = Array.from(new Uint8Array(hash)).map(b => b.toString(16).padStart(2, '0')).join('');
-        return computedHash === storedHash;
     }
 
     // Email validation helper
@@ -697,167 +695,18 @@ class AuthManager {
         return emailRegex.test(email);
     }
 
-    // Get all admin users from localStorage
-    getAdminUsers() {
-        try {
-            const stored = localStorage.getItem(ADMIN_CONFIG.storage.adminUsers);
-            if (stored) {
-                return JSON.parse(stored);
-            }
-        } catch (e) {
-            console.warn('Failed to load admin users:', e);
-        }
-        return [];
-    }
-
-    // Save admin users to localStorage
-    saveAdminUsers(users) {
-        localStorage.setItem(ADMIN_CONFIG.storage.adminUsers, JSON.stringify(users));
-    }
-
-    // Initialize default admin user if none exist
-    async initializeDefaultAdmin() {
-        const users = this.getAdminUsers();
-        if (users.length === 0) {
-            const { hash, salt } = await this.hashPassword(ADMIN_CONFIG.DEFAULT_ADMIN_PASSWORD);
-            const defaultUser = {
-                id: 'admin-001',
-                email: ADMIN_CONFIG.FIXED_ADMIN_EMAIL.toLowerCase(),
-                passwordHash: hash,
-                salt: salt,
-                name: 'TDUSA Admin',
-                role: 'superadmin',
-                active: true,
-                createdAt: Date.now(),
-                lastLogin: null,
-                isFixed: true
-            };
-            this.saveAdminUsers([defaultUser]);
-            console.log('Default admin user created. Default password:', ADMIN_CONFIG.DEFAULT_ADMIN_PASSWORD);
-        }
-    }
-
-    // Add new admin user
-    async addAdminUser(userData) {
-        const users = this.getAdminUsers();
-
-        // Validate email
-        if (!this.isValidEmail(userData.email)) {
-            throw new Error('Please enter a valid email address');
-        }
-
-        // Check if email already exists
-        if (users.some(u => u.email.toLowerCase() === userData.email.toLowerCase())) {
-            throw new Error('This email is already registered');
-        }
-
-        const maxTotal = ADMIN_CONFIG.MAX_ADMIN_USERS || 6;
-        if (users.length >= maxTotal) {
-            throw new Error(`Maximum ${maxTotal} admin users allowed`);
-        }
-
-        // Validate password
-        if (userData.password.length < ADMIN_CONFIG.PASSWORD_MIN_LENGTH) {
-            throw new Error(`Password must be at least ${ADMIN_CONFIG.PASSWORD_MIN_LENGTH} characters`);
-        }
-
-        // Hash password
-        const { hash, salt } = await this.hashPassword(userData.password);
-
-        const newUser = {
-            id: 'admin-' + Date.now().toString(36),
-            email: userData.email.toLowerCase(),
-            passwordHash: hash,
-            salt: salt,
-            name: userData.name || userData.email.split('@')[0],
-            role: 'admin',
-            active: true,
-            createdAt: Date.now(),
-            lastLogin: null,
-            isFixed: false
-        };
-
-        users.push(newUser);
-        this.saveAdminUsers(users);
-        return newUser;
-    }
-
-    // Update admin user
-    async updateAdminUser(userId, updates) {
-        const users = this.getAdminUsers();
-        const index = users.findIndex(u => u.id === userId);
-
-        if (index === -1) {
-            throw new Error('User not found');
-        }
-
-        const user = users[index];
-
-        // Cannot modify fixed admin
-        if (user.isFixed) {
-            throw new Error('Cannot modify the fixed admin user');
-        }
-
-        // Update fields
-        if (updates.name) user.name = updates.name;
-        if (updates.email && this.isValidEmail(updates.email)) {
-            if (users.some(u => u.id !== userId && u.email.toLowerCase() === updates.email.toLowerCase())) {
-                throw new Error('Email already in use');
-            }
-            user.email = updates.email.toLowerCase();
-        }
-        if (updates.password) {
-            if (updates.password.length < ADMIN_CONFIG.PASSWORD_MIN_LENGTH) {
-                throw new Error(`Password must be at least ${ADMIN_CONFIG.PASSWORD_MIN_LENGTH} characters`);
-            }
-            const { hash, salt } = await this.hashPassword(updates.password);
-            user.passwordHash = hash;
-            user.salt = salt;
-        }
-        if (updates.active !== undefined) user.active = updates.active;
-        if (updates.role) user.role = updates.role;
-
-        user.updatedAt = Date.now();
-        this.saveAdminUsers(users);
-        return user;
-    }
-
-    // Remove admin user
-    removeAdminUser(userId) {
-        const users = this.getAdminUsers();
-        const user = users.find(u => u.id === userId);
-
-        if (!user) {
-            throw new Error('User not found');
-        }
-
-        if (user.isFixed) {
-            throw new Error('Cannot remove the fixed admin user');
-        }
-
-        const filtered = users.filter(u => u.id !== userId);
-        this.saveAdminUsers(filtered);
-    }
-
-    createSession(email, rememberMe = false) {
-        const session = {
-            email: email.toLowerCase(),
-            createdAt: Date.now(),
-            expiresAt: Date.now() + ADMIN_CONFIG.SESSION_DURATION,
-            rememberMe
-        };
-        localStorage.setItem(ADMIN_CONFIG.storage.auth, JSON.stringify(session));
-        this.isAuthenticated = true;
-        this.currentUserEmail = email.toLowerCase();
-    }
-
     destroySession() {
-        localStorage.removeItem(ADMIN_CONFIG.storage.auth);
         this.isAuthenticated = false;
         this.currentUserEmail = null;
+        this.currentUserName = null;
     }
 
-    logout() {
+    async logout() {
+        try {
+            await fetch('/api/logout', { method: 'POST', credentials: 'same-origin' });
+        } catch (e) {
+            console.warn('Logout request failed:', e);
+        }
         this.destroySession();
         AdminUtils.showToast('Logged out successfully', 'info');
         this.showLoginScreen();
@@ -915,17 +764,14 @@ class AuthManager {
     updateUserDisplay() {
         const nameEl = document.querySelector(ADMIN_CONFIG.selectors.userName);
         const avatarEl = document.querySelector(ADMIN_CONFIG.selectors.userAvatar);
+        const displayName = this.currentUserName || this.currentUserEmail;
 
-        if (nameEl && this.currentUserEmail) {
-            const users = this.getAdminUsers();
-            const user = users.find(u => u.email.toLowerCase() === this.currentUserEmail.toLowerCase());
-            nameEl.textContent = user?.name || this.currentUserEmail;
+        if (nameEl && displayName) {
+            nameEl.textContent = displayName;
         }
 
-        if (avatarEl && this.currentUserEmail) {
-            const users = this.getAdminUsers();
-            const user = users.find(u => u.email.toLowerCase() === this.currentUserEmail.toLowerCase());
-            avatarEl.textContent = AdminUtils.getInitials(user?.name || this.currentUserEmail);
+        if (avatarEl && displayName) {
+            avatarEl.textContent = AdminUtils.getInitials(displayName);
         }
     }
 
@@ -957,6 +803,7 @@ class AuthManager {
         }
     }
 }
+
 
 // ============================================================================
 // Theme Manager
@@ -1150,10 +997,10 @@ class ContentManager {
     renderStatsEditor(stats = null) {
         const container = document.getElementById('hero-stats-editor');
         const defaultStats = [
-            { label: 'Years of Service', value: '32+' },
-            { label: 'Active Members', value: '500+' },
-            { label: 'Events Organized', value: '150+' },
-            { label: 'Districts Covered', value: '1' }
+            { label: 'Active Members', value: '800+' },
+            { label: 'Annual Events', value: '25+' },
+            { label: 'Universities', value: '15+' },
+            { label: 'Years of Service', value: '30+' }
         ];
         const data = stats || defaultStats;
 
@@ -1374,210 +1221,140 @@ class ContentManager {
         localStorage.setItem(ADMIN_CONFIG.storage.activity, JSON.stringify(activities.slice(0, 50)));
     }
 }
-
 // ============================================================================
-// Committee Manager (Fixed 13 Positions - matching main website)
+// Committee Manager (Fixed 13 Positions - matching the real committee structure)
 // ============================================================================
 class CommitteeManager {
     constructor(dataStore) {
         this.dataStore = dataStore;
-        // Fixed positions for Executive Committee (13 positions - matching main website 2026)
+        // Fixed positions for the Executive Committee (13 positions)
         this.fixedPositions = [
-            { id: 'president', title: 'President', category: 'executive', photo: '/assets/images/committee/braveen.png' },
-            { id: 'vice-president', title: 'Vice President', category: 'executive', photo: '/assets/images/committee/divejikan.png' },
-            { id: 'secretary', title: 'Secretary', category: 'executive', photo: '/assets/images/committee/dusheepan.png' },
-            { id: 'treasurer', title: 'Treasurer', category: 'executive', photo: '/assets/images/committee/gohethan.png' },
-            { id: 'academic-secretary', title: 'Academic Secretary', category: 'executive', photo: '/assets/images/committee/lenin.png' },
-            { id: 'events-coordinator', title: 'Events Coordinator', category: 'executive', photo: '/assets/images/committee/sangeetha.png' },
-            { id: 'sports-secretary', title: 'Sports Secretary', category: 'executive', photo: '/assets/images/committee/santhosh.png' },
-            { id: 'media-secretary', title: 'Media Secretary', category: 'executive', photo: '/assets/images/committee/sathurshan.png' },
-            { id: 'cultural-secretary', title: 'Cultural Secretary', category: 'executive', photo: '/assets/images/committee/sriyathurshan.png' },
-            { id: 'welfare-secretary', title: 'Welfare Secretary', category: 'executive', photo: '/assets/images/committee/umasuthan.png' },
-            { id: 'it-secretary', title: 'IT Secretary', category: 'executive', photo: '/assets/images/committee/vaikunthan.png' },
-            { id: 'external-affairs', title: 'External Affairs', category: 'executive', photo: '/assets/images/committee/vishagan.png' },
-            { id: 'womens-representative', title: 'Women\'s Representative', category: 'executive', photo: '/assets/images/committee/harini.png' }
+            { id: 'president', title: 'President', category: 'executive' },
+            { id: 'secretary', title: 'Secretary', category: 'executive' },
+            { id: 'treasurer', title: 'Treasurer', category: 'executive' },
+            { id: 'vice-president', title: 'Vice President', category: 'executive' },
+            { id: 'joint-secretary', title: 'Joint Secretary', category: 'executive' },
+            { id: 'editor', title: 'Editor', category: 'executive' },
+            { id: 'editor-2', title: 'Editor', category: 'executive' },
+            { id: 'member', title: 'Member', category: 'executive' },
+            { id: 'member-2', title: 'Member', category: 'executive' },
+            { id: 'member-3', title: 'Member', category: 'executive' },
+            { id: 'member-4', title: 'Member', category: 'executive' },
+            { id: 'mutur-east', title: 'Mutur East', category: 'executive' },
+            { id: 'mutur-west', title: 'Mutur West', category: 'executive' }
         ];
-        // Default names for 2026 (from main website embedded data)
-        this.defaultNames2026 = {
-            'president': 'Braveen Thuraisingam',
-            'vice-president': 'Divejikan Sivakumar',
-            'secretary': 'Dusheepan Tharmalingam',
-            'treasurer': 'Gohethan Rajaratnam',
-            'academic-secretary': 'Lenin Prabhakaran',
-            'events-coordinator': 'Sangeetha Mahendran',
-            'sports-secretary': 'Santhosh Kumar',
-            'media-secretary': 'Sathurshan Kanesalingam',
-            'cultural-secretary': 'Sriyathurshan Navaratnam',
-            'welfare-secretary': 'Umasuthan Thavakumar',
-            'it-secretary': 'Vaikunthan Sivanesan',
-            'external-affairs': 'Vishagan Tharmarajah',
-            'womens-representative': 'Harini Rajendran'
-        };
         this.init();
     }
 
     init() {
         this.bindEvents();
         this.loadCurrentYear();
-        this.ensureFixedPositions();
         this.renderTable();
+        this.dataStore.subscribe('committee', () => this.renderTable());
     }
 
     bindEvents() {
         const yearSelector = document.getElementById('current-committee-year');
         yearSelector?.addEventListener('change', (e) => this.onYearChange(e.target.value));
-
-        // No add member button - positions are fixed
     }
 
     loadCurrentYear() {
-        const savedYear = localStorage.getItem('tdusa-committee-year') || '2026';
+        const savedYear = String(
+            this.dataStore.get('committeeYear') ||
+            localStorage.getItem(ADMIN_CONFIG.storage.committeeYear) ||
+            ADMIN_CONFIG.defaultYear
+        );
         this.currentYear = savedYear;
         const yearSelector = document.getElementById('current-committee-year');
-        if (yearSelector) yearSelector.value = savedYear;
-        this.updateYearSelectOptions(savedYear);
+        if (yearSelector) {
+            if (![...yearSelector.options].some(o => o.value === this.currentYear)) {
+                yearSelector.add(new Option(this.currentYear, this.currentYear));
+            }
+            yearSelector.value = this.currentYear;
+        }
     }
 
     onYearChange(year) {
-        this.currentYear = year;
-        localStorage.setItem('tdusa-committee-year', year);
-        // Broadcast committee-year change for real-time sync
-        try {
-            if (!this.broadcastChannel) {
-                this.broadcastChannel = new BroadcastChannel('tdusa-data-sync');
-            }
-            this.broadcastChannel.postMessage({ key: 'committee-year', value: year, timestamp: Date.now() });
-        } catch (e) {
-            console.warn('BroadcastChannel not available:', e);
-        }
-        this.updateYearSelectOptions(year);
-
-        // Run cleanup to remove committee data older than 2 years from current year
-        const committee = this.dataStore.get('committee') || [];
-        const cleanedCommittee = this.dataStore.cleanupOldCommitteeData(committee);
-        if (cleanedCommittee.length !== committee.length) {
-            this.dataStore.set('committee', cleanedCommittee);
-            AdminUtils.showToast(`Removed committee data older than ${parseInt(year, 10) - 2}`, 'info');
-        }
-
-        this.ensureFixedPositions();
+        this.currentYear = String(year);
+        this.dataStore.set('committeeYear', this.currentYear);
+        AdminUtils.showToast(`Committee year changed to ${this.currentYear}`, 'success');
         this.renderTable();
-        this.updateVisibilityControlsYearDisplay(year);
-        AdminUtils.showToast(`Committee year changed to ${year}`, 'success');
     }
 
-    updateVisibilityControlsYearDisplay(year) {
-        document.querySelectorAll('[data-committee-year-visibility]').forEach(el => el.textContent = year);
-    }
-
-    updateYearSelectOptions(year) {
-        const select = document.getElementById('member-year-select');
-        if (!select) return;
-        select.innerHTML = `<option value="${year}" selected>${year}</option>`;
-        select.value = year;
-        document.getElementById('member-year').value = year;
-    }
-
-    ensureFixedPositions() {
+    /**
+     * Merge the fixed positions with saved members for the selected year.
+     * Missing positions are shown as empty rows (not saved until a name is entered).
+     */
+    getMergedMembers() {
         const committee = this.dataStore.get('committee') || [];
+        const forYear = committee.filter(m => String(m.year) === this.currentYear);
+        const rows = [];
+        const usedIds = new Set();
 
-        // Ensure all fixed positions exist for current year
         this.fixedPositions.forEach(pos => {
-            const exists = committee.find(m => m.positionId === pos.id && m.year === this.currentYear);
-            if (!exists) {
-                // Use consistent ID format matching main website expectations
-                const positionId = pos.id;
-                const memberId = `${positionId}-${this.currentYear}`;
-                // Use default name and photo for 2026, placeholder for other years
-                const defaultName = this.currentYear === '2026' ? (this.defaultNames2026[positionId] || '') : '';
-                const defaultPhoto = this.currentYear === '2026' ? (pos.photo || '/assets/images/committee/placeholder.svg') : '/assets/images/committee/placeholder.svg';
-                committee.push({
-                    id: memberId,
-                    positionId: positionId,
-                    position: pos.title,  // Use 'position' field to match main website
-                    title: pos.title,     // Keep 'title' for backward compatibility
-                    category: pos.category,
-                    name: defaultName,
-                    photo: defaultPhoto,
-                    visible: true,
-                    year: this.currentYear
+            const existing = forYear.find(m => m.positionId === pos.id || m.id === `${pos.id}-${this.currentYear}`);
+            if (existing) {
+                usedIds.add(existing.id);
+                rows.push({
+                    ...existing,
+                    positionId: pos.id,
+                    position: existing.position || existing.title || pos.title,
+                    title: existing.title || existing.position || pos.title
                 });
             } else {
-                // Ensure existing entries have both 'position' and 'title' fields for compatibility
-                if (exists.position === undefined && exists.title !== undefined) {
-                    exists.position = exists.title;
-                }
-                if (exists.title === undefined && exists.position !== undefined) {
-                    exists.title = exists.position;
-                }
-                // Ensure positionId is set
-                if (exists.positionId === undefined) {
-                    exists.positionId = pos.id;
-                }
-                // Sync photo from fixed positions for 2026 if missing
-                if (this.currentYear === '2026' && (!exists.photo || exists.photo.includes('placeholder'))) {
-                    const fixedPos = this.fixedPositions.find(p => p.id === pos.id);
-                    if (fixedPos && fixedPos.photo) {
-                        exists.photo = fixedPos.photo;
-                    }
-                }
-                // Sync default name for 2026 if empty
-                if (this.currentYear === '2026' && (!exists.name || exists.name.trim() === '')) {
-                    const defaultName = this.defaultNames2026[pos.id];
-                    if (defaultName) {
-                        exists.name = defaultName;
-                    }
-                }
+                rows.push({
+                    id: `${pos.id}-${this.currentYear}`,
+                    positionId: pos.id,
+                    position: pos.title,
+                    title: pos.title,
+                    category: pos.category,
+                    name: '',
+                    photo: '/assets/images/committee/placeholder.svg',
+                    year: this.currentYear,
+                    visible: true
+                });
             }
         });
 
-        // Remove any non-fixed positions for this year
-        const filtered = committee.filter(m =>
-            m.year !== this.currentYear ||
-            this.fixedPositions.some(p => p.id === m.positionId)
-        );
+        // Keep any additional saved members for this year
+        forYear.forEach(m => {
+            if (!usedIds.has(m.id) && !rows.some(r => r.id === m.id)) {
+                rows.push(m);
+            }
+        });
 
-        this.dataStore.set('committee', filtered);
+        return rows;
     }
 
     renderTable() {
-        const committee = this.dataStore.get('committee') || [];
-        const filtered = committee.filter(m => m.year === this.currentYear);
-
-        // Sort by fixed position order
-        const positionOrder = {};
-        this.fixedPositions.forEach((pos, idx) => {
-            positionOrder[pos.id] = idx;
-        });
-
-        filtered.sort((a, b) => (positionOrder[a.positionId] || 999) - (positionOrder[b.positionId] || 999));
-
         const tbody = document.getElementById('committee-tbody');
+        if (!tbody) return;
 
-        if (filtered.length === 0) {
+        const rows = this.getMergedMembers();
+
+        if (rows.length === 0) {
             tbody.innerHTML = `
                 <tr>
-                    <td colspan="4" style="text-align: center; padding: 3rem; color: var(--color-text-muted);">
-                        No committee members for ${this.currentYear}
+                    <td colspan="3" style="text-align: center; padding: 3rem; color: var(--color-text-muted);">
+                        No committee members for ${AdminUtils.sanitizeHTML(this.currentYear)}
                     </td>
                 </tr>
             `;
             return;
         }
 
-        tbody.innerHTML = filtered.map(member => `
-            <tr data-id="${member.id}" data-position-id="${member.positionId}">
-                <td>${AdminUtils.sanitizeHTML(member.position || member.title)}</td>
+        tbody.innerHTML = rows.map(member => `
+            <tr data-id="${AdminUtils.sanitizeHTML(member.id)}" data-position-id="${AdminUtils.sanitizeHTML(member.positionId || '')}">
+                <td>${AdminUtils.sanitizeHTML(member.position || member.title || '')}</td>
                 <td>
-                    <img src="${AdminUtils.sanitizeHTML(member.photo)}" alt="${AdminUtils.sanitizeHTML(member.name)}" class="member-photo" onerror="this.src='/assets/images/committee/placeholder.svg'">
+                    <img src="${AdminUtils.sanitizeHTML(member.photo || '/assets/images/committee/placeholder.svg')}" alt="${AdminUtils.sanitizeHTML(member.name || '')}" class="member-photo" onerror="this.src='/assets/images/committee/placeholder.svg'">
                 </td>
                 <td>
-                    <input type="text" class="inline-edit-name" value="${AdminUtils.sanitizeHTML(member.name)}" placeholder="Enter name" data-id="${member.id}" aria-label="Edit name for ${AdminUtils.sanitizeHTML(member.position || member.title)}">
+                    <input type="text" class="inline-edit-name" value="${AdminUtils.sanitizeHTML(member.name || '')}" placeholder="Enter name" data-id="${AdminUtils.sanitizeHTML(member.id)}" data-position-id="${AdminUtils.sanitizeHTML(member.positionId || '')}" aria-label="Edit name for ${AdminUtils.sanitizeHTML(member.position || member.title || '')}">
                 </td>
             </tr>
         `).join('');
 
-        // Bind inline edit events
         this.bindInlineEdits();
     }
 
@@ -1594,111 +1371,127 @@ class CommitteeManager {
 
     saveInlineEdit(input) {
         const id = input.dataset.id;
+        const positionId = input.dataset.positionId;
         const name = input.value.trim();
 
         const committee = this.dataStore.get('committee') || [];
-        const member = committee.find(m => m.id === id);
+        let member = committee.find(m => m.id === id) || committee.find(m => m.positionId === positionId && String(m.year) === this.currentYear);
 
-        if (member) {
+        if (!member) {
+            if (!name) return;
+            const pos = this.fixedPositions.find(p => p.id === positionId);
+            if (!pos) return;
+            member = {
+                id: `${pos.id}-${this.currentYear}`,
+                positionId: pos.id,
+                position: pos.title,
+                title: pos.title,
+                category: pos.category,
+                name,
+                photo: '/assets/images/committee/placeholder.svg',
+                visible: true,
+                year: this.currentYear
+            };
+            committee.push(member);
+        } else {
+            if ((member.name || '') === name) return;
             member.name = name;
-            this.dataStore.set('committee', committee);
-            AdminUtils.showToast(`Updated ${member.title}`, 'success');
+            if (!member.position) member.position = member.title;
+            if (!member.title) member.title = member.position;
         }
+
+        this.dataStore.set('committee', committee);
+        AdminUtils.showToast(`Updated ${member.position || member.title}`, 'success');
     }
 }
 
 // ============================================================================
-// Monitoring Committee Manager (Fixed 9 Monitoring + 1 Auditor)
+// Monitoring Committee Manager (9 Monitoring positions + Auditor)
 // ============================================================================
 class MonitoringCommitteeManager {
     constructor(dataStore) {
         this.dataStore = dataStore;
         // Fixed positions for Monitoring Committee (9 positions) + Auditor (1 position)
         this.fixedPositions = [
-            { id: 'mc-1', title: 'Monitoring Committee Member 1', category: 'monitoring', type: 'monitoring', photo: '/assets/images/committee/placeholder.svg' },
-            { id: 'mc-2', title: 'Monitoring Committee Member 2', category: 'monitoring', type: 'monitoring', photo: '/assets/images/committee/placeholder.svg' },
-            { id: 'mc-3', title: 'Monitoring Committee Member 3', category: 'monitoring', type: 'monitoring', photo: '/assets/images/committee/placeholder.svg' },
-            { id: 'mc-4', title: 'Monitoring Committee Member 4', category: 'monitoring', type: 'monitoring', photo: '/assets/images/committee/placeholder.svg' },
-            { id: 'mc-5', title: 'Monitoring Committee Member 5', category: 'monitoring', type: 'monitoring', photo: '/assets/images/committee/placeholder.svg' },
-            { id: 'mc-6', title: 'Monitoring Committee Member 6', category: 'monitoring', type: 'monitoring', photo: '/assets/images/committee/placeholder.svg' },
-            { id: 'mc-7', title: 'Monitoring Committee Member 7', category: 'monitoring', type: 'monitoring', photo: '/assets/images/committee/placeholder.svg' },
-            { id: 'mc-8', title: 'Monitoring Committee Member 8', category: 'monitoring', type: 'monitoring', photo: '/assets/images/committee/placeholder.svg' },
-            { id: 'mc-9', title: 'Monitoring Committee Member 9', category: 'monitoring', type: 'monitoring', photo: '/assets/images/committee/placeholder.svg' },
-            { id: 'auditor', title: 'Auditor', category: 'auditor', type: 'auditor', photo: '/assets/images/committee/placeholder.svg' }
+            { id: 'mc-1', title: 'Monitoring Committee Member 1', category: 'monitoring', type: 'monitoring' },
+            { id: 'mc-2', title: 'Monitoring Committee Member 2', category: 'monitoring', type: 'monitoring' },
+            { id: 'mc-3', title: 'Monitoring Committee Member 3', category: 'monitoring', type: 'monitoring' },
+            { id: 'mc-4', title: 'Monitoring Committee Member 4', category: 'monitoring', type: 'monitoring' },
+            { id: 'mc-5', title: 'Monitoring Committee Member 5', category: 'monitoring', type: 'monitoring' },
+            { id: 'mc-6', title: 'Monitoring Committee Member 6', category: 'monitoring', type: 'monitoring' },
+            { id: 'mc-7', title: 'Monitoring Committee Member 7', category: 'monitoring', type: 'monitoring' },
+            { id: 'mc-8', title: 'Monitoring Committee Member 8', category: 'monitoring', type: 'monitoring' },
+            { id: 'mc-9', title: 'Monitoring Committee Member 9', category: 'monitoring', type: 'monitoring' },
+            { id: 'auditor', title: 'Auditor', category: 'auditor', type: 'auditor' }
         ];
         this.init();
     }
 
     init() {
         this.bindEvents();
-        this.ensureFixedPositions();
         this.renderTable();
+        this.dataStore.subscribe('monitoringCommittee', () => this.renderTable());
+        this.dataStore.subscribe('auditor', () => this.renderTable());
     }
 
     bindEvents() {
         // No add member button - positions are fixed
     }
 
-    ensureFixedPositions() {
-        const monitoringCommittee = this.dataStore.get('monitoringCommittee') || [];
+    getMergedMembers() {
+        const monitoring = this.dataStore.get('monitoringCommittee') || [];
+        const auditor = this.dataStore.get('auditor') || null;
 
-        // Ensure all fixed positions exist
-        this.fixedPositions.forEach(pos => {
-            const exists = monitoringCommittee.find(m => m.positionId === pos.id);
-            if (!exists) {
-                monitoringCommittee.push({
-                    id: AdminUtils.generateId(),
-                    positionId: pos.id,
-                    position: pos.title,  // Use 'position' field to match main website
-                    title: pos.title,     // Keep 'title' for backward compatibility
-                    category: pos.category,
-                    type: pos.type,
-                    name: '',
-                    photo: pos.photo || '/assets/images/committee/placeholder.svg',
-                    visible: true
-                });
-            } else {
-                // Ensure existing entries have both 'position' and 'title' fields for compatibility
-                if (exists.position === undefined && exists.title !== undefined) {
-                    exists.position = exists.title;
-                }
-                if (exists.title === undefined && exists.position !== undefined) {
-                    exists.title = exists.position;
-                }
-                // Sync photo from fixed positions if missing
-                if (!exists.photo || exists.photo.includes('placeholder')) {
-                    if (pos.photo) {
-                        exists.photo = pos.photo;
-                    }
-                }
+        return this.fixedPositions.map(pos => {
+            if (pos.type === 'auditor') {
+                return {
+                    id: (auditor && auditor.id) || 'aud-1',
+                    positionId: 'auditor',
+                    position: (auditor && auditor.position) || 'Auditor',
+                    title: (auditor && auditor.position) || 'Auditor',
+                    type: 'auditor',
+                    category: 'auditor',
+                    name: (auditor && auditor.name) || '',
+                    photo: (auditor && auditor.photo) || '/assets/images/committee/placeholder.svg'
+                };
             }
+
+            const existing = monitoring.find(m => m.positionId === pos.id);
+            if (existing) {
+                return {
+                    ...existing,
+                    positionId: pos.id,
+                    position: existing.position || existing.title || pos.title,
+                    title: existing.title || existing.position || pos.title,
+                    type: 'monitoring'
+                };
+            }
+
+            return {
+                id: `${pos.id}-${ADMIN_CONFIG.defaultYear}`,
+                positionId: pos.id,
+                position: pos.title,
+                title: pos.title,
+                category: 'monitoring',
+                type: 'monitoring',
+                name: '',
+                photo: '/assets/images/committee/placeholder.svg',
+                year: ADMIN_CONFIG.defaultYear,
+                visible: true
+            };
         });
-
-        // Remove any non-fixed positions
-        const filtered = monitoringCommittee.filter(m =>
-            this.fixedPositions.some(p => p.id === m.positionId)
-        );
-
-        this.dataStore.set('monitoringCommittee', filtered);
     }
 
     renderTable() {
-        const monitoringCommittee = this.dataStore.get('monitoringCommittee') || [];
-
-        // Sort by fixed position order
-        const positionOrder = {};
-        this.fixedPositions.forEach((pos, idx) => {
-            positionOrder[pos.id] = idx;
-        });
-
-        monitoringCommittee.sort((a, b) => (positionOrder[a.positionId] || 999) - (positionOrder[b.positionId] || 999));
-
         const tbody = document.getElementById('monitoring-committee-tbody');
+        if (!tbody) return;
 
-        if (monitoringCommittee.length === 0) {
+        const rows = this.getMergedMembers();
+
+        if (rows.length === 0) {
             tbody.innerHTML = `
                 <tr>
-                    <td colspan="5" style="text-align: center; padding: 3rem; color: var(--color-text-muted);">
+                    <td colspan="4" style="text-align: center; padding: 3rem; color: var(--color-text-muted);">
                         No monitoring committee members
                     </td>
                 </tr>
@@ -1706,26 +1499,25 @@ class MonitoringCommitteeManager {
             return;
         }
 
-        tbody.innerHTML = monitoringCommittee.map(member => {
+        tbody.innerHTML = rows.map(member => {
             const isAuditor = member.type === 'auditor';
             const typeLabel = isAuditor ? 'Auditor' : 'Monitoring Committee';
             const typeClass = isAuditor ? 'type-auditor' : 'type-monitoring';
             const displayTitle = member.position || member.title;
 
             return `
-            <tr data-id="${member.id}" data-position-id="${member.positionId}">
+            <tr data-id="${AdminUtils.sanitizeHTML(member.id)}" data-position-id="${AdminUtils.sanitizeHTML(member.positionId)}">
                 <td><span class="type-badge ${typeClass}">${typeLabel}</span></td>
                 <td>${AdminUtils.sanitizeHTML(displayTitle)}</td>
                 <td>
-                    <img src="${AdminUtils.sanitizeHTML(member.photo)}" alt="${AdminUtils.sanitizeHTML(member.name)}" class="member-photo" onerror="this.src='/assets/images/committee/placeholder.svg'">
+                    <img src="${AdminUtils.sanitizeHTML(member.photo || '/assets/images/committee/placeholder.svg')}" alt="${AdminUtils.sanitizeHTML(member.name || '')}" class="member-photo" onerror="this.src='/assets/images/committee/placeholder.svg'">
                 </td>
                 <td>
-                    <input type="text" class="inline-edit-name" value="${AdminUtils.sanitizeHTML(member.name)}" placeholder="Enter name" data-id="${member.id}" aria-label="Edit name for ${AdminUtils.sanitizeHTML(displayTitle)}">
+                    <input type="text" class="inline-edit-name" value="${AdminUtils.sanitizeHTML(member.name || '')}" placeholder="Enter name" data-id="${AdminUtils.sanitizeHTML(member.id)}" data-position-id="${AdminUtils.sanitizeHTML(member.positionId)}" aria-label="Edit name for ${AdminUtils.sanitizeHTML(displayTitle)}">
                 </td>
             </tr>
         `}).join('');
 
-        // Bind inline edit events
         this.bindInlineEdits();
     }
 
@@ -1742,16 +1534,51 @@ class MonitoringCommitteeManager {
 
     saveInlineEdit(input) {
         const id = input.dataset.id;
+        const positionId = input.dataset.positionId;
         const name = input.value.trim();
 
-        const monitoringCommittee = this.dataStore.get('monitoringCommittee') || [];
-        const member = monitoringCommittee.find(m => m.id === id);
-
-        if (member) {
-            member.name = name;
-            this.dataStore.set('monitoringCommittee', monitoringCommittee);
-            AdminUtils.showToast(`Updated ${member.title}`, 'success');
+        if (positionId === 'auditor') {
+            const auditor = this.dataStore.get('auditor') || {
+                id: 'aud-1',
+                position: 'Auditor',
+                photo: '/assets/images/patron/auditor.jpg'
+            };
+            if ((auditor.name || '') === name) return;
+            auditor.name = name;
+            this.dataStore.set('auditor', auditor);
+            AdminUtils.showToast('Updated Auditor', 'success');
+            return;
         }
+
+        const monitoring = this.dataStore.get('monitoringCommittee') || [];
+        let member = monitoring.find(m => m.id === id) || monitoring.find(m => m.positionId === positionId);
+
+        if (!member) {
+            if (!name) return;
+            const pos = this.fixedPositions.find(p => p.id === positionId);
+            if (!pos) return;
+            member = {
+                id: `${pos.id}-${ADMIN_CONFIG.defaultYear}`,
+                positionId: pos.id,
+                position: pos.title,
+                title: pos.title,
+                category: 'monitoring',
+                type: 'monitoring',
+                name,
+                photo: '/assets/images/committee/placeholder.svg',
+                year: ADMIN_CONFIG.defaultYear,
+                visible: true
+            };
+            monitoring.push(member);
+        } else {
+            if ((member.name || '') === name) return;
+            member.name = name;
+            if (!member.position) member.position = member.title;
+            if (!member.title) member.title = member.position;
+        }
+
+        this.dataStore.set('monitoringCommittee', monitoring);
+        AdminUtils.showToast(`Updated ${member.position || member.title}`, 'success');
     }
 }
 
@@ -2091,7 +1918,6 @@ class EventsManager {
         AdminUtils.showToast('Gallery image deleted', 'success');
     }
 }
-
 // ============================================================================
 // Pilot Exam Manager
 // ============================================================================
@@ -2099,6 +1925,7 @@ class PilotExamManager {
     constructor(dataStore) {
         this.dataStore = dataStore;
         this.previewData = null;
+        this.currentPilotExamYear = ADMIN_CONFIG.defaultYear;
         this.init();
     }
 
@@ -2107,25 +1934,33 @@ class PilotExamManager {
         this.bindEvents();
         this.renderResultsTable();
         this.updateCount();
+        this.dataStore.subscribe('pilotExam', () => {
+            this.renderResultsTable();
+            this.updateCount();
+        });
     }
 
     initPilotExamYearSelector() {
         const selector = document.getElementById('pilot-exam-year-select');
         if (!selector) return;
 
-        const currentYear = new Date().getFullYear();
-        const startYear = 2026;
-        const endYear = 2040;
+        const savedYear = String(
+            this.dataStore.get('pilotExamYear') ||
+            localStorage.getItem(ADMIN_CONFIG.storage.pilotExamYear) ||
+            ADMIN_CONFIG.defaultYear
+        );
+
+        const years = new Set(['2025', '2024', '2026', '2027', '2028', savedYear]);
+        const sortedYears = [...years].sort((a, b) => Number(b) - Number(a));
 
         selector.innerHTML = '';
-        for (let year = startYear; year <= endYear; year++) {
+        sortedYears.forEach(year => {
             const option = document.createElement('option');
             option.value = year;
             option.textContent = year;
             selector.appendChild(option);
-        }
+        });
 
-        const savedYear = localStorage.getItem('tdusa-pilot-exam-year') || currentYear.toString();
         selector.value = savedYear;
         this.currentPilotExamYear = savedYear;
 
@@ -2133,20 +1968,11 @@ class PilotExamManager {
     }
 
     onPilotExamYearChange(year) {
-        this.currentPilotExamYear = year;
-        localStorage.setItem('tdusa-pilot-exam-year', year);
-        // Broadcast pilot-exam-year change for real-time sync
-        try {
-            if (!this.broadcastChannel) {
-                this.broadcastChannel = new BroadcastChannel('tdusa-data-sync');
-            }
-            this.broadcastChannel.postMessage({ key: 'pilot-exam-year', value: year, timestamp: Date.now() });
-        } catch (e) {
-            console.warn('BroadcastChannel not available:', e);
-        }
+        this.currentPilotExamYear = String(year);
+        this.dataStore.set('pilotExamYear', this.currentPilotExamYear);
         this.renderResultsTable();
         this.updateCount();
-        AdminUtils.showToast(`Pilot exam year changed to ${year}`, 'success');
+        AdminUtils.showToast(`Pilot exam year changed to ${this.currentPilotExamYear}`, 'success');
     }
 
     bindEvents() {
@@ -2199,6 +2025,24 @@ class PilotExamManager {
         document.getElementById('delete-selected-results')?.addEventListener('click', () => this.deleteSelectedResults());
     }
 
+    _normalizeGrade(value) {
+        if (value === undefined || value === null) return '';
+        const str = value.toString().trim();
+        if (!str || str === '_' || str === '-') return '';
+        if (/^absent$/i.test(str)) return 'Absent';
+        if (/^[abcswe]$/i.test(str)) return str.toUpperCase();
+        // Numeric mark from older sheets
+        const num = Number(str);
+        if (!isNaN(num)) {
+            if (num >= 75) return 'A';
+            if (num >= 65) return 'B';
+            if (num >= 55) return 'C';
+            if (num >= 35) return 'S';
+            return 'W';
+        }
+        return str;
+    }
+
     async handleFileSelect(e) {
         const file = e.target.files[0];
         if (!file) return;
@@ -2219,44 +2063,81 @@ class PilotExamManager {
             const workbook = XLSX.read(arrayBuffer, { type: 'array' });
             const sheetName = workbook.SheetNames[0];
             const worksheet = workbook.Sheets[sheetName];
-            const jsonData = XLSX.utils.sheet_to_json(worksheet, { header: 1 });
+            const jsonData = XLSX.utils.sheet_to_json(worksheet, { header: 1, defval: '' });
 
             if (jsonData.length < 2) {
                 AdminUtils.showToast('Excel file must have at least a header row and one data row', 'error');
                 return;
             }
 
-            const headers = jsonData[0].map(h => h?.toString().toLowerCase().trim());
-            const requiredHeaders = ['index number', 'mathematics', 'physics', 'chemistry', 'z-score', 'rank'];
+            const rawHeaders = jsonData[0].map(h => (h === undefined || h === null ? '' : h.toString().trim()));
+            const headers = rawHeaders.map(h => h.toLowerCase());
 
-            const colMap = {};
-            requiredHeaders.forEach(req => {
-                const idx = headers.findIndex(h => h.includes(req.replace('-', ' ')) || h.includes(req));
-                if (idx >= 0) colMap[req] = idx;
+            const findCol = (test) => headers.findIndex(h => h && test(h));
+
+            const indexCol = findCol(h => h.replace(/[\s_-]/g, '') === 'indexno' || h.includes('index'));
+            const nameCol = findCol(h => h === 'name' || h.includes('full name') || h.includes('student name'));
+            const streamCol = findCol(h => h === 'stream');
+            const zscoreCol = findCol(h => h.replace(/[\s_-]/g, '').includes('zscore'));
+            const rankCol = findCol(h => h.replace(/[\s_-]/g, '') === 'rank');
+            const yearCol = findCol(h => h.includes('exam year') || h === 'year');
+            const optionResCol = findCol(h => h.replace(/[\s_-]/g, '') === 'optionres');
+
+            if (indexCol === -1) {
+                AdminUtils.showToast('Excel must contain an IndexNo / Index Number column', 'error');
+                return;
+            }
+
+            // Metadata columns are not subject grades
+            const metaCols = new Set([indexCol, nameCol, streamCol, zscoreCol, rankCol, yearCol, optionResCol].filter(i => i >= 0));
+
+            const subjectCols = [];
+            rawHeaders.forEach((label, idx) => {
+                if (metaCols.has(idx) || !label) return;
+                const lower = label.toLowerCase().replace(/[\s_-]/g, '');
+                if (lower === 'option' && optionResCol >= 0) {
+                    subjectCols.push({ label: 'Option', valueCol: optionResCol });
+                    return;
+                }
+                subjectCols.push({ label, valueCol: idx });
             });
 
-            const yearIdx = headers.findIndex(h => h.includes('exam year') || h.includes('year') || h.includes('exam'));
-
-            if (Object.keys(colMap).length < 6) {
-                AdminUtils.showToast('Excel must contain columns: Index Number, Mathematics, Physics, Chemistry, Z-Score, Rank', 'error');
+            if (subjectCols.length === 0) {
+                AdminUtils.showToast('Excel must contain at least one subject/result column', 'error');
                 return;
             }
 
             this.previewData = [];
+            const defaultYear = this.currentPilotExamYear || ADMIN_CONFIG.defaultYear;
 
             for (let i = 1; i < jsonData.length; i++) {
                 const row = jsonData[i];
-                if (!row[colMap['index number']]) continue;
+                const indexNumber = row[indexCol] !== undefined && row[indexCol] !== null ? row[indexCol].toString().trim() : '';
+                if (!indexNumber) continue;
+
+                const results = {};
+                subjectCols.forEach(({ label, valueCol }) => {
+                    const grade = this._normalizeGrade(row[valueCol]);
+                    if (grade) results[label] = grade;
+                });
+
+                const zRaw = zscoreCol >= 0 ? parseFloat(row[zscoreCol]) : NaN;
+                const rankRaw = rankCol >= 0 ? parseInt(row[rankCol], 10) : NaN;
 
                 this.previewData.push({
-                    indexNumber: row[colMap['index number']].toString().trim(),
-                    maths: parseInt(row[colMap['mathematics']]) || 0,
-                    physics: parseInt(row[colMap['physics']]) || 0,
-                    chemistry: parseInt(row[colMap['chemistry']]) || 0,
-                    zscore: parseFloat(row[colMap['z-score']]) || 0,
-                    rank: parseInt(row[colMap['rank']]) || 0,
-                    examYear: yearIdx >= 0 && row[yearIdx] ? row[yearIdx].toString().trim() : new Date().getFullYear().toString()
+                    indexNumber,
+                    name: nameCol >= 0 ? (row[nameCol] || '').toString().trim() : '',
+                    stream: streamCol >= 0 ? (row[streamCol] || '').toString().trim() : '',
+                    results,
+                    zscore: isNaN(zRaw) ? null : zRaw,
+                    rank: isNaN(rankRaw) ? null : rankRaw,
+                    examYear: (yearCol >= 0 && row[yearCol]) ? row[yearCol].toString().trim() : defaultYear
                 });
+            }
+
+            if (this.previewData.length === 0) {
+                AdminUtils.showToast('No valid rows found in the Excel file', 'error');
+                return;
             }
 
             this.showPreview();
@@ -2265,6 +2146,12 @@ class PilotExamManager {
             console.error('Excel parse error:', err);
             AdminUtils.showToast('Failed to parse Excel file. Please check the format.', 'error');
         }
+    }
+
+    _formatGrades(results) {
+        if (!results || typeof results !== 'object') return '—';
+        const parts = Object.entries(results).map(([subject, grade]) => `${subject}: ${grade}`);
+        return parts.length ? parts.join(', ') : '—';
     }
 
     showPreview() {
@@ -2276,11 +2163,11 @@ class PilotExamManager {
         tbody.innerHTML = this.previewData.map(row => `
             <tr>
                 <td>${AdminUtils.sanitizeHTML(row.indexNumber)}</td>
-                <td>${row.maths}</td>
-                <td>${row.physics}</td>
-                <td>${row.chemistry}</td>
-                <td>${row.zscore.toFixed(3)}</td>
-                <td>${row.rank}</td>
+                <td>${AdminUtils.sanitizeHTML(row.name || '—')}</td>
+                <td>${AdminUtils.sanitizeHTML(row.stream || '—')}</td>
+                <td>${AdminUtils.sanitizeHTML(this._formatGrades(row.results))}</td>
+                <td>${row.zscore !== null ? row.zscore.toFixed(3) : '—'}</td>
+                <td>${row.rank !== null ? row.rank : '—'}</td>
                 <td>${AdminUtils.sanitizeHTML(row.examYear)}</td>
             </tr>
         `).join('');
@@ -2291,7 +2178,8 @@ class PilotExamManager {
 
     cancelUpload() {
         this.previewData = null;
-        document.getElementById('excel-file').value = '';
+        const fileInput = document.getElementById('excel-file');
+        if (fileInput) fileInput.value = '';
         document.getElementById('upload-area').hidden = false;
         document.getElementById('upload-preview').hidden = true;
     }
@@ -2299,27 +2187,26 @@ class PilotExamManager {
     confirmUpload() {
         if (!this.previewData || this.previewData.length === 0) return;
 
-        const results = this.dataStore.get('pilotExam') || {};
+        const results = { ...(this.dataStore.get('pilotExam') || {}) };
         let added = 0, updated = 0;
 
-        const examYear = this.currentPilotExamYear || new Date().getFullYear().toString();
+        const examYear = this.currentPilotExamYear || ADMIN_CONFIG.defaultYear;
 
         this.previewData.forEach(row => {
             const key = row.indexNumber;
             if (results[key]) updated++;
             else added++;
             results[key] = {
-                maths: row.maths,
-                physics: row.physics,
-                chemistry: row.chemistry,
+                name: row.name,
+                stream: row.stream,
+                results: row.results,
                 zscore: row.zscore,
                 rank: row.rank,
-                examYear: examYear
+                examYear: row.examYear || examYear
             };
         });
 
         this.dataStore.set('pilotExam', results);
-        localStorage.setItem('tdusa-pilot-exam-year', examYear);
 
         this.renderResultsTable();
         this.updateCount();
@@ -2331,35 +2218,51 @@ class PilotExamManager {
     renderResultsTable() {
         const results = this.dataStore.get('pilotExam') || {};
         const tbody = document.getElementById('results-tbody');
-        const entries = Object.entries(results).sort((a, b) => a[1].rank - b[1].rank);
+        if (!tbody) return;
+
+        const entries = Object.entries(results)
+            .filter(([, data]) => {
+                if (!data || typeof data !== 'object') return false;
+                const y = String(data.examYear || ADMIN_CONFIG.defaultYear);
+                return y === String(this.currentPilotExamYear);
+            })
+            .sort((a, b) => {
+                const ra = a[1].rank === null || a[1].rank === undefined ? Infinity : Number(a[1].rank);
+                const rb = b[1].rank === null || b[1].rank === undefined ? Infinity : Number(b[1].rank);
+                if (ra !== rb) return ra - rb;
+                return String(a[0]).localeCompare(String(b[0]));
+            });
 
         if (entries.length === 0) {
             tbody.innerHTML = `
                 <tr>
-                    <td colspan="8" style="text-align: center; padding: 3rem; color: var(--color-text-muted);">No exam results</td>
+                    <td colspan="9" style="text-align: center; padding: 3rem; color: var(--color-text-muted);">No exam results for ${AdminUtils.sanitizeHTML(this.currentPilotExamYear)}</td>
                 </tr>
             `;
             this.updateSelectAllState();
             return;
         }
 
-        tbody.innerHTML = entries.map(([indexNumber, data]) => `
+        tbody.innerHTML = entries.map(([indexNumber, data]) => {
+            const hasZ = data.zscore !== null && data.zscore !== undefined && !isNaN(Number(data.zscore));
+            const hasRank = data.rank !== null && data.rank !== undefined && data.rank !== '' && !isNaN(Number(data.rank));
+            return `
             <tr data-index="${AdminUtils.sanitizeHTML(indexNumber)}">
                 <td><input type="checkbox" class="result-checkbox" value="${AdminUtils.sanitizeHTML(indexNumber)}" aria-label="Select ${AdminUtils.sanitizeHTML(indexNumber)}"></td>
                 <td>${AdminUtils.sanitizeHTML(indexNumber)}</td>
-                <td>${data.maths}</td>
-                <td>${data.physics}</td>
-                <td>${data.chemistry}</td>
-                <td>${data.zscore.toFixed(3)}</td>
-                <td>${data.rank}</td>
-                <td>${AdminUtils.sanitizeHTML(data.examYear || '2025')}</td>
+                <td>${AdminUtils.sanitizeHTML(data.name || '—')}</td>
+                <td>${AdminUtils.sanitizeHTML(data.stream || '—')}</td>
+                <td class="results-grades-cell">${AdminUtils.sanitizeHTML(this._formatGrades(data.results))}</td>
+                <td>${hasZ ? Number(data.zscore).toFixed(3) : '—'}</td>
+                <td>${hasRank ? data.rank : '—'}</td>
+                <td>${AdminUtils.sanitizeHTML(data.examYear || ADMIN_CONFIG.defaultYear)}</td>
                 <td>
                     <div class="table-actions">
                         <button class="btn-icon delete" data-delete="${AdminUtils.sanitizeHTML(indexNumber)}" aria-label="Delete"><svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12z"/></svg></button>
                     </div>
                 </td>
             </tr>
-        `).join('');
+        `}).join('');
 
         tbody.querySelectorAll('[data-delete]').forEach(btn => {
             btn.addEventListener('click', () => this.deleteResult(btn.dataset.delete));
@@ -2397,7 +2300,7 @@ class PilotExamManager {
         const confirmed = await AdminUtils.confirmAction(`Delete ${checkedCheckboxes.length} selected result(s)?`);
         if (!confirmed) return;
 
-        const results = this.dataStore.get('pilotExam') || {};
+        const results = { ...(this.dataStore.get('pilotExam') || {}) };
         let deleted = 0;
 
         checkedCheckboxes.forEach(cb => {
@@ -2416,15 +2319,21 @@ class PilotExamManager {
 
     updateCount() {
         const results = this.dataStore.get('pilotExam') || {};
-        document.getElementById('results-count').textContent = Object.keys(results).length;
-        document.getElementById('stat-results').textContent = Object.keys(results).length;
+        const total = Object.keys(results).length;
+        const shown = Object.values(results).filter(data =>
+            data && String(data.examYear || ADMIN_CONFIG.defaultYear) === String(this.currentPilotExamYear)
+        ).length;
+        const resultsCount = document.getElementById('results-count');
+        if (resultsCount) resultsCount.textContent = shown;
+        const statResults = document.getElementById('stat-results');
+        if (statResults) statResults.textContent = total;
     }
 
     async deleteResult(indexNumber) {
         const confirmed = await AdminUtils.confirmAction(`Delete result for index number ${indexNumber}?`);
         if (!confirmed) return;
 
-        const results = this.dataStore.get('pilotExam') || {};
+        const results = { ...(this.dataStore.get('pilotExam') || {}) };
         delete results[indexNumber];
         this.dataStore.set('pilotExam', results);
         this.renderResultsTable();
@@ -2445,240 +2354,27 @@ class SettingsManager {
 
     init() {
         this.bindEvents();
-        this.renderAdminEmails();
     }
 
     bindEvents() {
-        document.getElementById('credentials-form')?.addEventListener('submit', (e) => this.updateCredentials(e));
-
-        document.getElementById('add-admin-email-btn')?.addEventListener('click', () => this.openAdminEmailModal());
-
-        document.getElementById('admin-email-form')?.addEventListener('submit', (e) => this.saveAdminEmail(e));
-
-        document.querySelectorAll('#admin-email-modal [data-close]').forEach(btn => {
-            btn.addEventListener('click', () => AdminUtils.hideModal('admin-email-modal'));
-        });
-
         document.getElementById('export-data')?.addEventListener('click', () => this.exportData());
         document.getElementById('import-data')?.addEventListener('click', () => this.importData());
         document.getElementById('clear-cache')?.addEventListener('click', () => this.clearCache());
     }
 
-    renderAdminEmails() {
-        const container = document.getElementById('admin-emails-list');
-        if (!container) return;
-
-        const users = this.authManager.getAdminUsers();
-        const maxTotal = ADMIN_CONFIG.MAX_ADMIN_USERS || 6;
-        const currentCount = users.length;
-        const remaining = maxTotal - currentCount;
-
-        // Update header with count
-        const headerEl = document.getElementById('admin-emails-header');
-        if (headerEl) {
-            headerEl.innerHTML = `
-                <h3>Admin Users</h3>
-                <span class="email-count-badge">${currentCount} / ${maxTotal} used</span>
-            `;
-        }
-
-        container.innerHTML = users.map((user) => {
-            const isFixed = user.isFixed;
-            const initials = AdminUtils.getInitials(user.name || user.email);
-            return `
-                <div class="admin-email-item" data-id="${user.id}">
-                    <div class="admin-email-info">
-                        <div class="admin-email-avatar">${initials}</div>
-                        <div class="admin-email-details">
-                            <span class="admin-email-address">${AdminUtils.sanitizeHTML(user.name || user.email)}</span>
-                            <span class="admin-email-email">${AdminUtils.sanitizeHTML(user.email)}</span>
-                            <span class="admin-email-badge ${isFixed ? '' : 'editable'}">${isFixed ? 'Fixed' : user.role || 'Admin'}</span>
-                        </div>
-                    </div>
-                    <div class="admin-email-actions">
-                        ${!isFixed ? `
-                            <button class="btn-icon" data-edit-user="${user.id}" aria-label="Edit admin user" title="Edit">
-                                <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a.996.996 0 000-1.41l-2.34-2.34a.996.996 0 00-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
-                            </button>
-                            <button class="btn-icon" data-delete-user="${user.id}" aria-label="Remove admin user" title="Remove">
-                                <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12z"/></svg>
-                            </button>
-                        ` : ''}
-                    </div>
-                </div>
-            `;
-        }).join('');
-
-        // Show/hide add button based on remaining slots
-        const addBtn = document.getElementById('add-admin-email-btn');
-        if (addBtn) {
-            addBtn.style.display = remaining > 0 ? 'inline-flex' : 'none';
-            addBtn.title = remaining > 0 ? `Add admin user (${remaining} slot${remaining > 1 ? 's' : ''} remaining)` : 'Maximum admin users reached';
-        }
-
-        container.querySelectorAll('[data-edit-user]').forEach(btn => {
-            btn.addEventListener('click', () => this.openAdminEmailModal(btn.dataset.editUser));
-        });
-
-        container.querySelectorAll('[data-delete-user]').forEach(btn => {
-            btn.addEventListener('click', () => this.removeAdminUser(btn.dataset.deleteUser));
-        });
-    }
-
-    openAdminEmailModal(userId = null) {
-        const form = document.getElementById('admin-email-form');
-        form.reset();
-        document.getElementById('admin-email-id').value = userId || '';
-        document.getElementById('admin-email-password').required = !userId;
-
-        const users = this.authManager.getAdminUsers();
-        const maxTotal = ADMIN_CONFIG.MAX_ADMIN_USERS || 6;
-        const currentCount = users.length;
-        const remaining = maxTotal - currentCount;
-        const isEdit = !!userId;
-
-        const title = document.getElementById('admin-email-modal-title');
-        title.textContent = isEdit ? 'Edit Admin User' : (remaining > 0 ? `Add Admin User (${remaining} slot${remaining > 1 ? 's' : ''} left)` : 'Add Admin User');
-
-        // Update submit button text
-        const submitBtn = document.getElementById('save-admin-email-btn');
-        if (submitBtn) {
-            submitBtn.textContent = isEdit ? 'Save Changes' : 'Add User';
-        }
-
-        // Update helper text
-        const helperEl = document.getElementById('admin-email-helper');
-        if (helperEl) {
-            if (isEdit) {
-                helperEl.textContent = 'Leave password blank to keep current password.';
-                helperEl.style.color = 'var(--color-text-muted)';
-            } else {
-                helperEl.textContent = remaining > 0
-                    ? `You can add up to ${remaining} more admin user${remaining > 1 ? 's' : ''}.`
-                    : 'Maximum admin users reached. Remove a user to add a new one.';
-                helperEl.style.color = remaining > 0 ? 'var(--color-text-muted)' : 'var(--color-error)';
-            }
-        }
-
-        // Pre-fill form if editing
-        if (isEdit) {
-            const user = users.find(u => u.id === userId);
-            if (user) {
-                document.getElementById('admin-email-name').value = user.name || '';
-                document.getElementById('admin-email-address').value = user.email;
-                document.getElementById('admin-email-role').value = user.role || 'admin';
-                document.getElementById('admin-email-active').checked = user.active !== false;
-            }
-        }
-
-        AdminUtils.showModal('admin-email-modal');
-    }
-
-    async saveAdminEmail(e) {
-        e.preventDefault();
-
-        const userId = document.getElementById('admin-email-id').value;
-        const name = document.getElementById('admin-email-name').value.trim();
-        const email = document.getElementById('admin-email-address').value.trim().toLowerCase();
-        const password = document.getElementById('admin-email-password').value;
-        const role = document.getElementById('admin-email-role').value;
-        const active = document.getElementById('admin-email-active').checked;
-
-        if (!email || !this.authManager.isValidEmail(email)) {
-            AdminUtils.showToast('Please enter a valid email address', 'error');
-            return;
-        }
-
-        if (!userId && (!password || password.length < ADMIN_CONFIG.PASSWORD_MIN_LENGTH)) {
-            AdminUtils.showToast(`Password must be at least ${ADMIN_CONFIG.PASSWORD_MIN_LENGTH} characters`, 'error');
-            return;
-        }
-
-        try {
-            if (userId) {
-                // Update existing user
-                const updates = { name, email, role, active };
-                if (password) updates.password = password;
-                await this.authManager.updateAdminUser(userId, updates);
-                AdminUtils.showToast('Admin user updated successfully', 'success');
-            } else {
-                // Add new user
-                await this.authManager.addAdminUser({ name, email, password, role });
-                AdminUtils.showToast('Admin user added successfully', 'success');
-            }
-
-            this.renderAdminEmails();
-            AdminUtils.hideModal('admin-email-modal');
-        } catch (error) {
-            AdminUtils.showToast(error.message, 'error');
-        }
-    }
-
-    async removeAdminUser(userId) {
-        const confirmed = await AdminUtils.confirmAction('Remove this admin user? This action cannot be undone.');
-        if (!confirmed) return;
-
-        try {
-            this.authManager.removeAdminUser(userId);
-            this.renderAdminEmails();
-            AdminUtils.showToast('Admin user removed', 'success');
-        } catch (error) {
-            AdminUtils.showToast(error.message, 'error');
-        }
-    }
-
-    async updateCredentials(e) {
-        e.preventDefault();
-
-        const currentPass = document.getElementById('current-password').value;
-        const newPass = document.getElementById('new-password').value;
-        const confirmPass = document.getElementById('confirm-password').value;
-
-        if (newPass !== confirmPass) {
-            AdminUtils.showToast('New passwords do not match', 'error');
-            return;
-        }
-
-        if (newPass.length < ADMIN_CONFIG.PASSWORD_MIN_LENGTH) {
-            AdminUtils.showToast(`Password must be at least ${ADMIN_CONFIG.PASSWORD_MIN_LENGTH} characters`, 'error');
-            return;
-        }
-
-        try {
-            // Get current user
-            const users = this.authManager.getAdminUsers();
-            const user = users.find(u => u.email.toLowerCase() === this.authManager.currentUserEmail);
-
-            if (!user) {
-                AdminUtils.showToast('User not found', 'error');
-                return;
-            }
-
-            // Verify current password
-            const isValid = await this.authManager.verifyPassword(currentPass, user.passwordHash, user.salt);
-            if (!isValid) {
-                AdminUtils.showToast('Current password is incorrect', 'error');
-                return;
-            }
-
-            // Update password
-            await this.authManager.updateAdminUser(user.id, { password: newPass });
-            AdminUtils.showToast('Password updated successfully', 'success');
-            e.target.reset();
-        } catch (error) {
-            AdminUtils.showToast(error.message || 'Failed to update password', 'error');
-        }
+    getExportKeys() {
+        return [
+            'content', 'committee', 'committeeYear', 'monitoringCommittee',
+            'events', 'gallery', 'pilotExam', 'pilotExamYear', 'pastPapers',
+            'patrons', 'auditor', 'vizhuthuhal', 'eventSlide'
+        ];
     }
 
     exportData() {
-        const data = {
-            content: this.dataStore.get('content'),
-            committee: this.dataStore.get('committee'),
-            events: this.dataStore.get('events'),
-            gallery: this.dataStore.get('gallery'),
-            pilotExam: this.dataStore.get('pilotExam'),
-            exportedAt: new Date().toISOString()
-        };
+        const data = { exportedAt: new Date().toISOString() };
+        this.getExportKeys().forEach(key => {
+            data[key] = this.dataStore.get(key);
+        });
 
         const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
         const url = URL.createObjectURL(blob);
@@ -2703,18 +2399,19 @@ class SettingsManager {
                 const text = await file.text();
                 const data = JSON.parse(text);
 
-                const confirmed = await AdminUtils.confirmAction('This will replace all current data. Are you sure?');
+                const confirmed = await AdminUtils.confirmAction('This will replace all current data on the server. Are you sure?');
                 if (!confirmed) return;
 
-                if (data.content) this.dataStore.set('content', data.content);
-                if (data.committee) this.dataStore.set('committee', data.committee);
-                if (data.events) this.dataStore.set('events', data.events);
-                if (data.gallery) this.dataStore.set('gallery', data.gallery);
-                if (data.pilotExam) this.dataStore.set('pilotExam', data.pilotExam);
+                for (const key of this.getExportKeys()) {
+                    if (data[key] !== undefined && data[key] !== null) {
+                        await this.dataStore.save(key, data[key]);
+                    }
+                }
 
                 AdminUtils.showToast('Data imported successfully', 'success');
-                location.reload();
+                setTimeout(() => location.reload(), 700);
             } catch (err) {
+                console.error('Import error:', err);
                 AdminUtils.showToast('Failed to import data: invalid file', 'error');
             }
         };
@@ -2722,10 +2419,18 @@ class SettingsManager {
     }
 
     clearCache() {
-        localStorage.removeItem(ADMIN_CONFIG.storage.pilotExamCache);
-        AdminUtils.showToast('Cache cleared', 'success');
+        // Remove local cached copies only; server data (KV) is untouched.
+        Object.entries(ADMIN_CONFIG.storage).forEach(([key, storageKey]) => {
+            if (key === 'theme' || key === 'activity') return;
+            try { localStorage.removeItem(storageKey); } catch (e) { /* ignore */ }
+        });
+        AdminUtils.showToast('Local cache cleared. Reloading latest data…', 'success');
+        setTimeout(() => location.reload(), 700);
     }
 }
+
+// ============================================================================
+// Dashboard Stats
 
 // ============================================================================
 // Dashboard Stats
@@ -2914,7 +2619,7 @@ class PatronsManagerAdmin {
         const id = document.getElementById('patron-id').value;
         const name = document.getElementById('patron-name').value.trim();
         const position = document.getElementById('patron-position').value.trim();
-        const photo = document.getElementById('patron-photo').value.trim() || '/assets/images/patrons/placeholder.svg';
+        const photo = document.getElementById('patron-photo').value.trim() || '/assets/images/patron/placeholder.svg';
 
         if (!name || !position) {
             AdminUtils.showToast('Please fill in all required fields', 'error');
@@ -3053,7 +2758,7 @@ class VizhuthuhalManagerAdmin {
         const data = {
             title,
             subtitle,
-            coverImage: coverImage || 'https://tdusaimages.blob.core.windows.net/eventimgs/book.gif',
+            coverImage: coverImage || '/assets/images/magazine-cover.svg',
             downloadUrl: downloadUrl || 'https://drive.google.com/drive/folders/1M9Naha--CE4kdcpD_5UbjW8R2kJRGe3W?usp=sharing',
             downloadText: downloadText || 'GET YOUR E-BOOK HERE'
         };
@@ -3110,7 +2815,7 @@ class EventSlideManagerAdmin {
         const data = {
             title,
             description,
-            image: image || '/assets/images/events/event-slide.jpg',
+            image: image || '/assets/images/events/placeholder.svg',
             ctaText: ctaText || 'View All Events',
             ctaLink: ctaLink || '#events'
         };
@@ -3133,11 +2838,8 @@ class AdminApp {
     async init() {
         await this.dataStore.init();
 
-        // Initialize AuthManager first
+        // Initialize AuthManager first (session is validated against the server)
         this.modules.auth = new AuthManager(this.dataStore);
-
-        // Initialize default admin user if none exist
-        await this.modules.auth.initializeDefaultAdmin();
 
         // Initialize other modules
         this.modules.theme = new ThemeManager();

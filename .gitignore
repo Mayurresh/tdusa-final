@@ -28,3 +28,7 @@ coverage/
 # Misc
 *.tmp
 *.temp
+
+# Local Cloudflare secrets
+.dev.vars
+.wrangler/

@@ -1,0 +1,5231 @@
+{
+  "23626": {
+    "name": "Ashwin",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "Absent",
+      "ICT": "Absent",
+      "Accounting": "Absent"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "24001": {
+    "name": "N.M jinan",
+    "stream": "Arts",
+    "results": {
+      "Tamil": "Absent",
+      "Geography": "Absent"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "24002": {
+    "name": "S.Banushan",
+    "stream": "Arts",
+    "results": {
+      "Tamil": "B",
+      "HCulture": "A",
+      "Geography": "A"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "24003": {
+    "name": "MM Akram",
+    "stream": "Arts",
+    "results": {
+      "Tamil": "Absent",
+      "Media": "C"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "24007": {
+    "name": "K.Jeevan",
+    "stream": "Arts",
+    "results": {
+      "Tamil": "Absent",
+      "HCulture": "C",
+      "Geography": "C"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "24008": {
+    "name": "A.M afrath",
+    "stream": "Arts",
+    "results": {
+      "Tamil": "Absent",
+      "Geography": "W"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "24009": {
+    "name": "N.M sinan",
+    "stream": "Arts",
+    "results": {
+      "Geography": "W"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "24010": {
+    "name": "S.Dhivikoshan",
+    "stream": "Arts",
+    "results": {
+      "Geography": "A"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "24011": {
+    "name": "S.demiyan",
+    "stream": "Arts",
+    "results": {
+      "Tamil": "Absent",
+      "Geography": "B"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "24201": {
+    "name": "S . Kirivashan",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "S",
+      "Accounting": "W",
+      "Economics": "W"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "24202": {
+    "name": "M.sathushan",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "C",
+      "ICT": "W",
+      "Accounting": "S"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "24203": {
+    "name": "U.Aathikesh",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "S",
+      "ICT": "W",
+      "Accounting": "W"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "24204": {
+    "name": "J.Biranavan",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "Absent",
+      "Accounting": "W",
+      "Economics": "S"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "24205": {
+    "name": "R.pukaliniyan",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "C",
+      "ICT": "W",
+      "Accounting": "S"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "24206": {
+    "name": "G.thesikan",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "C",
+      "ICT": "B",
+      "Accounting": "W"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "24208": {
+    "name": "K Harish",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "Absent",
+      "ICT": "Absent",
+      "Accounting": "Absent"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "24209": {
+    "name": "A .Nirutharan",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "B",
+      "ICT": "C",
+      "Accounting": "W"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "24211": {
+    "name": "B.Chrispy Jonathan",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "C",
+      "Accounting": "Absent",
+      "Economics": "W"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "24212": {
+    "name": "M.A.Mohamed Aseef",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "C",
+      "ICT": "A",
+      "Accounting": "C"
+    },
+    "zscore": 1.344390079,
+    "rank": 14,
+    "examYear": "2025"
+  },
+  "24213": {
+    "name": "V.Tharmishan",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "C",
+      "ICT": "B",
+      "Accounting": "C"
+    },
+    "zscore": 1.080339478,
+    "rank": 25,
+    "examYear": "2025"
+  },
+  "24214": {
+    "name": "G.H.W.Ishanka laksith",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "C",
+      "ICT": "Absent",
+      "Accounting": "W"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "24215": {
+    "name": "S.Thakshan",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "C",
+      "ICT": "Absent",
+      "Accounting": "Absent"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "24216": {
+    "name": "N.Nilaatharan",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "W",
+      "ICT": "S",
+      "Accounting": "W"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "24218": {
+    "name": "R.Denukshanth",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "S",
+      "ICT": "Absent",
+      "Accounting": "Absent"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "24219": {
+    "name": "S.Abishake",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "Absent",
+      "ICT": "Absent",
+      "Accounting": "Absent"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "24220": {
+    "name": "M.Abishayan",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "A",
+      "ICT": "A",
+      "Accounting": "B"
+    },
+    "zscore": 1.833552794,
+    "rank": 7,
+    "examYear": "2025"
+  },
+  "24221": {
+    "name": "V.D.B.R.HAMRITH",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "A",
+      "Accounting": "W",
+      "Economics": "B"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "24222": {
+    "name": "R. Pakirathan",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "A",
+      "Accounting": "S",
+      "Economics": "A"
+    },
+    "zscore": 1.378759452,
+    "rank": 12,
+    "examYear": "2025"
+  },
+  "24223": {
+    "name": "K Ashwin",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "W",
+      "Accounting": "Absent"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "24224": {
+    "name": "Kajeethan",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "C",
+      "ICT": "Absent",
+      "Accounting": "C"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "24225": {
+    "name": "Merukeshan",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "S",
+      "ICT": "A",
+      "Accounting": "S"
+    },
+    "zscore": 0.8065570018,
+    "rank": 34,
+    "examYear": "2025"
+  },
+  "24226": {
+    "name": "rishikesh",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "W",
+      "ICT": "Absent",
+      "Accounting": "S"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "24227": {
+    "name": "deshihan",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "S",
+      "ICT": "Absent",
+      "Accounting": "W"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "24228": {
+    "name": "shabari",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "C",
+      "Accounting": "W",
+      "Economics": "S"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "24229": {
+    "name": "sharujan",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "Absent",
+      "Accounting": "Absent"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "24230": {
+    "name": "arya",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "B",
+      "Accounting": "W",
+      "Economics": "W"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "24231": {
+    "name": "kamsan",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "C",
+      "Accounting": "W",
+      "Economics": "W"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "24232": {
+    "name": "thurkesh",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "B",
+      "Accounting": "W",
+      "Economics": "W"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "24233": {
+    "name": "sathurshan",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "B",
+      "Accounting": "Absent",
+      "Economics": "S"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "24234": {
+    "name": "pavalakshan",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "B",
+      "Accounting": "W",
+      "Economics": "S"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "24235": {
+    "name": "sathurshanan",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "S",
+      "Accounting": "S",
+      "Economics": "W"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "24236": {
+    "name": "sathushkaran",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "C",
+      "Accounting": "W"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "24237": {
+    "name": "K.Jathisraj",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "W",
+      "ICT": "Absent",
+      "Accounting": "W",
+      "Economics": "S"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "24238": {
+    "name": "M. Dhakshanan",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "W",
+      "ICT": "Absent",
+      "Accounting": "Absent"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "24240": {
+    "name": "R.Kjenthiran",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "C",
+      "Accounting": "Absent"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "24241": {
+    "name": "A.Latheeshan",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "B",
+      "Accounting": "S",
+      "Economics": "W"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "24242": {
+    "name": "T .sarujan",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "S",
+      "Accounting": "W",
+      "Economics": "S"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "24243": {
+    "name": "Y.Sanjai",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "S",
+      "Accounting": "W",
+      "Economics": "W"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "24244": {
+    "name": "D.Sarukshan",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "W",
+      "ICT": "B",
+      "Accounting": "S"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "24379": {
+    "name": "R.Prashaki",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "Absent",
+      "ICT": "Absent",
+      "Accounting": "Absent"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "24401": {
+    "name": "J.Akshayan",
+    "stream": "BioTechnology",
+    "results": {
+      "ICT": "Absent",
+      "Btech": "Absent",
+      "SFT": "Absent"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "24402": {
+    "name": "S.Sanushyan",
+    "stream": "ETechnology",
+    "results": {
+      "ICT": "B",
+      "Etech": "W",
+      "SFT": "S"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "24403": {
+    "name": "N.Vithyasagar",
+    "stream": "ETechnology",
+    "results": {
+      "ICT": "B",
+      "Etech": "W",
+      "SFT": "C"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "24404": {
+    "name": "Sutheshan Dilukshan",
+    "stream": "ETechnology",
+    "results": {
+      "ICT": "W",
+      "Etech": "W",
+      "SFT": "W"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "24405": {
+    "name": "Jesuraan Emmaniel",
+    "stream": "ETechnology",
+    "results": {
+      "ICT": "A",
+      "Etech": "S",
+      "SFT": "B"
+    },
+    "zscore": 1.1642,
+    "rank": 6,
+    "examYear": "2025"
+  },
+  "24406": {
+    "name": "C.Sathurshiyan",
+    "stream": "ETechnology",
+    "results": {
+      "ICT": "Absent",
+      "Etech": "W",
+      "SFT": "S"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "24407": {
+    "name": "S.Sabithan",
+    "stream": "ETechnology",
+    "results": {
+      "ICT": "B",
+      "Etech": "W",
+      "SFT": "C"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "24408": {
+    "name": "S.Pavithiran",
+    "stream": "ETechnology",
+    "results": {
+      "ICT": "W",
+      "Etech": "S",
+      "SFT": "B"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "24409": {
+    "name": "Thanushiyan",
+    "stream": "BioTechnology",
+    "results": {
+      "Geography": "Absent",
+      "Btech": "W",
+      "SFT": "Absent"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "24410": {
+    "name": "G.Gajeepan",
+    "stream": "ETechnology",
+    "results": {
+      "ICT": "W",
+      "Etech": "C",
+      "SFT": "B"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "24411": {
+    "name": "Kabilaaswar",
+    "stream": "ETechnology",
+    "results": {
+      "ICT": "Absent",
+      "Etech": "W",
+      "SFT": "Absent"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "24412": {
+    "name": "S.Akshay",
+    "stream": "ETechnology",
+    "results": {
+      "Agriculture": "Absent",
+      "Etech": "Absent",
+      "SFT": "Absent"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "24413": {
+    "name": "P.Dilshanth",
+    "stream": "ETechnology",
+    "results": {
+      "ICT": "Absent",
+      "Etech": "Absent",
+      "SFT": "Absent"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "24414": {
+    "name": "V.Minshkar",
+    "stream": "ETechnology",
+    "results": {
+      "ICT": "A",
+      "Etech": "A",
+      "SFT": "A"
+    },
+    "zscore": 2.3214,
+    "rank": 2,
+    "examYear": "2025"
+  },
+  "24415": {
+    "name": "Dalakshan",
+    "stream": "BioTechnology",
+    "results": {
+      "Agriculture": "B",
+      "Btech": "B",
+      "SFT": "A"
+    },
+    "zscore": 1.7213,
+    "rank": 4,
+    "examYear": "2025"
+  },
+  "24416": {
+    "name": "P.Akhilan",
+    "stream": "ETechnology",
+    "results": {
+      "ICT": "A",
+      "Etech": "C",
+      "SFT": "A"
+    },
+    "zscore": 1.7237,
+    "rank": 4,
+    "examYear": "2025"
+  },
+  "24417": {
+    "name": "Kaviraj",
+    "stream": "BioTechnology",
+    "results": {
+      "ICT": "A",
+      "Btech": "C",
+      "SFT": "C"
+    },
+    "zscore": 1.4321,
+    "rank": 5,
+    "examYear": "2025"
+  },
+  "24418": {
+    "name": "mirujan",
+    "stream": "ETechnology",
+    "results": {
+      "ICT": "A",
+      "Etech": "S",
+      "SFT": "B"
+    },
+    "zscore": 1.4623,
+    "rank": 5,
+    "examYear": "2025"
+  },
+  "24419": {
+    "name": "D.Merushiyan pillay",
+    "stream": "ETechnology",
+    "results": {
+      "ICT": "A",
+      "Etech": "W",
+      "SFT": "S"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "24420": {
+    "name": "R.Pavitharan",
+    "stream": "ETechnology",
+    "results": {
+      "Agriculture": "A",
+      "Etech": "A",
+      "SFT": "A"
+    },
+    "zscore": 2.6213,
+    "rank": 1,
+    "examYear": "2025"
+  },
+  "24601": {
+    "name": "T.Prathap",
+    "stream": "Bio",
+    "results": {
+      "Physics": "Absent",
+      "Biology": "W",
+      "Chemistry": "Absent"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "24602": {
+    "name": "F.M.Infas",
+    "stream": "Bio",
+    "results": {
+      "Physics": "C",
+      "Biology": "B",
+      "Chemistry": "B"
+    },
+    "zscore": 1.3135,
+    "rank": 13,
+    "examYear": "2025"
+  },
+  "24603": {
+    "name": "G.Haritpavan",
+    "stream": "Bio",
+    "results": {
+      "Physics": "B",
+      "Biology": "B",
+      "Chemistry": "A"
+    },
+    "zscore": 1.7352,
+    "rank": 5,
+    "examYear": "2025"
+  },
+  "24604": {
+    "name": "T.Sankeerthan",
+    "stream": "Bio",
+    "results": {
+      "Physics": "S",
+      "Biology": "S",
+      "Chemistry": "W"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "24605": {
+    "name": "K.Kurushoth",
+    "stream": "Bio",
+    "results": {
+      "Physics": "C",
+      "Biology": "S",
+      "Chemistry": "B"
+    },
+    "zscore": 1.1362,
+    "rank": 17,
+    "examYear": "2025"
+  },
+  "24606": {
+    "name": "S.Abiram",
+    "stream": "Bio",
+    "results": {
+      "Physics": "B",
+      "Biology": "B",
+      "Chemistry": "A"
+    },
+    "zscore": 1.6678,
+    "rank": 6,
+    "examYear": "2025"
+  },
+  "24607": {
+    "name": "S.Abilash",
+    "stream": "Bio",
+    "results": {
+      "Physics": "S",
+      "Biology": "S",
+      "Chemistry": "C"
+    },
+    "zscore": 0.6641,
+    "rank": 39,
+    "examYear": "2025"
+  },
+  "24608": {
+    "name": "N.Benharaold",
+    "stream": "Bio",
+    "results": {
+      "Physics": "S",
+      "Biology": "S",
+      "Chemistry": "S"
+    },
+    "zscore": 0.1212,
+    "rank": 69,
+    "examYear": "2025"
+  },
+  "24609": {
+    "name": "R.Lathusab",
+    "stream": "Bio",
+    "results": {
+      "Physics": "S",
+      "Biology": "C",
+      "Chemistry": "C"
+    },
+    "zscore": 0.6491,
+    "rank": 40,
+    "examYear": "2025"
+  },
+  "24610": {
+    "name": "E.Shamyukthan",
+    "stream": "Bio",
+    "results": {
+      "Physics": "Absent",
+      "Biology": "W",
+      "Chemistry": "W"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "24611": {
+    "name": "S.Asman",
+    "stream": "Bio",
+    "results": {
+      "Physics": "S",
+      "Biology": "S",
+      "Chemistry": "B"
+    },
+    "zscore": 1.0481,
+    "rank": 20,
+    "examYear": "2025"
+  },
+  "24612": {
+    "name": "J.Judah Jashan",
+    "stream": "Bio",
+    "results": {
+      "Physics": "W",
+      "Biology": "W",
+      "Chemistry": "W"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "24613": {
+    "name": "S.Rukkesh",
+    "stream": "Bio",
+    "results": {
+      "Physics": "S",
+      "Biology": "S",
+      "Chemistry": "S"
+    },
+    "zscore": 0.5919,
+    "rank": 46,
+    "examYear": "2025"
+  },
+  "24614": {
+    "name": "M.Yaviswarthan",
+    "stream": "Bio",
+    "results": {
+      "Physics": "S",
+      "Biology": "S",
+      "Chemistry": "S"
+    },
+    "zscore": -0.0547,
+    "rank": 76,
+    "examYear": "2025"
+  },
+  "24615": {
+    "name": "T.Shakthithar",
+    "stream": "Bio",
+    "results": {
+      "Physics": "Absent",
+      "Biology": "W",
+      "Chemistry": "Absent"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "24616": {
+    "name": "Y.Raethusan",
+    "stream": "Bio",
+    "results": {
+      "Physics": "Absent",
+      "Biology": "W",
+      "Chemistry": "W"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "24617": {
+    "name": "S.Mathivathanan",
+    "stream": "Bio",
+    "results": {
+      "Physics": "S",
+      "Biology": "S",
+      "Chemistry": "S"
+    },
+    "zscore": 0.2954,
+    "rank": 60,
+    "examYear": "2025"
+  },
+  "24618": {
+    "name": "K.Haristan",
+    "stream": "Bio",
+    "results": {
+      "Physics": "B",
+      "Biology": "S",
+      "Chemistry": "B"
+    },
+    "zscore": 0.9606,
+    "rank": 24,
+    "examYear": "2025"
+  },
+  "24619": {
+    "name": "T.Shamildan",
+    "stream": "Bio",
+    "results": {
+      "Physics": "Absent",
+      "Biology": "W",
+      "Chemistry": "Absent"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "24620": {
+    "name": "S.sivanujan",
+    "stream": "Bio",
+    "results": {
+      "Physics": "A",
+      "Biology": "B",
+      "Chemistry": "C"
+    },
+    "zscore": 1.5675,
+    "rank": 8,
+    "examYear": "2025"
+  },
+  "24621": {
+    "name": "V.vishal",
+    "stream": "Bio",
+    "results": {
+      "Physics": "C",
+      "Biology": "C",
+      "Chemistry": "C"
+    },
+    "zscore": 1.1654,
+    "rank": 16,
+    "examYear": "2025"
+  },
+  "24622": {
+    "name": "A.Dilukjan",
+    "stream": "Bio",
+    "results": {
+      "Physics": "Absent",
+      "Biology": "Absent",
+      "Chemistry": "Absent"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "24623": {
+    "name": "K.Nilesh",
+    "stream": "Bio",
+    "results": {
+      "Physics": "B",
+      "Biology": "Absent",
+      "Chemistry": "B"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "24624": {
+    "name": "S.piranavan",
+    "stream": "Bio",
+    "results": {
+      "Physics": "C",
+      "Biology": "W",
+      "Chemistry": "S"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "24625": {
+    "name": "S.Thushen",
+    "stream": "Bio",
+    "results": {
+      "Physics": "S",
+      "Biology": "S",
+      "Chemistry": "B"
+    },
+    "zscore": 0.9568,
+    "rank": 25,
+    "examYear": "2025"
+  },
+  "24626": {
+    "name": "U.koshikan",
+    "stream": "Bio",
+    "results": {
+      "Physics": "B",
+      "Biology": "S",
+      "Chemistry": "Absent"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "24801": {
+    "name": "N.Avinash",
+    "stream": "Maths",
+    "results": {
+      "Chemistry": "Absent",
+      "Mathematics": "S",
+      "Physics": "W"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "24802": {
+    "name": "N.M.Himas",
+    "stream": "Maths",
+    "results": {
+      "Chemistry": "C",
+      "Mathematics": "S",
+      "Physics": "C"
+    },
+    "zscore": 0.7659,
+    "rank": 11,
+    "examYear": "2025"
+  },
+  "24803": {
+    "name": "A.Aathif",
+    "stream": "Maths",
+    "results": {
+      "Chemistry": "Absent",
+      "Mathematics": "Absent",
+      "Physics": "Absent"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "24804": {
+    "name": "D. M. Zedek",
+    "stream": "Maths",
+    "results": {
+      "Chemistry": "Absent",
+      "Mathematics": "C",
+      "Physics": "W"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "24805": {
+    "name": "K.Dhanushanth",
+    "stream": "Maths",
+    "results": {
+      "Chemistry": "W",
+      "Mathematics": "W",
+      "Physics": "S"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "24806": {
+    "name": "A. Dithurjanan",
+    "stream": "Maths",
+    "results": {
+      "Chemistry": "C",
+      "Mathematics": "S",
+      "Physics": "S"
+    },
+    "zscore": 0.3549,
+    "rank": 18,
+    "examYear": "2025"
+  },
+  "24807": {
+    "name": "R. Sharuksan",
+    "stream": "Maths",
+    "results": {
+      "Chemistry": "W",
+      "Mathematics": "W",
+      "Physics": "W"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "24808": {
+    "name": "P. Yogapriyan",
+    "stream": "Maths",
+    "results": {
+      "Chemistry": "S",
+      "Mathematics": "W",
+      "Physics": "S"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "24809": {
+    "name": "K. Shananthanan",
+    "stream": "Maths",
+    "results": {
+      "Chemistry": "C",
+      "Mathematics": "C",
+      "Physics": "C"
+    },
+    "zscore": 1.4107,
+    "rank": 3,
+    "examYear": "2025"
+  },
+  "24810": {
+    "name": "V.S.Jathav",
+    "stream": "Maths",
+    "results": {
+      "Chemistry": "Absent",
+      "Mathematics": "Absent",
+      "Physics": "Absent"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "24811": {
+    "name": "S. Kajanan",
+    "stream": "Maths",
+    "results": {
+      "Chemistry": "S",
+      "Mathematics": "W",
+      "Physics": "S"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "24812": {
+    "name": "B. M. Basith",
+    "stream": "Maths",
+    "results": {
+      "Chemistry": "S",
+      "Mathematics": "S",
+      "Physics": "S"
+    },
+    "zscore": 0.5985,
+    "rank": 15,
+    "examYear": "2025"
+  },
+  "24813": {
+    "name": "S. Shiyam",
+    "stream": "Maths",
+    "results": {
+      "Chemistry": "S",
+      "Mathematics": "S",
+      "Physics": "S"
+    },
+    "zscore": 0.5524,
+    "rank": 17,
+    "examYear": "2025"
+  },
+  "24814": {
+    "name": "R. Sajive",
+    "stream": "Maths",
+    "results": {
+      "Chemistry": "W",
+      "Mathematics": "W",
+      "Physics": "S"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "24815": {
+    "name": "K. Thukson",
+    "stream": "Maths",
+    "results": {
+      "Chemistry": "W",
+      "Mathematics": "S",
+      "Physics": "W"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "24816": {
+    "name": "J. Bahavan",
+    "stream": "Maths",
+    "results": {
+      "Chemistry": "Absent",
+      "Mathematics": "W",
+      "Physics": "Absent"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "24817": {
+    "name": "V. Aksharan",
+    "stream": "Maths",
+    "results": {
+      "Chemistry": "Absent",
+      "Mathematics": "S",
+      "Physics": "W"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "24818": {
+    "name": "V. Thusanth",
+    "stream": "Maths",
+    "results": {
+      "Chemistry": "S",
+      "Mathematics": "W",
+      "Physics": "S"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "24819": {
+    "name": "K. Vithoshan",
+    "stream": "Maths",
+    "results": {
+      "I.C.T": "A",
+      "Mathematics": "S",
+      "Physics": "S"
+    },
+    "zscore": 0.6419,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "24820": {
+    "name": "S. Samyahan",
+    "stream": "Maths",
+    "results": {
+      "Chemistry": "A",
+      "Mathematics": "A",
+      "Physics": "A"
+    },
+    "zscore": 2.375,
+    "rank": 1,
+    "examYear": "2025"
+  },
+  "24821": {
+    "name": "S.Shenal samuel",
+    "stream": "Maths",
+    "results": {
+      "Chemistry": "Absent",
+      "Mathematics": "Absent",
+      "Physics": "Absent"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "24822": {
+    "name": "A. Rajeshan",
+    "stream": "Maths",
+    "results": {
+      "Chemistry": "B",
+      "Mathematics": "C",
+      "Physics": "C"
+    },
+    "zscore": 1.5107,
+    "rank": 2,
+    "examYear": "2025"
+  },
+  "24823": {
+    "name": "V. Kobisankar",
+    "stream": "Maths",
+    "results": {
+      "Chemistry": "S",
+      "Mathematics": "S",
+      "Physics": "S"
+    },
+    "zscore": 0.6604,
+    "rank": 13,
+    "examYear": "2025"
+  },
+  "24824": {
+    "name": "R. Sangeerthan",
+    "stream": "Maths",
+    "results": {
+      "Chemistry": "A",
+      "Mathematics": "S",
+      "Physics": "C"
+    },
+    "zscore": 1.3177,
+    "rank": 4,
+    "examYear": "2025"
+  },
+  "24825": {
+    "name": "M. F. Aayish",
+    "stream": "Maths",
+    "results": {
+      "Chemistry": "W",
+      "Mathematics": "S",
+      "Physics": "S"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "24826": {
+    "name": "P. Vinojikan",
+    "stream": "Maths",
+    "results": {
+      "Chemistry": "S",
+      "Mathematics": "S",
+      "Physics": "S"
+    },
+    "zscore": 0.3201,
+    "rank": 20,
+    "examYear": "2025"
+  },
+  "24827": {
+    "name": "T.keshavathan.",
+    "stream": "Maths",
+    "results": {
+      "I.C.T": "A",
+      "Mathematics": "S",
+      "Physics": "W"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "24830": {
+    "name": "N.rahul",
+    "stream": "Maths",
+    "results": {
+      "Chemistry": "S",
+      "Mathematics": "S",
+      "Physics": "W"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "24831": {
+    "name": "K. Laxshayan",
+    "stream": "Maths",
+    "results": {
+      "Chemistry": "C",
+      "Mathematics": "S",
+      "Physics": "S"
+    },
+    "zscore": 0.3514,
+    "rank": 19,
+    "examYear": "2025"
+  },
+  "24832": {
+    "name": "D.lappen",
+    "stream": "Maths",
+    "results": {
+      "Chemistry": "Absent",
+      "Mathematics": "S",
+      "Physics": "Absent"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "24833": {
+    "name": "S.madhulan",
+    "stream": "Maths",
+    "results": {
+      "Chemistry": "C",
+      "Mathematics": "S",
+      "Physics": "C"
+    },
+    "zscore": 1.0212,
+    "rank": 9,
+    "examYear": "2025"
+  },
+  "24834": {
+    "name": "S.mokishan",
+    "stream": "Maths",
+    "results": {
+      "Chemistry": "S",
+      "Mathematics": "B",
+      "Physics": "S"
+    },
+    "zscore": 0.7484,
+    "rank": 12,
+    "examYear": "2025"
+  },
+  "24835": {
+    "name": "S.Aakash",
+    "stream": "Maths",
+    "results": {
+      "Chemistry": "S",
+      "Mathematics": "S",
+      "Physics": "W"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "24836": {
+    "name": "K.viyabhahan",
+    "stream": "Maths",
+    "results": {
+      "Chemistry": "C",
+      "Mathematics": "C",
+      "Physics": "S"
+    },
+    "zscore": 1.1336,
+    "rank": 6,
+    "examYear": "2025"
+  },
+  "24837": {
+    "name": "G.canicius",
+    "stream": "Maths",
+    "results": {
+      "Chemistry": "S",
+      "Mathematics": "S",
+      "Physics": "W"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "24838": {
+    "name": "R.Banushan",
+    "stream": "Maths",
+    "results": {
+      "Chemistry": "S",
+      "Mathematics": "S",
+      "Physics": "C"
+    },
+    "zscore": 0.9688,
+    "rank": 10,
+    "examYear": "2025"
+  },
+  "24842": {
+    "name": "B.theebak",
+    "stream": "Maths",
+    "results": {
+      "I.C.T": "S",
+      "Mathematics": "W",
+      "Physics": "Absent"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "24848": {
+    "name": "R. Rifnas",
+    "stream": "Maths",
+    "results": {
+      "Chemistry": "C",
+      "Mathematics": "S",
+      "Physics": "C"
+    },
+    "zscore": 1.0753,
+    "rank": 7,
+    "examYear": "2025"
+  },
+  "24850": {
+    "name": "A.m.hafil",
+    "stream": "Maths",
+    "results": {
+      "Chemistry": "S",
+      "Mathematics": "S",
+      "Physics": "S"
+    },
+    "zscore": 0.2528,
+    "rank": 22,
+    "examYear": "2025"
+  },
+  "24851": {
+    "name": "V.viushan",
+    "stream": "Maths",
+    "results": {
+      "Chemistry": "S",
+      "Mathematics": "S",
+      "Physics": "S"
+    },
+    "zscore": 0.3119,
+    "rank": 21,
+    "examYear": "2025"
+  },
+  "24852": {
+    "name": "H. Abishanth",
+    "stream": "Maths",
+    "results": {
+      "Chemistry": "W",
+      "Mathematics": "S",
+      "Physics": "S"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "24853": {
+    "name": "R.tharanithan",
+    "stream": "Maths",
+    "results": {
+      "Chemistry": "W",
+      "Mathematics": "Absent",
+      "Physics": "W"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25001": {
+    "name": "R.Rakshana",
+    "stream": "Arts",
+    "results": {
+      "Tamil": "Absent",
+      "ICT": "W"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25002": {
+    "name": "S.Siyalini",
+    "stream": "Arts",
+    "results": {
+      "Tamil": "A",
+      "Geography": "A",
+      "ICT": "A"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25003": {
+    "name": "S.Shahana",
+    "stream": "Arts",
+    "results": {
+      "Tamil": "B",
+      "HCulture": "A",
+      "Geography": "A"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25004": {
+    "name": "R.Prithika",
+    "stream": "Arts",
+    "results": {
+      "Tamil": "A",
+      "HCulture": "B",
+      "Geography": "A"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25005": {
+    "name": "Abika.M",
+    "stream": "Arts",
+    "results": {
+      "Tamil": "B",
+      "Geography": "A"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25006": {
+    "name": "Sathurshika.B",
+    "stream": "Arts",
+    "results": {
+      "Tamil": "A",
+      "HCulture": "S",
+      "Geography": "A"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25010": {
+    "name": "Queri Astina Julies poul",
+    "stream": "Arts",
+    "results": {
+      "Tamil": "A",
+      "ICT": "A",
+      "Media": "C"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25011": {
+    "name": "Sakera Anwar sathath",
+    "stream": "Arts",
+    "results": {
+      "Tamil": "S",
+      "Media": "S"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25012": {
+    "name": "Ashini.S",
+    "stream": "Arts",
+    "results": {
+      "Tamil": "B",
+      "Geography": "B"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25013": {
+    "name": "Niruthika.S",
+    "stream": "Arts",
+    "results": {
+      "Tamil": "Absent",
+      "Geography": "C"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25014": {
+    "name": "U.Iswarya",
+    "stream": "Arts",
+    "results": {
+      "Tamil": "C",
+      "Geography": "A"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25015": {
+    "name": "P.Tharshika",
+    "stream": "Arts",
+    "results": {
+      "Tamil": "C",
+      "Geography": "S"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25016": {
+    "name": "Rachel alneras kamalraj",
+    "stream": "Arts",
+    "results": {
+      "Tamil": "C",
+      "ICT": "S",
+      "Media": "S"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25017": {
+    "name": "Saini.S",
+    "stream": "Arts",
+    "results": {
+      "Tamil": "B",
+      "HCulture": "A",
+      "Geography": "A"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25018": {
+    "name": "Hithusha.S",
+    "stream": "Arts",
+    "results": {
+      "Tamil": "C",
+      "HCulture": "C",
+      "Geography": "B"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25019": {
+    "name": "Dilashruthi",
+    "stream": "Arts",
+    "results": {
+      "Tamil": "Absent",
+      "Media": "Absent"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25020": {
+    "name": "Abinaya.A",
+    "stream": "Arts",
+    "results": {
+      "Tamil": "Absent",
+      "Geography": "S"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25025": {
+    "name": "rasathurai",
+    "stream": "Arts",
+    "results": {
+      "Tamil": "Absent",
+      "Geography": "Absent"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25026": {
+    "name": "M.k.Fathima Hafsa",
+    "stream": "Arts",
+    "results": {
+      "Tamil": "Absent",
+      "Geography": "B"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25027": {
+    "name": "T.karni",
+    "stream": "Arts",
+    "results": {
+      "Tamil": "Absent",
+      "Geography": "C"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25031": {
+    "name": "A.Shobini",
+    "stream": "Arts",
+    "results": {
+      "Tamil": "S",
+      "HCulture": "S",
+      "Geography": "S"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25032": {
+    "name": "S.Abiththa",
+    "stream": "Arts",
+    "results": {
+      "Tamil": "B",
+      "Geography": "S"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25033": {
+    "name": "M.Harshika",
+    "stream": "Arts",
+    "results": {
+      "Tamil": "C",
+      "HCulture": "C",
+      "Geography": "S"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25034": {
+    "name": "M.Santhiya",
+    "stream": "Arts",
+    "results": {
+      "Tamil": "Absent",
+      "HCulture": "Absent",
+      "Geography": "B"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25035": {
+    "name": "V.Vithushika",
+    "stream": "Arts",
+    "results": {
+      "Tamil": "A",
+      "HCulture": "B",
+      "Geography": "A"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25036": {
+    "name": "A.Surenthini",
+    "stream": "Arts",
+    "results": {
+      "Tamil": "Absent",
+      "Geography": "C",
+      "Economics": "W"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25037": {
+    "name": "Delakshana.J",
+    "stream": "Arts",
+    "results": {
+      "Tamil": "B",
+      "HCulture": "Absent",
+      "Geography": "S"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25038": {
+    "name": "Jaanshiya.S",
+    "stream": "Arts",
+    "results": {
+      "Tamil": "B",
+      "Geography": "S"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25039": {
+    "name": "M.Thlaxshana",
+    "stream": "Arts",
+    "results": {
+      "Tamil": "C",
+      "HCulture": "S",
+      "Geography": "C"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25040": {
+    "name": "P.harshine",
+    "stream": "Arts",
+    "results": {
+      "Tamil": "A",
+      "Geography": "B",
+      "Economics": "C"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25041": {
+    "name": "J.Sinthuja",
+    "stream": "Arts",
+    "results": {
+      "Tamil": "Absent",
+      "Geography": "S",
+      "ICT": "W"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25042": {
+    "name": "V.kethusha",
+    "stream": "Arts",
+    "results": {
+      "Tamil": "Absent",
+      "Geography": "S",
+      "Media": "C"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25045": {
+    "name": "Santhika",
+    "stream": "Arts",
+    "results": {
+      "Tamil": "A",
+      "Geography": "Absent",
+      "ICT": "A"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25046": {
+    "name": "Abinaya",
+    "stream": "Arts",
+    "results": {
+      "Media": "S"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25047": {
+    "name": "anethushari",
+    "stream": "Arts",
+    "results": {
+      "Media": "C"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25048": {
+    "name": "sutharshini",
+    "stream": "Arts",
+    "results": {
+      "Media": "C"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25049": {
+    "name": "J.deluxika",
+    "stream": "Arts",
+    "results": {
+      "Media": "S"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25201": {
+    "name": "A.Abhiraami",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "C",
+      "ICT": "C",
+      "Accounting": "S"
+    },
+    "zscore": 0.8314285713,
+    "rank": 32,
+    "examYear": "2025"
+  },
+  "25202": {
+    "name": "O.Helina",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "S",
+      "ICT": "Absent",
+      "Accounting": "S"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25203": {
+    "name": "N.Niveji",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "S",
+      "Accounting": "Absent"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25204": {
+    "name": "S.Pavithra",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "Absent",
+      "Accounting": "S"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25205": {
+    "name": "N.Vithurshaniya",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "Absent",
+      "ICT": "Absent",
+      "Accounting": "Absent"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25206": {
+    "name": "S.Puvisha",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "Absent",
+      "Accounting": "Absent"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25207": {
+    "name": "Srika.M",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "B",
+      "Accounting": "S",
+      "Economics": "C"
+    },
+    "zscore": 0.8393262586,
+    "rank": 31,
+    "examYear": "2025"
+  },
+  "25208": {
+    "name": "S.Abilashini",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "C",
+      "Accounting": "S",
+      "Economics": "W"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25209": {
+    "name": "V.Thushmitha",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "S",
+      "Accounting": "S",
+      "Economics": "S"
+    },
+    "zscore": 0.2629117594,
+    "rank": 60,
+    "examYear": "2025"
+  },
+  "25210": {
+    "name": "P.Harishika",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "A",
+      "Accounting": "C",
+      "Economics": "B"
+    },
+    "zscore": 1.348139801,
+    "rank": 13,
+    "examYear": "2025"
+  },
+  "25211": {
+    "name": "S.Sastika",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "B",
+      "ICT": "A",
+      "Accounting": "C"
+    },
+    "zscore": 1.467111933,
+    "rank": 10,
+    "examYear": "2025"
+  },
+  "25212": {
+    "name": "A.Nanthini",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "B",
+      "Accounting": "S",
+      "Economics": "S"
+    },
+    "zscore": 0.6564404375,
+    "rank": 41,
+    "examYear": "2025"
+  },
+  "25213": {
+    "name": "R.Shiromika",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "S",
+      "Accounting": "S",
+      "Economics": "S"
+    },
+    "zscore": 0.1794559609,
+    "rank": 63,
+    "examYear": "2025"
+  },
+  "25214": {
+    "name": "B.Thanushiga",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "A",
+      "Accounting": "S",
+      "Economics": "C"
+    },
+    "zscore": 1.194231302,
+    "rank": 21,
+    "examYear": "2025"
+  },
+  "25215": {
+    "name": "S.Shyni sasica",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "C",
+      "Accounting": "Absent",
+      "Economics": "W"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25216": {
+    "name": "K.Varanya",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "C",
+      "Accounting": "W",
+      "Economics": "C"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25217": {
+    "name": "P.Sathurthika",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "W",
+      "ICT": "Absent",
+      "Accounting": "S"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25218": {
+    "name": "S.Sathushaayini",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "Absent",
+      "ICT": "Absent",
+      "Accounting": "Absent"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25219": {
+    "name": "m.kavisha",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "Absent",
+      "ICT": "Absent",
+      "Accounting": "Absent"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25220": {
+    "name": "J.Kirusha",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "S",
+      "Accounting": "W"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25221": {
+    "name": "p.dilakshana",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "W",
+      "Accounting": "W"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25222": {
+    "name": "S.Sabisna",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "Absent",
+      "ICT": "C",
+      "Accounting": "S"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25223": {
+    "name": "S.Gobika",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "S",
+      "ICT": "Absent",
+      "Accounting": "W"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25224": {
+    "name": "rukshika",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "W",
+      "ICT": "Absent",
+      "Accounting": "S"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25225": {
+    "name": "N.Lana",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "S",
+      "Accounting": "W"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25226": {
+    "name": "C.Tharshaki",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "C",
+      "ICT": "S",
+      "Accounting": "S"
+    },
+    "zscore": 0.5790037748,
+    "rank": 44,
+    "examYear": "2025"
+  },
+  "25227": {
+    "name": "B.Miloshi",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "S",
+      "Accounting": "W"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25228": {
+    "name": "p.sathurshana",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "W",
+      "ICT": "Absent",
+      "Accounting": "W"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25229": {
+    "name": "N.Nitharshana",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "C",
+      "Accounting": "C",
+      "Economics": "C"
+    },
+    "zscore": 0.925896668,
+    "rank": 28,
+    "examYear": "2025"
+  },
+  "25230": {
+    "name": "A.Mathushika",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "S",
+      "ICT": "Absent",
+      "Accounting": "Absent"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25231": {
+    "name": "P.Mathurshana",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "B",
+      "ICT": "Absent",
+      "Accounting": "C"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25232": {
+    "name": "V.Vijayaranjini",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "B",
+      "Accounting": "S",
+      "Economics": "W"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25233": {
+    "name": "j.a.niranjaniya",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "Absent",
+      "Accounting": "Absent"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25234": {
+    "name": "F.P.Jasmine Natasha Paul",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "S",
+      "ICT": "B",
+      "Accounting": "S"
+    },
+    "zscore": 0.9295194162,
+    "rank": 27,
+    "examYear": "2025"
+  },
+  "25235": {
+    "name": "M.H.F.Aysha",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "S",
+      "Accounting": "W",
+      "Economics": "S"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25236": {
+    "name": "R.Nijalclaya",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "Absent",
+      "Accounting": "Absent"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25337": {
+    "name": "p.kabishana",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "W",
+      "Accounting": "Absent"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25338": {
+    "name": "fathima hamira",
+    "stream": "Commerce",
+    "results": {
+      "Accounting": "Absent"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25339": {
+    "name": "K.Koshani",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "C",
+      "Accounting": "C",
+      "Economics": "C"
+    },
+    "zscore": 1.124320208,
+    "rank": 24,
+    "examYear": "2025"
+  },
+  "25340": {
+    "name": "M.T.F.Hamtha",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "C",
+      "Accounting": "S"
+    },
+    "zscore": 0.5508407622,
+    "rank": 47,
+    "examYear": "2025"
+  },
+  "25341": {
+    "name": "V.Presha",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "B",
+      "ICT": "B",
+      "Accounting": "S"
+    },
+    "zscore": 1.331461588,
+    "rank": 16,
+    "examYear": "2025"
+  },
+  "25342": {
+    "name": "R.Rija",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "B",
+      "ICT": "A",
+      "Accounting": "C"
+    },
+    "zscore": 1.391960164,
+    "rank": 11,
+    "examYear": "2025"
+  },
+  "25343": {
+    "name": "T.Janurshiga",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "C",
+      "ICT": "B",
+      "Accounting": "C"
+    },
+    "zscore": 1.343977132,
+    "rank": 15,
+    "examYear": "2025"
+  },
+  "25344": {
+    "name": "M.Mubashra",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "S",
+      "ICT": "B",
+      "Accounting": "S"
+    },
+    "zscore": 0.7577856986,
+    "rank": 38,
+    "examYear": "2025"
+  },
+  "25345": {
+    "name": "E.Harini",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "Absent",
+      "ICT": "Absent",
+      "Accounting": "Absent"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25346": {
+    "name": "P.Shanuga",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "C",
+      "Accounting": "C"
+    },
+    "zscore": 0.7123915078,
+    "rank": 39,
+    "examYear": "2025"
+  },
+  "25347": {
+    "name": "R.Yathurshi",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "W",
+      "Accounting": "Absent"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25348": {
+    "name": "R.Nitharshana",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "Absent",
+      "ICT": "Absent",
+      "Accounting": "Absent"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25349": {
+    "name": "V.Varnika",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "Absent",
+      "Accounting": "Absent"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25350": {
+    "name": "S.Praniya",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "A",
+      "Accounting": "C",
+      "Economics": "C"
+    },
+    "zscore": 1.203624389,
+    "rank": 20,
+    "examYear": "2025"
+  },
+  "25351": {
+    "name": "hana farook",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "Absent",
+      "Accounting": "S"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25352": {
+    "name": "lydwina",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "Absent",
+      "ICT": "A",
+      "Accounting": "A",
+      "Economics": "C"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25353": {
+    "name": "M.Dakshika",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "S",
+      "ICT": "W",
+      "Accounting": "S"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25354": {
+    "name": "V.Lathumika",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "A",
+      "Accounting": "B",
+      "Economics": "A"
+    },
+    "zscore": 2.030154469,
+    "rank": 5,
+    "examYear": "2025"
+  },
+  "25355": {
+    "name": "M.Keerthana",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "A",
+      "Accounting": "A",
+      "Economics": "A"
+    },
+    "zscore": 2.281578153,
+    "rank": 2,
+    "examYear": "2025"
+  },
+  "25356": {
+    "name": "V.Rushani",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "W",
+      "Accounting": "W"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25357": {
+    "name": "U.Uthayasooriya",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "A",
+      "Accounting": "S",
+      "Economics": "W"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25358": {
+    "name": "V.Vithuraah",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "B",
+      "Accounting": "C",
+      "Economics": "C"
+    },
+    "zscore": 1.236797943,
+    "rank": 19,
+    "examYear": "2025"
+  },
+  "25359": {
+    "name": "V.Vidhusha",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "B",
+      "Accounting": "B",
+      "Economics": "A"
+    },
+    "zscore": 1.653344001,
+    "rank": 9,
+    "examYear": "2025"
+  },
+  "25360": {
+    "name": "J.Tharsika",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "B",
+      "Accounting": "W"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25361": {
+    "name": "esther",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "Absent",
+      "Accounting": "Absent",
+      "Economics": "S"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25362": {
+    "name": "N.Thavishana",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "A",
+      "Accounting": "B",
+      "Economics": "A"
+    },
+    "zscore": 2.117800268,
+    "rank": 4,
+    "examYear": "2025"
+  },
+  "25363": {
+    "name": "U.Marychristika",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "A",
+      "Accounting": "W"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25364": {
+    "name": "V.Gobika",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "W",
+      "Accounting": "Absent"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25365": {
+    "name": "K.Thamilini",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "A",
+      "Accounting": "B",
+      "Economics": "B"
+    },
+    "zscore": 1.875119733,
+    "rank": 6,
+    "examYear": "2025"
+  },
+  "25366": {
+    "name": "M.Akshika",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "A",
+      "Accounting": "C",
+      "Economics": "C"
+    },
+    "zscore": 1.317153592,
+    "rank": 17,
+    "examYear": "2025"
+  },
+  "25367": {
+    "name": "H.A.Sara",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "W",
+      "Accounting": "W"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25368": {
+    "name": "V.Praveena",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "S",
+      "Accounting": "Absent"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25369": {
+    "name": "M.Kirushika",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "A",
+      "Accounting": "W"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25370": {
+    "name": "M.Keerthana",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "A",
+      "Accounting": "A",
+      "Economics": "A"
+    },
+    "zscore": 2.223618689,
+    "rank": 3,
+    "examYear": "2025"
+  },
+  "25371": {
+    "name": "S.Parinitasree",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "A",
+      "Accounting": "A",
+      "Economics": "A"
+    },
+    "zscore": 2.356020088,
+    "rank": 1,
+    "examYear": "2025"
+  },
+  "25372": {
+    "name": "M.Harini",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "B",
+      "Accounting": "C",
+      "Economics": "C"
+    },
+    "zscore": 1.130340637,
+    "rank": 23,
+    "examYear": "2025"
+  },
+  "25373": {
+    "name": "K.Dharaniya",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "C",
+      "Accounting": "S"
+    },
+    "zscore": 0.7034843609,
+    "rank": 40,
+    "examYear": "2025"
+  },
+  "25374": {
+    "name": "R.Suvetha",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "C",
+      "Accounting": "Absent"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25375": {
+    "name": "P.Narthani",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "C",
+      "Accounting": "S",
+      "Economics": "C"
+    },
+    "zscore": 0.824492732,
+    "rank": 33,
+    "examYear": "2025"
+  },
+  "25376": {
+    "name": "E.Janusika",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "A",
+      "Accounting": "C",
+      "Economics": "A"
+    },
+    "zscore": 1.820810074,
+    "rank": 8,
+    "examYear": "2025"
+  },
+  "25377": {
+    "name": "S.Jananthini",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "S",
+      "Accounting": "W",
+      "Economics": "W"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25378": {
+    "name": "V.Sanojiga",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "S",
+      "Accounting": "W",
+      "Economics": "W"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25379": {
+    "name": "prashagi",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "W",
+      "ICT": "Absent",
+      "Accounting": "Absent"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25380": {
+    "name": "kirushanthika",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "Absent",
+      "Accounting": "Absent"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25381": {
+    "name": "P.Ilaggiya",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "B",
+      "Accounting": "W"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25382": {
+    "name": "R.Minuri",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "C",
+      "Accounting": "S",
+      "Economics": "C"
+    },
+    "zscore": 0.4507665414,
+    "rank": 54,
+    "examYear": "2025"
+  },
+  "25383": {
+    "name": "S.Samla",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "A",
+      "Accounting": "A",
+      "Economics": "W"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25384": {
+    "name": "R.Luxmiya",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "W",
+      "Accounting": "Absent"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25385": {
+    "name": "D.Saraniya",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "S",
+      "Accounting": "Absent"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25386": {
+    "name": "S.Sathurshi",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "C",
+      "ICT": "Absent",
+      "Accounting": "Absent"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25387": {
+    "name": "V.Kirushanthika",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "S",
+      "ICT": "Absent",
+      "Accounting": "W",
+      "Economics": "W"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25388": {
+    "name": "S.Rishiyanka",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "W",
+      "ICT": "Absent",
+      "Accounting": "Absent"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25390": {
+    "name": "K.Thenuka",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "Absent",
+      "Accounting": "S",
+      "Economics": "W"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25393": {
+    "name": "P.Bethany",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "W",
+      "Accounting": "Absent"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25394": {
+    "name": "V.Akshaya",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "S",
+      "ICT": "Absent",
+      "Accounting": "Absent"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25396": {
+    "name": "W.Anne Dilacshiga",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "S",
+      "ICT": "Absent",
+      "Accounting": "W"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25397": {
+    "name": "S.M.Jonisha",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "S",
+      "ICT": "Absent",
+      "Accounting": "W"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25399": {
+    "name": "L.Midhushihga",
+    "stream": "Commerce",
+    "results": {
+      "BusinessStudies": "S",
+      "ICT": "C",
+      "Accounting": "S"
+    },
+    "zscore": 0.7984730032,
+    "rank": 35,
+    "examYear": "2025"
+  },
+  "25401": {
+    "name": "koshika",
+    "stream": "BioTechnology",
+    "results": {
+      "ICT": "C",
+      "Btech": "S",
+      "SFT": "C"
+    },
+    "zscore": 0.9875,
+    "rank": 10,
+    "examYear": "2025"
+  },
+  "25402": {
+    "name": "S.Y.stany Thiviya anjali",
+    "stream": "BioTechnology",
+    "results": {
+      "Agriculture": "S",
+      "Btech": "C",
+      "SFT": "C"
+    },
+    "zscore": 1.1235,
+    "rank": 6,
+    "examYear": "2025"
+  },
+  "25403": {
+    "name": "M.Karsika",
+    "stream": "BioTechnology",
+    "results": {
+      "Agriculture": "S",
+      "Btech": "Absent",
+      "SFT": "S"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25404": {
+    "name": "J.Aashica",
+    "stream": "BioTechnology",
+    "results": {
+      "ICT": "Absent",
+      "Btech": "W",
+      "SFT": "Absent"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25405": {
+    "name": "A.pravienaa",
+    "stream": "BioTechnology",
+    "results": {
+      "ICT": "Absent",
+      "Btech": "W",
+      "SFT": "Absent"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25406": {
+    "name": "T.Pavithira",
+    "stream": "BioTechnology",
+    "results": {
+      "Agriculture": "S",
+      "Btech": "Absent",
+      "SFT": "C"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25407": {
+    "name": "B.Dilakshaayini",
+    "stream": "BioTechnology",
+    "results": {
+      "Agriculture": "C",
+      "Btech": "Absent",
+      "SFT": "B"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25408": {
+    "name": "U.Sujaani",
+    "stream": "BioTechnology",
+    "results": {
+      "Agriculture": "C",
+      "Btech": "Absent"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25409": {
+    "name": "K.kayalvili",
+    "stream": "BioTechnology",
+    "results": {
+      "Agriculture": "S",
+      "Btech": "C",
+      "SFT": "C"
+    },
+    "zscore": 1.1035,
+    "rank": 7,
+    "examYear": "2025"
+  },
+  "25410": {
+    "name": "P.pirasanuja",
+    "stream": "BioTechnology",
+    "results": {
+      "Agriculture": "A",
+      "Btech": "A",
+      "SFT": "B"
+    },
+    "zscore": 1.9321,
+    "rank": 2,
+    "examYear": "2025"
+  },
+  "25412": {
+    "name": "M.kirushana",
+    "stream": "BioTechnology",
+    "results": {
+      "Agriculture": "A",
+      "Btech": "A",
+      "SFT": "A"
+    },
+    "zscore": 2.3502,
+    "rank": 1,
+    "examYear": "2025"
+  },
+  "25413": {
+    "name": "T.monisha",
+    "stream": "BioTechnology",
+    "results": {
+      "ICT": "Absent",
+      "Btech": "W",
+      "SFT": "Absent"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25414": {
+    "name": "U.Dakshika",
+    "stream": "ETechnology",
+    "results": {
+      "ICT": "C",
+      "Etech": "W",
+      "SFT": "W"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25415": {
+    "name": "V.thurshika",
+    "stream": "BioTechnology",
+    "results": {
+      "Agriculture": "A",
+      "Btech": "A",
+      "SFT": "C"
+    },
+    "zscore": 1.7321,
+    "rank": 3,
+    "examYear": "2025"
+  },
+  "25416": {
+    "name": "K.Tharangini",
+    "stream": "ETechnology",
+    "results": {
+      "ICT": "Absent",
+      "Etech": "W",
+      "SFT": "Absent"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25417": {
+    "name": "T.sudarrini",
+    "stream": "BioTechnology",
+    "results": {
+      "Agriculture": "Absent",
+      "Btech": "W",
+      "SFT": "Absent"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25418": {
+    "name": "M.vithuja",
+    "stream": "BioTechnology",
+    "results": {
+      "Agriculture": "S",
+      "Btech": "C",
+      "SFT": "C"
+    },
+    "zscore": 1.0023,
+    "rank": 8,
+    "examYear": "2025"
+  },
+  "25419": {
+    "name": "T.Abishironi",
+    "stream": "BioTechnology",
+    "results": {
+      "Agriculture": "Absent",
+      "Btech": "W",
+      "SFT": "Absent"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25420": {
+    "name": "Thasanitha",
+    "stream": "ETechnology",
+    "results": {
+      "ICT": "A",
+      "Etech": "B",
+      "SFT": "B"
+    },
+    "zscore": 1.8326,
+    "rank": 3,
+    "examYear": "2025"
+  },
+  "25421": {
+    "name": "L.Mathumitha",
+    "stream": "BioTechnology",
+    "results": {
+      "ICT": "Absent",
+      "Btech": "Absent",
+      "SFT": "Absent"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25422": {
+    "name": "N.Jathurshika",
+    "stream": "BioTechnology",
+    "results": {
+      "Agriculture": "C",
+      "Btech": "C",
+      "SFT": "S"
+    },
+    "zscore": 0.9987,
+    "rank": 9,
+    "examYear": "2025"
+  },
+  "25423": {
+    "name": "Imaya",
+    "stream": "BioTechnology",
+    "results": {
+      "Agriculture": "Absent",
+      "Btech": "Absent",
+      "SFT": "Absent"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25426": {
+    "name": "S.kirusthika",
+    "stream": "BioTechnology",
+    "results": {
+      "Agriculture": "Absent",
+      "Btech": "W",
+      "SFT": "Absent"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25601": {
+    "name": "J. Dilukshiya",
+    "stream": "Bio",
+    "results": {
+      "Physics": "S",
+      "Biology": "W",
+      "Chemistry": "C"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25602": {
+    "name": "L.Wahfah",
+    "stream": "Bio",
+    "results": {
+      "Physics": "S",
+      "Biology": "S",
+      "Chemistry": "S"
+    },
+    "zscore": 0.6303,
+    "rank": 43,
+    "examYear": "2025"
+  },
+  "25603": {
+    "name": "I.Leshane",
+    "stream": "Bio",
+    "results": {
+      "Physics": "S",
+      "Biology": "S",
+      "Chemistry": "S"
+    },
+    "zscore": 0.05,
+    "rank": 73,
+    "examYear": "2025"
+  },
+  "25604": {
+    "name": "S.Sandiya",
+    "stream": "Bio",
+    "results": {
+      "Physics": "C",
+      "Biology": "B",
+      "Chemistry": "B"
+    },
+    "zscore": 1.466,
+    "rank": 11,
+    "examYear": "2025"
+  },
+  "25605": {
+    "name": "M.Dilakshi",
+    "stream": "Bio",
+    "results": {
+      "Physics": "S",
+      "Biology": "W",
+      "Chemistry": "S"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25606": {
+    "name": "S.Thenuja",
+    "stream": "Bio",
+    "results": {
+      "Physics": "W",
+      "Biology": "W",
+      "Chemistry": "Absent"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25607": {
+    "name": "K.Krudaya",
+    "stream": "Bio",
+    "results": {
+      "Physics": "B",
+      "Biology": "B",
+      "Chemistry": "B"
+    },
+    "zscore": 1.5682,
+    "rank": 7,
+    "examYear": "2025"
+  },
+  "25608": {
+    "name": "D.Hobica",
+    "stream": "Bio",
+    "results": {
+      "Physics": "C",
+      "Biology": "S",
+      "Chemistry": "S"
+    },
+    "zscore": 0.8999,
+    "rank": 26,
+    "examYear": "2025"
+  },
+  "25609": {
+    "name": "K.Darshana",
+    "stream": "Bio",
+    "results": {
+      "Physics": "A",
+      "Biology": "A",
+      "Chemistry": "A"
+    },
+    "zscore": 2.8576,
+    "rank": 1,
+    "examYear": "2025"
+  },
+  "25610": {
+    "name": "S.Kiruththika",
+    "stream": "Bio",
+    "results": {
+      "Physics": "W",
+      "Biology": "W",
+      "Chemistry": "S"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25611": {
+    "name": "T.Kirishiya",
+    "stream": "Bio",
+    "results": {
+      "Physics": "Absent",
+      "Biology": "Absent",
+      "Chemistry": "Absent"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25612": {
+    "name": "S.Sharini",
+    "stream": "Bio",
+    "results": {
+      "Physics": "C",
+      "Biology": "A",
+      "Chemistry": "C"
+    },
+    "zscore": 1.3039,
+    "rank": 14,
+    "examYear": "2025"
+  },
+  "25613": {
+    "name": "P.Akanya",
+    "stream": "Bio",
+    "results": {
+      "Physics": "S",
+      "Biology": "S",
+      "Chemistry": "S"
+    },
+    "zscore": 0.2949,
+    "rank": 61,
+    "examYear": "2025"
+  },
+  "25614": {
+    "name": "S.Paviththira",
+    "stream": "Bio",
+    "results": {
+      "Physics": "S",
+      "Biology": "S",
+      "Chemistry": "S"
+    },
+    "zscore": 0.6023,
+    "rank": 45,
+    "examYear": "2025"
+  },
+  "25615": {
+    "name": "P.Kanushika",
+    "stream": "Bio",
+    "results": {
+      "Physics": "S",
+      "Biology": "B",
+      "Chemistry": "S"
+    },
+    "zscore": 0.9748,
+    "rank": 23,
+    "examYear": "2025"
+  },
+  "25616": {
+    "name": "M.K . Minha",
+    "stream": "Bio",
+    "results": {
+      "Physics": "S",
+      "Biology": "C",
+      "Chemistry": "S"
+    },
+    "zscore": 0.5808,
+    "rank": 48,
+    "examYear": "2025"
+  },
+  "25617": {
+    "name": "R. Nathrsheka",
+    "stream": "Bio",
+    "results": {
+      "Physics": "S",
+      "Biology": "W",
+      "Chemistry": "Absent"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25618": {
+    "name": "S. Rakshana",
+    "stream": "Bio",
+    "results": {
+      "Physics": "Absent",
+      "Biology": "S",
+      "Chemistry": "S"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25619": {
+    "name": "K.Pradha",
+    "stream": "Bio",
+    "results": {
+      "Physics": "S",
+      "Biology": "S",
+      "Chemistry": "S"
+    },
+    "zscore": 0.1518,
+    "rank": 67,
+    "examYear": "2025"
+  },
+  "25620": {
+    "name": "J.Preethi",
+    "stream": "Bio",
+    "results": {
+      "Physics": "S",
+      "Biology": "W",
+      "Chemistry": "B"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25621": {
+    "name": "S.Tharaniya",
+    "stream": "Bio",
+    "results": {
+      "Physics": "W",
+      "Biology": "S",
+      "Chemistry": "W"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25622": {
+    "name": "R.Prathajini",
+    "stream": "Bio",
+    "results": {
+      "Physics": "S",
+      "Biology": "S",
+      "Chemistry": "S"
+    },
+    "zscore": 0.2165,
+    "rank": 64,
+    "examYear": "2025"
+  },
+  "25623": {
+    "name": "R.Lithuja",
+    "stream": "Bio",
+    "results": {
+      "Physics": "S",
+      "Biology": "S",
+      "Chemistry": "S"
+    },
+    "zscore": 0.72,
+    "rank": 36,
+    "examYear": "2025"
+  },
+  "25624": {
+    "name": "L.Thatshayini",
+    "stream": "Bio",
+    "results": {
+      "Physics": "S",
+      "Biology": "S",
+      "Chemistry": "S"
+    },
+    "zscore": 0.8037,
+    "rank": 34,
+    "examYear": "2025"
+  },
+  "25625": {
+    "name": "S.Samarvizhi",
+    "stream": "Bio",
+    "results": {
+      "Physics": "B",
+      "Biology": "B",
+      "Chemistry": "S"
+    },
+    "zscore": 1.3641,
+    "rank": 12,
+    "examYear": "2025"
+  },
+  "25626": {
+    "name": "K.Nivekshanaa",
+    "stream": "Bio",
+    "results": {
+      "Physics": "A",
+      "Biology": "A",
+      "Chemistry": "A"
+    },
+    "zscore": 2.1229,
+    "rank": 3,
+    "examYear": "2025"
+  },
+  "25627": {
+    "name": "B.Lasmy",
+    "stream": "Bio",
+    "results": {
+      "Physics": "S",
+      "Biology": "S",
+      "Chemistry": "C"
+    },
+    "zscore": 0.8697,
+    "rank": 28,
+    "examYear": "2025"
+  },
+  "25628": {
+    "name": "T.Moshika",
+    "stream": "Bio",
+    "results": {
+      "Physics": "S",
+      "Biology": "S",
+      "Chemistry": "S"
+    },
+    "zscore": 0.1654,
+    "rank": 66,
+    "examYear": "2025"
+  },
+  "25629": {
+    "name": "N.Haniya",
+    "stream": "Bio",
+    "results": {
+      "Physics": "A",
+      "Biology": "A",
+      "Chemistry": "A"
+    },
+    "zscore": 2.3055,
+    "rank": 2,
+    "examYear": "2025"
+  },
+  "25630": {
+    "name": "H.Aara",
+    "stream": "Bio",
+    "results": {
+      "Physics": "S",
+      "Biology": "S",
+      "Chemistry": "S"
+    },
+    "zscore": 0.3793,
+    "rank": 54,
+    "examYear": "2025"
+  },
+  "25631": {
+    "name": "T.Tharshika",
+    "stream": "Bio",
+    "results": {
+      "Physics": "C",
+      "Biology": "C",
+      "Chemistry": "S"
+    },
+    "zscore": 0.994,
+    "rank": 21,
+    "examYear": "2025"
+  },
+  "25632": {
+    "name": "F.F.Aska",
+    "stream": "Bio",
+    "results": {
+      "Physics": "W",
+      "Biology": "S",
+      "Chemistry": "S"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25633": {
+    "name": "K.Pavasthiha",
+    "stream": "Bio",
+    "results": {
+      "Physics": "S",
+      "Biology": "S",
+      "Chemistry": "S"
+    },
+    "zscore": 0.1145,
+    "rank": 70,
+    "examYear": "2025"
+  },
+  "25634": {
+    "name": "A.M.Farhath",
+    "stream": "Bio",
+    "results": {
+      "Physics": "C",
+      "Biology": "W",
+      "Chemistry": "C"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25635": {
+    "name": "R.Haniya",
+    "stream": "Bio",
+    "results": {
+      "Physics": "C",
+      "Biology": "S",
+      "Chemistry": "B"
+    },
+    "zscore": 0.8738,
+    "rank": 27,
+    "examYear": "2025"
+  },
+  "25636": {
+    "name": "M.J.F.Zeena",
+    "stream": "Bio",
+    "results": {
+      "Physics": "S",
+      "Biology": "B",
+      "Chemistry": "C"
+    },
+    "zscore": 1.1012,
+    "rank": 18,
+    "examYear": "2025"
+  },
+  "25637": {
+    "name": "S.Harini",
+    "stream": "Bio",
+    "results": {
+      "Physics": "W",
+      "Biology": "W",
+      "Chemistry": "S"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25638": {
+    "name": "A.Venas",
+    "stream": "Bio",
+    "results": {
+      "Physics": "S",
+      "Biology": "S",
+      "Chemistry": "S"
+    },
+    "zscore": 0.2599,
+    "rank": 62,
+    "examYear": "2025"
+  },
+  "25639": {
+    "name": "N.Pirasika",
+    "stream": "Bio",
+    "results": {
+      "Physics": "B",
+      "Biology": "B",
+      "Chemistry": "A"
+    },
+    "zscore": 1.8139,
+    "rank": 4,
+    "examYear": "2025"
+  },
+  "25640": {
+    "name": "S.Sanoja",
+    "stream": "Bio",
+    "results": {
+      "Physics": "S",
+      "Biology": "C",
+      "Chemistry": "S"
+    },
+    "zscore": 0.5894,
+    "rank": 47,
+    "examYear": "2025"
+  },
+  "25641": {
+    "name": "L.Dilakshika",
+    "stream": "Bio",
+    "results": {
+      "Physics": "Absent",
+      "Biology": "W",
+      "Chemistry": "Absent"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25642": {
+    "name": "N.Pranavi",
+    "stream": "Bio",
+    "results": {
+      "Physics": "S",
+      "Biology": "C",
+      "Chemistry": "C"
+    },
+    "zscore": 0.805,
+    "rank": 33,
+    "examYear": "2025"
+  },
+  "25643": {
+    "name": "S.Dilakshi",
+    "stream": "Bio",
+    "results": {
+      "Physics": "Absent",
+      "Biology": "Absent",
+      "Chemistry": "Absent"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25644": {
+    "name": "T.Vithushana",
+    "stream": "Bio",
+    "results": {
+      "Physics": "C",
+      "Biology": "A",
+      "Chemistry": "B"
+    },
+    "zscore": 1.5457,
+    "rank": 9,
+    "examYear": "2025"
+  },
+  "25645": {
+    "name": "S.Tharsha",
+    "stream": "Bio",
+    "results": {
+      "Physics": "S",
+      "Biology": "S",
+      "Chemistry": "S"
+    },
+    "zscore": 0.4876,
+    "rank": 53,
+    "examYear": "2025"
+  },
+  "25646": {
+    "name": "S.Prithika",
+    "stream": "Bio",
+    "results": {
+      "Physics": "S",
+      "Biology": "S",
+      "Chemistry": "S"
+    },
+    "zscore": 0.1103,
+    "rank": 72,
+    "examYear": "2025"
+  },
+  "25647": {
+    "name": "S.Sanaathany",
+    "stream": "Bio",
+    "results": {
+      "Physics": "S",
+      "Biology": "W",
+      "Chemistry": "S"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25648": {
+    "name": "P.Tharshana",
+    "stream": "Bio",
+    "results": {
+      "Physics": "C",
+      "Biology": "W",
+      "Chemistry": "S"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25649": {
+    "name": "V.A.Prahashini",
+    "stream": "Bio",
+    "results": {
+      "Physics": "Absent",
+      "Biology": "Absent",
+      "Chemistry": "Absent"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25650": {
+    "name": "M.A.Ana",
+    "stream": "Bio",
+    "results": {
+      "Physics": "Absent",
+      "Biology": "Absent",
+      "Chemistry": "Absent"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25651": {
+    "name": "H.M.Fathima Amna",
+    "stream": "Bio",
+    "results": {
+      "Physics": "Absent",
+      "Biology": "Absent",
+      "Chemistry": "Absent"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25652": {
+    "name": "M.L.Lashimadhul Layakka",
+    "stream": "Bio",
+    "results": {
+      "Physics": "Absent",
+      "Biology": "Absent",
+      "Chemistry": "Absent"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25653": {
+    "name": "Fathima nushra",
+    "stream": "Bio",
+    "results": {
+      "Physics": "Absent",
+      "Biology": "Absent",
+      "Chemistry": "Absent"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25654": {
+    "name": "R.Stebaniya",
+    "stream": "Bio",
+    "results": {
+      "Physics": "S",
+      "Biology": "S",
+      "Chemistry": "S"
+    },
+    "zscore": 0.3097,
+    "rank": 57,
+    "examYear": "2025"
+  },
+  "25655": {
+    "name": "V.Sabisna",
+    "stream": "Bio",
+    "results": {
+      "Physics": "Absent",
+      "Biology": "S",
+      "Chemistry": "W"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25656": {
+    "name": "N.D.Mathushika",
+    "stream": "Bio",
+    "results": {
+      "Physics": "Absent",
+      "Biology": "Absent",
+      "Chemistry": "Absent"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25657": {
+    "name": "U.Keshini",
+    "stream": "Bio",
+    "results": {
+      "Physics": "S",
+      "Biology": "B",
+      "Chemistry": "S"
+    },
+    "zscore": 0.811,
+    "rank": 32,
+    "examYear": "2025"
+  },
+  "25658": {
+    "name": "A.Nasloon",
+    "stream": "Bio",
+    "results": {
+      "Physics": "Absent",
+      "Biology": "W",
+      "Chemistry": "S"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25659": {
+    "name": "S.Sosini",
+    "stream": "Bio",
+    "results": {
+      "Physics": "S",
+      "Biology": "W",
+      "Chemistry": "Absent"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25660": {
+    "name": "S.Thakshiya",
+    "stream": "Bio",
+    "results": {
+      "Physics": "W",
+      "Biology": "W",
+      "Chemistry": "S"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25661": {
+    "name": "V.Rishikesha",
+    "stream": "Bio",
+    "results": {
+      "Physics": "S",
+      "Biology": "Absent",
+      "Chemistry": "W"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25662": {
+    "name": "I.R.Shrowthiy",
+    "stream": "Bio",
+    "results": {
+      "Physics": "S",
+      "Biology": "C",
+      "Chemistry": "C"
+    },
+    "zscore": 1.0733,
+    "rank": 19,
+    "examYear": "2025"
+  },
+  "25663": {
+    "name": "R.Brammiya",
+    "stream": "Bio",
+    "results": {
+      "Physics": "Absent",
+      "Biology": "Absent",
+      "Chemistry": "Absent"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25664": {
+    "name": "S.Abinayani",
+    "stream": "Bio",
+    "results": {
+      "Physics": "S",
+      "Biology": "S",
+      "Chemistry": "S"
+    },
+    "zscore": 0.5213,
+    "rank": 51,
+    "examYear": "2025"
+  },
+  "25665": {
+    "name": "A.Thuvani",
+    "stream": "Bio",
+    "results": {
+      "Physics": "Absent",
+      "Biology": "W",
+      "Chemistry": "Absent"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25666": {
+    "name": "K.Dharuni",
+    "stream": "Bio",
+    "results": {
+      "Physics": "Absent",
+      "Biology": "Absent",
+      "Chemistry": "W"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25667": {
+    "name": "C.Sangavi",
+    "stream": "Bio",
+    "results": {
+      "Physics": "Absent",
+      "Biology": "Absent",
+      "Chemistry": "Absent"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25668": {
+    "name": "T.Surabika",
+    "stream": "Bio",
+    "results": {
+      "Physics": "W",
+      "Biology": "S",
+      "Chemistry": "S"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25669": {
+    "name": "S.Thirutshika",
+    "stream": "Bio",
+    "results": {
+      "Physics": "S",
+      "Biology": "S",
+      "Chemistry": "W"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25670": {
+    "name": "S.Hiruththika",
+    "stream": "Bio",
+    "results": {
+      "Physics": "S",
+      "Biology": "S",
+      "Chemistry": "C"
+    },
+    "zscore": 0.6828,
+    "rank": 38,
+    "examYear": "2025"
+  },
+  "25671": {
+    "name": "M.Fathima Jana",
+    "stream": "Bio",
+    "results": {
+      "Physics": "Absent",
+      "Biology": "Absent",
+      "Chemistry": "Absent"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25672": {
+    "name": "C.Dhakshalini",
+    "stream": "Bio",
+    "results": {
+      "Physics": "S",
+      "Biology": "S",
+      "Chemistry": "S"
+    },
+    "zscore": 0.5281,
+    "rank": 50,
+    "examYear": "2025"
+  },
+  "25673": {
+    "name": "K.Thanika",
+    "stream": "Bio",
+    "results": {
+      "Physics": "S",
+      "Biology": "B",
+      "Chemistry": "B"
+    },
+    "zscore": 0.8573,
+    "rank": 30,
+    "examYear": "2025"
+  },
+  "25674": {
+    "name": "T.Jerusha",
+    "stream": "Bio",
+    "results": {
+      "Physics": "Absent",
+      "Biology": "Absent",
+      "Chemistry": "Absent"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25675": {
+    "name": "R.Kavishnavy",
+    "stream": "Bio",
+    "results": {
+      "Physics": "Absent",
+      "Biology": "Absent",
+      "Chemistry": "Absent"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25676": {
+    "name": "M.F.Janah",
+    "stream": "Bio",
+    "results": {
+      "Physics": "C",
+      "Biology": "S",
+      "Chemistry": "S"
+    },
+    "zscore": 0.8597,
+    "rank": 29,
+    "examYear": "2025"
+  },
+  "25677": {
+    "name": "T.Lathurshiya",
+    "stream": "Bio",
+    "results": {
+      "Physics": "Absent",
+      "Biology": "Absent",
+      "Chemistry": "Absent"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25678": {
+    "name": "J.B.Rusna",
+    "stream": "Bio",
+    "results": {
+      "Physics": "S",
+      "Biology": "W",
+      "Chemistry": "W"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25679": {
+    "name": "R.Luxshaniya",
+    "stream": "Bio",
+    "results": {
+      "Physics": "W",
+      "Biology": "W",
+      "Chemistry": "Absent"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25680": {
+    "name": "V. Shaluja",
+    "stream": "Bio",
+    "results": {
+      "Physics": "W",
+      "Biology": "S",
+      "Chemistry": "S"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25681": {
+    "name": "M. Dhanusha",
+    "stream": "Bio",
+    "results": {
+      "Physics": "W",
+      "Biology": "W",
+      "Chemistry": "W"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25682": {
+    "name": "B.Tejasvu",
+    "stream": "Bio",
+    "results": {
+      "Physics": "S",
+      "Biology": "Absent",
+      "Chemistry": "Absent"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25683": {
+    "name": "Kavina.R",
+    "stream": "Bio",
+    "results": {
+      "Physics": "W",
+      "Biology": "S",
+      "Chemistry": "Absent"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25684": {
+    "name": "M.N.F.shihla",
+    "stream": "Bio",
+    "results": {
+      "Physics": "Absent",
+      "Biology": "Absent",
+      "Chemistry": "Absent"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25685": {
+    "name": "MMF. Shimla",
+    "stream": "Bio",
+    "results": {
+      "Physics": "Absent",
+      "Biology": "W",
+      "Chemistry": "W"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25686": {
+    "name": "B.Divyakaesini",
+    "stream": "Bio",
+    "results": {
+      "Physics": "C",
+      "Biology": "W",
+      "Chemistry": "C"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25687": {
+    "name": "K.Adshara",
+    "stream": "Bio",
+    "results": {
+      "Physics": "S",
+      "Biology": "S",
+      "Chemistry": "S"
+    },
+    "zscore": 0.7743,
+    "rank": 35,
+    "examYear": "2025"
+  },
+  "25688": {
+    "name": "S.Aparrna",
+    "stream": "Bio",
+    "results": {
+      "Physics": "W",
+      "Biology": "W",
+      "Chemistry": "S"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25689": {
+    "name": "I.Praveena",
+    "stream": "Bio",
+    "results": {
+      "Physics": "W",
+      "Biology": "W",
+      "Chemistry": "W"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25690": {
+    "name": "R.Thanushikka",
+    "stream": "Bio",
+    "results": {
+      "Physics": "S",
+      "Biology": "S",
+      "Chemistry": "B"
+    },
+    "zscore": 0.9918,
+    "rank": 22,
+    "examYear": "2025"
+  },
+  "25691": {
+    "name": "H.Shahasshenee",
+    "stream": "Bio",
+    "results": {
+      "Physics": "Absent",
+      "Biology": "S",
+      "Chemistry": "Absent"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25692": {
+    "name": "F.Reeha",
+    "stream": "Bio",
+    "results": {
+      "Physics": "S",
+      "Biology": "C",
+      "Chemistry": "S"
+    },
+    "zscore": 0.5537,
+    "rank": 49,
+    "examYear": "2025"
+  },
+  "25693": {
+    "name": "N.Mehanz",
+    "stream": "Bio",
+    "results": {
+      "Physics": "C",
+      "Biology": "C",
+      "Chemistry": "Absent"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25694": {
+    "name": "T.Tharaniya",
+    "stream": "Bio",
+    "results": {
+      "Physics": "W",
+      "Biology": "W",
+      "Chemistry": "W"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25695": {
+    "name": "T.Habiththa",
+    "stream": "Bio",
+    "results": {
+      "Physics": "Absent",
+      "Biology": "W",
+      "Chemistry": "Absent"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25696": {
+    "name": "T.Habiththa",
+    "stream": "Bio",
+    "results": {
+      "Physics": "Absent",
+      "Biology": "Absent",
+      "Chemistry": "Absent"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25697": {
+    "name": "U.Shakthi Varna",
+    "stream": "Bio",
+    "results": {
+      "Physics": "Absent",
+      "Biology": "Absent",
+      "Chemistry": "Absent"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25698": {
+    "name": "B.Kishothra",
+    "stream": "Bio",
+    "results": {
+      "Physics": "S",
+      "Biology": "Absent",
+      "Chemistry": "S"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25699": {
+    "name": "S.Sathurshi",
+    "stream": "Bio",
+    "results": {
+      "Physics": "Absent",
+      "Biology": "W",
+      "Chemistry": "Absent"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25700": {
+    "name": "A.Mathushika",
+    "stream": "Bio",
+    "results": {
+      "Physics": "W",
+      "Biology": "W",
+      "Chemistry": "Absent"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25701": {
+    "name": "V.Mathujana",
+    "stream": "Bio",
+    "results": {
+      "Physics": "Absent",
+      "Biology": "W",
+      "Chemistry": "W"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25702": {
+    "name": "K.Rithukshana",
+    "stream": "Bio",
+    "results": {
+      "Physics": "W",
+      "Biology": "W",
+      "Chemistry": "S"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25801": {
+    "name": "S.Thilshanika",
+    "stream": "Maths",
+    "results": {
+      "Chemistry": "Absent",
+      "Mathematics": "Absent",
+      "Physics": "Absent"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25802": {
+    "name": "J.Thanushika",
+    "stream": "Maths",
+    "results": {
+      "Chemistry": "Absent",
+      "Mathematics": "Absent",
+      "Physics": "Absent"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25803": {
+    "name": "M.M.Tharshika",
+    "stream": "Maths",
+    "results": {
+      "Chemistry": "Absent",
+      "Mathematics": "Absent",
+      "Physics": "Absent"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25804": {
+    "name": "M. F. Minnah",
+    "stream": "Maths",
+    "results": {
+      "Chemistry": "S",
+      "Mathematics": "S",
+      "Physics": "S"
+    },
+    "zscore": 0.1994,
+    "rank": 23,
+    "examYear": "2025"
+  },
+  "25805": {
+    "name": "S. Thirshiga",
+    "stream": "Maths",
+    "results": {
+      "I.C.T": "Absent",
+      "Mathematics": "W",
+      "Physics": "Absent"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25806": {
+    "name": "R. Rakschita",
+    "stream": "Maths",
+    "results": {
+      "Chemistry": "B",
+      "Mathematics": "S",
+      "Physics": "S"
+    },
+    "zscore": 1.0462,
+    "rank": 8,
+    "examYear": "2025"
+  },
+  "25807": {
+    "name": "R. F. Hamdha",
+    "stream": "Maths",
+    "results": {
+      "Chemistry": "W",
+      "Mathematics": "S",
+      "Physics": "W"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25808": {
+    "name": "V.Prakshana",
+    "stream": "Maths",
+    "results": {
+      "Chemistry": "Absent",
+      "Mathematics": "Absent",
+      "Physics": "Absent"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25809": {
+    "name": "R.Sharuni",
+    "stream": "Maths",
+    "results": {
+      "I.C.T": "Absent",
+      "Mathematics": "Absent",
+      "Physics": "Absent"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25810": {
+    "name": "S. Puvishali",
+    "stream": "Maths",
+    "results": {
+      "Chemistry": "W",
+      "Mathematics": "W",
+      "Physics": "W"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25811": {
+    "name": "B.Yalini",
+    "stream": "Maths",
+    "results": {
+      "I.C.T": "Absent",
+      "Mathematics": "Absent",
+      "Physics": "Absent"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25812": {
+    "name": "A.Zamra",
+    "stream": "Maths",
+    "results": {
+      "Chemistry": "W",
+      "Mathematics": "W",
+      "Physics": "W"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25813": {
+    "name": "T.Sharanga",
+    "stream": "Maths",
+    "results": {
+      "Chemistry": "S",
+      "Mathematics": "S",
+      "Physics": "S"
+    },
+    "zscore": 0.5978,
+    "rank": 16,
+    "examYear": "2025"
+  },
+  "25814": {
+    "name": "E.Kothai",
+    "stream": "Maths",
+    "results": {
+      "Chemistry": "Absent",
+      "Mathematics": "Absent",
+      "Physics": "Absent"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25815": {
+    "name": "P.Vennila",
+    "stream": "Maths",
+    "results": {
+      "Chemistry": "Absent",
+      "Mathematics": "Absent",
+      "Physics": "Absent"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25816": {
+    "name": "M.Thiyani",
+    "stream": "Maths",
+    "results": {
+      "Chemistry": "W",
+      "Mathematics": "W",
+      "Physics": "S"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25817": {
+    "name": "H.Thushiyanthy",
+    "stream": "Maths",
+    "results": {
+      "Chemistry": "S",
+      "Mathematics": "W",
+      "Physics": "W"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25818": {
+    "name": "M.Pushmitha",
+    "stream": "Maths",
+    "results": {
+      "Chemistry": "Absent",
+      "Mathematics": "Absent",
+      "Physics": "Absent"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25819": {
+    "name": "A. Kemanusha",
+    "stream": "Maths",
+    "results": {
+      "I.C.T": "A",
+      "Mathematics": "C",
+      "Physics": "S"
+    },
+    "zscore": 1.288424537,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25820": {
+    "name": "S.Nigaseny",
+    "stream": "Maths",
+    "results": {
+      "Chemistry": "Absent",
+      "Mathematics": "C",
+      "Physics": "S"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25821": {
+    "name": "B.Prathiksha",
+    "stream": "Maths",
+    "results": {
+      "Chemistry": "W",
+      "Mathematics": "C",
+      "Physics": "S"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25822": {
+    "name": "R.Prasaie",
+    "stream": "Maths",
+    "results": {
+      "Chemistry": "S",
+      "Mathematics": "S",
+      "Physics": "S"
+    },
+    "zscore": 0.6197,
+    "rank": 14,
+    "examYear": "2025"
+  },
+  "25823": {
+    "name": "M. S. F. Zimma",
+    "stream": "Maths",
+    "results": {
+      "Chemistry": "W",
+      "Mathematics": "W",
+      "Physics": "S"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25824": {
+    "name": "A. Shathushika",
+    "stream": "Maths",
+    "results": {
+      "I.C.T": "C",
+      "Mathematics": "W",
+      "Physics": "W"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25825": {
+    "name": "Y.F. Aska",
+    "stream": "Maths",
+    "results": {
+      "Chemistry": "W",
+      "Mathematics": "S",
+      "Physics": "W"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25826": {
+    "name": "A.Thivyashini",
+    "stream": "Maths",
+    "results": {
+      "Chemistry": "Absent",
+      "Mathematics": "Absent",
+      "Physics": "Absent"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25827": {
+    "name": "M. Thamillanthi",
+    "stream": "Maths",
+    "results": {
+      "Chemistry": "W",
+      "Mathematics": "S",
+      "Physics": "S"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25828": {
+    "name": "T.Hamshana",
+    "stream": "Maths",
+    "results": {
+      "Chemistry": "Absent",
+      "Mathematics": "Absent",
+      "Physics": "Absent"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25833": {
+    "name": "H. Nusra",
+    "stream": "Maths",
+    "results": {
+      "Chemistry": "S",
+      "Mathematics": "W",
+      "Physics": "W"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25834": {
+    "name": "S.Dinusha",
+    "stream": "Maths",
+    "results": {
+      "I.C.T": "Absent",
+      "Mathematics": "Absent",
+      "Physics": "Absent"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25837": {
+    "name": "S. Shanjuka",
+    "stream": "Maths",
+    "results": {
+      "Chemistry": "W",
+      "Mathematics": "S",
+      "Physics": "S"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25838": {
+    "name": "P. Sathvika",
+    "stream": "Maths",
+    "results": {
+      "Chemistry": "Absent",
+      "Mathematics": "S",
+      "Physics": "Absent"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25839": {
+    "name": "S. Mirunalini",
+    "stream": "Maths",
+    "results": {
+      "Chemistry": "Absent",
+      "Mathematics": "W",
+      "Physics": "Absent"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25841": {
+    "name": "V. Asvika",
+    "stream": "Maths",
+    "results": {
+      "Chemistry": "S",
+      "Mathematics": "Absent",
+      "Physics": "W"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25842": {
+    "name": "S. Sanuja",
+    "stream": "Maths",
+    "results": {
+      "Chemistry": "C",
+      "Mathematics": "C",
+      "Physics": "S"
+    },
+    "zscore": 1.1677,
+    "rank": 5,
+    "examYear": "2025"
+  },
+  "25843": {
+    "name": "C. Vishali",
+    "stream": "Maths",
+    "results": {
+      "Chemistry": "Absent",
+      "Mathematics": "W",
+      "Physics": "Absent"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "25844": {
+    "name": "R. Abinaya",
+    "stream": "Maths",
+    "results": {
+      "Chemistry": "W",
+      "Mathematics": "W",
+      "Physics": "W"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "200300": {
+    "name": "HF.Hanza",
+    "stream": "Bio",
+    "results": {
+      "Physics": "S",
+      "Biology": "S",
+      "Chemistry": "C"
+    },
+    "zscore": 0.8505,
+    "rank": 31,
+    "examYear": "2025"
+  },
+  "200310": {
+    "name": "S.Waseema",
+    "stream": "Bio",
+    "results": {
+      "Physics": "C",
+      "Biology": "B",
+      "Chemistry": "A"
+    },
+    "zscore": 1.5344,
+    "rank": 10,
+    "examYear": "2025"
+  },
+  "200320": {
+    "name": "MBF.Hamna",
+    "stream": "Bio",
+    "results": {
+      "Physics": "S",
+      "Biology": "C",
+      "Chemistry": "S"
+    },
+    "zscore": 0.5127,
+    "rank": 52,
+    "examYear": "2025"
+  },
+  "200330": {
+    "name": "RF.Shimla",
+    "stream": "Bio",
+    "results": {
+      "Physics": "W",
+      "Biology": "W",
+      "Chemistry": "S"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "200340": {
+    "name": "MR.Atheef",
+    "stream": "Bio",
+    "results": {
+      "Physics": "W",
+      "Biology": "W",
+      "Chemistry": "S"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "200350": {
+    "name": "LF.Sabrana",
+    "stream": "Bio",
+    "results": {
+      "Physics": "W",
+      "Biology": "W",
+      "Chemistry": "W"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "200360": {
+    "name": "I.Ilman",
+    "stream": "Bio",
+    "results": {
+      "Physics": "W",
+      "Biology": "W",
+      "Chemistry": "W"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "200370": {
+    "name": "FM.Shamil",
+    "stream": "Bio",
+    "results": {
+      "Physics": "S",
+      "Biology": "S",
+      "Chemistry": "W"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  },
+  "200380": {
+    "name": "JF.Sahla",
+    "stream": "Bio",
+    "results": {
+      "Physics": "C",
+      "Biology": "C",
+      "Chemistry": "B"
+    },
+    "zscore": 1.274,
+    "rank": 15,
+    "examYear": "2025"
+  },
+  "200390": {
+    "name": "SMF.Safeeya",
+    "stream": "Bio",
+    "results": {
+      "Physics": "S",
+      "Biology": "W",
+      "Chemistry": "S"
+    },
+    "zscore": null,
+    "rank": null,
+    "examYear": "2025"
+  }
+}

@@ -1,0 +1,148 @@
+[
+  {
+    "id": "ev-1",
+    "title": "PONGAL VIZHA",
+    "category": "social",
+    "date": "2025-01-14",
+    "description": "All the active members of TDUSA get together to celebrate the Pongal Festival in an authentic way. Along with rural games and entertainment, the Pongal festival enriches the bond among our members and kick-starts the year with immense excitement.",
+    "image": "/assets/images/events/pongal.png",
+    "gallery": [
+      "/assets/images/moments/pongal.jpg"
+    ]
+  },
+  {
+    "id": "ev-2",
+    "title": "O/L SEMINAR SERIES",
+    "category": "academic",
+    "date": "2025-05-01",
+    "description": "Our members travel to the rural areas of our district, and conduct seminars at the schools situated there. The seminars are organized in a way, such that we will provide question papers hardcopies to the students and then explain the questions after they have tried them. This happens every weekend for about three months before the ordinary-level examination. Many schools have requested us to continue this annually, and they are willing to provide the needed support.",
+    "image": "/assets/images/events/olseminar.jpg",
+    "gallery": [
+      "/assets/images/moments/seminar (4).jpg"
+    ]
+  },
+  {
+    "id": "ev-3",
+    "title": "DO YOU KNOW QUIZ",
+    "category": "academic",
+    "date": "2025-07-10",
+    "description": "The largest event of TDUSA in terms of worth and scale. Do You Know Quiz is an annual quiz competition conducted for advanced-level students. Competition for each stream will be conducted separately. The winning team will acquire the prestigious perpetual trophy and will get to keep it for one year until the next competition. This competition is eagerly welcomed and enthusiastically participated in, by the advanced level students every year.",
+    "image": "/assets/images/events/doyouknow.jpg",
+    "gallery": []
+  },
+  {
+    "id": "ev-4",
+    "title": "A/L PILOT EXAM",
+    "category": "pilot",
+    "date": "2025-08-15",
+    "description": "An annual pilot examination organized by TDUSA is kept for advanced-level students three months prior to their G.C E A/L final examination. This pilot exam will be organized in an exact way as the A/L final exams so as to provide the students with an early experience and exam papers will be prepared by well-experienced teachers from our district.",
+    "image": "/assets/images/events/pilot-exam-2025.jpg",
+    "gallery": [
+      "/assets/images/events/pilot-1.jpg",
+      "/assets/images/events/pilot-2.jpg",
+      "/assets/images/events/pilot-3.jpg"
+    ]
+  },
+  {
+    "id": "ev-5",
+    "title": "BLOOD DONATION CAMP",
+    "category": "service",
+    "date": "2025-03-08",
+    "description": "Annual blood donation camp organized with the support of general hospital staff. We are immensely supported for this campaign by all the Trincomalee people, such that every year we will be able to provide more blood pints than the required count.",
+    "image": "/assets/images/events/blood-donation-2025.jpg",
+    "gallery": [
+      "/assets/images/events/blood-1.jpg",
+      "/assets/images/events/blood-2.jpg"
+    ]
+  },
+  {
+    "id": "ev-6",
+    "title": "VIZHITHIRU",
+    "category": "academic",
+    "date": "2025-02-01",
+    "description": "Teaching sessions are done by our members to grade 10 and 11 students in rural areas. Our members visit selected schools around 7 schools throughout the year and spend around two hours teaching students Science and Mathematics. The school staff immensely support this project.",
+    "image": "/assets/images/events/vizhithiru.jpg",
+    "gallery": []
+  },
+  {
+    "id": "ev-7",
+    "title": "KURUNAHAI ULA",
+    "category": "social",
+    "date": "2024-10-01",
+    "description": "Every year for children's day, all of our members visit a selected Children's Home and spend a whole day there playing games and entertaining the children and giving exciting gifts to them. A close to heart project for all of our members, which makes us spend sincere and dedicated time with the children.",
+    "image": "/assets/images/events/kurenagaiUla.jpg",
+    "gallery": []
+  },
+  {
+    "id": "ev-8",
+    "title": "CAR WASH",
+    "category": "service",
+    "date": "2025-04-01",
+    "description": "An annual fundraising campaign done by TDUSA. We select two prominent areas in our district and arrange a car wash spot, in which we wash the vehicles brought to us. Everyone was expected to provide us with a willing amount of sum for the service. This is another project which gets immensely supported by Trincomalee people annually.",
+    "image": "/assets/images/events/carwash.jpg",
+    "gallery": []
+  },
+  {
+    "id": "ev-9",
+    "title": "CRICKET FIESTA",
+    "category": "social",
+    "date": "2024-12-15",
+    "description": "In the year's final weeks, we organize a cricket tournament among batches.",
+    "image": "/assets/images/events/cricket.jpg",
+    "gallery": []
+  },
+  {
+    "id": "ev-10",
+    "title": "ANNUAL GET TOGETHER",
+    "category": "social",
+    "date": "2024-12-20",
+    "description": "In the year's final weeks, we allocate a day for our members, which is celebrated with a cultural event and a dinner party.",
+    "image": "/assets/images/events/getTogether.jpg",
+    "gallery": []
+  },
+  {
+    "id": "ev-11",
+    "title": "VIZHUTHUGAL",
+    "category": "service",
+    "date": "2025-01-15",
+    "description": "Vizhuthugal project is implemented to support students with financial struggles. From primary to university graduates all are able to get benefit from this project. A prolonged secure procedure will be held to select the rightful students. This project is organized in a well-branched structure and abided by laws to make the whole process solid and secure.",
+    "image": "/assets/images/events/uthavikaram.jpg",
+    "gallery": []
+  },
+  {
+    "id": "ev-12",
+    "title": "PASUMAI KAAN",
+    "category": "service",
+    "date": "2025-06-05",
+    "description": "Pasumai kaan is an environmental development project done by us, in order to make our district more green. Annually we select more than 50 schools in our district and provide each school with at least three tree saplings with a long-lasting lifetime. We are immensely glad to say that those trees are being carefully nurtured and monitored by those respective schools. Furthermore, we branched this project in order to reduce the plastic waste around Trincomalee beach areas. Every year we select a beach in Trincomalee and our members gather to clean up the place. Our ultimate goal of making our district green becomes closer and closer every year.",
+    "image": "/assets/images/events/pasumaiKaan.jpg",
+    "gallery": []
+  },
+  {
+    "id": "ev-13",
+    "title": "SHIVARATHIRI",
+    "category": "service",
+    "date": "2025-02-26",
+    "description": "Sivarathiri Thanneer pandhal is an event organised by us around February month on Shivaratri day. We install our thanneer pandhal near the koneshwaram temple premises and provide refreshing drinks to all the devotees.",
+    "image": "/assets/images/events/shivaratri.jpg",
+    "gallery": []
+  },
+  {
+    "id": "ev-14",
+    "title": "GAMBIT",
+    "category": "academic",
+    "date": "2024-08-01",
+    "description": "Gambit is the latest initiative of our organisation. To fill the void of a chess tournament in our district we initiated this tournament for Trincomalee school students from grade 3 to Advanced Level. The event happened successfully in 2022 with a large number of enthusiastic student participants. We are looking forward to improving and developing the scale and quality of this initiative in the coming years.",
+    "image": "/assets/images/events/exam.jpg",
+    "gallery": []
+  },
+  {
+    "id": "ev-15",
+    "title": "ANNUAL GENERAL MEETING",
+    "category": "academic",
+    "date": "2025-09-20",
+    "description": "New committee selection will happen during this meeting.",
+    "image": "/assets/images/events/agm.jpg",
+    "gallery": []
+  }
+]

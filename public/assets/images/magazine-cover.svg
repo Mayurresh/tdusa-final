@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" width="600" height="800" role="img" aria-label="Thigazhozhi - TDUSA Annual Magazine cover">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0553f1"/>
+      <stop offset="55%" stop-color="#043db8"/>
+      <stop offset="100%" stop-color="#0a0a14"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#00d4aa"/>
+      <stop offset="100%" stop-color="#ff6b35"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="38%" r="55%">
+      <stop offset="0%" stop-color="#3d7cff" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#3d7cff" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.4" fill="#ffffff" fill-opacity="0.12"/>
+    </pattern>
+  </defs>
+
+  <rect width="600" height="800" fill="url(#bg)"/>
+  <rect width="600" height="800" fill="url(#dots)"/>
+  <rect width="600" height="800" fill="url(#glow)"/>
+
+  <!-- Book spine -->
+  <rect x="0" y="0" width="34" height="800" fill="#000000" fill-opacity="0.22"/>
+  <rect x="34" y="0" width="4" height="800" fill="#ffffff" fill-opacity="0.12"/>
+
+  <!-- Decorative rings -->
+  <circle cx="520" cy="120" r="150" fill="none" stroke="#ffffff" stroke-opacity="0.08" stroke-width="2"/>
+  <circle cx="520" cy="120" r="100" fill="none" stroke="#ffffff" stroke-opacity="0.1" stroke-width="2"/>
+  <circle cx="80" cy="700" r="170" fill="none" stroke="#00d4aa" stroke-opacity="0.16" stroke-width="2"/>
+
+  <!-- Top label -->
+  <text x="72" y="86" font-family="'Space Grotesk', 'Segoe UI', Arial, sans-serif" font-size="15" font-weight="700" letter-spacing="4" fill="#ffffff" fill-opacity="0.85">TDUSA</text>
+  <text x="72" y="110" font-family="'Inter', 'Segoe UI', Arial, sans-serif" font-size="11" letter-spacing="2.2" fill="#ffffff" fill-opacity="0.6">TRINCOMALEE DISTRICT UNIVERSITY STUDENTS' ASSOCIATION</text>
+
+  <!-- Main title -->
+  <rect x="72" y="246" width="64" height="6" rx="3" fill="url(#accent)"/>
+  <text x="70" y="352" font-family="'Space Grotesk', 'Segoe UI', Arial, sans-serif" font-size="72" font-weight="700" letter-spacing="1" fill="#ffffff">THIGA</text>
+  <text x="70" y="430" font-family="'Space Grotesk', 'Segoe UI', Arial, sans-serif" font-size="72" font-weight="700" letter-spacing="1" fill="#ffffff">ZHOZHI</text>
+  <text x="72" y="490" font-family="'Inter', 'Segoe UI', Arial, sans-serif" font-size="16" font-weight="600" letter-spacing="5" fill="#00d4aa">ANNUAL MAGAZINE</text>
+
+  <!-- Tamil title -->
+  <text x="72" y="556" font-family="'Nirmala UI', 'Latha', 'Noto Sans Tamil', 'Segoe UI', sans-serif" font-size="34" fill="#ffffff" fill-opacity="0.9">திகழொழி</text>
+
+  <!-- Bottom info -->
+  <line x1="72" y1="676" x2="528" y2="676" stroke="#ffffff" stroke-opacity="0.2" stroke-width="1"/>
+  <text x="72" y="714" font-family="'Inter', 'Segoe UI', Arial, sans-serif" font-size="12" letter-spacing="2.4" fill="#ffffff" fill-opacity="0.75">MEMORIES · ACHIEVEMENTS · STUDENT VOICES</text>
+  <text x="528" y="714" text-anchor="end" font-family="'Space Grotesk', 'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="1.5" fill="#ffffff" fill-opacity="0.85">EST. 1995</text>
+</svg>

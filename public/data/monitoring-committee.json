@@ -1,0 +1,110 @@
+[
+  {
+    "id": "mc-1-2025",
+    "positionId": "mc-1",
+    "position": "Monitoring Committee Member 1",
+    "title": "Monitoring Committee Member 1",
+    "category": "monitoring",
+    "type": "monitoring",
+    "name": "Dr.A.Saravanabavan",
+    "photo": "/assets/images/patron/mon1.jpg",
+    "year": "2025",
+    "visible": true
+  },
+  {
+    "id": "mc-2-2025",
+    "positionId": "mc-2",
+    "position": "Monitoring Committee Member 2",
+    "title": "Monitoring Committee Member 2",
+    "category": "monitoring",
+    "type": "monitoring",
+    "name": "Mr.Sivarooban",
+    "photo": "/assets/images/patron/mon2.jpg",
+    "year": "2025",
+    "visible": true
+  },
+  {
+    "id": "mc-3-2025",
+    "positionId": "mc-3",
+    "position": "Monitoring Committee Member 3",
+    "title": "Monitoring Committee Member 3",
+    "category": "monitoring",
+    "type": "monitoring",
+    "name": "Mr.C.Thuvaragan",
+    "photo": "/assets/images/committee/placeholder.svg",
+    "year": "2025",
+    "visible": true
+  },
+  {
+    "id": "mc-4-2025",
+    "positionId": "mc-4",
+    "position": "Monitoring Committee Member 4",
+    "title": "Monitoring Committee Member 4",
+    "category": "monitoring",
+    "type": "monitoring",
+    "name": "Dr.Ganesh Vasantharaja",
+    "photo": "/assets/images/patron/mon4.jpg",
+    "year": "2025",
+    "visible": true
+  },
+  {
+    "id": "mc-5-2025",
+    "positionId": "mc-5",
+    "position": "Monitoring Committee Member 5",
+    "title": "Monitoring Committee Member 5",
+    "category": "monitoring",
+    "type": "monitoring",
+    "name": "Mr.Nesatharshan",
+    "photo": "/assets/images/patron/mon5.jpg",
+    "year": "2025",
+    "visible": true
+  },
+  {
+    "id": "mc-6-2025",
+    "positionId": "mc-6",
+    "position": "Monitoring Committee Member 6",
+    "title": "Monitoring Committee Member 6",
+    "category": "monitoring",
+    "type": "monitoring",
+    "name": "Mr.Araniyan Sivanesarajah",
+    "photo": "/assets/images/patron/mon6.jpg",
+    "year": "2025",
+    "visible": true
+  },
+  {
+    "id": "mc-7-2025",
+    "positionId": "mc-7",
+    "position": "Monitoring Committee Member 7",
+    "title": "Monitoring Committee Member 7",
+    "category": "monitoring",
+    "type": "monitoring",
+    "name": "Mrs.Saranya Sutharsan",
+    "photo": "/assets/images/patron/mon7.jpg",
+    "year": "2025",
+    "visible": true
+  },
+  {
+    "id": "mc-8-2025",
+    "positionId": "mc-8",
+    "position": "Monitoring Committee Member 8",
+    "title": "Monitoring Committee Member 8",
+    "category": "monitoring",
+    "type": "monitoring",
+    "name": "Mr.Bharathinathan",
+    "photo": "/assets/images/committee/placeholder.svg",
+    "year": "2025",
+    "visible": true
+  },
+  {
+    "id": "mc-9-2025",
+    "positionId": "mc-9",
+    "position": "Monitoring Committee Member 9",
+    "title": "Monitoring Committee Member 9",
+    "category": "monitoring",
+    "type": "monitoring",
+    "name": "Mr.Sritharan",
+    "photo": "/assets/images/committee/placeholder.svg",
+    "year": "2025",
+    "visible": true
+  }
+]

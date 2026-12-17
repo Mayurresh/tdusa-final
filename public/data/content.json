@@ -1,0 +1,75 @@
+{
+  "hero": {
+    "badge": "Non-Profit Organization · Est. 1995 · Trincomalee District",
+    "title": "Trincomalee District<br>University Students'<br>Association",
+    "subtitle": "Empowering youth from Trincomalee through education, leadership development, community engagement, and pilot exam preparation. Building bridges between university students and opportunities.",
+    "btnPrimary": "Check Pilot Exam Results",
+    "btnSecondary": "Why Join TDUSA",
+    "stats": [
+      {
+        "label": "Active Members",
+        "value": "800+"
+      },
+      {
+        "label": "Annual Events",
+        "value": "25+"
+      },
+      {
+        "label": "Universities",
+        "value": "15+"
+      },
+      {
+        "label": "Years of Service",
+        "value": "30+"
+      }
+    ]
+  },
+  "about": {
+    "title": "Empowering Trincomalee's University Students",
+    "description": "TDUSA is a non-profit organization dedicated to uniting and empowering university students from Trincomalee District, Sri Lanka. Since our establishment, we have been bridging gaps and creating opportunities for students across the district.",
+    "mission": "To create a vibrant community where every university student from Trincomalee District can access quality education resources, leadership opportunities, and a supportive network that extends beyond graduation.",
+    "activities": [
+      "Pilot Exam Support: Conduct pilot exams and publish results for A/L students",
+      "O/L Seminar Series: Weekend seminars for rural schools before the O/L examination",
+      "Vizhithiru: Teaching sessions for Grade 10 and 11 students in rural schools",
+      "Community Service: Blood donation camps, environmental drives, and social services",
+      "Cultural Events: Pongal Vizha, Kurunahai Ula, and annual get-togethers",
+      "Vizhuthugal: Financial support for students facing hardship"
+    ],
+    "values": [
+      {
+        "icon": "heart",
+        "title": "Compassion",
+        "description": "We care deeply about every student's journey and well-being"
+      },
+      {
+        "icon": "award",
+        "title": "Excellence",
+        "description": "Striving for the highest standards in everything we do"
+      },
+      {
+        "icon": "users",
+        "title": "Community",
+        "description": "Building lasting connections that span generations"
+      },
+      {
+        "icon": "zap",
+        "title": "Innovation",
+        "description": "Embracing new ideas to solve old challenges"
+      }
+    ]
+  },
+  "contact": {
+    "address": "Town Hall Premises\nDockyard Road\nTrincomalee\nSri Lanka",
+    "phones": [
+      "+94 76 007 5370"
+    ],
+    "emails": [
+      "tdusa.sl@gmail.com"
+    ],
+    "mapUrl": "https://www.google.com/maps?q=Town+Hall+Premises,+Dockyard+Road,+Trincomalee,+Sri+Lanka&output=embed"
+  },
+  "pilotExam": {
+    "year": "2025"
+  }
+}

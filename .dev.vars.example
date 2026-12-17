@@ -1,0 +1,10 @@
+# Local development secrets for `npx wrangler pages dev public --kv TDUSA_KV`
+# Copy this file to `.dev.vars` (which is gitignored) and fill in real values.
+
+ADMIN_EMAIL=admin@example.com
+# Either set a plain password (simple) OR a PBKDF2 hash (recommended):
+ADMIN_PASSWORD=change-me-to-a-strong-password
+# ADMIN_PASSWORD_HASH=pbkdf2_sha256$100000$<saltHex>$<hashHex>
+ADMIN_NAME=TDUSA Admin
+# Long random string used to sign session cookies, e.g. output of `openssl rand -base64 48`
+SESSION_SECRET=replace-with-a-long-random-secret

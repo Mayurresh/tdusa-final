@@ -1,0 +1,42 @@
+{
+  "maths-bio": [
+    {
+      "id": "maths-bio-1",
+      "title": "Maths & Bio Past Papers",
+      "year": "All years",
+      "url": "https://drive.google.com/drive/folders/1ne2TmxnNiB7fgSJ_o0kJO3ED_MBiVl1w?usp=drive_link",
+      "subject": "Biology & Mathematics",
+      "driveFolder": true
+    }
+  ],
+  "commerce": [
+    {
+      "id": "commerce-1",
+      "title": "Commerce Past Papers",
+      "year": "All years",
+      "url": "https://drive.google.com/drive/folders/1N5CwKS5Up-oHfCwzNxlBr_GBHkIN_2f-?usp=sharing",
+      "subject": "Commerce",
+      "driveFolder": true
+    }
+  ],
+  "arts": [
+    {
+      "id": "arts-1",
+      "title": "Arts Past Papers",
+      "year": "All years",
+      "url": "https://drive.google.com/drive/folders/1o2X5kIcM_1Xe8bo9s5lD75x7pn_iqH4B?usp=share_link",
+      "subject": "Arts",
+      "driveFolder": true
+    }
+  ],
+  "technology": [
+    {
+      "id": "tech-1",
+      "title": "Technology Past Papers",
+      "year": "All years",
+      "url": "https://drive.google.com/drive/folders/1XJvGB0H_vkoGpLz9yN8aZG0JXTunqVbY?usp=share_link",
+      "subject": "Bio & Engineering Technology",
+      "driveFolder": true
+    }
+  ]
+}

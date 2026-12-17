@@ -8,74 +8,423 @@
 // ============================================================================
 const CONFIG = {
     api: {
+        contentApi: '/api/content',
         pilotExamEndpoint: '/data/pilot-exam-results.json',
         committeeEndpoint: '/data/committee.json',
+        monitoringCommitteeEndpoint: '/data/monitoring-committee.json',
         eventsEndpoint: '/data/events.json',
         galleryEndpoint: '/data/gallery.json',
         contentEndpoint: '/data/content.json',
-        pastPapersEndpoint: '/data/past-papers.json'
+        pastPapersEndpoint: '/data/past-papers.json',
+        patronsEndpoint: '/data/patrons.json',
+        auditorEndpoint: '/data/auditor.json',
+        vizhuthuhalEndpoint: '/data/vizhuthuhal.json',
+        eventSlideEndpoint: '/data/event-slide.json'
     },
     storage: {
         theme: 'tdusa-theme',
         cookieConsent: 'tdusa-cookie-consent',
-        pilotExamCache: 'tdusa-pilot-exam-cache'
+        pilotExamCache: 'tdusa-pilot-exam-cache',
+        content: 'tdusa-content',
+        committee: 'tdusa-committee',
+        committeeYear: 'tdusa-committee-year',
+        monitoringCommittee: 'tdusa-monitoringCommittee',
+        events: 'tdusa-events',
+        gallery: 'tdusa-gallery',
+        pilotExam: 'tdusa-pilot-exam',
+        pilotExamYear: 'tdusa-pilot-exam-year',
+        pastPapers: 'tdusa-past-papers',
+        patrons: 'tdusa-patrons',
+        auditor: 'tdusa-auditor',
+        vizhuthuhal: 'tdusa-vizhuthuhal',
+        eventSlide: 'tdusa-event-slide'
     },
+    defaultYear: '2025',
     defaultData: {
-        content: {
-            hero: {
-                badge: 'Non-Profit Organization · Est. 1994 · Trincomalee District',
-                title: 'Trincomalee District<br>University Students\'<br>Association',
-                subtitle: 'Empowering youth from Trincomalee through education, leadership development, community engagement, and pilot exam preparation. Building bridges between university students and opportunities.',
-                btnPrimary: 'Check Pilot Exam Results',
-                btnSecondary: 'Why Join TDUSA'
-            },
-            pilotExam: {
-                year: '2025'
-            }
+    "content": {
+        "hero": {
+            "badge": "Non-Profit Organization · Est. 1995 · Trincomalee District",
+            "title": "Trincomalee District<br>University Students'<br>Association",
+            "subtitle": "Empowering youth from Trincomalee through education, leadership development, community engagement, and pilot exam preparation. Building bridges between university students and opportunities.",
+            "btnPrimary": "Check Pilot Exam Results",
+            "btnSecondary": "Why Join TDUSA",
+            "stats": [
+                {
+                    "label": "Active Members",
+                    "value": "800+"
+                },
+                {
+                    "label": "Annual Events",
+                    "value": "25+"
+                },
+                {
+                    "label": "Universities",
+                    "value": "15+"
+                },
+                {
+                    "label": "Years of Service",
+                    "value": "30+"
+                }
+            ]
         },
-        committee: [
-            { id: '1-2026', name: 'Braveen Thuraisingam', position: 'President', photo: '/assets/images/committee/braveen.png', year: '2026' },
-            { id: '2-2026', name: 'Divejikan Sivakumar', position: 'Vice President', photo: '/assets/images/committee/divejikan.png', year: '2026' },
-            { id: '3-2026', name: 'Dusheepan Tharmalingam', position: 'Secretary', photo: '/assets/images/committee/dusheepan.png', year: '2026' },
-            { id: '4-2026', name: 'Gohethan Rajaratnam', position: 'Treasurer', photo: '/assets/images/committee/gohethan.png', year: '2026' },
-            { id: '5-2026', name: 'Lenin Prabhakaran', position: 'Academic Secretary', photo: '/assets/images/committee/lenin.png', year: '2026' },
-            { id: '6-2026', name: 'Sangeetha Mahendran', position: 'Events Coordinator', photo: '/assets/images/committee/sangeetha.png', year: '2026' },
-            { id: '7-2026', name: 'Santhosh Kumar', position: 'Sports Secretary', photo: '/assets/images/committee/santhosh.png', year: '2026' },
-            { id: '8-2026', name: 'Sathurshan Kanesalingam', position: 'Media Secretary', photo: '/assets/images/committee/sathurshan.png', year: '2026' },
-            { id: '9-2026', name: 'Sriyathurshan Navaratnam', position: 'Cultural Secretary', photo: '/assets/images/committee/sriyathurshan.png', year: '2026' },
-            { id: '10-2026', name: 'Umasuthan Thavakumar', position: 'Welfare Secretary', photo: '/assets/images/committee/umasuthan.png', year: '2026' },
-            { id: '11-2026', name: 'Vaikunthan Sivanesan', position: 'IT Secretary', photo: '/assets/images/committee/vaikunthan.png', year: '2026' },
-            { id: '12-2026', name: 'Vishagan Tharmarajah', position: 'External Affairs', photo: '/assets/images/committee/vishagan.png', year: '2026' },
-            { id: '13-2026', name: 'Harini Rajendran', position: 'Women\'s Representative', photo: '/assets/images/committee/harini.png', year: '2026' }
-        ],
-        events: [
-            { id: '1', title: 'TDUSA Pilot Exam 2025', category: 'pilot', date: '2025-08-15', description: 'Annual pilot examination for A/L students across Trincomalee District', image: '/assets/images/events/pilot-exam-2025.jpg', gallery: ['/assets/images/events/pilot-1.jpg', '/assets/images/events/pilot-2.jpg', '/assets/images/events/pilot-3.jpg'] },
-            { id: '2', title: 'Leadership Workshop 2025', category: 'academic', date: '2025-06-20', description: 'Three-day leadership development workshop with industry experts', image: '/assets/images/events/leadership-2025.jpg', gallery: ['/assets/images/events/leadership-1.jpg', '/assets/images/events/leadership-2.jpg'] },
-            { id: '3', title: 'Cultural Night 2025', category: 'social', date: '2025-04-12', description: 'Celebration of Trincomalee heritage with music, dance, and food', image: '/assets/images/events/cultural-2025.jpg', gallery: ['/assets/images/events/cultural-1.jpg', '/assets/images/events/cultural-2.jpg', '/assets/images/events/cultural-3.jpg'] },
-            { id: '4', title: 'Blood Donation Drive 2025', category: 'service', date: '2025-03-08', description: 'Community service blood donation campaign at Trincomalee Hospital', image: '/assets/images/events/blood-donation-2025.jpg', gallery: ['/assets/images/events/blood-1.jpg', '/assets/images/events/blood-2.jpg'] },
-            { id: '5', title: 'Career Guidance Fair 2024', category: 'academic', date: '2024-11-25', description: 'University and career guidance fair with 20+ institutions', image: '/assets/images/events/career-fair-2024.jpg', gallery: [] },
-            { id: '6', title: 'Annual General Meeting 2024', category: 'academic', date: '2024-09-15', description: 'AGM with election of new committee members for 2025', image: '/assets/images/events/agm-2024.jpg', gallery: [] },
-            { id: '7', title: 'TDUSA Sports Tournament 2024', category: 'social', date: '2024-07-20', description: 'Inter-university sports tournament - cricket, football, volleyball', image: '/assets/images/events/sports-2024.jpg', gallery: ['/assets/images/events/sports-1.jpg', '/assets/images/events/sports-2.jpg'] },
-            { id: '8', title: 'Environmental Cleanup 2024', category: 'service', date: '2024-05-05', description: 'Beach cleanup at Nilaveli and Uppuveli beaches', image: '/assets/images/events/cleanup-2024.jpg', gallery: [] }
-        ],
-        gallery: [
-            { id: '1', caption: 'TDUSA Annual Conference 2025', image: '/assets/images/moments/moment-1.jpg' },
-            { id: '2', caption: 'Leadership Workshop Participants', image: '/assets/images/moments/moment-2.jpg' },
-            { id: '3', caption: 'Cultural Night Performance', image: '/assets/images/moments/moment-3.jpg' },
-            { id: '4', caption: 'Blood Donation Drive', image: '/assets/images/moments/moment-4.jpg' },
-            { id: '5', caption: 'Sports Tournament Winners', image: '/assets/images/moments/moment-5.jpg' },
-            { id: '6', caption: 'Beach Cleanup Volunteers', image: '/assets/images/moments/moment-6.jpg' },
-            { id: '7', caption: 'Career Fair Networking', image: '/assets/images/moments/moment-7.jpg' },
-            { id: '8', caption: 'Committee Meeting 2025', image: '/assets/images/moments/moment-8.jpg' },
-            { id: '9', caption: 'Alumni Reunion 2024', image: '/assets/images/moments/moment-9.jpg' },
-            { id: '10', caption: 'Pilot Exam Preparation Session', image: '/assets/images/moments/moment-10.jpg' },
-            { id: '11', caption: 'Community Service Project', image: '/assets/images/moments/moment-11.jpg' },
-            { id: '12', caption: 'Graduation Celebration', image: '/assets/images/moments/moment-12.jpg' }
-        ],
-        pilotExam: {
-            "20251234": { maths: 85, physics: 78, chemistry: 92, zscore: 1.847, rank: 12, examYear: '2025' }
+        "about": {
+            "title": "Empowering Trincomalee's University Students",
+            "description": "TDUSA is a non-profit organization dedicated to uniting and empowering university students from Trincomalee District, Sri Lanka. Since our establishment, we have been bridging gaps and creating opportunities for students across the district.",
+            "mission": "To create a vibrant community where every university student from Trincomalee District can access quality education resources, leadership opportunities, and a supportive network that extends beyond graduation.",
+            "activities": [
+                "Pilot Exam Support: Conduct pilot exams and publish results for A/L students",
+                "O/L Seminar Series: Weekend seminars for rural schools before the O/L examination",
+                "Vizhithiru: Teaching sessions for Grade 10 and 11 students in rural schools",
+                "Community Service: Blood donation camps, environmental drives, and social services",
+                "Cultural Events: Pongal Vizha, Kurunahai Ula, and annual get-togethers",
+                "Vizhuthugal: Financial support for students facing hardship"
+            ],
+            "values": [
+                {
+                    "icon": "heart",
+                    "title": "Compassion",
+                    "description": "We care deeply about every student's journey and well-being"
+                },
+                {
+                    "icon": "award",
+                    "title": "Excellence",
+                    "description": "Striving for the highest standards in everything we do"
+                },
+                {
+                    "icon": "users",
+                    "title": "Community",
+                    "description": "Building lasting connections that span generations"
+                },
+                {
+                    "icon": "zap",
+                    "title": "Innovation",
+                    "description": "Embracing new ideas to solve old challenges"
+                }
+            ]
+        },
+        "contact": {
+            "address": "Town Hall Premises\nDockyard Road\nTrincomalee\nSri Lanka",
+            "phones": [
+                "+94 76 007 5370"
+            ],
+            "emails": [
+                "tdusa.sl@gmail.com"
+            ],
+            "mapUrl": "https://www.google.com/maps?q=Town+Hall+Premises,+Dockyard+Road,+Trincomalee,+Sri+Lanka&output=embed"
+        },
+        "pilotExam": {
+            "year": "2025"
         }
     },
+    "committee": [
+        {
+            "id": "president-2025",
+            "positionId": "president",
+            "name": "S.Vishagan",
+            "position": "President",
+            "title": "President",
+            "photo": "/assets/images/committee/vishagan.png",
+            "year": "2025"
+        },
+        {
+            "id": "secretary-2025",
+            "positionId": "secretary",
+            "name": "S.Braveena",
+            "position": "Secretary",
+            "title": "Secretary",
+            "photo": "/assets/images/committee/braveen.png",
+            "year": "2025"
+        },
+        {
+            "id": "treasurer-2025",
+            "positionId": "treasurer",
+            "name": "N.Santhosh",
+            "position": "Treasurer",
+            "title": "Treasurer",
+            "photo": "/assets/images/committee/santhosh.png",
+            "year": "2025"
+        },
+        {
+            "id": "vice-president-2025",
+            "positionId": "vice-president",
+            "name": "U.Sangeetha",
+            "position": "Vice President",
+            "title": "Vice President",
+            "photo": "/assets/images/committee/sangeetha.png",
+            "year": "2025"
+        },
+        {
+            "id": "joint-secretary-2025",
+            "positionId": "joint-secretary",
+            "name": "Y.Divejikan",
+            "position": "Joint Secretary",
+            "title": "Joint Secretary",
+            "photo": "/assets/images/committee/divejikan.png",
+            "year": "2025"
+        },
+        {
+            "id": "editor-2025",
+            "positionId": "editor",
+            "name": "K.Sriyathurshan",
+            "position": "Editor",
+            "title": "Editor",
+            "photo": "/assets/images/committee/sriyathurshan.png",
+            "year": "2025"
+        },
+        {
+            "id": "editor-2-2025",
+            "positionId": "editor-2",
+            "name": "K.Sathursan",
+            "position": "Editor",
+            "title": "Editor",
+            "photo": "/assets/images/committee/sathurshan.png",
+            "year": "2025"
+        },
+        {
+            "id": "member-2025",
+            "positionId": "member",
+            "name": "P.Dusheepan",
+            "position": "Member",
+            "title": "Member",
+            "photo": "/assets/images/committee/dusheepan.png",
+            "year": "2025"
+        },
+        {
+            "id": "member-2-2025",
+            "positionId": "member-2",
+            "name": "S.Harini",
+            "position": "Member",
+            "title": "Member",
+            "photo": "/assets/images/committee/harini.png",
+            "year": "2025"
+        },
+        {
+            "id": "member-3-2025",
+            "positionId": "member-3",
+            "name": "P.Lenin",
+            "position": "Member",
+            "title": "Member",
+            "photo": "/assets/images/committee/lenin.png",
+            "year": "2025"
+        },
+        {
+            "id": "member-4-2025",
+            "positionId": "member-4",
+            "name": "G.Gohethan",
+            "position": "Member",
+            "title": "Member",
+            "photo": "/assets/images/committee/gohethan.png",
+            "year": "2025"
+        },
+        {
+            "id": "mutur-east-2025",
+            "positionId": "mutur-east",
+            "name": "S.Umsuthan",
+            "position": "Mutur East",
+            "title": "Mutur East",
+            "photo": "/assets/images/committee/umasuthan.png",
+            "year": "2025"
+        },
+        {
+            "id": "mutur-west-2025",
+            "positionId": "mutur-west",
+            "name": "S.Vaikunthan",
+            "position": "Mutur West",
+            "title": "Mutur West",
+            "photo": "/assets/images/committee/vaikunthan.png",
+            "year": "2025"
+        }
+    ],
+    "monitoringCommittee": [
+        {
+            "id": "mc-1-2025",
+            "positionId": "mc-1",
+            "position": "Monitoring Committee Member 1",
+            "title": "Monitoring Committee Member 1",
+            "category": "monitoring",
+            "type": "monitoring",
+            "name": "Dr.A.Saravanabavan",
+            "photo": "/assets/images/patron/mon1.jpg",
+            "year": "2025",
+            "visible": true
+        },
+        {
+            "id": "mc-2-2025",
+            "positionId": "mc-2",
+            "position": "Monitoring Committee Member 2",
+            "title": "Monitoring Committee Member 2",
+            "category": "monitoring",
+            "type": "monitoring",
+            "name": "Mr.Sivarooban",
+            "photo": "/assets/images/patron/mon2.jpg",
+            "year": "2025",
+            "visible": true
+        },
+        {
+            "id": "mc-3-2025",
+            "positionId": "mc-3",
+            "position": "Monitoring Committee Member 3",
+            "title": "Monitoring Committee Member 3",
+            "category": "monitoring",
+            "type": "monitoring",
+            "name": "Mr.C.Thuvaragan",
+            "photo": "/assets/images/committee/placeholder.svg",
+            "year": "2025",
+            "visible": true
+        },
+        {
+            "id": "mc-4-2025",
+            "positionId": "mc-4",
+            "position": "Monitoring Committee Member 4",
+            "title": "Monitoring Committee Member 4",
+            "category": "monitoring",
+            "type": "monitoring",
+            "name": "Dr.Ganesh Vasantharaja",
+            "photo": "/assets/images/patron/mon4.jpg",
+            "year": "2025",
+            "visible": true
+        },
+        {
+            "id": "mc-5-2025",
+            "positionId": "mc-5",
+            "position": "Monitoring Committee Member 5",
+            "title": "Monitoring Committee Member 5",
+            "category": "monitoring",
+            "type": "monitoring",
+            "name": "Mr.Nesatharshan",
+            "photo": "/assets/images/patron/mon5.jpg",
+            "year": "2025",
+            "visible": true
+        },
+        {
+            "id": "mc-6-2025",
+            "positionId": "mc-6",
+            "position": "Monitoring Committee Member 6",
+            "title": "Monitoring Committee Member 6",
+            "category": "monitoring",
+            "type": "monitoring",
+            "name": "Mr.Araniyan Sivanesarajah",
+            "photo": "/assets/images/patron/mon6.jpg",
+            "year": "2025",
+            "visible": true
+        },
+        {
+            "id": "mc-7-2025",
+            "positionId": "mc-7",
+            "position": "Monitoring Committee Member 7",
+            "title": "Monitoring Committee Member 7",
+            "category": "monitoring",
+            "type": "monitoring",
+            "name": "Mrs.Saranya Sutharsan",
+            "photo": "/assets/images/patron/mon7.jpg",
+            "year": "2025",
+            "visible": true
+        },
+        {
+            "id": "mc-8-2025",
+            "positionId": "mc-8",
+            "position": "Monitoring Committee Member 8",
+            "title": "Monitoring Committee Member 8",
+            "category": "monitoring",
+            "type": "monitoring",
+            "name": "Mr.Bharathinathan",
+            "photo": "/assets/images/committee/placeholder.svg",
+            "year": "2025",
+            "visible": true
+        },
+        {
+            "id": "mc-9-2025",
+            "positionId": "mc-9",
+            "position": "Monitoring Committee Member 9",
+            "title": "Monitoring Committee Member 9",
+            "category": "monitoring",
+            "type": "monitoring",
+            "name": "Mr.Sritharan",
+            "photo": "/assets/images/committee/placeholder.svg",
+            "year": "2025",
+            "visible": true
+        }
+    ],
+    "patrons": [
+        {
+            "id": "p1",
+            "name": "Mr.M.Rajaretnam",
+            "position": "Patron",
+            "photo": "/assets/images/patron/patron1.jpg"
+        },
+        {
+            "id": "p2",
+            "name": "Dr.R.Ratnaranjith",
+            "position": "Patron",
+            "photo": "/assets/images/patron/patron2.jpg"
+        }
+    ],
+    "auditor": {
+        "id": "aud-1",
+        "name": "Mr.Pratheepan",
+        "position": "Auditor",
+        "photo": "/assets/images/patron/auditor.jpg"
+    },
+    "vizhuthuhal": {
+        "title": "THIGAZHOZHI",
+        "subtitle": "TDUSA's Annual Magazine - A collection of memories, achievements, and student voices",
+        "coverImage": "/assets/images/magazine-cover.svg",
+        "downloadUrl": "https://drive.google.com/drive/folders/1M9Naha--CE4kdcpD_5UbjW8R2kJRGe3W?usp=sharing",
+        "downloadText": "GET YOUR E-BOOK HERE"
+    },
+    "eventSlide": {
+        "title": "Upcoming Event",
+        "description": "Stay tuned for our next major event. We're planning something exciting for the TDUSA community!",
+        "image": "/assets/images/events/pilot-exam-2025.jpg",
+        "ctaText": "View All Events",
+        "ctaLink": "#events"
+    },
+    "pastPapers": {
+        "maths-bio": [
+            {
+                "id": "maths-bio-1",
+                "title": "Maths & Bio Past Papers",
+                "year": "All years",
+                "url": "https://drive.google.com/drive/folders/1ne2TmxnNiB7fgSJ_o0kJO3ED_MBiVl1w?usp=drive_link",
+                "subject": "Biology & Mathematics",
+                "driveFolder": true
+            }
+        ],
+        "commerce": [
+            {
+                "id": "commerce-1",
+                "title": "Commerce Past Papers",
+                "year": "All years",
+                "url": "https://drive.google.com/drive/folders/1N5CwKS5Up-oHfCwzNxlBr_GBHkIN_2f-?usp=sharing",
+                "subject": "Commerce",
+                "driveFolder": true
+            }
+        ],
+        "arts": [
+            {
+                "id": "arts-1",
+                "title": "Arts Past Papers",
+                "year": "All years",
+                "url": "https://drive.google.com/drive/folders/1o2X5kIcM_1Xe8bo9s5lD75x7pn_iqH4B?usp=share_link",
+                "subject": "Arts",
+                "driveFolder": true
+            }
+        ],
+        "technology": [
+            {
+                "id": "tech-1",
+                "title": "Technology Past Papers",
+                "year": "All years",
+                "url": "https://drive.google.com/drive/folders/1XJvGB0H_vkoGpLz9yN8aZG0JXTunqVbY?usp=share_link",
+                "subject": "Bio & Engineering Technology",
+                "driveFolder": true
+            }
+        ]
+    },
+    "events": [],
+    "gallery": [],
+    "pilotExam": {}
+},
     selectors: {
         header: '[data-header]',
         navToggle: '[data-nav-toggle]',
@@ -110,56 +459,209 @@ const STREAM_CONFIG = {
     Bio: {
         name: 'Biology',
         subjects: ['Biology', 'Physics', 'Chemistry'],
-        subjectCodes: ['BIO', 'PHY', 'CHE'],
         color: '#16a34a',
         icon: 'dna'
     },
     Maths: {
         name: 'Physical Science',
-        subjects: ['Mathematics', 'Physics', 'Chemistry'],
-        subjectCodes: ['MAT', 'PHY', 'CHE'],
+        subjects: ['Mathematics', 'Physics', 'Chemistry', 'ICT'],
         color: '#0553f1',
         icon: 'atom'
     },
     Commerce: {
         name: 'Commerce',
-        subjects: ['Business Studies', 'Accounting', 'Economics'],
-        subjectCodes: ['BUS', 'ACC', 'ECO'],
+        subjects: ['Business Studies', 'Accounting', 'Economics', 'ICT'],
         color: '#ea580c',
         icon: 'chart'
     },
     BioTechnology: {
         name: 'Bio Technology',
-        subjects: ['Biology', 'Chemistry', 'Biotechnology'],
-        subjectCodes: ['BIO', 'CHE', 'BTE'],
+        subjects: ['Bio Technology', 'ICT', 'Science for Technology', 'Agriculture', 'Geography'],
         color: '#7c3aed',
         icon: 'flask'
     },
     ETechnology: {
         name: 'Engineering Technology',
-        subjects: ['Engineering Technology', 'Science for Technology', 'Mathematics'],
-        subjectCodes: ['ETC', 'SFT', 'MAT'],
+        subjects: ['Engineering Technology', 'ICT', 'Science for Technology', 'Agriculture'],
         color: '#dc2626',
         icon: 'cog'
     },
     Arts: {
         name: 'Arts',
-        subjects: ['Logic', 'Political Science', 'Geography'],
-        subjectCodes: ['LOG', 'POL', 'GEO'],
+        subjects: ['Tamil', 'Geography', 'Hindu Culture', 'Media', 'ICT', 'Economics'],
         color: '#db2777',
         icon: 'palette'
     }
 };
 
-// Google Drive CSV URLs for past papers (can be configured via admin panel)
-// Format: https://docs.google.com/spreadsheets/d/{SHEET_ID}/gviz/tq?tqx=out:csv&sheet={SHEET_NAME}
-const PAST_PAPERS_CSV_URLS = {
-    bio: 'https://docs.google.com/spreadsheets/d/1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms/gviz/tq?tqx=out:csv&sheet=Bio',
-    maths: 'https://docs.google.com/spreadsheets/d/1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms/gviz/tq?tqx=out:csv&sheet=Maths',
-    commerce: 'https://docs.google.com/spreadsheets/d/1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms/gviz/tq?tqx=out:csv&sheet=Commerce',
-    biotech: 'https://docs.google.com/spreadsheets/d/1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms/gviz/tq?tqx=out:csv&sheet=BioTechnology',
-    etech: 'https://docs.google.com/spreadsheets/d/1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms/gviz/tq?tqx=out:csv&sheet=ETechnology',
-    arts: 'https://docs.google.com/spreadsheets/d/1BxiMVs0XRA5nFMdKvBdBZjgmUUqptlbs74OgvE2upms/gviz/tq?tqx=out:csv&sheet=Arts'
+// Display labels for subject keys used in the real pilot exam result data
+const SUBJECT_LABELS = {
+    Biology: 'Biology',
+    Physics: 'Physics',
+    Chemistry: 'Chemistry',
+    Mathematics: 'Mathematics',
+    'I.C.T': 'ICT',
+    ICT: 'ICT',
+    BusinessStudies: 'Business Studies',
+    Accounting: 'Accounting',
+    Economics: 'Economics',
+    Tamil: 'Tamil',
+    Geography: 'Geography',
+    HCulture: 'Hindu Culture',
+    Media: 'Media',
+    Etech: 'Engineering Technology',
+    Btech: 'Bio Technology',
+    SFT: 'Science for Technology',
+    Agriculture: 'Agriculture',
+    Option: 'Option'
+};
+
+// ============================================================================
+// Site Data (server KV via /api/content -> static JSON -> localStorage -> embedded)
+// ============================================================================
+const SiteData = {
+    _hydratePromise: null,
+    _server: {},
+    _kv: false,
+    _listenersBound: false,
+    _storageKeys: {
+        content: 'tdusa-content',
+        committee: 'tdusa-committee',
+        committeeYear: 'tdusa-committee-year',
+        monitoringCommittee: 'tdusa-monitoringCommittee',
+        events: 'tdusa-events',
+        gallery: 'tdusa-gallery',
+        pilotExam: 'tdusa-pilot-exam',
+        pilotExamYear: 'tdusa-pilot-exam-year',
+        pastPapers: 'tdusa-past-papers',
+        patrons: 'tdusa-patrons',
+        auditor: 'tdusa-auditor',
+        vizhuthuhal: 'tdusa-vizhuthuhal',
+        eventSlide: 'tdusa-event-slide'
+    },
+    _yearKeys: ['committeeYear', 'pilotExamYear'],
+
+    hydrate() {
+        if (this._hydratePromise) return this._hydratePromise;
+        this._hydratePromise = (async () => {
+            try {
+                const res = await fetch(CONFIG.api.contentApi, { cache: 'no-store', credentials: 'same-origin' });
+                if (res.ok) {
+                    const payload = await res.json();
+                    if (payload && payload.data && typeof payload.data === 'object') {
+                        this._server = payload.data;
+                    }
+                    this._kv = !!(payload && payload.kv);
+                }
+            } catch (e) {
+                console.warn('Server content API unavailable, using static data files.');
+            }
+
+            // Refresh the local cache with values saved on the server
+            Object.entries(this._storageKeys).forEach(([key, storageKey]) => {
+                if (Object.prototype.hasOwnProperty.call(this._server, key)) {
+                    try {
+                        localStorage.setItem(
+                            storageKey,
+                            this._yearKeys.includes(key)
+                                ? String(this._server[key])
+                                : JSON.stringify(this._server[key])
+                        );
+                    } catch (e) { /* ignore quota errors */ }
+                }
+            });
+
+            this.bindLiveUpdates();
+            return this._server;
+        })();
+        return this._hydratePromise;
+    },
+
+    bindLiveUpdates() {
+        if (this._listenersBound) return;
+        this._listenersBound = true;
+
+        // Same-origin admin panel saves broadcast the new value immediately
+        try {
+            if (typeof BroadcastChannel !== 'undefined') {
+                const channel = new BroadcastChannel('tdusa-data-sync');
+                channel.onmessage = (event) => this.applyBroadcast(event.data);
+            }
+        } catch (e) { /* ignore */ }
+
+        // Other tabs/tab reloads receive storage events
+        window.addEventListener('storage', (e) => {
+            if (!e.key) return;
+            const entry = Object.entries(this._storageKeys).find(([, storageKey]) => storageKey === e.key);
+            if (!entry) return;
+            const key = entry[0];
+            try {
+                if (e.newValue === null) {
+                    delete this._server[key];
+                } else {
+                    this._server[key] = this._yearKeys.includes(key) ? e.newValue : JSON.parse(e.newValue);
+                }
+            } catch (e2) { /* ignore malformed cache values */ }
+        });
+    },
+
+    applyBroadcast(msg) {
+        if (!msg || !msg.key || !Object.prototype.hasOwnProperty.call(msg, 'value')) return;
+        this._server[msg.key] = msg.value;
+        const storageKey = this._storageKeys[msg.key];
+        if (storageKey) {
+            try {
+                localStorage.setItem(
+                    storageKey,
+                    this._yearKeys.includes(msg.key) ? String(msg.value) : JSON.stringify(msg.value)
+                );
+            } catch (e) { /* ignore quota errors */ }
+        }
+    },
+
+    hasServerKey(key) {
+        return Object.prototype.hasOwnProperty.call(this._server, key);
+    },
+
+    getYear(key, storageKey, fallback = CONFIG.defaultYear) {
+        if (this.hasServerKey(key)) {
+            const val = String(this._server[key] ?? '').trim();
+            if (/^\d{4}$/.test(val)) return val;
+        }
+        try {
+            const cached = (localStorage.getItem(storageKey) || '').trim();
+            if (/^\d{4}$/.test(cached)) return cached;
+        } catch (e) { /* ignore */ }
+        return fallback;
+    },
+
+    async load(key, { url, storageKey, fallback } = {}) {
+        await this.hydrate();
+
+        // 1. Server KV value (edited in the admin panel)
+        if (this.hasServerKey(key)) {
+            return this._server[key];
+        }
+
+        // 2. Static JSON file shipped with the site
+        if (url) {
+            try {
+                const res = await fetch(url, { cache: 'no-store' });
+                if (res.ok) return await res.json();
+            } catch (e) { /* network error, continue */ }
+        }
+
+        // 3. Local browser cache
+        if (storageKey) {
+            try {
+                const stored = localStorage.getItem(storageKey);
+                if (stored && stored !== 'undefined') return JSON.parse(stored);
+            } catch (e) { /* ignore invalid cache */ }
+        }
+
+        // 4. Embedded defaults
+        return fallback;
+    }
 };
 
 // ============================================================================
@@ -188,7 +690,7 @@ const Utils = {
     },
 
     // Format number with animation
-    animateNumber(element, target, duration = 2000) {
+    animateNumber(element, target, duration = 2000, suffix = '') {
         const start = 0;
         const startTime = performance.now();
 
@@ -198,10 +700,12 @@ const Utils = {
             const eased = 1 - Math.pow(1 - progress, 3); // easeOutCubic
             const current = Math.floor(start + (target - start) * eased);
 
-            element.textContent = current.toLocaleString();
+            element.textContent = current.toLocaleString() + suffix;
 
             if (progress < 1) {
                 requestAnimationFrame(update);
+            } else {
+                element.textContent = target.toLocaleString() + suffix;
             }
         };
 
@@ -216,7 +720,7 @@ const Utils = {
     // Sanitize HTML
     sanitizeHTML(str) {
         const div = document.createElement('div');
-        div.textContent = str;
+        div.textContent = str == null ? '' : String(str);
         return div.innerHTML;
     },
 
@@ -389,6 +893,18 @@ class NavigationManager {
             if (e.key === 'Escape' && this.isOpen) this.close();
         });
 
+        // Close when clicking outside the menu
+        document.addEventListener('click', (e) => {
+            if (!this.isOpen) return;
+            if (this.navToggle?.contains(e.target) || this.navMenu?.contains(e.target)) return;
+            this.close();
+        });
+
+        // Close when resizing to desktop layout
+        window.addEventListener('resize', () => {
+            if (this.isOpen && window.innerWidth > 960) this.close();
+        });
+
         // Scroll handling
         window.addEventListener('scroll', Utils.throttle(() => this.handleScroll(), 16), { passive: true });
     }
@@ -401,16 +917,14 @@ class NavigationManager {
         this.isOpen = true;
         this.navToggle.setAttribute('aria-expanded', 'true');
         this.navMenu.classList.add('open');
-        this.navBackdrop.classList.add('visible');
-        document.body.style.overflow = 'hidden';
+        this.navBackdrop?.classList.add('visible');
     }
 
     close() {
         this.isOpen = false;
         this.navToggle.setAttribute('aria-expanded', 'false');
         this.navMenu.classList.remove('open');
-        this.navBackdrop.classList.remove('visible');
-        document.body.style.overflow = '';
+        this.navBackdrop?.classList.remove('visible');
     }
 
     handleScroll() {
@@ -419,6 +933,13 @@ class NavigationManager {
         // Header scrolled state
         if (this.header) {
             this.header.classList.toggle('scrolled', scrollY > 20);
+        }
+
+        // Keep header visible while the mobile menu is open
+        if (this.isOpen) {
+            if (this.header) this.header.style.transform = 'translateY(0)';
+            this.lastScrollY = scrollY;
+            return;
         }
 
         // Hide/show header on scroll
@@ -545,7 +1066,6 @@ class ScrollAnimations {
 // ============================================================================
 class CommitteeManager {
     constructor() {
-        // Select all year-specific containers
         this.containers = document.querySelectorAll('[data-committee-container], [data-committee-container-2025], [data-committee-container-2024]');
         this.currentYear = this.getCurrentYear();
         this.data = null;
@@ -553,8 +1073,7 @@ class CommitteeManager {
     }
 
     getCurrentYear() {
-        // Read from localStorage (set by admin panel)
-        return localStorage.getItem('tdusa-committee-year') || '2026';
+        return SiteData.getYear('committeeYear', CONFIG.storage.committeeYear, CONFIG.defaultYear);
     }
 
     async init() {
@@ -563,7 +1082,7 @@ class CommitteeManager {
         this.bindYearTabs();
         // Listen for storage changes from admin panel (cross-tab sync)
         window.addEventListener('storage', (e) => {
-            if (e.key === 'tdusa-committee' || e.key === 'tdusa-committee-year') {
+            if (e.key === CONFIG.storage.committee || e.key === CONFIG.storage.committeeYear) {
                 this.loadData().then(() => this.renderCurrentYear());
             }
             if (e.key && e.key.startsWith('tdusa-visibility-')) {
@@ -579,8 +1098,10 @@ class CommitteeManager {
             if (typeof BroadcastChannel !== 'undefined') {
                 const channel = new BroadcastChannel('tdusa-data-sync');
                 channel.onmessage = (event) => {
-                    const { key } = event.data;
-                    if (key === 'committee' || key === 'committee-year') {
+                    const msg = event.data || {};
+                    const { key } = msg;
+                    SiteData.applyBroadcast(msg);
+                    if (key === 'committee' || key === 'committeeYear') {
                         this.loadData().then(() => this.renderCurrentYear());
                     }
                     if (key && key.startsWith('visibility-')) {
@@ -594,162 +1115,63 @@ class CommitteeManager {
     }
 
     bindYearTabs() {
-        const tabs = document.querySelectorAll('.committee-tab[data-year]');
+        const tabs = document.querySelectorAll('.committee-tab[data-year]:not([data-committee-type="monitoring"])');
         tabs.forEach(tab => {
             tab.addEventListener('click', () => {
-                const year = tab.dataset.year;
-                this.switchYear(year);
+                this.switchYear(tab.dataset.year);
             });
         });
     }
 
+    syncTabs(year) {
+        const tabs = document.querySelectorAll('.committee-tab[data-year]:not([data-committee-type="monitoring"])');
+        tabs.forEach(tab => {
+            const isActive = tab.dataset.year === year;
+            tab.classList.toggle('active', isActive);
+            tab.setAttribute('aria-selected', String(isActive));
+            const members = (this.data && this.data[tab.dataset.year]) || [];
+            tab.hidden = !(Array.isArray(members) && members.length > 0) && tab.dataset.year !== year;
+        });
+        document.querySelectorAll('[role="tabpanel"][id^="panel-exec-"]').forEach(panel => {
+            panel.hidden = panel.id !== `panel-exec-${year}`;
+        });
+    }
+
     switchYear(year) {
-        // Update active tab
-        document.querySelectorAll('.committee-tab').forEach(t => {
-            t.classList.toggle('active', t.dataset.year === year);
-            t.setAttribute('aria-selected', t.dataset.year === year);
-        });
-
-        // Update tab panels
-        document.querySelectorAll('[role="tabpanel"][id^="panel-"]').forEach(panel => {
-            panel.hidden = panel.id !== `panel-${year}`;
-        });
-
-        // Update current year and render
         this.currentYear = year;
+        this.syncTabs(year);
         this.render(year);
     }
 
-    /**
-     * Clean up committee data older than 2 years from current year
-     * @param {Array} committeeData - Array of committee members
-     * @returns {Array} - Filtered committee data
-     */
-    cleanupOldCommitteeData(committeeData) {
-        if (!Array.isArray(committeeData)) return committeeData;
-
-        const currentYear = parseInt(this.getCurrentYear(), 10);
-        const cutoffYear = currentYear - 2; // Keep current year and 2 previous years
-
-        return committeeData.filter(member => {
-            const memberYear = parseInt(member.year, 10);
-            return !isNaN(memberYear) && memberYear >= cutoffYear;
-        });
-    }
-
     async loadData() {
-        // 1. Check localStorage (admin panel data)
-        const stored = localStorage.getItem('tdusa-committee');
-        if (stored) {
-            try {
-                const rawData = JSON.parse(stored);
-                // Clean up old data (older than 2 years)
-                const cleanedData = this.cleanupOldCommitteeData(rawData);
-                // Admin panel saves flat array; main website needs grouped by year
-                this.data = this.groupCommitteeByYear(cleanedData);
-                return;
-            } catch {
-                // Invalid data, continue to fallback
-            }
-        }
-
-        // 2. Try API
-        try {
-            const response = await fetch(CONFIG.api.committeeEndpoint);
-            if (response.ok) {
-                const rawData = await response.json();
-                const cleanedData = this.cleanupOldCommitteeData(rawData);
-                this.data = this.groupCommitteeByYear(cleanedData);
-                return;
-            }
-        } catch {
-            // Network error, continue to fallback
-        }
-
-        // 3. Embedded fallback
-        this.data = this.getEmbeddedData();
+        const rawData = await SiteData.load('committee', {
+            url: CONFIG.api.committeeEndpoint,
+            storageKey: CONFIG.storage.committee,
+            fallback: this.getEmbeddedData()
+        });
+        this.data = this.groupCommitteeByYear(rawData);
     }
 
     groupCommitteeByYear(members) {
         // Handle both formats: flat array or already grouped
-        if (!Array.isArray(members)) return members; // Already grouped
+        if (!Array.isArray(members)) return members || {};
 
-        const grouped = { '2026': [], '2025': [], '2024': [] };
+        const grouped = { [CONFIG.defaultYear]: [] };
         members.forEach(member => {
-            const year = member.year || '2026';
-            // Normalize member data to ensure 'position' field exists
+            const year = String(member.year || CONFIG.defaultYear);
             const normalizedMember = {
                 ...member,
                 position: member.position || member.title || member.positionId || 'Member',
-                // Ensure ID is consistent for visibility matching
                 id: member.id || `${(member.positionId || member.position || 'member').toLowerCase().replace(/\s+/g, '-')}-${year}`
             };
-            if (grouped[year]) {
-                grouped[year].push(normalizedMember);
-            } else {
-                grouped['2026'].push(normalizedMember); // fallback to current year
-            }
+            if (!grouped[year]) grouped[year] = [];
+            grouped[year].push(normalizedMember);
         });
         return grouped;
     }
 
     getEmbeddedData() {
-        // Embedded committee data with actual photos from assets
-        // IDs must match admin panel default data for visibility controls to work
-        // positionId format matches admin panel: president, vice-president, secretary, etc.
-        const members2026 = [
-            { id: 'president-2026', positionId: 'president', name: 'Braveen Thuraisingam', position: 'President', photo: '/assets/images/committee/braveen.png', year: '2026' },
-            { id: 'vice-president-2026', positionId: 'vice-president', name: 'Divejikan Sivakumar', position: 'Vice President', photo: '/assets/images/committee/divejikan.png', year: '2026' },
-            { id: 'secretary-2026', positionId: 'secretary', name: 'Dusheepan Tharmalingam', position: 'Secretary', photo: '/assets/images/committee/dusheepan.png', year: '2026' },
-            { id: 'treasurer-2026', positionId: 'treasurer', name: 'Gohethan Rajaratnam', position: 'Treasurer', photo: '/assets/images/committee/gohethan.png', year: '2026' },
-            { id: 'academic-secretary-2026', positionId: 'academic-secretary', name: 'Lenin Prabhakaran', position: 'Academic Secretary', photo: '/assets/images/committee/lenin.png', year: '2026' },
-            { id: 'events-coordinator-2026', positionId: 'events-coordinator', name: 'Sangeetha Mahendran', position: 'Events Coordinator', photo: '/assets/images/committee/sangeetha.png', year: '2026' },
-            { id: 'sports-secretary-2026', positionId: 'sports-secretary', name: 'Santhosh Kumar', position: 'Sports Secretary', photo: '/assets/images/committee/santhosh.png', year: '2026' },
-            { id: 'media-secretary-2026', positionId: 'media-secretary', name: 'Sathurshan Kanesalingam', position: 'Media Secretary', photo: '/assets/images/committee/sathurshan.png', year: '2026' },
-            { id: 'cultural-secretary-2026', positionId: 'cultural-secretary', name: 'Sriyathurshan Navaratnam', position: 'Cultural Secretary', photo: '/assets/images/committee/sriyathurshan.png', year: '2026' },
-            { id: 'welfare-secretary-2026', positionId: 'welfare-secretary', name: 'Umasuthan Thavakumar', position: 'Welfare Secretary', photo: '/assets/images/committee/umasuthan.png', year: '2026' },
-            { id: 'it-secretary-2026', positionId: 'it-secretary', name: 'Vaikunthan Sivanesan', position: 'IT Secretary', photo: '/assets/images/committee/vaikunthan.png', year: '2026' },
-            { id: 'external-affairs-2026', positionId: 'external-affairs', name: 'Vishagan Tharmarajah', position: 'External Affairs', photo: '/assets/images/committee/vishagan.png', year: '2026' },
-            { id: 'womens-representative-2026', positionId: 'womens-representative', name: 'Harini Rajendran', position: "Women's Representative", photo: '/assets/images/committee/harini.png', year: '2026' }
-        ];
-
-        const members2025 = [
-            { id: 'president-2025', positionId: 'president', name: 'Arun Tharmalingam', position: 'President', photo: '/assets/images/committee/placeholder.svg', year: '2025' },
-            { id: 'vice-president-2025', positionId: 'vice-president', name: 'Priya Sivakumar', position: 'Vice President', photo: '/assets/images/committee/placeholder.svg', year: '2025' },
-            { id: 'secretary-2025', positionId: 'secretary', name: 'Kumar Rajaratnam', position: 'Secretary', photo: '/assets/images/committee/placeholder.svg', year: '2025' },
-            { id: 'treasurer-2025', positionId: 'treasurer', name: 'Devi Navaratnam', position: 'Treasurer', photo: '/assets/images/committee/placeholder.svg', year: '2025' },
-            { id: 'academic-secretary-2025', positionId: 'academic-secretary', name: 'Rajesh Kanesalingam', position: 'Academic Secretary', photo: '/assets/images/committee/placeholder.svg', year: '2025' },
-            { id: 'events-coordinator-2025', positionId: 'events-coordinator', name: 'Anjali Mahendran', position: 'Events Coordinator', photo: '/assets/images/committee/placeholder.svg', year: '2025' },
-            { id: 'sports-secretary-2025', positionId: 'sports-secretary', name: 'Suresh Kumar', position: 'Sports Secretary', photo: '/assets/images/committee/placeholder.svg', year: '2025' },
-            { id: 'media-secretary-2025', positionId: 'media-secretary', name: 'Meera Kanesalingam', position: 'Media Secretary', photo: '/assets/images/committee/placeholder.svg', year: '2025' },
-            { id: 'cultural-secretary-2025', positionId: 'cultural-secretary', name: 'Karthik Navaratnam', position: 'Cultural Secretary', photo: '/assets/images/committee/placeholder.svg', year: '2025' },
-            { id: 'welfare-secretary-2025', positionId: 'welfare-secretary', name: 'Lakshmi Thavakumar', position: 'Welfare Secretary', photo: '/assets/images/committee/placeholder.svg', year: '2025' },
-            { id: 'it-secretary-2025', positionId: 'it-secretary', name: 'Naveen Sivanesan', position: 'IT Secretary', photo: '/assets/images/committee/placeholder.svg', year: '2025' },
-            { id: 'external-affairs-2025', positionId: 'external-affairs', name: 'Divya Tharmarajah', position: 'External Affairs', photo: '/assets/images/committee/placeholder.svg', year: '2025' },
-            { id: 'womens-representative-2025', positionId: 'womens-representative', name: 'Shalini Rajendran', position: "Women's Representative", photo: '/assets/images/committee/placeholder.svg', year: '2025' }
-        ];
-
-        const members2024 = [
-            { id: 'president-2024', positionId: 'president', name: 'Sivakumar Thuraisingam', position: 'President', photo: '/assets/images/committee/placeholder.svg', year: '2024' },
-            { id: 'vice-president-2024', positionId: 'vice-president', name: 'Ganeshan Sivakumar', position: 'Vice President', photo: '/assets/images/committee/placeholder.svg', year: '2024' },
-            { id: 'secretary-2024', positionId: 'secretary', name: 'Murugan Tharmalingam', position: 'Secretary', photo: '/assets/images/committee/placeholder.svg', year: '2024' },
-            { id: 'treasurer-2024', positionId: 'treasurer', name: 'Ravichandran Rajaratnam', position: 'Treasurer', photo: '/assets/images/committee/placeholder.svg', year: '2024' },
-            { id: 'academic-secretary-2024', positionId: 'academic-secretary', name: 'Balasubramaniam Prabhakaran', position: 'Academic Secretary', photo: '/assets/images/committee/placeholder.svg', year: '2024' },
-            { id: 'events-coordinator-2024', positionId: 'events-coordinator', name: 'Kamala Mahendran', position: 'Events Coordinator', photo: '/assets/images/committee/placeholder.svg', year: '2024' },
-            { id: 'sports-secretary-2024', positionId: 'sports-secretary', name: 'Ramesh Kumar', position: 'Sports Secretary', photo: '/assets/images/committee/placeholder.svg', year: '2024' },
-            { id: 'media-secretary-2024', positionId: 'media-secretary', name: 'Sivanesan Kanesalingam', position: 'Media Secretary', photo: '/assets/images/committee/placeholder.svg', year: '2024' },
-            { id: 'cultural-secretary-2024', positionId: 'cultural-secretary', name: 'Natarajan Navaratnam', position: 'Cultural Secretary', photo: '/assets/images/committee/placeholder.svg', year: '2024' },
-            { id: 'welfare-secretary-2024', positionId: 'welfare-secretary', name: 'Lakshmanan Thavakumar', position: 'Welfare Secretary', photo: '/assets/images/committee/placeholder.svg', year: '2024' },
-            { id: 'it-secretary-2024', positionId: 'it-secretary', name: 'Subramaniam Sivanesan', position: 'IT Secretary', photo: '/assets/images/committee/placeholder.svg', year: '2024' },
-            { id: 'external-affairs-2024', positionId: 'external-affairs', name: 'Parvathi Tharmarajah', position: 'External Affairs', photo: '/assets/images/committee/placeholder.svg', year: '2024' },
-            { id: 'womens-representative-2024', positionId: 'womens-representative', name: 'Saraswathi Rajendran', position: "Women's Representative", photo: '/assets/images/committee/placeholder.svg', year: '2024' }
-        ];
-
-        return {
-            '2026': members2026,
-            '2025': members2025,
-            '2024': members2024
-        };
+        return CONFIG.defaultData.committee;
     }
 
     renderCurrentYear() {
@@ -762,22 +1184,23 @@ class CommitteeManager {
             el.textContent = year;
         });
 
-        // Render committee members for current year
+        this.syncTabs(year);
         this.render(year);
     }
 
-    render(year, container = null) {
-        // Find the container for the specific year
-        let targetContainer = container;
-        if (!targetContainer) {
-            const containerSelector = year === '2026' ? '[data-committee-container]' :
-                                     year === '2025' ? '[data-committee-container-2025]' :
-                                     '[data-committee-container-2024]';
-            targetContainer = document.querySelector(containerSelector);
-        }
-        if (!targetContainer) targetContainer = this.containers[0];
+    getContainerForYear(year) {
+        const selector = year === '2026' ? '[data-committee-container]'
+            : year === '2025' ? '[data-committee-container-2025]'
+            : year === '2024' ? '[data-committee-container-2024]'
+            : null;
+        return (selector && document.querySelector(selector)) || this.containers[0] || null;
+    }
 
-        const members = this.data[year] || [];
+    render(year, container = null) {
+        const targetContainer = container || this.getContainerForYear(year);
+        if (!targetContainer) return;
+
+        const members = (this.data && this.data[year]) || [];
 
         // Get visibility settings from localStorage
         const visibility = this.getVisibility('committee', {});
@@ -789,7 +1212,7 @@ class CommitteeManager {
             targetContainer.innerHTML = `
                 <div class="committee-empty" style="grid-column: 1 / -1; text-align: center; padding: 3rem; color: var(--color-text-muted);">
                     <svg viewBox="0 0 24 24" width="64" height="64" style="margin: 0 auto 1rem; opacity: 0.3;" aria-hidden="true"><path fill="currentColor" d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
-                    <h3>No committee members for ${year}</h3>
+                    <h3>No committee members for ${Utils.sanitizeHTML(String(year))}</h3>
                     <p>Data will be available soon</p>
                 </div>
             `;
@@ -843,7 +1266,7 @@ class MonitoringCommitteeManager {
     }
 
     getCurrentYear() {
-        return localStorage.getItem('tdusa-committee-year') || '2026';
+        return SiteData.getYear('committeeYear', CONFIG.storage.committeeYear, CONFIG.defaultYear);
     }
 
     async init() {
@@ -852,7 +1275,7 @@ class MonitoringCommitteeManager {
         this.bindYearTabs();
         // Listen for storage changes from admin panel (cross-tab sync)
         window.addEventListener('storage', (e) => {
-            if (e.key === 'tdusa-monitoringCommittee' || e.key === 'tdusa-committee-year') {
+            if (e.key === CONFIG.storage.monitoringCommittee || e.key === CONFIG.storage.committeeYear) {
                 this.loadData().then(() => this.renderCurrentYear());
             }
         });
@@ -865,8 +1288,10 @@ class MonitoringCommitteeManager {
             if (typeof BroadcastChannel !== 'undefined') {
                 const channel = new BroadcastChannel('tdusa-data-sync');
                 channel.onmessage = (event) => {
-                    const { key } = event.data;
-                    if (key === 'monitoringCommittee' || key === 'committee-year') {
+                    const msg = event.data || {};
+                    const { key } = msg;
+                    SiteData.applyBroadcast(msg);
+                    if (key === 'monitoringCommittee' || key === 'committeeYear') {
                         this.loadData().then(() => this.renderCurrentYear());
                     }
                 };
@@ -880,26 +1305,28 @@ class MonitoringCommitteeManager {
         const tabs = document.querySelectorAll('.committee-tab[data-committee-type="monitoring"]');
         tabs.forEach(tab => {
             tab.addEventListener('click', () => {
-                const year = tab.dataset.year;
-                this.switchYear(year);
+                this.switchYear(tab.dataset.year);
             });
         });
     }
 
-    switchYear(year) {
-        // Update active tab
-        document.querySelectorAll('.committee-tab[data-committee-type="monitoring"]').forEach(t => {
-            t.classList.toggle('active', t.dataset.year === year);
-            t.setAttribute('aria-selected', t.dataset.year === year);
+    syncTabs(year) {
+        const tabs = document.querySelectorAll('.committee-tab[data-committee-type="monitoring"]');
+        tabs.forEach(tab => {
+            const isActive = tab.dataset.year === year;
+            tab.classList.toggle('active', isActive);
+            tab.setAttribute('aria-selected', String(isActive));
+            const members = (this.data && this.data[tab.dataset.year]) || [];
+            tab.hidden = !(Array.isArray(members) && members.length > 0) && tab.dataset.year !== year;
         });
-
-        // Update tab panels
         document.querySelectorAll('[role="tabpanel"][id^="panel-mc-"]').forEach(panel => {
             panel.hidden = panel.id !== `panel-mc-${year}`;
         });
+    }
 
-        // Update current year and render
+    switchYear(year) {
         this.currentYear = year;
+        this.syncTabs(year);
         this.render(year);
     }
 
@@ -913,101 +1340,39 @@ class MonitoringCommitteeManager {
             el.textContent = year;
         });
 
-        // Render monitoring committee members for current year
+        this.syncTabs(year);
         this.render(year);
     }
 
     async loadData() {
-        // 1. Check localStorage (admin panel data)
-        const stored = localStorage.getItem('tdusa-monitoringCommittee');
-        if (stored) {
-            try {
-                const rawData = JSON.parse(stored);
-                this.data = this.groupMonitoringCommitteeByYear(rawData);
-                return;
-            } catch {
-                // Invalid data, continue to fallback
-            }
-        }
-
-        // 2. Try API
-        try {
-            const response = await fetch('/data/monitoring-committee.json');
-            if (response.ok) {
-                const rawData = await response.json();
-                this.data = this.groupMonitoringCommitteeByYear(rawData);
-                return;
-            }
-        } catch {
-            // Network error, continue to fallback
-        }
-
-        // 3. Embedded fallback
-        this.data = this.getEmbeddedData();
+        const rawData = await SiteData.load('monitoringCommittee', {
+            url: CONFIG.api.monitoringCommitteeEndpoint,
+            storageKey: CONFIG.storage.monitoringCommittee,
+            fallback: this.getEmbeddedData()
+        });
+        this.data = this.groupMonitoringCommitteeByYear(rawData);
     }
 
     groupMonitoringCommitteeByYear(members) {
-        if (!Array.isArray(members)) return members; // Already grouped
+        if (!Array.isArray(members)) return members || {};
 
-        const grouped = { '2026': [], '2025': [], '2024': [] };
+        const grouped = { [CONFIG.defaultYear]: [] };
         members.forEach(member => {
-            const year = member.year || '2026';
+            const year = String(member.year || CONFIG.defaultYear);
             const normalizedMember = {
                 ...member,
                 position: member.position || member.title || member.positionId || 'Member',
                 type: member.type || (member.positionId === 'auditor' ? 'auditor' : 'monitoring'),
                 id: member.id || `${(member.positionId || member.position || 'member').toLowerCase().replace(/\s+/g, '-')}-${year}`
             };
-            if (grouped[year]) {
-                grouped[year].push(normalizedMember);
-            } else {
-                grouped['2026'].push(normalizedMember);
-            }
+            if (!grouped[year]) grouped[year] = [];
+            grouped[year].push(normalizedMember);
         });
         return grouped;
     }
 
     getEmbeddedData() {
-        const members2026 = [
-            { id: 'mc-1-2026', name: '', position: 'Monitoring Committee Member 1', positionId: 'mc-1', type: 'monitoring', photo: '/assets/images/committee/placeholder.svg', year: '2026', visible: true },
-            { id: 'mc-2-2026', name: '', position: 'Monitoring Committee Member 2', positionId: 'mc-2', type: 'monitoring', photo: '/assets/images/committee/placeholder.svg', year: '2026', visible: true },
-            { id: 'mc-3-2026', name: '', position: 'Monitoring Committee Member 3', positionId: 'mc-3', type: 'monitoring', photo: '/assets/images/committee/placeholder.svg', year: '2026', visible: true },
-            { id: 'mc-4-2026', name: '', position: 'Monitoring Committee Member 4', positionId: 'mc-4', type: 'monitoring', photo: '/assets/images/committee/placeholder.svg', year: '2026', visible: true },
-            { id: 'mc-5-2026', name: '', position: 'Monitoring Committee Member 5', positionId: 'mc-5', type: 'monitoring', photo: '/assets/images/committee/placeholder.svg', year: '2026', visible: true },
-            { id: 'mc-6-2026', name: '', position: 'Monitoring Committee Member 6', positionId: 'mc-6', type: 'monitoring', photo: '/assets/images/committee/placeholder.svg', year: '2026', visible: true },
-            { id: 'mc-7-2026', name: '', position: 'Monitoring Committee Member 7', positionId: 'mc-7', type: 'monitoring', photo: '/assets/images/committee/placeholder.svg', year: '2026', visible: true },
-            { id: 'mc-8-2026', name: '', position: 'Monitoring Committee Member 8', positionId: 'mc-8', type: 'monitoring', photo: '/assets/images/committee/placeholder.svg', year: '2026', visible: true },
-            { id: 'mc-9-2026', name: '', position: 'Monitoring Committee Member 9', positionId: 'mc-9', type: 'monitoring', photo: '/assets/images/committee/placeholder.svg', year: '2026', visible: true },
-            { id: 'auditor-2026', name: '', position: 'Auditor', positionId: 'auditor', type: 'auditor', photo: '/assets/images/committee/placeholder.svg', year: '2026', visible: true }
-        ];
-
-        const members2025 = [
-            { id: 'mc-1-2025', name: '', position: 'Monitoring Committee Member 1', positionId: 'mc-1', type: 'monitoring', photo: '/assets/images/committee/placeholder.svg', year: '2025', visible: true },
-            { id: 'mc-2-2025', name: '', position: 'Monitoring Committee Member 2', positionId: 'mc-2', type: 'monitoring', photo: '/assets/images/committee/placeholder.svg', year: '2025', visible: true },
-            { id: 'mc-3-2025', name: '', position: 'Monitoring Committee Member 3', positionId: 'mc-3', type: 'monitoring', photo: '/assets/images/committee/placeholder.svg', year: '2025', visible: true },
-            { id: 'mc-4-2025', name: '', position: 'Monitoring Committee Member 4', positionId: 'mc-4', type: 'monitoring', photo: '/assets/images/committee/placeholder.svg', year: '2025', visible: true },
-            { id: 'mc-5-2025', name: '', position: 'Monitoring Committee Member 5', positionId: 'mc-5', type: 'monitoring', photo: '/assets/images/committee/placeholder.svg', year: '2025', visible: true },
-            { id: 'mc-6-2025', name: '', position: 'Monitoring Committee Member 6', positionId: 'mc-6', type: 'monitoring', photo: '/assets/images/committee/placeholder.svg', year: '2025', visible: true },
-            { id: 'mc-7-2025', name: '', position: 'Monitoring Committee Member 7', positionId: 'mc-7', type: 'monitoring', photo: '/assets/images/committee/placeholder.svg', year: '2025', visible: true },
-            { id: 'mc-8-2025', name: '', position: 'Monitoring Committee Member 8', positionId: 'mc-8', type: 'monitoring', photo: '/assets/images/committee/placeholder.svg', year: '2025', visible: true },
-            { id: 'mc-9-2025', name: '', position: 'Monitoring Committee Member 9', positionId: 'mc-9', type: 'monitoring', photo: '/assets/images/committee/placeholder.svg', year: '2025', visible: true },
-            { id: 'auditor-2025', name: '', position: 'Auditor', positionId: 'auditor', type: 'auditor', photo: '/assets/images/committee/placeholder.svg', year: '2025', visible: true }
-        ];
-
-        const members2024 = [
-            { id: 'mc-1-2024', name: '', position: 'Monitoring Committee Member 1', positionId: 'mc-1', type: 'monitoring', photo: '/assets/images/committee/placeholder.svg', year: '2024', visible: true },
-            { id: 'mc-2-2024', name: '', position: 'Monitoring Committee Member 2', positionId: 'mc-2', type: 'monitoring', photo: '/assets/images/committee/placeholder.svg', year: '2024', visible: true },
-            { id: 'mc-3-2024', name: '', position: 'Monitoring Committee Member 3', positionId: 'mc-3', type: 'monitoring', photo: '/assets/images/committee/placeholder.svg', year: '2024', visible: true },
-            { id: 'mc-4-2024', name: '', position: 'Monitoring Committee Member 4', positionId: 'mc-4', type: 'monitoring', photo: '/assets/images/committee/placeholder.svg', year: '2024', visible: true },
-            { id: 'mc-5-2024', name: '', position: 'Monitoring Committee Member 5', positionId: 'mc-5', type: 'monitoring', photo: '/assets/images/committee/placeholder.svg', year: '2024', visible: true },
-            { id: 'mc-6-2024', name: '', position: 'Monitoring Committee Member 6', positionId: 'mc-6', type: 'monitoring', photo: '/assets/images/committee/placeholder.svg', year: '2024', visible: true },
-            { id: 'mc-7-2024', name: '', position: 'Monitoring Committee Member 7', positionId: 'mc-7', type: 'monitoring', photo: '/assets/images/committee/placeholder.svg', year: '2024', visible: true },
-            { id: 'mc-8-2024', name: '', position: 'Monitoring Committee Member 8', positionId: 'mc-8', type: 'monitoring', photo: '/assets/images/committee/placeholder.svg', year: '2024', visible: true },
-            { id: 'mc-9-2024', name: '', position: 'Monitoring Committee Member 9', positionId: 'mc-9', type: 'monitoring', photo: '/assets/images/committee/placeholder.svg', year: '2024', visible: true },
-            { id: 'auditor-2024', name: '', position: 'Auditor', positionId: 'auditor', type: 'auditor', photo: '/assets/images/committee/placeholder.svg', year: '2024', visible: true }
-        ];
-
-        return { '2026': members2026, '2025': members2025, '2024': members2024 };
+        return CONFIG.defaultData.monitoringCommittee;
     }
 
     getVisibility(key, defaultValue = {}) {
@@ -1022,18 +1387,19 @@ class MonitoringCommitteeManager {
         return defaultValue;
     }
 
-    render(year, container = null) {
-        // Find the container for the specific year
-        let targetContainer = container;
-        if (!targetContainer) {
-            const containerSelector = year === '2026' ? '[data-monitoring-container]' :
-                                     year === '2025' ? '[data-monitoring-container-2025]' :
-                                     '[data-monitoring-container-2024]';
-            targetContainer = document.querySelector(containerSelector);
-        }
-        if (!targetContainer) targetContainer = this.containers[0];
+    getContainerForYear(year) {
+        const selector = year === '2026' ? '[data-monitoring-container]'
+            : year === '2025' ? '[data-monitoring-container-2025]'
+            : year === '2024' ? '[data-monitoring-container-2024]'
+            : null;
+        return (selector && document.querySelector(selector)) || this.containers[0] || null;
+    }
 
-        const members = this.data[year] || [];
+    render(year, container = null) {
+        const targetContainer = container || this.getContainerForYear(year);
+        if (!targetContainer) return;
+
+        const members = (this.data && this.data[year]) || [];
 
         // Show all members (visibility controls removed per user request)
         const visibility = this.getVisibility('monitoringCommittee', {});
@@ -1044,7 +1410,7 @@ class MonitoringCommitteeManager {
             targetContainer.innerHTML = `
                 <div class="committee-empty" style="grid-column: 1 / -1; text-align: center; padding: 3rem; color: var(--color-text-muted);">
                     <svg viewBox="0 0 24 24" width="64" height="64" style="margin: 0 auto 1rem; opacity: 0.3;" aria-hidden="true"><path fill="currentColor" d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
-                    <h3>No monitoring committee members for ${year}</h3>
+                    <h3>No monitoring committee members for ${Utils.sanitizeHTML(String(year))}</h3>
                     <p>Data will be available soon</p>
                 </div>
             `;
@@ -1080,7 +1446,7 @@ class MonitoringCommitteeManager {
 
 // ============================================================================
 // Events Manager - Vertical Timeline/Roadmap
-// Shows 1994 founding at top, then events from 2019+ with photos
+// Shows 1995 founding at top, then real TDUSA events with photos
 // ============================================================================
 class EventsManager {
     constructor() {
@@ -1126,124 +1492,16 @@ class EventsManager {
     }
 
     async loadData() {
-        // 1. Check localStorage (admin panel data)
-        const stored = localStorage.getItem('tdusa-events');
-        if (stored) {
-            try {
-                this.data = JSON.parse(stored);
-                return;
-            } catch {
-                // Invalid data, continue to fallback
-            }
-        }
-
-        // 2. Try API
-        try {
-            const response = await fetch(CONFIG.api.eventsEndpoint);
-            if (response.ok) {
-                this.data = await response.json();
-                return;
-            }
-        } catch {
-            // Network error, continue to fallback
-        }
-
-        // 3. Embedded fallback
-        this.data = this.getEmbeddedData();
+        const data = await SiteData.load('events', {
+            url: CONFIG.api.eventsEndpoint,
+            storageKey: CONFIG.storage.events,
+            fallback: this.getEmbeddedData()
+        });
+        this.data = Array.isArray(data) ? data : [];
     }
 
     getEmbeddedData() {
-        return [
-            {
-                id: 1,
-                title: 'TDUSA Pilot Exam 2025',
-                category: 'pilot',
-                date: '2025-08-15',
-                description: 'Annual pilot examination for A/L students across Trincomalee District',
-                image: '/assets/images/events/pilot-exam-2025.jpg',
-                gallery: [
-                    '/assets/images/events/pilot-1.jpg',
-                    '/assets/images/events/pilot-2.jpg',
-                    '/assets/images/events/pilot-3.jpg'
-                ]
-            },
-            {
-                id: 2,
-                title: 'Leadership Workshop 2025',
-                category: 'academic',
-                date: '2025-06-20',
-                description: 'Three-day leadership development workshop with industry experts',
-                image: '/assets/images/events/leadership-2025.jpg',
-                gallery: [
-                    '/assets/images/events/leadership-1.jpg',
-                    '/assets/images/events/leadership-2.jpg'
-                ]
-            },
-            {
-                id: 3,
-                title: 'Cultural Night 2025',
-                category: 'social',
-                date: '2025-04-12',
-                description: 'Celebration of Trincomalee heritage with music, dance, and food',
-                image: '/assets/images/events/cultural-2025.jpg',
-                gallery: [
-                    '/assets/images/events/cultural-1.jpg',
-                    '/assets/images/events/cultural-2.jpg',
-                    '/assets/images/events/cultural-3.jpg'
-                ]
-            },
-            {
-                id: 4,
-                title: 'Blood Donation Drive 2025',
-                category: 'service',
-                date: '2025-03-08',
-                description: 'Community service blood donation campaign at Trincomalee Hospital',
-                image: '/assets/images/events/blood-donation-2025.jpg',
-                gallery: [
-                    '/assets/images/events/blood-1.jpg',
-                    '/assets/images/events/blood-2.jpg'
-                ]
-            },
-            {
-                id: 5,
-                title: 'Career Guidance Fair 2024',
-                category: 'academic',
-                date: '2024-11-25',
-                description: 'University and career guidance fair with 20+ institutions',
-                image: '/assets/images/events/career-fair-2024.jpg',
-                gallery: []
-            },
-            {
-                id: 6,
-                title: 'Annual General Meeting 2024',
-                category: 'academic',
-                date: '2024-09-15',
-                description: 'AGM with election of new committee members for 2025',
-                image: '/assets/images/events/agm-2024.jpg',
-                gallery: []
-            },
-            {
-                id: 7,
-                title: 'TDUSA Sports Tournament 2024',
-                category: 'social',
-                date: '2024-07-20',
-                description: 'Inter-university sports tournament - cricket, football, volleyball',
-                image: '/assets/images/events/sports-2024.jpg',
-                gallery: [
-                    '/assets/images/events/sports-1.jpg',
-                    '/assets/images/events/sports-2.jpg'
-                ]
-            },
-            {
-                id: 8,
-                title: 'Environmental Cleanup 2024',
-                category: 'service',
-                date: '2024-05-05',
-                description: 'Beach cleanup at Nilaveli and Uppuveli beaches',
-                image: '/assets/images/events/cleanup-2024.jpg',
-                gallery: []
-            }
-        ];
+        return CONFIG.defaultData.events || [];
     }
 
     render() {
@@ -1259,13 +1517,13 @@ class EventsManager {
         const sortedEvents = [...visibleEvents].sort((a, b) => new Date(b.date) - new Date(a.date));
 
         // Build timeline HTML
-        // Start with founding entry (1994)
+        // Start with founding entry (1995)
         let html = `
             <div class="timeline-founding" data-animate="fade-up">
                 <div class="timeline-founding-icon">
                     <svg viewBox="0 0 24 24" width="36" height="36" aria-hidden="true"><path fill="currentColor" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
                 </div>
-                <div class="timeline-founding-year">1994</div>
+                <div class="timeline-founding-year">1995</div>
                 <h2 class="timeline-founding-title">TDUSA Founded</h2>
                 <p class="timeline-founding-description">Trincomalee District University Students' Association was established with a vision to empower students and uplift educational standards across the district.</p>
             </div>
@@ -1406,49 +1664,16 @@ class GalleryManager {
     }
 
     async loadData() {
-        // 1. Check localStorage (admin panel data)
-        const stored = localStorage.getItem('tdusa-gallery');
-        if (stored) {
-            try {
-                this.data = JSON.parse(stored);
-                return;
-            } catch {
-                // Invalid data, continue to fallback
-            }
-        }
-
-        // 2. Try API
-        try {
-            const response = await fetch(CONFIG.api.galleryEndpoint);
-            if (response.ok) {
-                this.data = await response.json();
-                return;
-            }
-        } catch {
-            // Network error, continue to fallback
-        }
-
-        // 3. Embedded fallback
-        this.data = this.getEmbeddedData();
+        const data = await SiteData.load('gallery', {
+            url: CONFIG.api.galleryEndpoint,
+            storageKey: CONFIG.storage.gallery,
+            fallback: this.getEmbeddedData()
+        });
+        this.data = Array.isArray(data) ? data : [];
     }
 
     getEmbeddedData() {
-        // IDs must match admin panel default data for visibility controls to work
-        // Admin panel uses 'image' field, main website uses 'src' - handle both in render()
-        return [
-            { id: '1', src: '/assets/images/moments/moment-1.jpg', caption: 'TDUSA Annual Conference 2025' },
-            { id: '2', src: '/assets/images/moments/moment-2.jpg', caption: 'Leadership Workshop Participants' },
-            { id: '3', src: '/assets/images/moments/moment-3.jpg', caption: 'Cultural Night Performance' },
-            { id: '4', src: '/assets/images/moments/moment-4.jpg', caption: 'Blood Donation Drive' },
-            { id: '5', src: '/assets/images/moments/moment-5.jpg', caption: 'Sports Tournament Winners' },
-            { id: '6', src: '/assets/images/moments/moment-6.jpg', caption: 'Beach Cleanup Volunteers' },
-            { id: '7', src: '/assets/images/moments/moment-7.jpg', caption: 'Career Fair Networking' },
-            { id: '8', src: '/assets/images/moments/moment-8.jpg', caption: 'Committee Meeting 2025' },
-            { id: '9', src: '/assets/images/moments/moment-9.jpg', caption: 'Alumni Reunion 2024' },
-            { id: '10', src: '/assets/images/moments/moment-10.jpg', caption: 'Pilot Exam Preparation Session' },
-            { id: '11', src: '/assets/images/moments/moment-11.jpg', caption: 'Community Service Project' },
-            { id: '12', src: '/assets/images/moments/moment-12.jpg', caption: 'Graduation Celebration' }
-        ];
+        return CONFIG.defaultData.gallery || [];
     }
 
     render() {
@@ -1618,15 +1843,17 @@ class GalleryManager {
 // ============================================================================
 class ContentManager {
     constructor() {
+        this.content = CONFIG.defaultData.content;
         this.init();
     }
 
-    init() {
+    async init() {
+        await this.loadContent();
         this.applyContent();
         // Listen for storage changes from admin panel (cross-tab sync)
         window.addEventListener('storage', (e) => {
-            if (e.key === 'tdusa-content') {
-                this.applyContent();
+            if (e.key === CONFIG.storage.content) {
+                this.loadContent().then(() => this.applyContent());
             }
         });
         // Listen for BroadcastChannel messages from admin panel (same-tab sync)
@@ -1638,9 +1865,11 @@ class ContentManager {
             if (typeof BroadcastChannel !== 'undefined') {
                 const channel = new BroadcastChannel('tdusa-data-sync');
                 channel.onmessage = (event) => {
-                    const { key } = event.data;
+                    const msg = event.data || {};
+                    const { key } = msg;
+                    SiteData.applyBroadcast(msg);
                     if (key === 'content') {
-                        this.applyContent();
+                        this.loadContent().then(() => this.applyContent());
                     }
                 };
             }
@@ -1649,32 +1878,31 @@ class ContentManager {
         }
     }
 
+    async loadContent() {
+        const content = await SiteData.load('content', {
+            url: CONFIG.api.contentEndpoint,
+            storageKey: CONFIG.storage.content,
+            fallback: CONFIG.defaultData.content
+        });
+        this.content = (content && typeof content === 'object') ? content : CONFIG.defaultData.content;
+    }
+
     applyContent() {
-        let content;
-        const stored = localStorage.getItem('tdusa-content');
+        const content = this.content || CONFIG.defaultData.content;
+        if (content.hero) this.updateHero(content.hero);
+        if (content.about) this.updateAbout(content.about);
+        if (content.contact) this.updateContact(content.contact);
+        if (content.pilotExam && content.pilotExam.year) this.updatePilotExamYear(content.pilotExam.year);
+    }
 
-        // Handle case where stored value is the string "undefined"
-        if (stored && stored !== 'undefined') {
-            try {
-                content = JSON.parse(stored);
-            } catch (e) {
-                console.warn('Failed to parse stored content, using defaults:', e);
-                content = CONFIG.defaultData.content;
-            }
-        } else {
-            // Use default data if nothing in localStorage or value is "undefined"
-            content = CONFIG.defaultData.content;
-        }
-
-        // Hero section
-        if (content.hero) {
-            this.updateHero(content.hero);
-        }
-
-        // Pilot exam year
-        if (content.pilotExam && content.pilotExam.year) {
-            this.updatePilotExamYear(content.pilotExam.year);
-        }
+    // Render text that may contain <br> or newlines into safe HTML line breaks
+    renderLines(text) {
+        if (!text) return '';
+        return String(text)
+            .split(/<br\s*\/?>|\r?\n/i)
+            .map(line => Utils.sanitizeHTML(line.trim()))
+            .filter(Boolean)
+            .join('<br>');
     }
 
     updateHero(hero) {
@@ -1685,14 +1913,12 @@ class ContentManager {
 
         const title = document.getElementById('hero-title');
         if (title && hero.title) {
-            // Safely render title with line breaks: split by \n, sanitize each line, join with <br>
-            const lines = hero.title.split('\n');
-            title.innerHTML = lines.map(line => Utils.sanitizeHTML(line)).join('<br>');
+            title.innerHTML = this.renderLines(hero.title);
         }
 
         const subtitle = document.querySelector('.hero-subtitle');
         if (subtitle && hero.subtitle) {
-            subtitle.textContent = Utils.sanitizeHTML(hero.subtitle);
+            subtitle.textContent = hero.subtitle;
         }
 
         const btnPrimary = document.getElementById('check-results-btn');
@@ -1703,6 +1929,108 @@ class ContentManager {
         const btnSecondary = document.querySelector('.hero-actions .btn-outline');
         if (btnSecondary && hero.btnSecondary) {
             btnSecondary.innerHTML = `<span>${Utils.sanitizeHTML(hero.btnSecondary)}</span><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M5 12h14M12 5l7 7-7 7"/></svg>`;
+        }
+
+        if (Array.isArray(hero.stats) && hero.stats.length > 0) {
+            this.updateHeroStats(hero.stats);
+        }
+    }
+
+    updateHeroStats(stats) {
+        const container = document.querySelector('.hero-stats');
+        if (!container) return;
+
+        container.innerHTML = stats.map(stat => {
+            const raw = String(stat.value ?? '0').trim();
+            const match = raw.match(/^(\d+)(.*)$/);
+            const count = match ? match[1] : '0';
+            const suffix = match ? match[2] : raw;
+            return `<div class="stat" role="listitem"><span class="stat-value" data-count="${Utils.sanitizeHTML(count)}" data-suffix="${Utils.sanitizeHTML(suffix)}">${Utils.sanitizeHTML(raw)}</span><span class="stat-label">${Utils.sanitizeHTML(stat.label || '')}</span></div>`;
+        }).join('');
+
+        // Re-observe the newly rendered counters
+        if (window.TDUSA && window.TDUSA.modules && window.TDUSA.modules.heroStats) {
+            window.TDUSA.modules.heroStats.refresh();
+        }
+    }
+
+    updateAbout(about) {
+        const title = document.getElementById('about-title');
+        if (title && about.title) {
+            title.innerHTML = this.renderLines(about.title);
+        }
+
+        const description = document.querySelector('#about .section-description');
+        if (description && about.description) {
+            description.textContent = about.description;
+        }
+
+        const mission = document.querySelector('#about .about-text > p');
+        if (mission && about.mission) {
+            mission.textContent = about.mission;
+        }
+
+        if (Array.isArray(about.activities) && about.activities.length > 0) {
+            const list = document.querySelector('#about .about-text ul');
+            if (list) {
+                list.innerHTML = about.activities.map(activity => {
+                    const text = String(activity || '');
+                    const idx = text.indexOf(':');
+                    if (idx > 0) {
+                        return `<li><strong>${Utils.sanitizeHTML(text.slice(0, idx + 1))}</strong> ${Utils.sanitizeHTML(text.slice(idx + 1).trim())}</li>`;
+                    }
+                    return `<li>${Utils.sanitizeHTML(text)}</li>`;
+                }).join('');
+            }
+        }
+
+        if (Array.isArray(about.values) && about.values.length > 0) {
+            const valuesContainer = document.querySelector('#about .about-values');
+            if (valuesContainer) {
+                const icons = {
+                    heart: '<path fill="currentColor" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>',
+                    award: '<path fill="currentColor" d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>',
+                    users: '<path fill="currentColor" d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
+                    zap: '<path fill="currentColor" d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>'
+                };
+                valuesContainer.innerHTML = about.values.map((value, index) => `
+                    <article class="value-card" role="listitem" data-animate="fade-up" data-delay="${(index + 2) * 100}">
+                        <div class="value-icon"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">${icons[value.icon] || icons.heart}</svg></div>
+                        <h4>${Utils.sanitizeHTML(value.title || '')}</h4>
+                        <p>${Utils.sanitizeHTML(value.description || '')}</p>
+                    </article>
+                `).join('');
+            }
+        }
+    }
+
+    updateContact(contact) {
+        const address = document.querySelector('[data-contact-address]');
+        if (address && contact.address) {
+            address.innerHTML = String(contact.address)
+                .split(/\r?\n/)
+                .map(line => Utils.sanitizeHTML(line))
+                .join('<br>');
+        }
+
+        const phones = document.querySelector('[data-contact-phones]');
+        if (phones && Array.isArray(contact.phones) && contact.phones.length > 0) {
+            phones.innerHTML = contact.phones.map(phone => {
+                const clean = String(phone).replace(/[^\d+]/g, '');
+                return `<a href="tel:${Utils.sanitizeHTML(clean)}">${Utils.sanitizeHTML(phone)}</a>`;
+            }).join('<br>');
+        }
+
+        const emails = document.querySelector('[data-contact-emails]');
+        if (emails && Array.isArray(contact.emails) && contact.emails.length > 0) {
+            emails.innerHTML = contact.emails.map(email =>
+                `<a href="mailto:${Utils.sanitizeHTML(email)}">${Utils.sanitizeHTML(email)}</a>`
+            ).join('<br>');
+        }
+
+        const map = document.querySelector('[data-contact-map]');
+        if (map && contact.mapUrl) {
+            map.src = contact.mapUrl;
         }
     }
 
@@ -1739,7 +2067,7 @@ class SectionVisibilityManager {
             if (typeof BroadcastChannel !== 'undefined') {
                 const channel = new BroadcastChannel('tdusa-data-sync');
                 channel.onmessage = (event) => {
-                    const { key } = event.data;
+                    const key = event.data && event.data.key;
                     if (key && key.startsWith('visibility-')) {
                         this.applySectionVisibility();
                     }
@@ -1765,23 +2093,28 @@ class SectionVisibilityManager {
     applySectionVisibility() {
         const visibility = this.getVisibility('sections', {});
 
-        // Map section keys to section IDs
+        // Map admin section keys to the real section IDs in index.html
         const sectionMap = {
-            'hero': 'hero',
-            'about': 'about',
-            'committee': 'committee',
-            'events': 'events',
-            'pilot-exam': 'pilot-exam',
-            'contact': 'contact'
+            'hero': ['home'],
+            'about': ['about'],
+            'structure': ['structure', 'committee'],
+            'events': ['events'],
+            'pilot-exam': ['pilot-exam'],
+            'past-papers': ['past-papers'],
+            'vizhuthuhal': ['vizhuthuhal'],
+            'testimonials': ['testimonials'],
+            'contact': ['contact']
         };
 
-        Object.entries(sectionMap).forEach(([key, sectionId]) => {
-            const section = document.getElementById(sectionId);
-            if (section) {
-                const isVisible = visibility[key] !== false;
-                section.hidden = !isVisible;
-                section.style.display = isVisible ? '' : 'none';
-            }
+        Object.entries(sectionMap).forEach(([key, sectionIds]) => {
+            const isVisible = sectionIds.every(id => visibility[id] !== false);
+            sectionIds.forEach(sectionId => {
+                const section = document.getElementById(sectionId);
+                if (section) {
+                    section.hidden = !isVisible;
+                    section.style.display = isVisible ? '' : 'none';
+                }
+            });
         });
 
         // Also handle pilot exam section visibility from pilotExam visibility
@@ -1808,9 +2141,8 @@ class PilotExamManager {
         this.resultModal = document.querySelector(CONFIG.selectors.resultModal);
         this.modalBody = document.querySelector(CONFIG.selectors.modalBody);
         this.modalCloseBtns = document.querySelectorAll(CONFIG.selectors.modalClose);
-        this.data = null;
-        this.cache = new Map();
-        this.currentStream = 'Bio'; // Default stream
+        this.data = {};
+        this.currentStream = '';
         this.init();
     }
 
@@ -1821,7 +2153,7 @@ class PilotExamManager {
         this.checkSectionVisibility();
         // Listen for storage changes from admin panel (cross-tab sync)
         window.addEventListener('storage', (e) => {
-            if (e.key === 'tdusa-pilot-exam' || e.key === 'tdusa-pilot-exam-year') {
+            if (e.key === CONFIG.storage.pilotExam || e.key === CONFIG.storage.pilotExamYear) {
                 this.loadData().then(() => {
                     this.updateExamYearDisplay();
                     this.checkSectionVisibility();
@@ -1840,8 +2172,10 @@ class PilotExamManager {
             if (typeof BroadcastChannel !== 'undefined') {
                 const channel = new BroadcastChannel('tdusa-data-sync');
                 channel.onmessage = (event) => {
-                    const { key } = event.data;
-                    if (key === 'pilotExam' || key === 'pilot-exam-year') {
+                    const msg = event.data || {};
+                    const { key } = msg;
+                    SiteData.applyBroadcast(msg);
+                    if (key === 'pilotExam' || key === 'pilotExamYear') {
                         this.loadData().then(() => {
                             this.updateExamYearDisplay();
                             this.checkSectionVisibility();
@@ -1879,23 +2213,12 @@ class PilotExamManager {
         return defaultValue;
     }
 
+    getExamYear() {
+        return SiteData.getYear('pilotExamYear', CONFIG.storage.pilotExamYear, CONFIG.defaultYear);
+    }
+
     updateExamYearDisplay() {
-        // Read exam year from localStorage (set by admin panel)
-        // Default to latest exam year in data or current year
-        let examYear = localStorage.getItem('tdusa-pilot-exam-year');
-
-        if (!examYear && this.data) {
-            // Try to get year from data (examYear field)
-            const entries = Object.values(this.data);
-            if (entries.length > 0 && entries[0].examYear) {
-                examYear = entries[0].examYear;
-            } else {
-                examYear = new Date().getFullYear().toString();
-            }
-        } else if (!examYear) {
-            examYear = new Date().getFullYear().toString();
-        }
-
+        const examYear = this.getExamYear();
         const yearDisplays = document.querySelectorAll('[data-pilot-exam-year]');
         yearDisplays.forEach(el => {
             el.textContent = examYear;
@@ -1903,61 +2226,32 @@ class PilotExamManager {
     }
 
     // ============================================================================
-    // Stream Configuration Methods (TDUSApre style)
+    // Stream Configuration Methods
     // ============================================================================
 
-    /**
-     * Get stream configuration
-     * @returns {Object} Stream configuration object
-     */
     getStreamConfig() {
         return STREAM_CONFIG;
     }
 
-    /**
-     * Get subjects for a specific stream
-     * @param {string} streamKey - Stream key (e.g., 'Bio', 'Maths', 'Commerce')
-     * @returns {Array} Array of subject names
-     */
     getSubjectsForStream(streamKey) {
         const config = STREAM_CONFIG[streamKey];
         return config ? config.subjects : [];
     }
 
-    /**
-     * Get subject codes for a specific stream
-     * @param {string} streamKey - Stream key
-     * @returns {Array} Array of subject codes
-     */
-    getSubjectCodesForStream(streamKey) {
-        const config = STREAM_CONFIG[streamKey];
-        return config ? config.subjectCodes : [];
-    }
-
-    /**
-     * Get stream color for theming
-     * @param {string} streamKey - Stream key
-     * @returns {string} Hex color
-     */
     getStreamColor(streamKey) {
         const config = STREAM_CONFIG[streamKey];
         return config ? config.color : '#0553f1';
     }
 
     // ============================================================================
-    // Modal Management Methods (TDUSApre Material-UI Dialog style)
+    // Modal Management Methods
     // ============================================================================
 
-    /**
-     * Open modal with stream selection form (for Hero/Nav buttons)
-     */
     openModalWithForm() {
         if (!this.resultModal || !this.modalBody) return;
 
-        // Get exam year
-        let examYear = localStorage.getItem('tdusa-pilot-exam-year') || new Date().getFullYear().toString();
+        const examYear = this.getExamYear();
 
-        // Build stream selector form
         const streamOptions = Object.entries(STREAM_CONFIG).map(([key, config]) =>
             `<option value="${key}">${config.name}</option>`
         ).join('');
@@ -1965,7 +2259,7 @@ class PilotExamManager {
         this.modalBody.innerHTML = `
             <div class="stream-selector-form" id="stream-selector-form">
                 <div class="modal-result-header">
-                    <h4>TDUSA Pilot Exam ${examYear}</h4>
+                    <h4>TDUSA Pilot Exam ${Utils.sanitizeHTML(examYear)}</h4>
                     <p>Select your stream and enter your index number to view results</p>
                 </div>
                 <form id="modal-stream-form" novalidate>
@@ -1979,7 +2273,7 @@ class PilotExamManager {
                     </div>
                     <div class="form-group">
                         <label for="modal-index-number">Index Number <span class="required" aria-hidden="true">*</span></label>
-                        <input type="text" id="modal-index-number" name="indexNumber" required inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" placeholder="Enter your index number (e.g., 20251234)">
+                        <input type="text" id="modal-index-number" name="indexNumber" required inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" placeholder="Enter your index number (e.g., 24602)">
                         <span class="form-error" aria-live="polite"></span>
                     </div>
                     <button type="submit" class="btn btn-primary btn-lg btn-full"><span>Check Results</span><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M9 11l3 3L22 4"/></svg></button>
@@ -1987,13 +2281,11 @@ class PilotExamManager {
             </div>
         `;
 
-        // Bind form submission
         const form = this.modalBody.querySelector('#modal-stream-form');
         if (form) {
             form.addEventListener('submit', (e) => this.handleModalSubmit(e));
         }
 
-        // Real-time error clearing for modal form
         const modalStreamSelect = this.modalBody.querySelector('#modal-exam-stream');
         const modalIndexInput = this.modalBody.querySelector('#modal-index-number');
         if (modalStreamSelect) {
@@ -2003,21 +2295,14 @@ class PilotExamManager {
             modalIndexInput.addEventListener('input', () => this.clearError(modalIndexInput));
         }
 
-        // Show modal
         this.resultModal.hidden = false;
         document.body.style.overflow = 'hidden';
 
-        // Focus first input
         setTimeout(() => {
-            const streamSelect = this.modalBody.querySelector('#modal-exam-stream');
-            streamSelect?.focus();
+            this.modalBody.querySelector('#modal-exam-stream')?.focus();
         }, 100);
     }
 
-    /**
-     * Handle modal form submission
-     * @param {Event} e - Submit event
-     */
     handleModalSubmit(e) {
         e.preventDefault();
 
@@ -2028,7 +2313,6 @@ class PilotExamManager {
         const stream = streamSelect?.value;
         const indexNumber = indexInput?.value?.trim();
 
-        // Validate
         if (!stream) {
             this.showError(streamSelect, 'Please select your stream');
             return;
@@ -2041,14 +2325,10 @@ class PilotExamManager {
         this.clearError(streamSelect);
         this.clearError(indexInput);
 
-        // Set current stream and lookup
         this.currentStream = stream;
         this.lookupResult(indexNumber, stream);
     }
 
-    /**
-     * Reset modal back to stream selection form
-     */
     resetModalToForm() {
         this.openModalWithForm();
     }
@@ -2058,117 +2338,27 @@ class PilotExamManager {
     // ============================================================================
 
     async loadData() {
-        // 1. Check localStorage (admin panel data) - primary source
-        const stored = localStorage.getItem('tdusa-pilot-exam');
-        if (stored) {
-            try {
-                this.data = JSON.parse(stored);
-                // Update cache
-                localStorage.setItem(CONFIG.storage.pilotExamCache, JSON.stringify({
-                    data: this.data,
-                    timestamp: Date.now()
-                }));
-                return;
-            } catch {
-                // Invalid data, continue to fallback
-            }
-        }
-
-        // 2. Check cache
-        try {
-            const cached = localStorage.getItem(CONFIG.storage.pilotExamCache);
-            if (cached) {
-                const { data, timestamp } = JSON.parse(cached);
-                if (Date.now() - timestamp < 24 * 60 * 60 * 1000) {
-                    this.data = data;
-                    return;
-                }
-            }
-        } catch {
-            // Invalid cache, continue
-        }
-
-        // 3. Try API
-        try {
-            const response = await fetch(CONFIG.api.pilotExamEndpoint);
-            if (response.ok) {
-                this.data = await response.json();
-                localStorage.setItem(CONFIG.storage.pilotExamCache, JSON.stringify({
-                    data: this.data,
-                    timestamp: Date.now()
-                }));
-                return;
-            }
-        } catch {
-            // Network error, continue to fallback
-        }
-
-        // 4. Embedded fallback
-        this.data = this.getEmbeddedData();
+        const data = await SiteData.load('pilotExam', {
+            url: CONFIG.api.pilotExamEndpoint,
+            storageKey: CONFIG.storage.pilotExam,
+            fallback: this.getEmbeddedData()
+        });
+        this.data = (data && typeof data === 'object' && !Array.isArray(data)) ? data : {};
     }
 
     getEmbeddedData() {
-        // Sample pilot exam results data - stream-specific
-        // In production, this would come from an Excel sheet uploaded via admin panel
-        return {
-            // Biology stream
-            "20251234": { stream: 'Bio', biology: 85, physics: 78, chemistry: 92, zscore: 1.847, rank: 12, examYear: '2025' },
-            "20251235": { stream: 'Bio', biology: 92, physics: 88, chemistry: 85, zscore: 2.103, rank: 5, examYear: '2025' },
-            "20251236": { stream: 'Bio', biology: 78, physics: 82, chemistry: 75, zscore: 0.923, rank: 45, examYear: '2025' },
-            "20251237": { stream: 'Bio', biology: 88, physics: 91, chemistry: 89, zscore: 2.341, rank: 3, examYear: '2025' },
-            "20251238": { stream: 'Bio', biology: 72, physics: 68, chemistry: 70, zscore: 0.456, rank: 78, examYear: '2025' },
-            "20251239": { stream: 'Bio', biology: 95, physics: 94, chemistry: 96, zscore: 2.876, rank: 1, examYear: '2025' },
-            "20251240": { stream: 'Bio', biology: 81, physics: 79, chemistry: 83, zscore: 1.234, rank: 28, examYear: '2025' },
-            "20251241": { stream: 'Bio', biology: 69, physics: 71, chemistry: 65, zscore: 0.123, rank: 112, examYear: '2025' },
-            "20251242": { stream: 'Bio', biology: 87, physics: 85, chemistry: 90, zscore: 2.012, rank: 8, examYear: '2025' },
-            "20251243": { stream: 'Bio', biology: 76, physics: 74, chemistry: 78, zscore: 0.678, rank: 62, examYear: '2025' },
-
-            // Physical Science stream
-            "20252234": { stream: 'Maths', maths: 85, physics: 78, chemistry: 92, zscore: 1.847, rank: 12, examYear: '2025' },
-            "20252235": { stream: 'Maths', maths: 92, physics: 88, chemistry: 85, zscore: 2.103, rank: 5, examYear: '2025' },
-            "20252236": { stream: 'Maths', maths: 78, physics: 82, chemistry: 75, zscore: 0.923, rank: 45, examYear: '2025' },
-            "20252237": { stream: 'Maths', maths: 88, physics: 91, chemistry: 89, zscore: 2.341, rank: 3, examYear: '2025' },
-            "20252238": { stream: 'Maths', maths: 72, physics: 68, chemistry: 70, zscore: 0.456, rank: 78, examYear: '2025' },
-            "20252239": { stream: 'Maths', maths: 95, physics: 94, chemistry: 96, zscore: 2.876, rank: 1, examYear: '2025' },
-            "20252240": { stream: 'Maths', maths: 81, physics: 79, chemistry: 83, zscore: 1.234, rank: 28, examYear: '2025' },
-            "20252241": { stream: 'Maths', maths: 69, physics: 71, chemistry: 65, zscore: 0.123, rank: 112, examYear: '2025' },
-            "20252242": { stream: 'Maths', maths: 87, physics: 85, chemistry: 90, zscore: 2.012, rank: 8, examYear: '2025' },
-            "20252243": { stream: 'Maths', maths: 76, physics: 74, chemistry: 78, zscore: 0.678, rank: 62, examYear: '2025' },
-
-            // Commerce stream
-            "20253234": { stream: 'Commerce', business: 85, accounting: 78, economics: 92, zscore: 1.847, rank: 12, examYear: '2025' },
-            "20253235": { stream: 'Commerce', business: 92, accounting: 88, economics: 85, zscore: 2.103, rank: 5, examYear: '2025' },
-            "20253236": { stream: 'Commerce', business: 78, accounting: 82, economics: 75, zscore: 0.923, rank: 45, examYear: '2025' },
-            "20253237": { stream: 'Commerce', business: 88, accounting: 91, economics: 89, zscore: 2.341, rank: 3, examYear: '2025' },
-            "20253238": { stream: 'Commerce', business: 72, accounting: 68, economics: 70, zscore: 0.456, rank: 78, examYear: '2025' },
-            "20253239": { stream: 'Commerce', business: 95, accounting: 94, economics: 96, zscore: 2.876, rank: 1, examYear: '2025' },
-
-            // Bio Technology stream
-            "20254234": { stream: 'BioTechnology', biology: 85, chemistry: 78, biotechnology: 92, zscore: 1.847, rank: 12, examYear: '2025' },
-            "20254235": { stream: 'BioTechnology', biology: 92, chemistry: 88, biotechnology: 85, zscore: 2.103, rank: 5, examYear: '2025' },
-
-            // Engineering Technology stream
-            "20255234": { stream: 'ETechnology', engineering: 85, science: 78, maths: 92, zscore: 1.847, rank: 12, examYear: '2025' },
-            "20255235": { stream: 'ETechnology', engineering: 92, science: 88, maths: 85, zscore: 2.103, rank: 5, examYear: '2025' },
-
-            // Arts stream
-            "20256234": { stream: 'Arts', logic: 85, political: 78, geography: 92, zscore: 1.847, rank: 12, examYear: '2025' },
-            "20256235": { stream: 'Arts', logic: 92, political: 88, geography: 85, zscore: 2.103, rank: 5, examYear: '2025' }
-        };
+        return CONFIG.defaultData.pilotExam || {};
     }
 
     bindEvents() {
-        // Form submission (main page form)
         if (this.form) {
             this.form.addEventListener('submit', (e) => this.handleSubmit(e));
         }
 
-        // Clear error on input for main page form
         if (this.indexInput) {
             this.indexInput.addEventListener('input', () => this.clearError(this.indexInput));
         }
 
-        // Stream select change
         if (this.streamSelect) {
             this.streamSelect.addEventListener('change', (e) => {
                 this.currentStream = e.target.value;
@@ -2176,7 +2366,6 @@ class PilotExamManager {
             });
         }
 
-        // Check results button in hero
         if (this.checkBtn) {
             this.checkBtn.addEventListener('click', (e) => {
                 e.preventDefault();
@@ -2184,17 +2373,14 @@ class PilotExamManager {
             });
         }
 
-        // Modal close
         this.modalCloseBtns.forEach(btn => {
             btn.addEventListener('click', () => this.closeModal());
         });
 
-        // Close on backdrop click
         if (this.resultModal) {
             this.resultModal.querySelector('.modal-backdrop')?.addEventListener('click', () => this.closeModal());
         }
 
-        // Close on escape
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape' && this.resultModal && !this.resultModal.hidden) {
                 this.closeModal();
@@ -2208,20 +2394,25 @@ class PilotExamManager {
         const indexNumber = this.indexInput?.value?.trim();
         const stream = this.streamSelect?.value || this.currentStream;
 
+        if (!stream) {
+            this.showError(this.streamSelect, 'Please select your stream');
+            return;
+        }
         if (!indexNumber) {
             this.showError(this.indexInput, 'Please enter your index number');
             return;
         }
 
+        this.clearError(this.streamSelect);
         this.clearError(this.indexInput);
         this.lookupResult(indexNumber, stream);
     }
 
     lookupResult(indexNumber, stream = this.currentStream) {
-        // Show loading state
-        const submitBtn = this.form?.querySelector('button[type="submit"]') ||
-                          this.modalBody?.querySelector('button[type="submit"]');
-        const originalText = submitBtn?.innerHTML;
+        const modalOpen = this.resultModal && !this.resultModal.hidden;
+        const activeForm = modalOpen ? this.modalBody : this.form;
+        const submitBtn = activeForm?.querySelector('button[type="submit"]');
+        const originalHTML = submitBtn?.innerHTML;
         if (submitBtn) {
             submitBtn.disabled = true;
             submitBtn.innerHTML = `
@@ -2230,102 +2421,109 @@ class PilotExamManager {
             `;
         }
 
-        // Simulate API delay
         setTimeout(() => {
-            // Filter data by stream if available
-            let result = this.data[indexNumber];
-
-            // If result exists but stream doesn't match, still show it (for backward compatibility)
-            // In production, you might want strict stream matching
+            const result = this.data[indexNumber];
 
             if (submitBtn) {
                 submitBtn.disabled = false;
-                submitBtn.innerHTML = originalText;
+                submitBtn.innerHTML = originalHTML;
             }
 
-            if (result) {
-                this.showResult(result, indexNumber, stream);
+            if (result && typeof result === 'object') {
+                const actualStream = result.stream && STREAM_CONFIG[result.stream] ? result.stream : stream;
+                this.showResult(result, indexNumber, actualStream);
             } else {
-                this.showError(this.indexInput, 'No results found for this index number. Please verify and try again.');
+                const errorInput = modalOpen
+                    ? this.modalBody.querySelector('#modal-index-number')
+                    : this.indexInput;
+                this.showError(errorInput, 'No results found for this index number. Please verify and try again.');
                 Utils.showToast('No results found for this index number', 'error');
             }
-        }, 800);
+        }, 400);
+    }
+
+    getSubjectScores(result) {
+        const results = (result && result.results && typeof result.results === 'object') ? result.results : {};
+        return Object.entries(results).map(([key, grade]) => ({
+            name: SUBJECT_LABELS[key] || key.replace(/([a-z])([A-Z])/g, '$1 $2'),
+            grade: (grade === null || grade === undefined || grade === '') ? '—' : String(grade)
+        }));
+    }
+
+    gradeClass(grade) {
+        const value = String(grade || '').toLowerCase();
+        if (value === 'absent') return 'absent';
+        if (['a', 'b', 'c', 's', 'w'].includes(value)) return value;
+        return 'na';
+    }
+
+    formatZScore(value) {
+        const n = Number(value);
+        if (value === null || value === undefined || value === '' || isNaN(n)) return '—';
+        return n.toFixed(3);
+    }
+
+    formatRank(value) {
+        if (value === null || value === undefined || value === '' || isNaN(Number(value))) return '—';
+        return String(value);
+    }
+
+    buildSubjectItems(subjectScores) {
+        return subjectScores.map(s => `
+            <div class="result-item">
+                <span class="result-label">${Utils.sanitizeHTML(s.name)}</span>
+                <span class="result-value grade-value"><span class="grade-badge grade-${this.gradeClass(s.grade)}">${Utils.sanitizeHTML(s.grade)}</span></span>
+            </div>
+        `).join('');
     }
 
     showResult(result, indexNumber, stream = this.currentStream) {
-        // Get stream config for display
-        const streamConfig = STREAM_CONFIG[stream] || STREAM_CONFIG.Bio;
-        const subjects = streamConfig.subjects;
-        const subjectCodes = streamConfig.subjectCodes;
+        const actualStream = (result.stream && STREAM_CONFIG[result.stream]) ? result.stream : stream;
+        const subjectScores = this.getSubjectScores(result);
+        const examYear = result.examYear || this.getExamYear();
 
-        // Extract subject scores from result
-        const subjectScores = subjects.map((subject, i) => {
-            const code = subjectCodes[i]?.toLowerCase();
-            return {
-                name: subject,
-                code: subjectCodes[i],
-                score: result[code] || result[subject.toLowerCase()] || 0
-            };
-        });
-
-        const validScores = subjectScores.filter(s => s.score > 0);
-        const average = validScores.length > 0
-            ? validScores.reduce((sum, s) => sum + s.score, 0) / validScores.length
-            : 0;
-        const isPass = average >= 60;
-
-        // Show inline result
         if (this.resultContainer) {
             this.resultContainer.hidden = false;
-            this.resultContainer.innerHTML = this.buildResultHTML(result, indexNumber, stream, subjectScores, average, isPass);
+            this.resultContainer.innerHTML = this.buildResultHTML(result, indexNumber, actualStream, subjectScores, examYear);
 
-            // Add print functionality
             this.resultContainer.querySelector('[data-print-result]')?.addEventListener('click', () => {
-                this.printResult(result, indexNumber, stream, subjectScores, average, isPass);
+                this.printResult(result, indexNumber, actualStream, subjectScores, examYear);
             });
 
-            // Add check another button
             this.resultContainer.querySelector('[data-check-another]')?.addEventListener('click', () => {
                 this.resetInlineResult();
             });
         }
 
-        // Also show in modal
-        this.showModalResult(result, indexNumber, stream, subjectScores, average, isPass);
-
+        this.showModalResult(result, indexNumber, actualStream, subjectScores, examYear);
         Utils.showToast('Results found!', 'success');
     }
 
-    buildResultHTML(result, indexNumber, stream, subjectScores, average, isPass) {
+    buildResultHTML(result, indexNumber, stream, subjectScores, examYear) {
         const streamConfig = STREAM_CONFIG[stream] || STREAM_CONFIG.Bio;
         const streamName = streamConfig.name;
-
-        const subjectItems = subjectScores.map(s => `
-            <div class="result-item">
-                <span class="result-label">${Utils.sanitizeHTML(s.name)}</span>
-                <span class="result-value">${s.score}</span>
-            </div>
-        `).join('');
+        const name = result.name || '';
+        const zscore = this.formatZScore(result.zscore);
+        const rank = this.formatRank(result.rank);
 
         return `
             <div class="result-header">
-                <h4>Results for Index: ${Utils.sanitizeHTML(indexNumber)}</h4>
-                <span class="badge ${isPass ? 'badge-success' : 'badge-accent'}">${isPass ? 'Pass' : 'Needs Improvement'}</span>
-            </div>
-            <div class="stream-badge" style="background: ${streamConfig.color}20; color: ${streamConfig.color};">${streamName}</div>
-            <div class="result-grid">
-                ${subjectItems}
-                <div class="result-item">
-                    <span class="result-label">Average</span>
-                    <span class="result-value">${average.toFixed(1)}</span>
+                <div>
+                    <h4>${Utils.sanitizeHTML(name || `Index: ${indexNumber}`)}</h4>
+                    <p class="result-subtitle">Index Number: ${Utils.sanitizeHTML(indexNumber)}</p>
                 </div>
+                <span class="badge badge-success">${Utils.sanitizeHTML(String(examYear))}</span>
+            </div>
+            <div class="stream-badge" style="background: ${streamConfig.color}20; color: ${streamConfig.color};">${Utils.sanitizeHTML(streamName)}</div>
+            <div class="result-grid">
+                ${this.buildSubjectItems(subjectScores)}
                 <div class="result-item">
                     <span class="result-label">Z-Score</span>
-                    <span class="result-value zscore">${(result.zscore || 0).toFixed(3)}</span>
+                    <span class="result-value zscore">${Utils.sanitizeHTML(zscore)}</span>
                 </div>
                 <div class="result-item">
                     <span class="result-label">District Rank</span>
-                    <span class="result-value rank">${result.rank || 'N/A'}</span>
+                    <span class="result-value rank">${Utils.sanitizeHTML(rank)}</span>
                 </div>
             </div>
             <div class="result-actions">
@@ -2351,59 +2549,37 @@ class PilotExamManager {
             this.clearError(this.indexInput);
         }
         if (this.streamSelect) {
-            this.streamSelect.value = 'Bio';
-            this.currentStream = 'Bio';
+            this.streamSelect.value = '';
+            this.currentStream = '';
             this.clearError(this.streamSelect);
         }
     }
 
-    showModalResult(result, indexNumber, stream, subjectScores, average, isPass) {
+    showModalResult(result, indexNumber, stream, subjectScores, examYear) {
         if (!this.modalBody || !this.resultModal) return;
-
-        // Get exam year from localStorage
-        let examYear = localStorage.getItem('tdusa-pilot-exam-year');
-        if (!examYear && this.data) {
-            const entries = Object.values(this.data);
-            if (entries.length > 0 && entries[0].examYear) {
-                examYear = entries[0].examYear;
-            } else {
-                examYear = new Date().getFullYear().toString();
-            }
-        } else if (!examYear) {
-            examYear = new Date().getFullYear().toString();
-        }
 
         const streamConfig = STREAM_CONFIG[stream] || STREAM_CONFIG.Bio;
         const streamName = streamConfig.name;
-
-        const subjectItems = subjectScores.map(s => `
-            <div class="result-item">
-                <span class="result-label">${Utils.sanitizeHTML(s.name)}</span>
-                <span class="result-value">${s.score}</span>
-            </div>
-        `).join('');
+        const name = result.name || '';
+        const zscore = this.formatZScore(result.zscore);
+        const rank = this.formatRank(result.rank);
 
         this.modalBody.innerHTML = `
             <div class="modal-result">
                 <div class="modal-result-header">
-                    <h4>TDUSA Pilot Exam ${examYear}</h4>
-                    <p>Index Number: ${Utils.sanitizeHTML(indexNumber)}</p>
-                    <span class="stream-badge" style="background: ${streamConfig.color}20; color: ${streamConfig.color};">${streamName}</span>
-                    <span class="badge ${isPass ? 'badge-success' : 'badge-accent'}">${isPass ? 'Pass' : 'Needs Improvement'}</span>
+                    <h4>TDUSA Pilot Exam ${Utils.sanitizeHTML(String(examYear))}</h4>
+                    <p>${name ? `${Utils.sanitizeHTML(name)} &middot; ` : ''}Index Number: ${Utils.sanitizeHTML(indexNumber)}</p>
+                    <span class="stream-badge" style="background: ${streamConfig.color}20; color: ${streamConfig.color};">${Utils.sanitizeHTML(streamName)}</span>
                 </div>
                 <div class="modal-result-grid">
-                    ${subjectItems}
-                    <div class="result-item">
-                        <span class="result-label">Average</span>
-                        <span class="result-value">${average.toFixed(1)}</span>
-                    </div>
+                    ${this.buildSubjectItems(subjectScores)}
                     <div class="result-item">
                         <span class="result-label">Z-Score</span>
-                        <span class="result-value zscore">${(result.zscore || 0).toFixed(3)}</span>
+                        <span class="result-value zscore">${Utils.sanitizeHTML(zscore)}</span>
                     </div>
                     <div class="result-item">
                         <span class="result-label">District Rank</span>
-                        <span class="result-value rank">${result.rank || 'N/A'}</span>
+                        <span class="result-value rank">${Utils.sanitizeHTML(rank)}</span>
                     </div>
                 </div>
                 <div class="modal-result-actions">
@@ -2423,9 +2599,8 @@ class PilotExamManager {
         this.resultModal.hidden = false;
         document.body.style.overflow = 'hidden';
 
-        // Bind modal actions
         this.modalBody.querySelector('[data-print-modal]')?.addEventListener('click', () => {
-            this.printResult(result, indexNumber, stream, subjectScores, average, isPass);
+            this.printResult(result, indexNumber, stream, subjectScores, examYear);
         });
         this.modalBody.querySelector('[data-close-modal]')?.addEventListener('click', () => this.closeModal());
         this.modalBody.querySelector('[data-check-another-modal]')?.addEventListener('click', () => {
@@ -2433,20 +2608,28 @@ class PilotExamManager {
         });
     }
 
-    printResult(result, indexNumber, stream, subjectScores, average, isPass) {
+    printResult(result, indexNumber, stream, subjectScores, examYear) {
         const streamConfig = STREAM_CONFIG[stream] || STREAM_CONFIG.Bio;
         const streamName = streamConfig.name;
+        const name = result.name || '';
+        const zscore = this.formatZScore(result.zscore);
+        const rank = this.formatRank(result.rank);
 
         const subjectRows = subjectScores.map(s => `
-            <div class="result-item"><span class="result-label">${s.name}</span><span class="result-value">${s.score}</span></div>
+            <div class="result-item"><span class="result-label">${Utils.sanitizeHTML(s.name)}</span><span class="result-value">${Utils.sanitizeHTML(s.grade)}</span></div>
         `).join('');
 
         const printWindow = window.open('', '_blank');
+        if (!printWindow) {
+            Utils.showToast('Please allow pop-ups to print your result.', 'warning');
+            return;
+        }
+
         printWindow.document.write(`
             <!DOCTYPE html>
             <html>
             <head>
-                <title>TDUSA Pilot Exam Result - ${indexNumber}</title>
+                <title>TDUSA Pilot Exam Result - ${Utils.sanitizeHTML(indexNumber)}</title>
                 <style>
                     body { font-family: Arial, sans-serif; padding: 2rem; max-width: 600px; margin: 0 auto; }
                     .header { text-align: center; border-bottom: 2px solid #0553f1; padding-bottom: 1rem; margin-bottom: 2rem; }
@@ -2458,28 +2641,24 @@ class PilotExamManager {
                     .result-value { font-size: 1.5rem; font-weight: bold; color: #333; }
                     .zscore { color: #0553f1 !important; }
                     .rank { color: #ff6b35 !important; }
-                    .badge { display: inline-block; padding: 0.5rem 1rem; border-radius: 20px; font-weight: bold; }
-                    .pass { background: #d4edda; color: #155724; }
-                    .fail { background: #f8d7da; color: #721c24; }
                     .stream-badge { display: inline-block; padding: 0.375rem 1rem; border-radius: 20px; font-weight: 600; font-size: 0.875rem; margin: 1rem 0; }
                     .footer { margin-top: 2rem; text-align: center; color: #666; font-size: 0.8rem; }
-                    @media print { body { padding: 0; } .no-print { display: none; } }
+                    @media print { body { padding: 0; } }
                 </style>
             </head>
             <body onload="window.print()">
                 <div class="header">
                     <div class="logo">TDUSA</div>
                     <div class="tagline">Studies Determine Future</div>
-                    <h2>Pilot Exam Result ${examYear}</h2>
-                    <div class="stream-badge" style="background: ${streamConfig.color}20; color: ${streamConfig.color};">${streamName}</div>
+                    <h2>Pilot Exam Result ${Utils.sanitizeHTML(String(examYear))}</h2>
+                    <div class="stream-badge" style="background: ${streamConfig.color}20; color: ${streamConfig.color};">${Utils.sanitizeHTML(streamName)}</div>
                 </div>
-                <p><strong>Index Number:</strong> ${indexNumber}</p>
-                <span class="badge ${isPass ? 'pass' : 'fail'}">${isPass ? 'Pass' : 'Needs Improvement'}</span>
+                ${name ? `<p><strong>Name:</strong> ${Utils.sanitizeHTML(name)}</p>` : ''}
+                <p><strong>Index Number:</strong> ${Utils.sanitizeHTML(indexNumber)}</p>
                 <div class="result-grid">
                     ${subjectRows}
-                    <div class="result-item"><span class="result-label">Average</span><span class="result-value">${average.toFixed(1)}</span></div>
-                    <div class="result-item"><span class="result-label">Z-Score</span><span class="result-value zscore">${(result.zscore || 0).toFixed(3)}</span></div>
-                    <div class="result-item"><span class="result-label">District Rank</span><span class="result-value rank">${result.rank || 'N/A'}</span></div>
+                    <div class="result-item"><span class="result-label">Z-Score</span><span class="result-value zscore">${Utils.sanitizeHTML(zscore)}</span></div>
+                    <div class="result-item"><span class="result-label">District Rank</span><span class="result-value rank">${Utils.sanitizeHTML(rank)}</span></div>
                 </div>
                 <div class="footer">
                     <p>Trincomalee District University Students' Association</p>
@@ -2503,14 +2682,12 @@ class PilotExamManager {
         input.style.borderColor = 'var(--color-error)';
         const errorEl = input.parentElement?.querySelector('.form-error');
         if (errorEl) {
-            // Create error message with close button
             errorEl.innerHTML = `
                 <span class="form-error-message">${Utils.sanitizeHTML(message)}</span>
                 <button type="button" class="form-error-close" aria-label="Dismiss error" title="Dismiss">
                     <svg viewBox="0 0 24 24" width="14" height="14"><path fill="currentColor" d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
                 </button>
             `;
-            // Add click handler for close button
             const closeBtn = errorEl.querySelector('.form-error-close');
             if (closeBtn) {
                 closeBtn.addEventListener('click', (e) => {
@@ -2518,7 +2695,6 @@ class PilotExamManager {
                     this.clearError(input);
                 });
             }
-            // Auto-dismiss after 4 seconds
             clearTimeout(input._errorTimeout);
             input._errorTimeout = setTimeout(() => {
                 this.clearError(input);
@@ -2531,7 +2707,6 @@ class PilotExamManager {
         input.style.borderColor = '';
         const errorEl = input.parentElement?.querySelector('.form-error');
         if (errorEl) errorEl.textContent = '';
-        // Clear any pending auto-dismiss timeout
         if (input._errorTimeout) {
             clearTimeout(input._errorTimeout);
             input._errorTimeout = null;
@@ -2604,7 +2779,7 @@ class ContactFormManager {
         const subject = `TDUSA Contact: ${formData.subject || 'General Inquiry'}`;
         const body = `Name: ${formData.name}\nEmail: ${formData.email}\nPhone: ${formData.phone || 'Not provided'}\nUniversity: ${formData.university || 'Not specified'}\nSubject: ${formData.subject}\n\nMessage:\n${formData.message}`;
 
-        const mailtoLink = `mailto:info@tdusasl.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        const mailtoLink = `mailto:tdusa.sl@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
         // Show brief sending state
         const submitBtn = this.form.querySelector('button[type="submit"]');
@@ -2673,7 +2848,7 @@ class ContactFormManager {
 // ============================================================================
 class HeroStatsCounter {
     constructor() {
-        this.stats = document.querySelectorAll('.stat-value[data-count]');
+        this.stats = [];
         this.observer = null;
         this.init();
     }
@@ -2682,14 +2857,28 @@ class HeroStatsCounter {
         this.observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
-                    const target = parseInt(entry.target.dataset.count, 10);
-                    Utils.animateNumber(entry.target, target);
-                    this.observer.unobserve(entry.target);
+                    const el = entry.target;
+                    const target = parseInt(el.dataset.count, 10);
+                    const suffix = el.dataset.suffix || '';
+                    if (!isNaN(target)) {
+                        Utils.animateNumber(el, target, 2000, suffix);
+                    }
+                    this.observer.unobserve(el);
                 }
             });
         }, { threshold: 0.5 });
 
+        this.observe();
+    }
+
+    observe() {
+        if (!this.observer) return;
+        this.stats = document.querySelectorAll('.stat-value[data-count]');
         this.stats.forEach(stat => this.observer.observe(stat));
+    }
+
+    refresh() {
+        this.observe();
     }
 }
 
@@ -2716,11 +2905,11 @@ class CookieConsentManager {
         this.banner.setAttribute('aria-label', 'Cookie consent');
         this.banner.innerHTML = `
             <div class="cookie-content">
-                <p>We use cookies to enhance your experience. By continuing to visit this site you agree to our use of cookies.</p>
+                <p>We use local storage to remember your preferences and keep content up to date.</p>
                 <div class="cookie-actions">
-                    <button class="btn btn-primary btn-sm" data-accept>Accept All</button>
+                    <button class="btn btn-primary btn-sm" data-accept>Accept</button>
                     <button class="btn btn-outline btn-sm" data-decline>Decline</button>
-                    <a href="/privacy" class="btn btn-outline btn-sm">Learn More</a>
+                    <a href="/privacy" class="btn btn-outline btn-sm">Privacy</a>
                 </div>
             </div>
         `;
@@ -2737,16 +2926,17 @@ class CookieConsentManager {
                     right: 0;
                     background: var(--color-bg-elevated);
                     border-top: 1px solid var(--color-border);
-                    padding: 1rem var(--container-padding);
-                    box-shadow: var(--shadow-xl);
+                    padding: 0.625rem var(--container-padding);
+                    box-shadow: var(--shadow-lg);
                     z-index: 999;
-                    animation: slideUp 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+                    animation: slideUp 0.3s ease;
                 }
                 @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
-                .cookie-content { max-width: var(--container-max); margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
-                .cookie-content p { margin: 0; font-size: 0.9375rem; color: var(--color-text); max-width: none; }
-                .cookie-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
-                @media (max-width: 600px) { .cookie-content { flex-direction: column; text-align: center; } .cookie-actions { width: 100%; justify-content: center; } }
+                .cookie-content { max-width: var(--container-max); margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; }
+                .cookie-content p { margin: 0; font-size: 0.8125rem; line-height: 1.45; color: var(--color-text-light); max-width: none; }
+                .cookie-actions { display: flex; gap: 0.375rem; flex-wrap: nowrap; align-items: center; }
+                .cookie-actions .btn { padding: 0.375rem 0.75rem; font-size: 0.75rem; }
+                @media (max-width: 600px) { .cookie-banner { padding: 0.5rem 0.75rem; } .cookie-content { flex-direction: column; text-align: center; gap: 0.375rem; } .cookie-content p { font-size: 0.75rem; } .cookie-actions { width: 100%; justify-content: center; } }
             `;
             document.head.appendChild(style);
         }
@@ -2867,9 +3057,6 @@ class VisualEffects {
 }
 
 // ============================================================================
-// Performance Monitor
-// ============================================================================
-// ============================================================================
 // Patrons Manager
 // ============================================================================
 class PatronsManager {
@@ -2884,7 +3071,7 @@ class PatronsManager {
         this.render();
         // Listen for storage changes from admin panel (cross-tab sync)
         window.addEventListener('storage', (e) => {
-            if (e.key === 'tdusa-patrons') {
+            if (e.key === CONFIG.storage.patrons) {
                 this.loadData().then(() => this.render());
             }
         });
@@ -2897,8 +3084,9 @@ class PatronsManager {
             if (typeof BroadcastChannel !== 'undefined') {
                 const channel = new BroadcastChannel('tdusa-data-sync');
                 channel.onmessage = (event) => {
-                    const { key } = event.data;
-                    if (key === 'patrons') {
+                    const msg = event.data || {};
+                    SiteData.applyBroadcast(msg);
+                    if (msg.key === 'patrons') {
                         this.loadData().then(() => this.render());
                     }
                 };
@@ -2909,39 +3097,16 @@ class PatronsManager {
     }
 
     async loadData() {
-        // 1. Check localStorage (admin panel data)
-        const stored = localStorage.getItem('tdusa-patrons');
-        if (stored) {
-            try {
-                this.data = JSON.parse(stored);
-                return;
-            } catch {
-                // Invalid data, continue to fallback
-            }
-        }
-
-        // 2. Try API
-        try {
-            const response = await fetch('/data/patrons.json');
-            if (response.ok) {
-                this.data = await response.json();
-                return;
-            }
-        } catch {
-            // Network error, continue to fallback
-        }
-
-        // 3. Embedded fallback
-        this.data = this.getEmbeddedData();
+        const data = await SiteData.load('patrons', {
+            url: CONFIG.api.patronsEndpoint,
+            storageKey: CONFIG.storage.patrons,
+            fallback: this.getEmbeddedData()
+        });
+        this.data = Array.isArray(data) ? data : [];
     }
 
     getEmbeddedData() {
-        return [
-            { id: 'p1', name: 'Prof. S. Srisatkunarajah', position: 'Vice Chancellor, Eastern University', photo: '/assets/images/patron/patron1.jpg' },
-            { id: 'p2', name: 'Prof. V. Kanagasingam', position: 'Dean, Faculty of Science', photo: '/assets/images/patron/patron2.jpg' },
-            { id: 'p3', name: 'Prof. T. Mugunthan', position: 'Dean, Faculty of Commerce', photo: '/assets/images/patron/placeholder.svg' },
-            { id: 'p4', name: 'Dr. S. Tharmalingam', position: 'Senior Lecturer, Dept. of Physics', photo: '/assets/images/patron/placeholder.svg' }
-        ];
+        return CONFIG.defaultData.patrons || [];
     }
 
     render() {
@@ -2983,6 +3148,9 @@ class PatronsManager {
     }
 }
 
+// ============================================================================
+// Auditor Manager
+// ============================================================================
 class AuditorManager {
     constructor() {
         this.container = document.querySelector('[data-auditor-container]');
@@ -2995,7 +3163,7 @@ class AuditorManager {
         this.render();
         // Listen for storage changes from admin panel (cross-tab sync)
         window.addEventListener('storage', (e) => {
-            if (e.key === 'tdusa-auditor') {
+            if (e.key === CONFIG.storage.auditor) {
                 this.loadData().then(() => this.render());
             }
             if (e.key && e.key.startsWith('tdusa-visibility-')) {
@@ -3011,11 +3179,12 @@ class AuditorManager {
             if (typeof BroadcastChannel !== 'undefined') {
                 const channel = new BroadcastChannel('tdusa-data-sync');
                 channel.onmessage = (event) => {
-                    const { key } = event.data;
-                    if (key === 'auditor') {
+                    const msg = event.data || {};
+                    SiteData.applyBroadcast(msg);
+                    if (msg.key === 'auditor') {
                         this.loadData().then(() => this.render());
                     }
-                    if (key && key.startsWith('visibility-')) {
+                    if (msg.key && msg.key.startsWith('visibility-')) {
                         this.render();
                     }
                 };
@@ -3026,39 +3195,16 @@ class AuditorManager {
     }
 
     async loadData() {
-        // 1. Check localStorage (admin panel data)
-        const stored = localStorage.getItem('tdusa-auditor');
-        if (stored) {
-            try {
-                this.data = JSON.parse(stored);
-                return;
-            } catch {
-                // Invalid data, continue to fallback
-            }
-        }
-
-        // 2. Try API
-        try {
-            const response = await fetch('/data/auditor.json');
-            if (response.ok) {
-                this.data = await response.json();
-                return;
-            }
-        } catch {
-            // Network error, continue to fallback
-        }
-
-        // 3. Embedded fallback
-        this.data = this.getEmbeddedData();
+        const data = await SiteData.load('auditor', {
+            url: CONFIG.api.auditorEndpoint,
+            storageKey: CONFIG.storage.auditor,
+            fallback: this.getEmbeddedData()
+        });
+        this.data = (data && typeof data === 'object' && !Array.isArray(data)) ? data : null;
     }
 
     getEmbeddedData() {
-        return {
-            id: 'aud-1',
-            name: 'Mr. S. Thavakumar',
-            position: 'Auditor',
-            photo: '/assets/images/patron/auditor.jpg'
-        };
+        return CONFIG.defaultData.auditor || null;
     }
 
     getVisibility(key, defaultValue = {}) {
@@ -3110,8 +3256,8 @@ class AuditorManager {
             `;
         } else {
             this.container.innerHTML = `
-                <div class="auditor-card" style="text-align: center; padding: 2rem; color: var(--color-text-muted);" data-animate="fade-up">
-                    <svg viewBox="0 0 24 24" width="64" height="64" style="margin: 0 auto 1rem; opacity: 0.3;" aria-hidden="true"><path fill="currentColor" d="M12 4.5C7 4.5 2.73 7.61 1 11.5 2.73 15.39 7 18.5 12 18.5s9.27-3.11 11-7C21.27 7.61 17 4.5 12 4.5zM12 17c-3.86 0-7-2.34-7-7s3.14-7 7 7-3.14 7-7 7z"/></svg>
+                <div class="auditor-empty" data-animate="fade-up">
+                    <svg viewBox="0 0 24 24" width="64" height="64" style="margin: 0 auto 1rem; opacity: 0.3;" aria-hidden="true"><path fill="currentColor" d="M12 4.5C7 4.5 2.73 7.61 1 11.5 2.73 15.39 7 18.5 12 18.5s9.27-3.11 11-7C21.27 7.61 17 4.5 12 4.5zM12 17c-3.86 0-7-2.34-7-7s3.14-7 7-7 7 3.14 7 7-3.14 7-7 7z"/></svg>
                     <h3>Auditor information not available</h3>
                     <p>Data will be available soon</p>
                 </div>
@@ -3135,7 +3281,7 @@ class VizhuthuhalManager {
         this.render();
         // Listen for storage changes from admin panel (cross-tab sync)
         window.addEventListener('storage', (e) => {
-            if (e.key === 'tdusa-vizhuthuhal') {
+            if (e.key === CONFIG.storage.vizhuthuhal) {
                 this.loadData().then(() => this.render());
             }
         });
@@ -3148,8 +3294,9 @@ class VizhuthuhalManager {
             if (typeof BroadcastChannel !== 'undefined') {
                 const channel = new BroadcastChannel('tdusa-data-sync');
                 channel.onmessage = (event) => {
-                    const { key } = event.data;
-                    if (key === 'vizhuthuhal') {
+                    const msg = event.data || {};
+                    SiteData.applyBroadcast(msg);
+                    if (msg.key === 'vizhuthuhal') {
                         this.loadData().then(() => this.render());
                     }
                 };
@@ -3160,47 +3307,41 @@ class VizhuthuhalManager {
     }
 
     async loadData() {
-        // 1. Check localStorage (admin panel data)
-        const stored = localStorage.getItem('tdusa-vizhuthuhal');
-        if (stored) {
-            try {
-                this.data = JSON.parse(stored);
-                return;
-            } catch {
-                // Invalid data, continue to fallback
-            }
-        }
-
-        // 2. Try API
-        try {
-            const response = await fetch('/data/vizhuthuhal.json');
-            if (response.ok) {
-                this.data = await response.json();
-                return;
-            }
-        } catch {
-            // Network error, continue to fallback
-        }
-
-        // 3. Embedded fallback
-        this.data = this.getEmbeddedData();
+        const data = await SiteData.load('vizhuthuhal', {
+            url: CONFIG.api.vizhuthuhalEndpoint,
+            storageKey: CONFIG.storage.vizhuthuhal,
+            fallback: this.getEmbeddedData()
+        });
+        this.data = (data && typeof data === 'object') ? data : null;
     }
 
     getEmbeddedData() {
-        return {
-            title: 'THIGAZHOZHI',
-            subtitle: 'TDUSA\'s Annual Magazine - A collection of memories, achievements, and student voices',
-            coverImage: 'https://tdusaimages.blob.core.windows.net/eventimgs/book.gif',
-            downloadUrl: 'https://drive.google.com/drive/folders/1M9Naha--CE4kdcpD_5UbjW8R2kJRGe3W?usp=sharing',
-            downloadText: 'GET YOUR E-BOOK HERE'
-        };
+        return CONFIG.defaultData.vizhuthuhal || null;
     }
 
     render() {
-        // The vizhuthuhal section is mostly static HTML in index.html
-        // This manager could be used for dynamic content updates if needed
-        // For now, the HTML in index.html handles the display
-        console.log('VizhuthuhalManager: Section rendered via static HTML');
+        if (!this.container || !this.data) return;
+        const data = this.data;
+
+        const titleEl = this.container.querySelector('.vizhuthuhal-title');
+        if (titleEl && data.title) titleEl.textContent = data.title;
+
+        const subtitleEl = this.container.querySelector('p');
+        if (subtitleEl && data.subtitle) subtitleEl.textContent = data.subtitle;
+
+        const imgEl = this.container.querySelector('.vizhuthuhal-book img');
+        if (imgEl && data.coverImage) {
+            imgEl.src = data.coverImage;
+            imgEl.alt = data.title || 'TDUSA Magazine';
+            imgEl.style.display = '';
+        }
+
+        const linkEl = this.container.querySelector('.vizhuthuhal-link');
+        if (linkEl) {
+            if (data.downloadUrl) linkEl.href = data.downloadUrl;
+            const labelEl = linkEl.querySelector('span');
+            if (labelEl && data.downloadText) labelEl.textContent = data.downloadText;
+        }
     }
 }
 
@@ -3219,7 +3360,7 @@ class EventSlideManager {
         this.render();
         // Listen for storage changes from admin panel (cross-tab sync)
         window.addEventListener('storage', (e) => {
-            if (e.key === 'tdusa-event-slide') {
+            if (e.key === CONFIG.storage.eventSlide) {
                 this.loadData().then(() => this.render());
             }
         });
@@ -3232,8 +3373,9 @@ class EventSlideManager {
             if (typeof BroadcastChannel !== 'undefined') {
                 const channel = new BroadcastChannel('tdusa-data-sync');
                 channel.onmessage = (event) => {
-                    const { key } = event.data;
-                    if (key === 'eventSlide') {
+                    const msg = event.data || {};
+                    SiteData.applyBroadcast(msg);
+                    if (msg.key === 'eventSlide') {
                         this.loadData().then(() => this.render());
                     }
                 };
@@ -3244,40 +3386,16 @@ class EventSlideManager {
     }
 
     async loadData() {
-        // 1. Check localStorage (admin panel data)
-        const stored = localStorage.getItem('tdusa-event-slide');
-        if (stored) {
-            try {
-                this.data = JSON.parse(stored);
-                return;
-            } catch {
-                // Invalid data, continue to fallback
-            }
-        }
-
-        // 2. Try API
-        try {
-            const response = await fetch('/data/event-slide.json');
-            if (response.ok) {
-                this.data = await response.json();
-                return;
-            }
-        } catch {
-            // Network error, continue to fallback
-        }
-
-        // 3. Embedded fallback
-        this.data = this.getEmbeddedData();
+        const data = await SiteData.load('eventSlide', {
+            url: CONFIG.api.eventSlideEndpoint,
+            storageKey: CONFIG.storage.eventSlide,
+            fallback: this.getEmbeddedData()
+        });
+        this.data = (data && typeof data === 'object') ? data : null;
     }
 
     getEmbeddedData() {
-        return {
-            title: 'Upcoming Event',
-            description: 'Stay tuned for our next major event. We\'re planning something exciting for the TDUSA community!',
-            image: '/assets/images/events/event-slide.jpg',
-            ctaText: 'View All Events',
-            ctaLink: '#events'
-        };
+        return CONFIG.defaultData.eventSlide || null;
     }
 
     render() {
@@ -3297,8 +3415,11 @@ class EventSlideManager {
 
                 if (titleEl && eventSlide.title) titleEl.textContent = eventSlide.title;
                 if (descEl && eventSlide.description) descEl.textContent = eventSlide.description;
-                if (linkEl && eventSlide.ctaText) {
-                    linkEl.innerHTML = `<span>${Utils.sanitizeHTML(eventSlide.ctaText)}</span><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M5 12h14M12 5l7 7-7 7"/></svg>`;
+                if (linkEl) {
+                    if (eventSlide.ctaLink) linkEl.href = eventSlide.ctaLink;
+                    if (eventSlide.ctaText) {
+                        linkEl.innerHTML = `<span>${Utils.sanitizeHTML(eventSlide.ctaText)}</span><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M5 12h14M12 5l7 7-7 7"/></svg>`;
+                    }
                 }
             }
 
@@ -3368,8 +3489,7 @@ class ParticlesManager {
 }
 
 // ============================================================================
-// Past Papers Manager (Enhanced with Google Drive CSV via PapaParse)
-// 4 Categories in Grid Layout: Maths & Bio, Commerce, Arts, Technology
+// Past Papers Manager (Static JSON + admin overrides)
 // ============================================================================
 class PastPapersManager {
     constructor() {
@@ -3392,21 +3512,17 @@ class PastPapersManager {
             technology: document.getElementById('tab-technology')
         };
         this.data = {};
-        this.csvCache = new Map();
-        this.loadingStates = new Set();
         this.currentStream = 'maths-bio';
         this.init();
     }
 
     async init() {
         await this.loadData();
-        // Bind tab events
         this.bindTabs();
-        // Render current stream
         this.renderCategory(this.currentStream);
         // Listen for storage changes from admin panel (cross-tab sync)
         window.addEventListener('storage', (e) => {
-            if (e.key === 'tdusa-past-papers') {
+            if (e.key === CONFIG.storage.pastPapers) {
                 this.loadData().then(() => this.renderCategory(this.currentStream));
             }
             if (e.key && e.key.startsWith('tdusa-visibility-')) {
@@ -3429,13 +3545,12 @@ class PastPapersManager {
     switchStream(stream) {
         if (!this.containers[stream]) return;
 
-        // Update tabs
         Object.keys(this.tabs).forEach(s => {
             const tab = this.tabs[s];
             const panel = this.panels[s];
             if (tab) {
                 tab.classList.toggle('active', s === stream);
-                tab.setAttribute('aria-selected', s === stream);
+                tab.setAttribute('aria-selected', String(s === stream));
             }
             if (panel) {
                 panel.hidden = s !== stream;
@@ -3452,7 +3567,9 @@ class PastPapersManager {
             if (typeof BroadcastChannel !== 'undefined') {
                 const channel = new BroadcastChannel('tdusa-data-sync');
                 channel.onmessage = (event) => {
-                    const { key } = event.data;
+                    const msg = event.data || {};
+                    const { key } = msg;
+                    SiteData.applyBroadcast(msg);
                     if (key === 'pastPapers') {
                         this.loadData().then(() => this.renderCategory(this.currentStream));
                     }
@@ -3467,100 +3584,16 @@ class PastPapersManager {
     }
 
     async loadData() {
-        // 1. Check localStorage (admin panel data)
-        const stored = localStorage.getItem('tdusa-past-papers');
-        if (stored) {
-            try {
-                this.data = JSON.parse(stored);
-                return;
-            } catch {
-                // Invalid data, continue to fallback
-            }
-        }
-
-        // 2. Try fetching from Google Drive CSV (TDUSApre style with PapaParse)
-        try {
-            console.log('Fetching past papers from Google Drive CSV...');
-            const categories = Object.keys(this.containers);
-            const fetchedData = {};
-
-            for (const category of categories) {
-                const papers = await this.fetchFromGoogleDrive(category);
-                if (papers.length > 0) {
-                    fetchedData[category] = papers;
-                }
-            }
-
-            // If we got data from Google Drive for any category, use it
-            if (Object.keys(fetchedData).length > 0) {
-                // Merge with embedded data for categories that didn't have Google Drive data
-                const embeddedData = this.getEmbeddedData();
-                for (const category of categories) {
-                    if (!fetchedData[category] && embeddedData[category]) {
-                        fetchedData[category] = embeddedData[category];
-                    }
-                }
-                this.data = fetchedData;
-                return;
-            }
-        } catch (error) {
-            console.warn('Failed to fetch from Google Drive CSV:', error);
-            // Continue to next fallback
-        }
-
-        // 3. Try API
-        try {
-            const response = await fetch(CONFIG.api.pastPapersEndpoint);
-            if (response.ok) {
-                this.data = await response.json();
-                return;
-            }
-        } catch {
-            // Network error, continue to fallback
-        }
-
-        // 4. Embedded fallback
-        this.data = this.getEmbeddedData();
+        const data = await SiteData.load('pastPapers', {
+            url: CONFIG.api.pastPapersEndpoint,
+            storageKey: CONFIG.storage.pastPapers,
+            fallback: this.getEmbeddedData()
+        });
+        this.data = (data && typeof data === 'object' && !Array.isArray(data)) ? data : {};
     }
 
     getEmbeddedData() {
-        // Google Drive folder URLs from the website
-        const driveUrls = {
-            'maths-bio': 'https://drive.google.com/drive/folders/1ne2TmxnNiB7fgSJ_o0kJO3ED_MBiVl1w?usp=drive_link',
-            commerce: 'https://drive.google.com/drive/folders/1N5CwKS5Up-oHfCwzNxlBr_GBHkIN_2f-?usp=sharing',
-            arts: 'https://drive.google.com/drive/folders/1o2X5kIcM_1Xe8bo9s5lD75x7pn_iqH4B?usp=share_link',
-            technology: 'https://drive.google.com/drive/folders/1XJvGB0H_vkoGpLz9yN8aZG0JXTunqVbY?usp=share_link'
-        };
-
-        return {
-            'maths-bio': [
-                { id: 'maths-bio-2025', title: 'TDUSA Pilot Exam - Mathematics 2025', year: '2025', url: driveUrls['maths-bio'], subject: 'Mathematics', driveFolder: true },
-                { id: 'maths-bio-2024', title: 'TDUSA Pilot Exam - Biology 2025', year: '2025', url: driveUrls['maths-bio'], subject: 'Biology', driveFolder: true },
-                { id: 'maths-bio-2023', title: 'TDUSA Pilot Exam - Mathematics 2024', year: '2024', url: driveUrls['maths-bio'], subject: 'Mathematics', driveFolder: true },
-                { id: 'maths-bio-2022', title: 'TDUSA Pilot Exam - Biology 2024', year: '2024', url: driveUrls['maths-bio'], subject: 'Biology', driveFolder: true },
-                { id: 'maths-bio-2021', title: 'TDUSA Pilot Exam - Mathematics 2023', year: '2023', url: driveUrls['maths-bio'], subject: 'Mathematics', driveFolder: true },
-                { id: 'maths-bio-2020', title: 'TDUSA Pilot Exam - Biology 2023', year: '2023', url: driveUrls['maths-bio'], subject: 'Biology', driveFolder: true }
-            ],
-            commerce: [
-                { id: 'commerce-2025', title: 'TDUSA Pilot Exam - Commerce 2025', year: '2025', url: driveUrls.commerce, driveFolder: true },
-                { id: 'commerce-2024', title: 'TDUSA Pilot Exam - Commerce 2024', year: '2024', url: driveUrls.commerce, driveFolder: true },
-                { id: 'commerce-2023', title: 'TDUSA Pilot Exam - Commerce 2023', year: '2023', url: driveUrls.commerce, driveFolder: true },
-                { id: 'commerce-2022', title: 'TDUSA Pilot Exam - Commerce 2022', year: '2022', url: driveUrls.commerce, driveFolder: true }
-            ],
-            arts: [
-                { id: 'arts-2025', title: 'TDUSA Pilot Exam - Arts 2025', year: '2025', url: driveUrls.arts, driveFolder: true },
-                { id: 'arts-2024', title: 'TDUSA Pilot Exam - Arts 2024', year: '2024', url: driveUrls.arts, driveFolder: true },
-                { id: 'arts-2023', title: 'TDUSA Pilot Exam - Arts 2023', year: '2023', url: driveUrls.arts, driveFolder: true }
-            ],
-            technology: [
-                { id: 'tech-2025', title: 'TDUSA Pilot Exam - Bio Technology 2025', year: '2025', url: driveUrls.technology, subject: 'Bio Technology', driveFolder: true },
-                { id: 'tech-2024', title: 'TDUSA Pilot Exam - Engineering Technology 2025', year: '2025', url: driveUrls.technology, subject: 'Engineering Technology', driveFolder: true },
-                { id: 'tech-2023', title: 'TDUSA Pilot Exam - Bio Technology 2024', year: '2024', url: driveUrls.technology, subject: 'Bio Technology', driveFolder: true },
-                { id: 'tech-2022', title: 'TDUSA Pilot Exam - Engineering Technology 2024', year: '2024', url: driveUrls.technology, subject: 'Engineering Technology', driveFolder: true },
-                { id: 'tech-2021', title: 'TDUSA Pilot Exam - Bio Technology 2023', year: '2023', url: driveUrls.technology, subject: 'Bio Technology', driveFolder: true },
-                { id: 'tech-2020', title: 'TDUSA Pilot Exam - Engineering Technology 2023', year: '2023', url: driveUrls.technology, subject: 'Engineering Technology', driveFolder: true }
-            ]
-        };
+        return CONFIG.defaultData.pastPapers || {};
     }
 
     getVisibility(key, defaultValue = {}) {
@@ -3585,105 +3618,6 @@ class PastPapersManager {
         return categories[category] || category;
     }
 
-    // ============================================================================
-    // Google Drive CSV Fetching (TDUSApre style with PapaParse)
-    // ============================================================================
-
-    /**
-     * Fetch and parse CSV from Google Drive
-     * @param {string} category - Category key (bio, maths, commerce, etc.)
-     * @returns {Promise<Array>} Array of paper objects
-     */
-    async fetchFromGoogleDrive(category) {
-        // Check cache first
-        if (this.csvCache.has(category)) {
-            return this.csvCache.get(category);
-        }
-
-        // Check if already loading
-        if (this.loadingStates.has(category)) {
-            // Wait for existing fetch to complete
-            await new Promise(resolve => {
-                const checkInterval = setInterval(() => {
-                    if (!this.loadingStates.has(category)) {
-                        clearInterval(checkInterval);
-                        resolve();
-                    }
-                }, 100);
-            });
-            return this.csvCache.get(category) || [];
-        }
-
-        this.loadingStates.add(category);
-
-        try {
-            // Try to get CSV URL from localStorage (admin configurable)
-            const storedUrls = localStorage.getItem('tdusa-past-papers-csv-urls');
-            let csvUrls = PAST_PAPERS_CSV_URLS;
-
-            if (storedUrls) {
-                try {
-                    csvUrls = { ...PAST_PAPERS_CSV_URLS, ...JSON.parse(storedUrls) };
-                } catch {
-                    // Use defaults
-                }
-            }
-
-            const csvUrl = csvUrls[category];
-            if (!csvUrl) {
-                console.warn(`No CSV URL configured for category: ${category}`);
-                this.loadingStates.delete(category);
-                return [];
-            }
-
-            console.log(`Fetching past papers from Google Drive for ${category}...`);
-
-            const response = await fetch(csvUrl);
-            if (!response.ok) {
-                throw new Error(`HTTP ${response.status}: ${response.statusText}`);
-            }
-
-            const csvText = await response.text();
-            const parsedData = Utils.parseCSV(csvText);
-
-            // Transform CSV data to paper objects
-            const papers = parsedData.map((row, index) => {
-                // Expected CSV columns: id, title, year, url, drive_url, thumbnail
-                return {
-                    id: row.id || `${category}-${row.year || '2025'}-${index}`,
-                    title: row.title || `TDUSA Pilot Exam - ${this.formatCategory(category)} ${row.year || '2025'}`,
-                    year: row.year || '2025',
-                    url: row.url || row.drive_url || row.download_url || '',
-                    thumbnail: row.thumbnail || '',
-                    source: 'google-drive'
-                };
-            }).filter(paper => paper.url); // Only include papers with valid URLs
-
-            // Cache the result
-            this.csvCache.set(category, papers);
-            this.loadingStates.delete(category);
-
-            console.log(`✅ Loaded ${papers.length} past papers from Google Drive for ${category}`);
-            return papers;
-        } catch (error) {
-            console.warn(`Failed to fetch from Google Drive for ${category}:`, error);
-            this.loadingStates.delete(category);
-            return [];
-        }
-    }
-
-    /**
-     * Merge local data with Google Drive data
-     * @param {string} category - Category key
-     * @param {Array} localData - Local/embedded data
-     * @returns {Array} Merged and deduplicated papers
-     */
-    mergeData(category, localData) {
-        // For now, return local data. In production, you could merge with CSV data.
-        // This method is available for future enhancement when CSV URLs are configured.
-        return localData;
-    }
-
     renderCategory(category) {
         const container = this.containers[category];
         if (!container) return;
@@ -3691,7 +3625,6 @@ class PastPapersManager {
         const papers = this.data[category] || [];
         const visibility = this.getVisibility('pastPapers', {});
 
-        // Filter by visibility
         const visiblePapers = papers.filter(paper => visibility[paper.id] !== false);
 
         if (visiblePapers.length === 0) {
@@ -3705,8 +3638,7 @@ class PastPapersManager {
             return;
         }
 
-        // Build TDUSApre-style card carousel HTML
-        // 4 cards with progress bar, circle animation, hover fan-out effect
+        // Build TDUSApre-style card carousel HTML (max 4 cards per category)
         const displayPapers = visiblePapers.slice(0, 4);
         container.innerHTML = displayPapers.map((paper, index) => {
             const isDriveLink = paper.url && paper.url.includes('drive.google.com');
@@ -3726,7 +3658,10 @@ class PastPapersManager {
                             </svg>
                         </div>
                         <span class="past-paper-card-year">${Utils.sanitizeHTML(paper.year)}</span>
-                        ${isDriveLink ? '<span class="past-paper-card-drive-badge"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg></span>' : ''}
+                        <div class="past-paper-card-footer">
+                            ${isDriveLink ? '<span class="past-paper-card-drive-badge"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg></span>' : ''}
+                            <span class="past-paper-card-cta">${isDriveLink ? 'Open in Google Drive' : 'Open resource'}</span>
+                        </div>
                     </a>
                 </article>
             `;
@@ -3734,6 +3669,9 @@ class PastPapersManager {
     }
 }
 
+// ============================================================================
+// Performance Monitor
+// ============================================================================
 class PerformanceMonitor {
     constructor() {
         this.metrics = {};
@@ -4090,7 +4028,14 @@ class TDUSAApp {
         }
     }
 
-    boot() {
+    async boot() {
+        // Load server-side content (Cloudflare KV) and refresh local cache before rendering
+        try {
+            await SiteData.hydrate();
+        } catch (e) {
+            console.warn('Site data hydration failed, using local fallbacks.', e);
+        }
+
         // Core modules
         this.modules.theme = new ThemeManager();
         this.modules.navigation = new NavigationManager();
@@ -4105,6 +4050,10 @@ class TDUSAApp {
         this.modules.content = new ContentManager();
         this.modules.committee = new CommitteeManager();
         this.modules.monitoringCommittee = new MonitoringCommitteeManager();
+        this.modules.patrons = new PatronsManager();
+        this.modules.auditor = new AuditorManager();
+        this.modules.vizhuthuhal = new VizhuthuhalManager();
+        this.modules.eventSlide = new EventSlideManager();
         this.modules.events = new EventsManager();
         this.modules.gallery = new GalleryManager();
         this.modules.pilotExam = new PilotExamManager();
@@ -4155,5 +4104,5 @@ window.TDUSA = {
     modules: app.modules,
     Utils,
     STREAM_CONFIG,
-    PAST_PAPERS_CSV_URLS
+    SiteData
 };

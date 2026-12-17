@@ -17,8 +17,6 @@
 
     <!-- SheetJS for Excel parsing -->
     <script src="https://cdn.sheetjs.com/xlsx-0.20.0/package/dist/xlsx.full.min.js"></script>
-    <!-- Alpine.js for lightweight reactivity (UI optimization) -->
-    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.1/dist/cdn.min.js"></script>
 
     <!-- Main CSS -->
     <link rel="stylesheet" href="/css/styles.css">
@@ -388,7 +386,7 @@
                         <label for="login-email" class="form-label">Email Address</label>
                         <div class="input-wrapper">
                             <svg class="input-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
-                            <input type="email" id="login-email" class="form-input" placeholder="admin@tdusasl.com" autocomplete="email" required aria-describedby="email-hint">
+                            <input type="email" id="login-email" class="form-input" placeholder="Enter your admin email" autocomplete="email" required aria-describedby="email-hint">
                         </div>
                     </div>
 
@@ -741,15 +739,15 @@
             <section class="admin-section" id="committee" role="region" aria-labelledby="committee-title" hidden>
                 <header class="section-header">
                     <div>
-                        <h2 id="committee-title">Executive Committee (12 Fixed Positions)</h2>
-                        <p>Manage the 12 fixed executive committee positions for the current year</p>
+                        <h2 id="committee-title">Executive Committee (13 Positions)</h2>
+                        <p>Manage the executive committee positions for the selected year. Edit a name and click outside to save.</p>
                     </div>
                     <div class="section-header-actions">
                         <label class="current-year-selector">
                             <span>Current Committee Year:</span>
                             <select id="current-committee-year" aria-label="Select current committee year">
+                                <option value="2025" selected>2025</option>
                                 <option value="2026">2026</option>
-                                <option value="2025">2025</option>
                                 <option value="2024">2024</option>
                             </select>
                         </label>
@@ -776,7 +774,7 @@
             <section class="admin-section" id="monitoring-committee" role="region" aria-labelledby="monitoring-committee-title" hidden>
                 <header class="section-header">
                     <h2 id="monitoring-committee-title">Monitoring Committee & Auditor</h2>
-                    <p>Manage the 9 Monitoring Committee members and 1 Auditor (fixed positions)</p>
+                    <p>Manage the 9 Monitoring Committee members and the Auditor</p>
                 </header>
 
                 <div class="table-container">
@@ -874,7 +872,7 @@
                         <p>Drag and drop or click to select an .xlsx or .xls file</p>
                         <input type="file" id="excel-file" accept=".xlsx,.xls" hidden>
                         <button class="btn btn-outline" id="browse-files">Browse Files</button>
-                        <p class="upload-hint">Expected columns: Index Number, Mathematics, Physics, Chemistry, Z-Score, Rank</p>
+                        <p class="upload-hint">Expected columns: IndexNo, Name, stream, subject result columns (A/B/C/S/W/Absent), ZScore, Rank</p>
                     </div>
 
                     <div class="upload-preview" id="upload-preview" hidden>
@@ -884,11 +882,12 @@
                                 <thead>
                                     <tr>
                                         <th>Index Number</th>
-                                        <th>Mathematics</th>
-                                        <th>Physics</th>
-                                        <th>Chemistry</th>
+                                        <th>Name</th>
+                                        <th>Stream</th>
+                                        <th>Results</th>
                                         <th>Z-Score</th>
                                         <th>Rank</th>
+                                        <th>Exam Year</th>
                                     </tr>
                                 </thead>
                                 <tbody id="preview-tbody">
@@ -923,9 +922,9 @@
                                 <tr>
                                     <th><input type="checkbox" id="select-all-results-header" aria-label="Select all"></th>
                                     <th>Index Number</th>
-                                    <th>Mathematics</th>
-                                    <th>Physics</th>
-                                    <th>Chemistry</th>
+                                    <th>Name</th>
+                                    <th>Stream</th>
+                                    <th>Results</th>
                                     <th>Z-Score</th>
                                     <th>Rank</th>
                                     <th>Exam Year</th>
@@ -938,63 +937,27 @@
                         </table>
                     </div>
                 </div>
-            </section
+            </section>
 
             <!-- Settings Section -->
             <section class="admin-section" id="settings" role="region" aria-labelledby="settings-title" hidden>
                 <header class="section-header">
                     <h2 id="settings-title">Settings</h2>
-                    <p>Configure admin panel settings and admin email access</p>
+                    <p>Manage website data stored on the server</p>
                 </header>
 
-                <!-- Admin Emails Management -->
+                <!-- Server-side access info -->
                 <article class="card">
-                    <header class="card-header" id="admin-emails-header">
-                        <h3>Admin Email Access</h3>
-                        <p class="card-subtitle">Manage the 6 authorized admin emails. Only these emails can access the admin panel.</p>
+                    <header class="card-header">
+                        <h3>Admin Access & Password</h3>
+                        <p class="card-subtitle">Authentication is handled securely on the server</p>
                     </header>
                     <div class="card-body">
                         <div class="admin-emails-info">
-                            <strong>Policy:</strong> Maximum 6 admin emails (1 fixed + 5 configurable).
-                            <span class="fixed-email">smayurresh@gmail.com</span> is fixed and cannot be removed.
-                            Five additional emails can be added/edited below.
+                            <strong>Server-managed login:</strong> the admin email and password are configured through the Cloudflare Pages environment variables
+                            (<code>ADMIN_EMAIL</code>, <code>ADMIN_PASSWORD</code> or <code>ADMIN_PASSWORD_HASH</code>, and <code>SESSION_SECRET</code>).
+                            To change your password, update the environment variable in the Cloudflare dashboard (or <code>.dev.vars</code> for local development) and redeploy.
                         </div>
-                        <div class="admin-emails-list" id="admin-emails-list">
-                            <!-- Rendered by JS -->
-                        </div>
-                        <button type="button" class="btn btn-primary" id="add-admin-email-btn" style="margin-top: 1rem;">
-                            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
-                            <span>Add Admin Email</span>
-                        </button>
-                    </div>
-                </article>
-
-                <!-- Credentials Update -->
-                <article class="card">
-                    <header class="card-header">
-                        <h3>Change Password</h3>
-                        <p class="card-subtitle">Update your admin panel password</p>
-                    </header>
-                    <div class="card-body">
-                        <form id="credentials-form" novalidate>
-                            <div class="form-group">
-                                <label for="current-password" class="form-label">Current Password</label>
-                                <input type="password" id="current-password" name="currentPassword" class="form-input" required autocomplete="current-password">
-                            </div>
-                            <div class="form-row">
-                                <div class="form-group">
-                                    <label for="new-password" class="form-label">New Password</label>
-                                    <input type="password" id="new-password" name="newPassword" class="form-input" required minlength="8" autocomplete="new-password">
-                                </div>
-                                <div class="form-group">
-                                    <label for="confirm-password" class="form-label">Confirm New Password</label>
-                                    <input type="password" id="confirm-password" name="confirmPassword" class="form-input" required autocomplete="new-password">
-                                </div>
-                            </div>
-                            <div class="form-actions">
-                                <button type="submit" class="btn btn-primary">Update Password</button>
-                            </div>
-                        </form>
                     </div>
                 </article>
 
@@ -1153,7 +1116,7 @@
                             <div class="form-row">
                                 <div class="form-group">
                                     <label for="event-slide-image" class="form-label">Image URL</label>
-                                    <input type="url" id="event-slide-image" name="image" class="form-input" placeholder="/assets/images/events/event-slide.jpg">
+                                    <input type="url" id="event-slide-image" name="image" class="form-input" placeholder="/assets/images/events/pilot-exam-2025.jpg">
                                     <div class="photo-preview" id="event-slide-preview" style="width: 120px; height: 80px; border-radius: var(--radius-md); background-size: cover; background-position: center;"></div>
                                 </div>
                             </div>
@@ -1315,57 +1278,6 @@
         </div>
     </div>
 
-    <!-- Admin User Modal -->
-    <div class="modal-overlay" id="admin-email-modal" role="dialog" aria-modal="true" aria-labelledby="admin-email-modal-title" hidden>
-        <div class="modal">
-            <header class="modal-header">
-                <h3 class="modal-title" id="admin-email-modal-title">Add Admin User</h3>
-                <button class="modal-close" data-close aria-label="Close modal"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M18 6L6 18M6 6l12 12"/></svg></button>
-            </header>
-            <form class="modal-body" id="admin-email-form" novalidate>
-                <input type="hidden" name="id" id="admin-email-id">
-                <div class="form-group">
-                    <label for="admin-email-name" class="form-label">Full Name *</label>
-                    <input type="text" id="admin-email-name" name="name" class="form-input" required autocomplete="name" placeholder="John Doe">
-                </div>
-                <div class="form-group">
-                    <label for="admin-email-address" class="form-label">Email Address *</label>
-                    <input type="email" id="admin-email-address" name="email" class="form-input" required autocomplete="email" placeholder="admin@tdusasl.com">
-                </div>
-                <div class="form-group">
-                    <label for="admin-email-password" class="form-label">Password *</label>
-                    <div class="input-wrapper">
-                        <svg class="input-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M18 8h-1V7c0-2.76-2.24-5-5-5S7 4.24 7 7v1H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V7c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v1z"/></svg>
-                        <input type="password" id="admin-email-password" name="password" class="form-input" autocomplete="new-password" placeholder="Enter password (min 8 chars)">
-                        <button type="button" class="toggle-password" aria-label="Show password" aria-pressed="false">
-                            <svg class="icon-eye" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 4.5C7 4.5 2.73 7.61 1 11.5 2.73 15.39 7 18.5 12 18.5s9.27-3.11 11-7C21.27 7.61 17 4.5 12 4.5zM12 17c-3.86 0-7-2.34-7-7s3.14-7 7-7 7 2.34 7 7-3.14 7-7 7z"/></svg>
-                            <svg class="icon-eye-off" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" style="display:none;"><path fill="currentColor" d="M12 7c2.76 0 5 2.24 5 5 0 .65-.13 1.26-.36 1.83l2.92 2.92c1.51-1.26 2.7-2.89 3.43-4.75-1.73-4.39-6-7.5-11-7.5-1.4 0-2.74.25-3.98.7l2.16 2.16C10.74 7.13 11.35 7 12 7zM2 4.27l2.28 2.28.46.46C3.08 8.3 1.78 10.02 1 11.5 2.73 15.39 7 18.5 12 18.5c.48 0 .96-.04 1.41-.12l1.61 1.61c-.67.33-1.34.53-2.02.53C7 22 2.73 18.89 1 15 1.78 16.48 3.08 18.2 4.56 19.68l.45.45L19.73 22 21 20.73 4.27 4 3 2.73 2 4.27zM7.53 9.8l1.55 1.55c-.05.21-.08.43-.08.65 0 1.66 1.34 3 3 3 .22 0 .44-.03.65-.08l1.55 1.55c-.67.33-1.34.53-2.02.53-4.39 0-8.67-3.11-10-7.5l1.96 1.96C7.1 9.63 7.29 9.71 7.53 9.8zM18 16.08l1.55 1.55c.05.21.08.43.08.65 0 1.66-1.34 3-3 3-.22 0-.44-.03-.65-.08l-1.55-1.55c.67-.33 1.34-.53 2.02-.53 4.39 0 8.67 3.11 10 7.5l-1.96-1.96c-.33-.15-.67-.17-1-.17-1.4 0-2.74-.25-3.98-.7l-1.96 1.96c.33-.15.67-.17 1-.17 1.4 0 2.74.25 3.98.7l1.96-1.96z"/></svg>
-                        </button>
-                    </div>
-                    <p class="form-helper" id="admin-email-helper">Password must be at least 8 characters.</p>
-                </div>
-                <div class="form-group">
-                    <label for="admin-email-role" class="form-label">Role</label>
-                    <select id="admin-email-role" name="role" class="form-input">
-                        <option value="admin">Admin</option>
-                        <option value="superadmin">Super Admin</option>
-                    </select>
-                </div>
-                <div class="form-group">
-                    <label class="checkbox-wrapper">
-                        <input type="checkbox" id="admin-email-active" name="active" checked>
-                        <span class="checkmark"></span>
-                        Active
-                    </label>
-                </div>
-            </form>
-            <footer class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-close>Cancel</button>
-                <button type="submit" form="admin-email-form" class="btn btn-primary" id="save-admin-email-btn">Add User</button>
-            </footer>
-        </div>
-    </div>
-
     <!-- Patron Modal -->
     <div class="modal-overlay" id="patron-modal" role="dialog" aria-modal="true" aria-labelledby="patron-modal-title" hidden>
         <div class="modal">
@@ -1386,7 +1298,7 @@
                 <div class="form-group">
                     <label for="patron-photo" class="form-label">Photo URL</label>
                     <div class="photo-upload">
-                        <input type="url" id="patron-photo" name="photo" class="form-input" placeholder="/assets/images/patrons/placeholder.svg" value="/assets/images/patrons/placeholder.svg">
+                        <input type="url" id="patron-photo" name="photo" class="form-input" placeholder="/assets/images/patron/placeholder.svg" value="/assets/images/patron/placeholder.svg">
                         <div class="photo-preview" id="patron-preview" style="width: 80px; height: 80px; border-radius: 50%; background-size: cover; background-position: center;"></div>
                     </div>
                 </div>
