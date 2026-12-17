@@ -1669,6 +1669,259 @@
             backdrop-filter: none !important;
         }
         .orb { will-change: transform; }
+
+        /* --- Quick access, results and past papers helpers --- */
+        .mobile-quick-nav { display: none; }
+        .optional { font-weight: 400; font-size: 0.8125rem; color: var(--color-text-muted); }
+        .pilot-exam-cta-row { display: none; }
+        .pilot-exam-cta-row .btn { display: inline-flex; align-items: center; gap: 0.5rem; }
+        .timeline-read-more { display: none; }
+        .timeline-description-wrap { min-width: 0; }
+        .past-papers-quick { display: none; }
+
+        /* --- Phone refinements (mobile only; tablet and desktop unchanged) --- */
+        @media (max-width: 600px) {
+            /* Mobile quick access */
+            .mobile-quick-nav {
+                display: grid;
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+                gap: 0.5rem;
+                max-width: var(--container-max);
+                margin: 0 auto;
+                padding: 0.85rem var(--container-padding) 0.25rem;
+            }
+            .mobile-quick-link {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 0.3rem;
+                padding: 0.6rem 0.2rem;
+                font-size: 0.7rem;
+                font-weight: 600;
+                line-height: 1.15;
+                text-align: center;
+                color: var(--color-text);
+                background: var(--color-bg-card);
+                border: 1px solid var(--color-border);
+                border-radius: var(--radius-lg);
+                transition: all var(--transition-fast);
+            }
+            .mobile-quick-link svg { flex-shrink: 0; color: var(--color-primary); }
+            .mobile-quick-link:active { transform: scale(0.97); border-color: var(--color-primary); }
+
+            /* Results: compact card */
+            .pilot-exam .section-header { margin-bottom: 1.25rem; }
+            .pilot-exam .section-description { font-size: 0.875rem; line-height: 1.5; }
+            .pilot-exam-card { padding: 1.25rem 1rem; border-radius: var(--radius-lg); }
+            .pilot-exam-header { margin-bottom: 1.1rem; }
+            .pilot-exam-icon { width: 56px; height: 56px; margin-bottom: 0.7rem; border-radius: var(--radius-lg); }
+            .pilot-exam-icon svg { width: 28px; height: 28px; }
+            .pilot-exam-header h3 { font-size: 1.2rem; }
+            .pilot-exam-header p { font-size: 0.82rem; }
+            .pilot-exam-form { margin-bottom: 1.25rem; }
+            .pilot-exam-form .form-row { gap: 0; }
+            .pilot-exam-form .form-group { margin-bottom: 0.85rem; }
+            .form-group label { font-size: 0.82rem; margin-bottom: 0.35rem; }
+            .form-group input, .form-group select, .form-group textarea { padding: 0.7rem 0.8rem; font-size: 0.9rem; }
+            .pilot-exam-info { padding-top: 1.1rem; }
+            .pilot-exam-info h4 { font-size: 0.95rem; margin-bottom: 0.6rem; }
+            .pilot-exam-info li { font-size: 0.8rem; line-height: 1.45; margin-bottom: 0.3rem; }
+            .pilot-exam-folder-note { padding: 0.85rem 0.9rem; gap: 0.5rem; margin-top: 1rem; }
+            .pilot-exam-folder-note p { font-size: 0.8rem; line-height: 1.45; }
+            .pilot-exam-folder-note svg { width: 16px; height: 16px; }
+            .pilot-exam-cta-row { display: flex; justify-content: center; margin-top: 1rem; }
+            .pilot-exam-cta-row .btn { width: 100%; justify-content: center; padding: 0.75rem 1rem; font-size: 0.875rem; }
+            .result-grid, .modal-result-grid { gap: 0.5rem; }
+            .result-item { padding: 0.7rem 0.5rem; border-radius: var(--radius-md); }
+            .result-label { font-size: 0.62rem; margin-bottom: 0.25rem; }
+            .result-value { font-size: 1.35rem; }
+            .result-actions, .modal-result-actions { flex-wrap: wrap; gap: 0.5rem; }
+            .result-actions .btn, .modal-result-actions .btn { flex: 1 1 auto; padding: 0.65rem 0.85rem; font-size: 0.82rem; }
+            .result-header { padding-bottom: 0.8rem; margin-bottom: 0.8rem; }
+            .result-header h4 { font-size: 1.05rem; }
+            .modal-content { border-radius: var(--radius-lg); }
+            .modal-header { padding: 0.9rem 1rem; }
+            .modal-body { padding: 1rem; }
+
+            /* Events: compact timeline feed with expandable descriptions */
+            .events-timeline .section-header { margin-bottom: 1.25rem; }
+            .events-timeline .section-description { font-size: 0.875rem; line-height: 1.5; }
+            .timeline-founding { margin-bottom: 1.25rem; padding: 1.1rem 0.9rem; border-radius: var(--radius-lg); }
+            .timeline-founding-icon { width: 46px; height: 46px; margin-bottom: 0.5rem; }
+            .timeline-founding-icon svg { width: 22px; height: 22px; }
+            .timeline-founding-year { font-size: 2rem; margin-bottom: 0.15rem; }
+            .timeline-founding-title { font-size: 1rem; margin-bottom: 0.3rem; }
+            .timeline-founding-description { font-size: 0.8rem; line-height: 1.5; }
+            .timeline { padding: 0.35rem 0 0.25rem; }
+            .timeline::before { left: 10px; width: 3px; }
+            .timeline-item,
+            .timeline-item:nth-child(odd),
+            .timeline-item:nth-child(even) {
+                flex-direction: column !important;
+                margin-bottom: 0.85rem;
+                padding-left: 28px !important;
+                padding-right: 0 !important;
+                text-align: left !important;
+            }
+            .timeline-marker {
+                left: 10px !important;
+                top: 0.85rem;
+                width: 14px;
+                height: 14px;
+                border-width: 3px;
+                box-shadow: 0 0 0 2px var(--color-bg);
+                transform: translateX(-50%) !important;
+            }
+            .timeline-year { display: none; }
+            .timeline-content,
+            .timeline-item:nth-child(odd) .timeline-content,
+            .timeline-item:nth-child(even) .timeline-content {
+                width: 100%;
+                max-width: none;
+                margin: 0;
+                padding: 0.8rem 0.85rem;
+                text-align: left;
+                border-radius: var(--radius-lg);
+            }
+            .timeline-content.has-image {
+                display: grid;
+                grid-template-columns: 76px minmax(0, 1fr);
+                column-gap: 0.7rem;
+                align-items: start;
+            }
+            .timeline-image {
+                grid-column: 1;
+                grid-row: 1 / span 3;
+                width: 76px;
+                aspect-ratio: 1;
+                margin: 0;
+                border-radius: var(--radius-md);
+            }
+            .timeline-content.has-image .timeline-header,
+            .timeline-content.has-image .timeline-date,
+            .timeline-content.has-image .timeline-description-wrap { grid-column: 2; }
+            .timeline-header { flex-wrap: wrap; align-items: flex-start; gap: 0.3rem; margin-bottom: 0.3rem; }
+            .timeline-title { font-size: 0.92rem; line-height: 1.25; }
+            .timeline-category { padding: 0.12rem 0.45rem; font-size: 0.55rem; }
+            .timeline-date { margin-bottom: 0.3rem; font-size: 0.68rem; }
+            .timeline-description { font-size: 0.76rem; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+            .timeline-content.expanded .timeline-description { display: block; -webkit-line-clamp: unset; overflow: visible; }
+            .timeline-read-more {
+                display: inline-flex;
+                align-items: center;
+                margin-top: 0.25rem;
+                padding: 0;
+                font-size: 0.72rem;
+                font-weight: 600;
+                color: var(--color-primary);
+                background: none;
+                border: 0;
+                cursor: pointer;
+            }
+            .timeline-scroll-indicator { padding: 0.75rem; font-size: 0.75rem; }
+
+            /* Photo gallery: compact 3-column thumbnail grid */
+            .gallery-section { margin-top: 2rem; padding-top: 1.5rem; }
+            .gallery-section > h3 { font-size: 1.15rem !important; margin-bottom: 0.9rem !important; }
+            .gallery-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.35rem; }
+            .gallery-item { aspect-ratio: 1 / 1; border-radius: var(--radius-md); }
+            .gallery-overlay { display: none; }
+
+            /* Structure: compact stats + two-column people cards */
+            .structureContainer { margin-top: 0.25rem; }
+            .structure-section { margin-top: 2rem; }
+            .structure-header { margin-bottom: 1rem; padding-bottom: 0.5rem; font-size: 1.2rem; }
+            .structure-header::after { width: 44px; height: 3px; }
+            .structure-year { font-size: 0.72rem; padding: 0.15rem 0.5rem; margin-left: 0.35rem; }
+            .structure-card-wrapper {
+                flex-direction: row;
+                flex-wrap: nowrap;
+                align-items: stretch;
+                gap: 0.45rem;
+                margin-bottom: 1.5rem;
+            }
+            .structure-stat-card {
+                flex: 1 1 0;
+                width: auto;
+                min-width: 0;
+                max-width: none;
+                min-height: 0;
+                border-width: 1.5px;
+                border-radius: var(--radius-lg);
+            }
+            .structure-stat-inner { padding: 0.7rem 0.25rem; border-radius: calc(var(--radius-lg) - 1.5px); }
+            .stat-icon-wrapper { width: 34px; height: 34px; margin-bottom: 0.35rem; }
+            .stat-icon-wrapper svg { width: 17px; height: 17px; }
+            .structure-stat-card .stat-value { font-size: 1.35rem; }
+            .structure-stat-card .stat-label { font-size: 0.55rem; letter-spacing: 0.04em; }
+            .committee-tabs { gap: 0.35rem; margin-bottom: 1rem !important; }
+            .committee-tab { padding: 0.45rem 0.95rem; font-size: 0.8rem; }
+            .committee-grid,
+            .committee-panels .committee-grid,
+            .monitoring-committee-section .committee-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 0.6rem;
+                align-items: stretch;
+            }
+            .committee-grid .committee-member,
+            .patron-card { padding: 0.85rem 0.5rem; border-radius: var(--radius-lg); }
+            .committee-panels .committee-grid .committee-member { order: 3; }
+            .committee-panels .committee-grid .committee-member[data-position-id="president"] { order: 1; }
+            .committee-panels .committee-grid .committee-member[data-position-id="vice-president"] { order: 2; }
+            .committee-grid .member-avatar,
+            .patron-avatar { width: 62px; height: 62px; margin-bottom: 0.55rem; }
+            .committee-grid .avatar span,
+            .patron-card .avatar span { font-size: 1.15rem; }
+            .committee-grid .member-name,
+            .patron-name { font-size: 0.85rem; line-height: 1.25; margin-bottom: 0.15rem; overflow-wrap: anywhere; }
+            .committee-grid .member-role,
+            .patron-position { font-size: 0.7rem; line-height: 1.3; color: var(--color-primary); }
+            .type-badge { margin-top: 0.3rem; padding: 0.14rem 0.45rem; font-size: 0.52rem; letter-spacing: 0.03em; }
+            .patrons-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; }
+            .auditor-card { max-width: none; padding: 0.85rem 1rem; gap: 0.8rem; border-radius: var(--radius-lg); }
+            .auditor-avatar { width: 60px; height: 60px; }
+            .auditor-name { font-size: 1rem; }
+            .auditor-role { font-size: 0.78rem; }
+            .committee-empty { padding: 1.5rem 0.75rem; }
+
+            /* Past papers: direct one-tap folder list instead of tabs */
+            .past-papers-tabs, .past-papers-panels { display: none; }
+            .past-papers-quick { display: flex; flex-direction: column; gap: 0.9rem; }
+            .pp-quick-group { display: flex; flex-direction: column; gap: 0.4rem; }
+            .pp-quick-category { margin: 0; font-family: var(--font-heading); font-size: 0.9rem; font-weight: 700; color: var(--color-text); }
+            .pp-quick-list { display: flex; flex-direction: column; gap: 0.4rem; }
+            .pp-quick-card {
+                display: flex;
+                align-items: center;
+                gap: 0.65rem;
+                padding: 0.7rem 0.8rem;
+                color: var(--color-text);
+                background: var(--color-bg-card);
+                border: 1px solid var(--color-border);
+                border-radius: var(--radius-lg);
+                transition: all var(--transition-fast);
+            }
+            .pp-quick-card:active { transform: scale(0.99); border-color: var(--color-primary); }
+            .pp-quick-icon {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                flex-shrink: 0;
+                width: 38px;
+                height: 38px;
+                color: var(--color-primary);
+                background: rgba(5, 83, 241, 0.1);
+                border-radius: var(--radius-md);
+            }
+            .pp-quick-text { display: flex; flex-direction: column; flex: 1 1 auto; min-width: 0; }
+            .pp-quick-text strong { font-size: 0.86rem; font-weight: 600; line-height: 1.25; }
+            .pp-quick-text small { margin-top: 0.1rem; font-size: 0.68rem; color: var(--color-text-muted); }
+            .pp-quick-open { display: inline-flex; align-items: center; gap: 0.1rem; flex-shrink: 0; font-size: 0.7rem; font-weight: 600; color: var(--color-primary); }
+            .past-papers-quick-empty { padding: 1.5rem 1rem; text-align: center; font-size: 0.85rem; color: var(--color-text-muted); }
+            .papers-note { padding: 0.9rem; margin-top: 1.1rem; }
+            .papers-note p { font-size: 0.8rem; line-height: 1.45; }
+        }
     </style>
     <!-- Inline theme initialization to prevent FOUC -->
     <script>
@@ -1734,6 +1987,26 @@
             <div class="hero-scroll" data-animate="fade-up" data-delay="800" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><path fill="currentColor" d="M7.41 15.41L12 10.83l4.59 4.58L18 14l-6-6-6 6z"/></svg></div>
         </section>
 
+        <!-- Mobile Quick Access (shown on phones only) -->
+        <nav class="mobile-quick-nav" aria-label="Quick access">
+            <a href="#pilot-exam" class="mobile-quick-link">
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline fill="none" stroke="currentColor" stroke-width="2" points="14 2 14 8 20 8"/><path fill="none" stroke="currentColor" stroke-width="2" d="M9 14l2 2 4-4"/></svg>
+                <span>Results</span>
+            </a>
+            <a href="#past-papers" class="mobile-quick-link">
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M10 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-8l-2-2z"/></svg>
+                <span>Past Papers</span>
+            </a>
+            <a href="#events" class="mobile-quick-link">
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11z"/></svg>
+                <span>Events</span>
+            </a>
+            <a href="#structure" class="mobile-quick-link">
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path fill="none" stroke="currentColor" stroke-width="2" d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                <span>Committee</span>
+            </a>
+        </nav>
+
         <!-- About Section -->
         <section id="about" class="section about" aria-labelledby="about-title">
             <div class="container"><div class="section-header" data-animate="fade-up"><span class="section-tag">Who We Are</span><h2 id="about-title" class="section-title">Empowering Trincomalee's<br>University Students</h2><p class="section-description">TDUSA is a non-profit organization dedicated to uniting and empowering university students from Trincomalee District, Sri Lanka. Since our establishment, we have been bridging gaps and creating opportunities for students across the district.</p></div>
@@ -1742,11 +2015,14 @@
 
         <!-- Pilot Exam Results Section -->
         <section id="pilot-exam" class="section pilot-exam" aria-labelledby="pilot-title">
-            <div class="container"><div class="section-header" data-animate="fade-up"><span class="section-tag">Results</span><h2 id="pilot-title" class="section-title">TDUSA Pilot Exam Results</h2><p class="section-description">Check your pilot exam results by selecting your stream and entering your index number. Results include subject grades, Z-Score, and District Rank.</p></div>
-                <div class="pilot-exam-card" data-animate="fade-up" data-delay="100"><div class="pilot-exam-header"><div class="pilot-exam-icon"><svg viewBox="0 0 24 24" width="48" height="48" aria-hidden="true"><path fill="currentColor" d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline fill="none" stroke="currentColor" stroke-width="2" points="14 2 14 8 20 8"/><line fill="none" stroke="currentColor" stroke-width="2" x1="16" y1="13" x2="8" y2="13"/><line fill="none" stroke="currentColor" stroke-width="2" x1="16" y1="17" x2="8" y2="17"/><polyline fill="none" stroke="currentColor" stroke-width="2" points="10 9 9 9 8 9"/></svg></div><h3>TDUSA Pilot Exam <span data-pilot-exam-year>2025</span></h3><p>Select your stream and enter your index number to view your results</p></div><form class="pilot-exam-form" id="pilot-exam-form" novalidate><div class="form-row"><div class="form-group"><label for="exam-stream">Stream <span class="required" aria-hidden="true">*</span></label><select id="exam-stream" name="examStream" required><option value="">Select your stream</option><option value="Bio">Biology</option><option value="Maths">Physical Science</option><option value="Commerce">Commerce</option><option value="BioTechnology">Bio Technology</option><option value="ETechnology">Engineering Technology</option><option value="Arts">Arts</option></select><span class="form-error" aria-live="polite"></span></div><div class="form-group"><label for="index-number">Index Number <span class="required" aria-hidden="true">*</span></label><input type="text" id="index-number" name="indexNumber" required inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" placeholder="Enter your index number (e.g., 24602)"><span class="form-error" aria-live="polite"></span></div></div><button type="submit" class="btn btn-primary btn-lg btn-full" id="check-results-submit"><span>Check Results</span><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M9 11l3 3L22 4"/></svg></button></form><div class="pilot-exam-result" id="pilot-exam-result" hidden></div><div class="pilot-exam-info"><h4>About TDUSA Pilot Exams</h4><ul><li>Conducted annually for A/L students in Trincomalee District</li><li>Covers streams: Biology, Physical Science, Commerce, Bio Technology, Engineering Technology, Arts</li><li>Results include subject grades, Z-Score calculation, and district ranking</li><li>Helps students gauge their preparation for final exams</li><li>Free for all TDUSA members</li></ul></div>
+            <div class="container"><div class="section-header" data-animate="fade-up"><span class="section-tag">Results</span><h2 id="pilot-title" class="section-title">TDUSA Pilot Exam Results</h2><p class="section-description">Enter your index number to check your pilot exam result — your stream is detected automatically. Results include subject grades, Z-Score, and District Rank.</p></div>
+                <div class="pilot-exam-card" data-animate="fade-up" data-delay="100"><div class="pilot-exam-header"><div class="pilot-exam-icon"><svg viewBox="0 0 24 24" width="48" height="48" aria-hidden="true"><path fill="currentColor" d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline fill="none" stroke="currentColor" stroke-width="2" points="14 2 14 8 20 8"/><line fill="none" stroke="currentColor" stroke-width="2" x1="16" y1="13" x2="8" y2="13"/><line fill="none" stroke="currentColor" stroke-width="2" x1="16" y1="17" x2="8" y2="17"/><polyline fill="none" stroke="currentColor" stroke-width="2" points="10 9 9 9 8 9"/></svg></div><h3>TDUSA Pilot Exam <span data-pilot-exam-year>2025</span></h3><p>Enter your index number to view your result — your stream is detected automatically</p></div><form class="pilot-exam-form" id="pilot-exam-form" novalidate><div class="form-row"><div class="form-group"><label for="index-number">Index Number <span class="required" aria-hidden="true">*</span></label><input type="text" id="index-number" name="indexNumber" required inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" placeholder="Enter your index number (e.g., 24602)"><span class="form-error" aria-live="polite"></span></div><div class="form-group"><label for="exam-stream">Stream <span class="optional">(optional)</span></label><select id="exam-stream" name="examStream"><option value="">Auto-detect from index number</option><option value="Bio">Biology</option><option value="Maths">Physical Science</option><option value="Commerce">Commerce</option><option value="BioTechnology">Bio Technology</option><option value="ETechnology">Engineering Technology</option><option value="Arts">Arts</option></select><span class="form-error" aria-live="polite"></span></div></div><button type="submit" class="btn btn-primary btn-lg btn-full" id="check-results-submit"><span>Check Results</span><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M9 11l3 3L22 4"/></svg></button></form><div class="pilot-exam-result" id="pilot-exam-result" hidden></div><div class="pilot-exam-info"><h4>About TDUSA Pilot Exams</h4><ul><li>Conducted annually for A/L students in Trincomalee District</li><li>Covers streams: Biology, Physical Science, Commerce, Bio Technology, Engineering Technology, Arts</li><li>Results include subject grades, Z-Score calculation, and district ranking</li><li>Helps students gauge their preparation for final exams</li><li>Free for all TDUSA members</li></ul></div>
                 <div class="pilot-exam-folder-note" data-animate="fade-up" data-delay="200">
                     <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline fill="none" stroke="currentColor" stroke-width="2" points="14 2 14 8 20 8"/></svg>
-                    <p><strong>Pilot Exam Past Papers Folders:</strong> Add past papers to the respective Google Drive folders in the <a href="#past-papers">Past Papers section</a> above — each category (Maths &amp; Bio, Commerce, Arts, Technology) has its own dedicated folder.</p>
+                    <p><strong>Past Papers:</strong> Past papers are organised by stream (Maths &amp; Bio, Commerce, Arts, Technology) in the <a href="#past-papers">Past Papers section</a> below.</p>
+                </div>
+                <div class="pilot-exam-cta-row" data-animate="fade-up">
+                    <a href="#past-papers" class="btn btn-outline"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M10 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-8l-2-2z"/></svg><span>Browse Past Papers</span></a>
                 </div></div></div>
         </section>
 
@@ -1765,13 +2041,18 @@
                     <div class="stream-selector-form" id="stream-selector-form" hidden>
                         <div class="modal-result-header">
                             <h4>TDUSA Pilot Exam Results</h4>
-                            <p>Select your stream and enter your index number to view results</p>
+                            <p>Enter your index number to view your result — your stream is detected automatically</p>
                         </div>
                         <form id="modal-stream-form" novalidate>
                             <div class="form-group">
-                                <label for="modal-exam-stream">Stream <span class="required" aria-hidden="true">*</span></label>
-                                <select id="modal-exam-stream" name="examStream" required>
-                                    <option value="">Select your stream</option>
+                                <label for="modal-index-number">Index Number <span class="required" aria-hidden="true">*</span></label>
+                                <input type="text" id="modal-index-number" name="indexNumber" required inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" placeholder="Enter your index number (e.g., 24602)">
+                                <span class="form-error" aria-live="polite"></span>
+                            </div>
+                            <div class="form-group">
+                                <label for="modal-exam-stream">Stream <span class="optional">(optional)</span></label>
+                                <select id="modal-exam-stream" name="examStream">
+                                    <option value="">Auto-detect from index number</option>
                                     <option value="Bio">Biology</option>
                                     <option value="Maths">Physical Science</option>
                                     <option value="Commerce">Commerce</option>
@@ -1779,11 +2060,6 @@
                                     <option value="ETechnology">Engineering Technology</option>
                                     <option value="Arts">Arts</option>
                                 </select>
-                                <span class="form-error" aria-live="polite"></span>
-                            </div>
-                            <div class="form-group">
-                                <label for="modal-index-number">Index Number <span class="required" aria-hidden="true">*</span></label>
-                                <input type="text" id="modal-index-number" name="indexNumber" required inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" placeholder="Enter your index number (e.g., 24602)">
                                 <span class="form-error" aria-live="polite"></span>
                             </div>
                             <button type="submit" class="btn btn-primary btn-lg btn-full"><span>Check Results</span><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M9 11l3 3L22 4"/></svg></button>
@@ -1898,6 +2174,9 @@
                     <h2 id="past-papers-title" class="section-title">Past Papers &amp; Explanations</h2>
                     <p class="section-description">Access past pilot exam papers and detailed explanations for all streams. Practice with real exam questions to boost your preparation.</p>
                 </div>
+
+                <!-- Mobile direct links (one tap per folder) -->
+                <div class="past-papers-quick" data-past-papers-quick aria-label="Past paper folders"></div>
 
                 <!-- Stream Tabs -->
                 <div class="past-papers-tabs" role="tablist" aria-label="Past papers categories" data-animate="fade-up" data-delay="100">

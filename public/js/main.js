@@ -1359,7 +1359,7 @@ class CommitteeManager {
             const initial = member.name ? member.name.charAt(0).toUpperCase() : '?';
 
             return `
-            <article class="committee-member" data-animate="fade-up" style="--reveal-delay: ${Math.min(index, 10) * 60}ms">
+            <article class="committee-member" data-position-id="${Utils.sanitizeHTML(String(member.positionId || member.id || ''))}" data-animate="fade-up" style="--reveal-delay: ${Math.min(index, 10) * 60}ms">
                 <div class="member-avatar avatar avatar-lg avatar-ring">
                     <img src="${photoUrl}"
                          alt="${Utils.sanitizeHTML(member.name)}"
@@ -1538,7 +1538,7 @@ class MonitoringCommitteeManager {
             const initial = member.name ? member.name.charAt(0).toUpperCase() : '?';
 
             return `
-                <article class="committee-member" data-animate="fade-up" style="--reveal-delay: ${Math.min(index, 10) * 60}ms">
+                <article class="committee-member" data-position-id="${Utils.sanitizeHTML(String(member.positionId || member.id || ''))}" data-animate="fade-up" style="--reveal-delay: ${Math.min(index, 10) * 60}ms">
                     <div class="member-avatar avatar avatar-lg avatar-ring">
                         <img src="${photoUrl}"
                              alt="${Utils.sanitizeHTML(member.name || 'Vacant')}"
@@ -1581,6 +1581,16 @@ class EventsManager {
         await this.loadData();
         this.render();
         this.setupScrollAnimation();
+        // Mobile "Read more" toggle for long event descriptions
+        this.container?.addEventListener('click', (e) => {
+            const btn = e.target.closest('.timeline-read-more');
+            if (!btn) return;
+            const content = btn.closest('.timeline-content');
+            if (!content) return;
+            const expanded = content.classList.toggle('expanded');
+            btn.setAttribute('aria-expanded', String(expanded));
+            btn.textContent = expanded ? 'Read less' : 'Read more';
+        });
         // Listen for storage changes from admin panel (cross-tab sync)
         window.addEventListener('storage', (e) => {
             if (e.key === 'tdusa-events') {
@@ -1657,6 +1667,8 @@ class EventsManager {
             const year = new Date(event.date).getFullYear();
             const hasImage = event.image && event.image.trim() !== '';
             const imageClass = hasImage ? 'has-image' : '';
+            const descriptionText = String(event.description || '');
+            const isLongDescription = descriptionText.length > 110;
 
             html += `
                 <article class="timeline-item" role="listitem" style="animation-delay: ${index * 150}ms" data-animate="fade-up">
@@ -1679,7 +1691,10 @@ class EventsManager {
                             <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11z"/></svg>
                             ${Utils.formatDate(event.date)}
                         </div>
-                        <p class="timeline-description">${Utils.sanitizeHTML(event.description)}</p>
+                        <div class="timeline-description-wrap">
+                            <p class="timeline-description">${Utils.sanitizeHTML(descriptionText)}</p>
+                            ${isLongDescription ? '<button type="button" class="timeline-read-more" aria-expanded="false">Read more</button>' : ''}
+                        </div>
                     </div>
                 </article>
             `;
@@ -2382,20 +2397,20 @@ class PilotExamManager {
             <div class="stream-selector-form" id="stream-selector-form">
                 <div class="modal-result-header">
                     <h4>TDUSA Pilot Exam ${Utils.sanitizeHTML(examYear)}</h4>
-                    <p>Select your stream and enter your index number to view results</p>
+                    <p>Enter your index number to view your result — your stream is detected automatically</p>
                 </div>
                 <form id="modal-stream-form" novalidate>
                     <div class="form-group">
-                        <label for="modal-exam-stream">Stream <span class="required" aria-hidden="true">*</span></label>
-                        <select id="modal-exam-stream" name="examStream" required>
-                            <option value="">Select your stream</option>
-                            ${streamOptions}
-                        </select>
+                        <label for="modal-index-number">Index Number <span class="required" aria-hidden="true">*</span></label>
+                        <input type="text" id="modal-index-number" name="indexNumber" required inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" placeholder="Enter your index number (e.g., 24602)">
                         <span class="form-error" aria-live="polite"></span>
                     </div>
                     <div class="form-group">
-                        <label for="modal-index-number">Index Number <span class="required" aria-hidden="true">*</span></label>
-                        <input type="text" id="modal-index-number" name="indexNumber" required inputmode="numeric" pattern="[0-9]*" autocomplete="one-time-code" placeholder="Enter your index number (e.g., 24602)">
+                        <label for="modal-exam-stream">Stream <span class="optional">(optional)</span></label>
+                        <select id="modal-exam-stream" name="examStream">
+                            <option value="">Auto-detect from index number</option>
+                            ${streamOptions}
+                        </select>
                         <span class="form-error" aria-live="polite"></span>
                     </div>
                     <button type="submit" class="btn btn-primary btn-lg btn-full"><span>Check Results</span><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M9 11l3 3L22 4"/></svg></button>
@@ -2421,7 +2436,7 @@ class PilotExamManager {
         document.body.style.overflow = 'hidden';
 
         setTimeout(() => {
-            this.modalBody.querySelector('#modal-exam-stream')?.focus();
+            this.modalBody.querySelector('#modal-index-number')?.focus();
         }, 100);
     }
 
@@ -2432,13 +2447,9 @@ class PilotExamManager {
         const streamSelect = form.querySelector('#modal-exam-stream');
         const indexInput = form.querySelector('#modal-index-number');
 
-        const stream = streamSelect?.value;
+        const stream = streamSelect?.value || '';
         const indexNumber = indexInput?.value?.trim();
 
-        if (!stream) {
-            this.showError(streamSelect, 'Please select your stream');
-            return;
-        }
         if (!indexNumber) {
             this.showError(indexInput, 'Please enter your index number');
             return;
@@ -2514,12 +2525,8 @@ class PilotExamManager {
         e.preventDefault();
 
         const indexNumber = this.indexInput?.value?.trim();
-        const stream = this.streamSelect?.value || this.currentStream;
+        const stream = this.streamSelect?.value || '';
 
-        if (!stream) {
-            this.showError(this.streamSelect, 'Please select your stream');
-            return;
-        }
         if (!indexNumber) {
             this.showError(this.indexInput, 'Please enter your index number');
             return;
@@ -2552,7 +2559,9 @@ class PilotExamManager {
             }
 
             if (result && typeof result === 'object') {
-                const actualStream = result.stream && STREAM_CONFIG[result.stream] ? result.stream : stream;
+                const fallbackStream = stream && STREAM_CONFIG[stream] ? stream : 'Bio';
+                const actualStream = result.stream && STREAM_CONFIG[result.stream] ? result.stream : fallbackStream;
+                this.currentStream = actualStream;
                 this.showResult(result, indexNumber, actualStream);
             } else {
                 const errorInput = modalOpen
@@ -2600,11 +2609,15 @@ class PilotExamManager {
     }
 
     showResult(result, indexNumber, stream = this.currentStream) {
-        const actualStream = (result.stream && STREAM_CONFIG[result.stream]) ? result.stream : stream;
+        const fallbackStream = (stream && STREAM_CONFIG[stream]) ? stream : 'Bio';
+        const actualStream = (result.stream && STREAM_CONFIG[result.stream]) ? result.stream : fallbackStream;
         const subjectScores = this.getSubjectScores(result);
         const examYear = result.examYear || this.getExamYear();
+        const modalOpen = this.resultModal && !this.resultModal.hidden;
 
-        if (this.resultContainer) {
+        if (modalOpen) {
+            this.showModalResult(result, indexNumber, actualStream, subjectScores, examYear);
+        } else if (this.resultContainer) {
             this.resultContainer.hidden = false;
             this.resultContainer.innerHTML = this.buildResultHTML(result, indexNumber, actualStream, subjectScores, examYear);
 
@@ -2615,9 +2628,10 @@ class PilotExamManager {
             this.resultContainer.querySelector('[data-check-another]')?.addEventListener('click', () => {
                 this.resetInlineResult();
             });
+
+            this.resultContainer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         }
 
-        this.showModalResult(result, indexNumber, actualStream, subjectScores, examYear);
         Utils.showToast('Results found!', 'success');
     }
 
@@ -3635,20 +3649,21 @@ class PastPapersManager {
         };
         this.data = {};
         this.currentStream = 'maths-bio';
+        this.quickContainer = document.querySelector('[data-past-papers-quick]');
         this.init();
     }
 
     async init() {
         await this.loadData();
         this.bindTabs();
-        this.renderCategory(this.currentStream);
+        this.refresh();
         // Listen for storage changes from admin panel (cross-tab sync)
         window.addEventListener('storage', (e) => {
             if (e.key === CONFIG.storage.pastPapers) {
-                this.loadData().then(() => this.renderCategory(this.currentStream));
+                this.loadData().then(() => this.refresh());
             }
             if (e.key && e.key.startsWith('tdusa-visibility-')) {
-                this.renderCategory(this.currentStream);
+                this.refresh();
             }
         });
         // Listen for BroadcastChannel messages from admin panel (same-tab sync)
@@ -3693,16 +3708,65 @@ class PastPapersManager {
                     const { key } = msg;
                     SiteData.applyBroadcast(msg);
                     if (key === 'pastPapers') {
-                        this.loadData().then(() => this.renderCategory(this.currentStream));
+                        this.loadData().then(() => this.refresh());
                     }
                     if (key && key.startsWith('visibility-')) {
-                        this.renderCategory(this.currentStream);
+                        this.refresh();
                     }
                 };
             }
         } catch (e) {
             console.warn('BroadcastChannel not available:', e);
         }
+    }
+
+    refresh() {
+        this.renderCategory(this.currentStream);
+        this.renderQuickLinks();
+    }
+
+    renderQuickLinks() {
+        if (!this.quickContainer) return;
+        const categories = ['maths-bio', 'commerce', 'arts', 'technology'];
+        const visibility = this.getVisibility('pastPapers', {});
+
+        const groups = categories.map(category => {
+            const papers = (this.data && this.data[category]) || [];
+            const visiblePapers = papers.filter(paper => visibility[paper.id] !== false).slice(0, 4);
+            if (visiblePapers.length === 0) return '';
+
+            const links = visiblePapers.map(paper => {
+                const isDriveLink = paper.url && paper.url.includes('drive.google.com');
+                const title = paper.subject || this.formatCategory(category);
+                const year = paper.year ? String(paper.year) : '';
+                const meta = [year, isDriveLink ? 'Google Drive folder' : ''].filter(Boolean).join(' · ');
+                return `
+                    <a href="${Utils.sanitizeHTML(paper.url)}" class="pp-quick-card" target="_blank" rel="noopener noreferrer">
+                        <span class="pp-quick-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M10 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-8l-2-2z"/></svg>
+                        </span>
+                        <span class="pp-quick-text">
+                            <strong>${Utils.sanitizeHTML(title)}</strong>
+                            ${meta ? `<small>${Utils.sanitizeHTML(meta)}</small>` : ''}
+                        </span>
+                        <span class="pp-quick-open">Open
+                            <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+                        </span>
+                    </a>
+                `;
+            }).join('');
+
+            return `
+                <section class="pp-quick-group">
+                    <h3 class="pp-quick-category">${Utils.sanitizeHTML(this.formatCategory(category))}</h3>
+                    <div class="pp-quick-list">${links}</div>
+                </section>
+            `;
+        }).filter(Boolean);
+
+        this.quickContainer.innerHTML = groups.length
+            ? groups.join('')
+            : '<div class="past-papers-quick-empty">Past papers will be available soon.</div>';
     }
 
     async loadData() {
