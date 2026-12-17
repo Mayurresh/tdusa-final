@@ -843,13 +843,63 @@
         .admin-table td:first-child, .admin-table th:first-child { padding-left: 1.1rem; }
         .admin-table td:last-child, .admin-table th:last-child { padding-right: 1.1rem; }
         .member-photo {
-            width: 44px;
-            height: 44px;
+            width: 46px;
+            height: 46px;
+            flex-shrink: 0;
             border-radius: 12px;
             object-fit: cover;
             border: 1px solid var(--color-border);
             background: var(--color-bg-elevated);
         }
+        .member-photo-editor {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+        }
+        .member-photo-controls {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+        .photo-upload-btn,
+        .photo-reset-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.35rem;
+            height: 34px;
+            padding: 0 0.7rem;
+            font-family: inherit;
+            font-size: 0.78rem;
+            font-weight: 600;
+            white-space: nowrap;
+            color: var(--color-text-muted);
+            background: var(--color-bg-elevated);
+            border: 1px solid var(--color-border);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: color var(--transition-fast), background var(--transition-fast), border-color var(--transition-fast);
+        }
+        .photo-upload-btn:hover {
+            color: var(--color-primary);
+            border-color: var(--color-primary);
+            background: rgba(5, 83, 241, 0.06);
+        }
+        .photo-upload-btn:focus-visible,
+        .photo-reset-btn:focus-visible {
+            outline: 2px solid var(--color-primary);
+            outline-offset: 2px;
+        }
+        .photo-upload-btn:disabled { opacity: 0.6; cursor: wait; }
+        .photo-reset-btn { width: 34px; padding: 0; }
+        .photo-reset-btn:hover {
+            color: var(--color-error);
+            border-color: rgba(220, 38, 38, 0.35);
+            background: rgba(220, 38, 38, 0.06);
+        }
+        [data-theme="dark"] .photo-upload-btn:hover { background: rgba(122, 167, 255, 0.12); }
+        [data-theme="dark"] .photo-reset-btn:hover { background: rgba(220, 38, 38, 0.12); }
         .event-thumb { width: 60px; height: 40px; border-radius: 9px; object-fit: cover; border: 1px solid var(--color-border); }
         .inline-edit-name {
             width: 100%;
@@ -1460,7 +1510,7 @@
                 <header class="section-header">
                     <div>
                         <h2 id="committee-title">Executive Committee (13 Positions)</h2>
-                        <p>Editing the <strong id="committee-year-label">current</strong> committee year. The website shows this year plus the two previous years. Edit a name and click outside to save.</p>
+                        <p>Editing the <strong id="committee-year-label">current</strong> committee year. The website shows this year plus the two previous years. Edit a name and click outside to save, or use <strong>Add photo</strong> / <strong>Change</strong> to upload a member picture.</p>
                     </div>
                     <div class="section-header-actions">
                         <label class="current-year-selector">
@@ -1490,7 +1540,7 @@
             <section class="admin-section" id="monitoring-committee" role="region" aria-labelledby="monitoring-committee-title" hidden>
                 <header class="section-header">
                     <h2 id="monitoring-committee-title">Monitoring Committee & Auditor</h2>
-                    <p>Manage the 9 Monitoring Committee members and the Auditor for <strong id="monitoring-year-label">the current</strong> committee year. The monitoring committee always follows the current Executive Committee year.</p>
+                    <p>Manage the 9 Monitoring Committee members and the Auditor for <strong id="monitoring-year-label">the current</strong> committee year. The monitoring committee always follows the current Executive Committee year. Edit a name and click outside to save, or use <strong>Add photo</strong> / <strong>Change</strong> to upload a picture.</p>
                 </header>
 
                 <div class="table-container">

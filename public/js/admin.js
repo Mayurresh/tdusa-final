@@ -322,6 +322,68 @@ const AdminUtils = {
         });
     },
 
+    /**
+     * Resize/compress an uploaded image in the browser for safe storage in KV.
+     * Returns a JPEG data URL, center-cropped to a square when `square` is true.
+     */
+    async resizeImageFile(file, options = {}) {
+        const { maxSize = 512, quality = 0.82, maxBytes = 250 * 1024, square = true } = options;
+
+        if (!file) throw new Error('Please choose an image file.');
+        if (!file.type || !file.type.startsWith('image/')) {
+            throw new Error('Please choose an image file (JPG, PNG or WebP).');
+        }
+        if (file.size > 25 * 1024 * 1024) {
+            throw new Error('That image is too large. Please choose a file under 25 MB.');
+        }
+
+        const sourceUrl = await this.readFileAsDataURL(file);
+        const img = await new Promise((resolve, reject) => {
+            const image = new Image();
+            image.onload = () => resolve(image);
+            image.onerror = () => reject(new Error('Could not read that image. Try a JPG, PNG or WebP file.'));
+            image.src = sourceUrl;
+        });
+
+        const width = img.naturalWidth || img.width;
+        const height = img.naturalHeight || img.height;
+        if (!width || !height) throw new Error('Could not read that image.');
+
+        let sx = 0, sy = 0, sw = width, sh = height;
+        if (square) {
+            const side = Math.min(width, height);
+            sx = (width - side) / 2;
+            sy = (height - side) / 2;
+            sw = side;
+            sh = side;
+        }
+
+        const scale = Math.min(1, maxSize / Math.max(sw, sh));
+        const outW = Math.max(1, Math.round(sw * scale));
+        const outH = Math.max(1, Math.round(sh * scale));
+
+        const canvas = document.createElement('canvas');
+        canvas.width = outW;
+        canvas.height = outH;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) throw new Error('Image processing is not available in this browser.');
+
+        // White background keeps transparent PNGs looking clean when saved as JPEG.
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, outW, outH);
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = 'high';
+        ctx.drawImage(img, sx, sy, sw, sh, 0, 0, outW, outH);
+
+        let q = quality;
+        let out = canvas.toDataURL('image/jpeg', q);
+        while (out.length * 0.75 > maxBytes && q > 0.5) {
+            q = Math.max(0.5, q - 0.08);
+            out = canvas.toDataURL('image/jpeg', q);
+        }
+        return out;
+    },
+
     debounce(fn, delay) {
         let timeoutId;
         return (...args) => {
@@ -1518,19 +1580,37 @@ class CommitteeManager {
             return;
         }
 
-        tbody.innerHTML = rows.map(member => `
+        tbody.innerHTML = rows.map(member => {
+            const placeholder = '/assets/images/committee/placeholder.svg';
+            const photo = member.photo || placeholder;
+            const hasPhoto = !photo.includes('placeholder');
+            const canReset = hasPhoto && photo !== placeholder;
+            const positionLabel = member.position || member.title || '';
+
+            return `
             <tr data-id="${AdminUtils.sanitizeHTML(member.id)}" data-position-id="${AdminUtils.sanitizeHTML(member.positionId || '')}">
-                <td>${AdminUtils.sanitizeHTML(member.position || member.title || '')}</td>
+                <td>${AdminUtils.sanitizeHTML(positionLabel)}</td>
                 <td>
-                    <img src="${AdminUtils.sanitizeHTML(member.photo || '/assets/images/committee/placeholder.svg')}" alt="${AdminUtils.sanitizeHTML(member.name || '')}" class="member-photo" onerror="this.src='/assets/images/committee/placeholder.svg'">
+                    <div class="member-photo-editor">
+                        <img src="${AdminUtils.sanitizeHTML(photo)}" alt="${AdminUtils.sanitizeHTML(member.name || '')}" class="member-photo" onerror="this.onerror=null;this.src='${placeholder}'">
+                        <div class="member-photo-controls">
+                            <button type="button" class="photo-upload-btn" data-photo-upload aria-label="Upload photo for ${AdminUtils.sanitizeHTML(positionLabel)}">
+                                <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M9 3L7.17 5H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3.17L15 3H9zm3 15a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm0-2a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg>
+                                <span>${hasPhoto ? 'Change' : 'Add photo'}</span>
+                            </button>
+                            ${canReset ? `<button type="button" class="photo-reset-btn" data-photo-reset aria-label="Remove photo for ${AdminUtils.sanitizeHTML(positionLabel)}" title="Remove photo"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg></button>` : ''}
+                        </div>
+                        <input type="file" class="member-photo-input" accept="image/*" hidden>
+                    </div>
                 </td>
                 <td>
-                    <input type="text" class="inline-edit-name" value="${AdminUtils.sanitizeHTML(member.name || '')}" placeholder="Enter name" data-id="${AdminUtils.sanitizeHTML(member.id)}" data-position-id="${AdminUtils.sanitizeHTML(member.positionId || '')}" aria-label="Edit name for ${AdminUtils.sanitizeHTML(member.position || member.title || '')}">
+                    <input type="text" class="inline-edit-name" value="${AdminUtils.sanitizeHTML(member.name || '')}" placeholder="Enter name" data-id="${AdminUtils.sanitizeHTML(member.id)}" data-position-id="${AdminUtils.sanitizeHTML(member.positionId || '')}" aria-label="Edit name for ${AdminUtils.sanitizeHTML(positionLabel)}">
                 </td>
             </tr>
-        `).join('');
+        `}).join('');
 
         this.bindInlineEdits();
+        this.bindPhotoEdits();
     }
 
     bindInlineEdits() {
@@ -1542,6 +1622,97 @@ class CommitteeManager {
                 }
             });
         });
+    }
+
+    bindPhotoEdits() {
+        document.querySelectorAll('#committee-tbody .photo-upload-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                btn.closest('tr')?.querySelector('.member-photo-input')?.click();
+            });
+        });
+
+        document.querySelectorAll('#committee-tbody .member-photo-input').forEach(input => {
+            input.addEventListener('change', (e) => this.handlePhotoUpload(e.target));
+        });
+
+        document.querySelectorAll('#committee-tbody .photo-reset-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                const row = btn.closest('tr');
+                this.resetPhoto(row?.dataset.id, row?.dataset.positionId);
+            });
+        });
+    }
+
+    async handlePhotoUpload(input) {
+        const file = input.files && input.files[0];
+        const row = input.closest('tr');
+        const id = row?.dataset.id || '';
+        const positionId = row?.dataset.positionId || '';
+        if (!file || !positionId) return;
+
+        const btn = row.querySelector('.photo-upload-btn');
+        const label = btn?.querySelector('span');
+        const originalLabel = label ? label.textContent : '';
+        if (btn) btn.disabled = true;
+        if (label) label.textContent = 'Uploading...';
+
+        try {
+            const photo = await AdminUtils.resizeImageFile(file, { maxSize: 512, quality: 0.82, maxBytes: 250 * 1024 });
+            const committee = this.dataStore.get('committee') || [];
+            let member = committee.find(m => m.id === id)
+                || committee.find(m => m.positionId === positionId && String(m.year) === this.currentYear);
+
+            if (!member) {
+                const pos = this.fixedPositions.find(p => p.id === positionId);
+                if (!pos) throw new Error('Could not find that committee position.');
+                member = {
+                    id: `${pos.id}-${this.currentYear}`,
+                    positionId: pos.id,
+                    position: pos.title,
+                    title: pos.title,
+                    category: pos.category,
+                    name: '',
+                    photo,
+                    visible: true,
+                    year: this.currentYear
+                };
+                committee.push(member);
+            } else {
+                member.photo = photo;
+                if (!member.positionId) member.positionId = positionId;
+                if (!member.year) member.year = this.currentYear;
+            }
+
+            const result = await this.dataStore.set('committee', committee);
+            if (result?.ok === false) return;
+            AdminUtils.showToast(`Photo updated for ${member.position || member.title || 'committee member'}`, 'success');
+        } catch (err) {
+            AdminUtils.showToast(err?.message || 'Could not upload photo', 'error', 6000);
+        } finally {
+            input.value = '';
+            if (btn && btn.isConnected) {
+                btn.disabled = false;
+                if (label) label.textContent = originalLabel;
+            }
+        }
+    }
+
+    async resetPhoto(id, positionId) {
+        const pos = this.fixedPositions.find(p => p.id === positionId);
+        const label = pos?.title || 'this member';
+        const confirmed = await AdminUtils.confirmAction(`Remove the photo for ${label}?`);
+        if (!confirmed) return;
+
+        const committee = this.dataStore.get('committee') || [];
+        const member = committee.find(m => m.id === id)
+            || committee.find(m => m.positionId === positionId && String(m.year) === this.currentYear);
+        if (!member) return;
+
+        member.photo = '/assets/images/committee/placeholder.svg';
+        const result = await this.dataStore.set('committee', committee);
+        if (result?.ok !== false) AdminUtils.showToast(`Photo removed for ${label}`, 'success');
     }
 
     saveInlineEdit(input) {
@@ -1699,13 +1870,28 @@ class MonitoringCommitteeManager {
             const typeLabel = isAuditor ? 'Auditor' : 'Monitoring Committee';
             const typeClass = isAuditor ? 'type-auditor' : 'type-monitoring';
             const displayTitle = member.position || member.title;
+            const placeholder = '/assets/images/committee/placeholder.svg';
+            const defaultPhoto = isAuditor ? '/assets/images/patron/auditor.jpg' : placeholder;
+            const photo = member.photo || defaultPhoto;
+            const hasPhoto = !!photo && !photo.includes('placeholder');
+            const canReset = hasPhoto && photo !== defaultPhoto;
 
             return `
             <tr data-id="${AdminUtils.sanitizeHTML(member.id)}" data-position-id="${AdminUtils.sanitizeHTML(member.positionId)}">
                 <td><span class="type-badge ${typeClass}">${typeLabel}</span></td>
                 <td>${AdminUtils.sanitizeHTML(displayTitle)}</td>
                 <td>
-                    <img src="${AdminUtils.sanitizeHTML(member.photo || '/assets/images/committee/placeholder.svg')}" alt="${AdminUtils.sanitizeHTML(member.name || '')}" class="member-photo" onerror="this.src='/assets/images/committee/placeholder.svg'">
+                    <div class="member-photo-editor">
+                        <img src="${AdminUtils.sanitizeHTML(photo)}" alt="${AdminUtils.sanitizeHTML(member.name || '')}" class="member-photo" onerror="this.onerror=null;this.src='${placeholder}'">
+                        <div class="member-photo-controls">
+                            <button type="button" class="photo-upload-btn" data-photo-upload aria-label="Upload photo for ${AdminUtils.sanitizeHTML(displayTitle)}">
+                                <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M9 3L7.17 5H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3.17L15 3H9zm3 15a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm0-2a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg>
+                                <span>${hasPhoto ? 'Change' : 'Add photo'}</span>
+                            </button>
+                            ${canReset ? `<button type="button" class="photo-reset-btn" data-photo-reset aria-label="Remove photo for ${AdminUtils.sanitizeHTML(displayTitle)}" title="Remove photo"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg></button>` : ''}
+                        </div>
+                        <input type="file" class="member-photo-input" accept="image/*" hidden>
+                    </div>
                 </td>
                 <td>
                     <input type="text" class="inline-edit-name" value="${AdminUtils.sanitizeHTML(member.name || '')}" placeholder="Enter name" data-id="${AdminUtils.sanitizeHTML(member.id)}" data-position-id="${AdminUtils.sanitizeHTML(member.positionId)}" aria-label="Edit name for ${AdminUtils.sanitizeHTML(displayTitle)}">
@@ -1714,6 +1900,7 @@ class MonitoringCommitteeManager {
         `}).join('');
 
         this.bindInlineEdits();
+        this.bindPhotoEdits();
     }
 
     bindInlineEdits() {
@@ -1725,6 +1912,122 @@ class MonitoringCommitteeManager {
                 }
             });
         });
+    }
+
+    bindPhotoEdits() {
+        document.querySelectorAll('#monitoring-committee-tbody .photo-upload-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                btn.closest('tr')?.querySelector('.member-photo-input')?.click();
+            });
+        });
+
+        document.querySelectorAll('#monitoring-committee-tbody .member-photo-input').forEach(input => {
+            input.addEventListener('change', (e) => this.handlePhotoUpload(e.target));
+        });
+
+        document.querySelectorAll('#monitoring-committee-tbody .photo-reset-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                const row = btn.closest('tr');
+                this.resetPhoto(row?.dataset.id, row?.dataset.positionId);
+            });
+        });
+    }
+
+    async handlePhotoUpload(input) {
+        const file = input.files && input.files[0];
+        const row = input.closest('tr');
+        const id = row?.dataset.id || '';
+        const positionId = row?.dataset.positionId || '';
+        if (!file || !positionId) return;
+
+        const btn = row.querySelector('.photo-upload-btn');
+        const label = btn?.querySelector('span');
+        const originalLabel = label ? label.textContent : '';
+        if (btn) btn.disabled = true;
+        if (label) label.textContent = 'Uploading...';
+
+        try {
+            const photo = await AdminUtils.resizeImageFile(file, { maxSize: 512, quality: 0.82, maxBytes: 250 * 1024 });
+
+            if (positionId === 'auditor') {
+                const auditor = {
+                    id: 'aud-1',
+                    position: 'Auditor',
+                    ...(this.dataStore.get('auditor') || {}),
+                    photo
+                };
+                const result = await this.dataStore.set('auditor', auditor);
+                if (result?.ok !== false) AdminUtils.showToast('Photo updated for Auditor', 'success');
+                return;
+            }
+
+            const year = this.getCurrentYear();
+            const monitoring = this.dataStore.get('monitoringCommittee') || [];
+            let member = monitoring.find(m => m.id === id) || monitoring.find(m => m.positionId === positionId);
+
+            if (!member) {
+                const pos = this.fixedPositions.find(p => p.id === positionId);
+                if (!pos) throw new Error('Could not find that monitoring committee position.');
+                member = {
+                    id: `${pos.id}-${year}`,
+                    positionId: pos.id,
+                    position: pos.title,
+                    title: pos.title,
+                    category: 'monitoring',
+                    type: 'monitoring',
+                    name: '',
+                    photo,
+                    year,
+                    visible: true
+                };
+                monitoring.push(member);
+            } else {
+                member.photo = photo;
+                member.year = year;
+                if (!member.positionId) member.positionId = positionId;
+            }
+
+            const result = await this.dataStore.set('monitoringCommittee', monitoring);
+            if (result?.ok !== false) AdminUtils.showToast(`Photo updated for ${member.position || member.title || 'monitoring committee member'}`, 'success');
+        } catch (err) {
+            AdminUtils.showToast(err?.message || 'Could not upload photo', 'error', 6000);
+        } finally {
+            input.value = '';
+            if (btn && btn.isConnected) {
+                btn.disabled = false;
+                if (label) label.textContent = originalLabel;
+            }
+        }
+    }
+
+    async resetPhoto(id, positionId) {
+        const isAuditor = positionId === 'auditor';
+        const pos = this.fixedPositions.find(p => p.id === positionId);
+        const label = isAuditor ? 'Auditor' : (pos?.title || 'this member');
+        const confirmed = await AdminUtils.confirmAction(`Remove the photo for ${label}?`);
+        if (!confirmed) return;
+
+        if (isAuditor) {
+            const auditor = {
+                id: 'aud-1',
+                position: 'Auditor',
+                ...(this.dataStore.get('auditor') || {}),
+                photo: '/assets/images/patron/auditor.jpg'
+            };
+            const result = await this.dataStore.set('auditor', auditor);
+            if (result?.ok !== false) AdminUtils.showToast('Photo removed for Auditor', 'success');
+            return;
+        }
+
+        const monitoring = this.dataStore.get('monitoringCommittee') || [];
+        const member = monitoring.find(m => m.id === id) || monitoring.find(m => m.positionId === positionId);
+        if (!member) return;
+
+        member.photo = '/assets/images/committee/placeholder.svg';
+        const result = await this.dataStore.set('monitoringCommittee', monitoring);
+        if (result?.ok !== false) AdminUtils.showToast(`Photo removed for ${label}`, 'success');
     }
 
     saveInlineEdit(input) {

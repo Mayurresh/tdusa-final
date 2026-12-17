@@ -1263,7 +1263,8 @@ class CommitteeManager {
     getVisibleMembers(year) {
         const members = (this.data && this.data[year]) || [];
         const visibility = this.getVisibility('committee', {});
-        return members.filter(member => visibility[member.id] !== false);
+        // Never publish placeholder rows that only have a photo and no name yet.
+        return members.filter(member => visibility[member.id] !== false && String(member.name || '').trim() !== '');
     }
 
     getDisplayYears() {
