@@ -268,9 +268,10 @@
 }
 
 .sidebar-toggle {
-    display: none;
+    display: flex;
     width: 40px;
     height: 40px;
+    flex-shrink: 0;
     align-items: center;
     justify-content: center;
     color: var(--color-text-muted);
@@ -281,6 +282,19 @@
 .sidebar-toggle:hover {
     color: var(--color-text);
     background: var(--color-bg);
+}
+
+/* Desktop sidebar collapse */
+.admin-app {
+    transition: grid-template-columns 0.28s ease;
+}
+
+.admin-app.sidebar-collapsed {
+    grid-template-columns: 0px 1fr;
+}
+
+.admin-app.sidebar-collapsed .admin-sidebar {
+    transform: translateX(-100%);
 }
 
 .page-title {
@@ -1082,10 +1096,14 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 20px;
-    height: 20px;
+    width: 26px;
+    height: 26px;
+    padding: 0;
     color: var(--color-text-light);
+    background: transparent;
+    border: 0;
     border-radius: var(--radius-sm);
+    cursor: pointer;
     transition: all var(--transition-fast);
 }
 .toast-close:hover { color: var(--color-text); background: var(--color-bg); }

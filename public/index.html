@@ -480,8 +480,9 @@
         .toast.error .toast-icon { color: var(--color-error); }
         .toast.warning .toast-icon { color: var(--color-warning); }
         .toast.info .toast-icon { color: var(--color-primary); }
-        .toast-message { flex: 1; font-size: 0.9375rem; color: var(--color-text); }
-        .toast-close { flex-shrink: 0; display: flex; align-items: center; justify-content: center; width: 24px; height: 24px; color: var(--color-text-light); border-radius: var(--radius-sm); transition: all var(--transition-fast); }
+        .toast-message, .toast-content { flex: 1; font-size: 0.9375rem; color: var(--color-text); }
+        .toast-title { font-weight: 600; color: var(--color-text); }
+        .toast-close { flex-shrink: 0; display: flex; align-items: center; justify-content: center; width: 28px; height: 28px; padding: 0; color: var(--color-text-light); background: transparent; border: 0; border-radius: var(--radius-sm); cursor: pointer; transition: all var(--transition-fast); }
         .toast-close:hover { color: var(--color-text); background: var(--color-bg); }
 
         /* Responsive */
@@ -1626,6 +1627,48 @@
             transition: background var(--transition-fast);
         }
         .form-error-close:hover { background: rgba(220, 38, 38, 0.1); }
+
+        /* Committee year window + monitoring committee (single panel) */
+        .structure-year {
+            display: inline-flex;
+            align-items: center;
+            margin-left: 0.5rem;
+            padding: 0.2rem 0.7rem;
+            font-family: var(--font-body);
+            font-size: 0.8125rem;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+            color: var(--color-primary);
+            background: rgba(5, 83, 241, 0.1);
+            border: 1px solid rgba(5, 83, 241, 0.18);
+            border-radius: var(--radius-full);
+            vertical-align: middle;
+        }
+        .structure-year:empty { display: none; }
+        .committee-panels { position: relative; }
+        .committee-panels > .committee-grid[hidden],
+        .committee-grid[hidden] { display: none !important; }
+        .committee-empty { grid-column: 1 / -1; text-align: center; padding: 3rem 1rem; color: var(--color-text-muted); }
+        .committee-empty svg { margin: 0 auto 1rem; opacity: 0.3; }
+        .committee-empty h3 { font-size: 1.125rem; margin-bottom: 0.5rem; color: var(--color-text); }
+
+        /* Public performance: avoid expensive backdrop blur on repeated scrolling cards.
+           The translucent card backgrounds already preserve the glass look. */
+        .committee-member,
+        .event-card,
+        .benefit-card,
+        .value-card,
+        .contact-card,
+        .illustration-card,
+        .testimonial-card,
+        .pilot-exam-card,
+        .gallery-item,
+        .past-paper-card,
+        .structure-stat-inner {
+            -webkit-backdrop-filter: none !important;
+            backdrop-filter: none !important;
+        }
+        .orb { will-change: transform; }
     </style>
     <!-- Inline theme initialization to prevent FOUC -->
     <script>
@@ -1811,22 +1854,17 @@
                         <div class="patrons-grid" data-patrons-container></div>
                     </div>
 
-                    <!-- Executive Committee -->
+                    <!-- Executive Committee (tabs: current year + previous two years) -->
                     <div class="structure-section">
-                        <h3 class="structure-header">Executive Committee</h3>
-                        <div class="committee-tabs" role="tablist" aria-label="Committee years" style="margin-bottom: 1.5rem;"><button class="committee-tab active" role="tab" aria-selected="true" aria-controls="panel-exec-2025" data-year="2025">2025</button><button class="committee-tab" role="tab" aria-selected="false" aria-controls="panel-exec-2026" data-year="2026" hidden>2026</button><button class="committee-tab" role="tab" aria-selected="false" aria-controls="panel-exec-2024" data-year="2024" hidden>2024</button></div>
-                        <div class="committee-grid" role="tabpanel" id="panel-exec-2025" aria-label="2025 Executive Committee" data-committee-container-2025></div>
-                        <div class="committee-grid" role="tabpanel" id="panel-exec-2026" aria-label="2026 Executive Committee" data-committee-container hidden></div>
-                        <div class="committee-grid" role="tabpanel" id="panel-exec-2024" aria-label="2024 Executive Committee" data-committee-container-2024 hidden></div>
+                        <h3 class="structure-header">Executive Committee <span class="structure-year" data-committee-year></span></h3>
+                        <div class="committee-tabs" role="tablist" aria-label="Committee years" style="margin-bottom: 1.5rem;" data-committee-tabs></div>
+                        <div class="committee-panels" data-committee-panels></div>
                     </div>
 
-                    <!-- Monitoring Committee & Auditor -->
+                    <!-- Monitoring Committee (follows the current executive year) -->
                     <div class="structure-section monitoring-committee-section">
-                        <h3 class="structure-header">Monitoring Committee &amp; Auditor</h3>
-                        <div class="committee-tabs" role="tablist" aria-label="Monitoring Committee years" style="margin-bottom: 1.5rem;"><button class="committee-tab active" role="tab" aria-selected="true" aria-controls="panel-mc-2025" data-year="2025" data-committee-type="monitoring">2025</button><button class="committee-tab" role="tab" aria-selected="false" aria-controls="panel-mc-2026" data-year="2026" data-committee-type="monitoring" hidden>2026</button><button class="committee-tab" role="tab" aria-selected="false" aria-controls="panel-mc-2024" data-year="2024" data-committee-type="monitoring" hidden>2024</button></div>
-                        <div class="committee-grid" role="tabpanel" id="panel-mc-2025" aria-label="2025 Monitoring Committee" data-monitoring-container-2025></div>
-                        <div class="committee-grid" role="tabpanel" id="panel-mc-2026" aria-label="2026 Monitoring Committee" data-monitoring-container hidden></div>
-                        <div class="committee-grid" role="tabpanel" id="panel-mc-2024" aria-label="2024 Monitoring Committee" data-monitoring-container-2024 hidden></div>
+                        <h3 class="structure-header">Monitoring Committee &amp; Auditor <span class="structure-year" data-monitoring-year></span></h3>
+                        <div class="committee-grid" role="tabpanel" data-monitoring-container aria-label="Monitoring Committee"></div>
                     </div>
 
                     <!-- Auditor -->

@@ -41,7 +41,8 @@ const ADMIN_CONFIG = {
         vizhuthuhal: '/data/vizhuthuhal.json',
         eventSlide: '/data/event-slide.json'
     },
-    defaultYear: '2025',
+    defaultYear: String(new Date().getFullYear()),
+    maxYear: 2040,
     // Selectors for Google Sign-In login
     selectors: {
         loginScreen: '#login-screen',
@@ -219,21 +220,39 @@ const AdminUtils = {
 
         const toast = document.createElement('div');
         toast.className = `toast ${type}`;
+        toast.setAttribute('role', type === 'error' ? 'alert' : 'status');
         toast.innerHTML = `
             <span class="toast-icon" aria-hidden="true">${icons[type]}</span>
             <span class="toast-message">${AdminUtils.sanitizeHTML(message)}</span>
-            <button class="toast-close" aria-label="Dismiss"><svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button>
+            <button type="button" class="toast-close" aria-label="Dismiss notification"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button>
         `;
 
         container.appendChild(toast);
 
+        let removed = false;
+        let autoTimer = null;
         const removeToast = () => {
+            if (removed) return;
+            removed = true;
+            if (autoTimer) clearTimeout(autoTimer);
             toast.classList.add('removing');
-            toast.addEventListener('animationend', () => toast.remove());
+            let finished = false;
+            const finish = () => {
+                if (finished) return;
+                finished = true;
+                toast.remove();
+            };
+            toast.addEventListener('animationend', finish, { once: true });
+            // Fallback if animations are disabled or never fire.
+            setTimeout(finish, 320);
         };
 
-        toast.querySelector('.toast-close').addEventListener('click', removeToast);
-        setTimeout(removeToast, duration);
+        toast.querySelector('.toast-close').addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            removeToast();
+        });
+        autoTimer = setTimeout(removeToast, duration);
     },
 
     showModal(modalId) {
@@ -930,7 +949,7 @@ class ThemeManager {
     constructor() {
         this.theme = localStorage.getItem(ADMIN_CONFIG.storage.theme) ||
                      (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-        this.toggle = document.querySelector(ADMIN_CONFIG.selectors.themeToggle);
+        this.toggleBtn = document.querySelector(ADMIN_CONFIG.selectors.themeToggle);
         this.init();
     }
 
@@ -950,7 +969,7 @@ class ThemeManager {
     }
 
     bindEvents() {
-        this.toggle?.addEventListener('click', () => this.toggle());
+        this.toggleBtn?.addEventListener('click', () => this.toggle());
     }
 }
 
@@ -959,6 +978,7 @@ class ThemeManager {
 // ============================================================================
 class SidebarManager {
     constructor() {
+        this.app = document.querySelector('.admin-app');
         this.sidebar = document.querySelector(ADMIN_CONFIG.selectors.sidebar);
         this.toggle = document.querySelector(ADMIN_CONFIG.selectors.sidebarToggle);
         this.backdrop = document.querySelector(ADMIN_CONFIG.selectors.sidebarBackdrop);
@@ -972,6 +992,28 @@ class SidebarManager {
     init() {
         this.bindEvents();
         this.showSection('dashboard');
+        this.syncToggleState();
+        window.addEventListener('resize', () => {
+            if (this.isMobile()) {
+                this.app?.classList.remove('sidebar-collapsed');
+            } else {
+                this.sidebar?.classList.remove('open');
+                this.backdrop?.classList.remove('visible');
+            }
+            this.syncToggleState();
+        }, { passive: true });
+    }
+
+    isMobile() {
+        return window.matchMedia('(max-width: 1024px)').matches;
+    }
+
+    syncToggleState() {
+        if (!this.toggle) return;
+        const expanded = this.isMobile()
+            ? !!this.sidebar?.classList.contains('open')
+            : !this.app?.classList.contains('sidebar-collapsed');
+        this.toggle.setAttribute('aria-expanded', String(expanded));
     }
 
     bindEvents() {
@@ -997,15 +1039,22 @@ class SidebarManager {
     }
 
     toggleSidebar() {
-        this.sidebar.classList.toggle('open');
-        this.backdrop.classList.toggle('visible');
-        this.toggle.setAttribute('aria-expanded', this.sidebar.classList.contains('open'));
+        if (this.isMobile()) {
+            this.app?.classList.remove('sidebar-collapsed');
+            const open = this.sidebar.classList.toggle('open');
+            this.backdrop.classList.toggle('visible', open);
+        } else {
+            this.app.classList.toggle('sidebar-collapsed');
+            this.sidebar.classList.remove('open');
+            this.backdrop.classList.remove('visible');
+        }
+        this.syncToggleState();
     }
 
     closeSidebar() {
         this.sidebar.classList.remove('open');
         this.backdrop.classList.remove('visible');
-        this.toggle.setAttribute('aria-expanded', 'false');
+        this.syncToggleState();
     }
 
     showSection(sectionId) {
@@ -1126,7 +1175,7 @@ class ContentManager {
             <div class="stat-editor-item" data-index="${index}">
                 <input type="text" class="stat-label" placeholder="Label" value="${AdminUtils.sanitizeHTML(stat.label)}">
                 <input type="text" class="stat-value" placeholder="Value" value="${AdminUtils.sanitizeHTML(stat.value)}">
-                <button type="button" class="btn-icon" data-delete="${index}" aria-label="Delete stat"><svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12z"/></svg></button>
+                <button type="button" class="btn-icon" data-delete="${index}" aria-label="Delete stat"><svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg></button>
             </div>
         `).join('');
 
@@ -1152,7 +1201,7 @@ class ContentManager {
         div.innerHTML = `
             <input type="text" class="stat-label" placeholder="Label" value="New Stat">
             <input type="text" class="stat-value" placeholder="Value" value="0">
-            <button type="button" class="btn-icon" data-delete="${index}" aria-label="Delete"><svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12z"/></svg></button>
+            <button type="button" class="btn-icon" data-delete="${index}" aria-label="Delete"><svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg></button>
         `;
         container.appendChild(div);
         div.querySelector('[data-delete]').addEventListener('click', () => this.deleteStat(index));
@@ -1208,7 +1257,7 @@ class ContentManager {
         container.innerHTML = data.map((activity, index) => `
             <div class="list-editor-item" data-index="${index}">
                 <textarea class="list-item-text" rows="2" placeholder="Activity">${AdminUtils.sanitizeHTML(activity)}</textarea>
-                <button type="button" class="btn-icon" data-delete="${index}" aria-label="Delete"><svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12z"/></svg></button>
+                <button type="button" class="btn-icon" data-delete="${index}" aria-label="Delete"><svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg></button>
             </div>
         `).join('');
 
@@ -1230,7 +1279,7 @@ class ContentManager {
         div.dataset.index = index;
         div.innerHTML = `
             <textarea class="list-item-text" rows="2" placeholder="New Activity"></textarea>
-            <button type="button" class="btn-icon" data-delete="${index}" aria-label="Delete"><svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12z"/></svg></button>
+            <button type="button" class="btn-icon" data-delete="${index}" aria-label="Delete"><svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg></button>
         `;
         container.appendChild(div);
         div.querySelector('[data-delete]').addEventListener('click', () => this.deleteActivityItem(index));
@@ -1257,7 +1306,7 @@ class ContentManager {
                 <input type="text" class="value-icon" placeholder="Icon (heart, award, users, zap)" value="${AdminUtils.sanitizeHTML(value.icon)}">
                 <input type="text" class="value-title" placeholder="Title" value="${AdminUtils.sanitizeHTML(value.title)}">
                 <textarea class="value-desc" placeholder="Description" rows="2">${AdminUtils.sanitizeHTML(value.description)}</textarea>
-                <button type="button" class="btn-icon" data-delete="${index}" aria-label="Delete value"><svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12z"/></svg></button>
+                <button type="button" class="btn-icon" data-delete="${index}" aria-label="Delete value"><svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg></button>
             </div>
         `).join('');
 
@@ -1285,7 +1334,7 @@ class ContentManager {
             <input type="text" class="value-icon" placeholder="Icon" value="heart">
             <input type="text" class="value-title" placeholder="Title" value="New Value">
             <textarea class="value-desc" placeholder="Description" rows="2"></textarea>
-            <button type="button" class="btn-icon" data-delete="${index}" aria-label="Delete"><svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12z"/></svg></button>
+            <button type="button" class="btn-icon" data-delete="${index}" aria-label="Delete"><svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg></button>
         `;
         container.appendChild(div);
         div.querySelector('[data-delete]').addEventListener('click', () => this.deleteValue(index));
@@ -1376,8 +1425,9 @@ class CommitteeManager {
         yearSelector?.addEventListener('change', (e) => this.onYearChange(e.target.value));
     }
 
-    loadCurrentYear() {
+    loadCurrentYear(preferredYear) {
         const savedYear = String(
+            preferredYear ||
             this.dataStore.get('committeeYear') ||
             localStorage.getItem(ADMIN_CONFIG.storage.committeeYear) ||
             ADMIN_CONFIG.defaultYear
@@ -1385,18 +1435,25 @@ class CommitteeManager {
         this.currentYear = savedYear;
         const yearSelector = document.getElementById('current-committee-year');
         if (yearSelector) {
-            if (![...yearSelector.options].some(o => o.value === this.currentYear)) {
-                yearSelector.add(new Option(this.currentYear, this.currentYear));
-            }
+            // Selectable range: two years before the default year through 2040
+            const startYear = Math.min(parseInt(ADMIN_CONFIG.defaultYear, 10) - 2, parseInt(savedYear, 10) || ADMIN_CONFIG.defaultYear);
+            const endYear = Math.max(ADMIN_CONFIG.maxYear, parseInt(savedYear, 10) || 0);
+            const years = [];
+            for (let y = endYear; y >= startYear; y--) years.push(String(y));
+            yearSelector.innerHTML = years.map(y => `<option value="${y}">${y}</option>`).join('');
             yearSelector.value = this.currentYear;
         }
+        const label = document.getElementById('committee-year-label');
+        if (label) label.textContent = this.currentYear;
     }
 
-    onYearChange(year) {
+    async onYearChange(year) {
         this.currentYear = String(year);
-        this.dataStore.set('committeeYear', this.currentYear);
-        AdminUtils.showToast(`Committee year changed to ${this.currentYear}`, 'success');
+        // Rebuild the selector for the chosen year without reading the previous saved value.
+        this.loadCurrentYear(this.currentYear);
         this.renderTable();
+        AdminUtils.showToast(`Committee year changed to ${this.currentYear}`, 'success');
+        await this.dataStore.set('committeeYear', this.currentYear);
     }
 
     /**
@@ -1547,9 +1604,27 @@ class MonitoringCommitteeManager {
 
     init() {
         this.bindEvents();
+        this.updateYearLabel();
         this.renderTable();
         this.dataStore.subscribe('monitoringCommittee', () => this.renderTable());
         this.dataStore.subscribe('auditor', () => this.renderTable());
+        this.dataStore.subscribe('committeeYear', () => {
+            this.updateYearLabel();
+            this.renderTable();
+        });
+    }
+
+    getCurrentYear() {
+        return String(
+            this.dataStore.get('committeeYear') ||
+            localStorage.getItem(ADMIN_CONFIG.storage.committeeYear) ||
+            ADMIN_CONFIG.defaultYear
+        );
+    }
+
+    updateYearLabel() {
+        const el = document.getElementById('monitoring-year-label');
+        if (el) el.textContent = this.getCurrentYear();
     }
 
     bindEvents() {
@@ -1559,6 +1634,7 @@ class MonitoringCommitteeManager {
     getMergedMembers() {
         const monitoring = this.dataStore.get('monitoringCommittee') || [];
         const auditor = this.dataStore.get('auditor') || null;
+        const year = this.getCurrentYear();
 
         return this.fixedPositions.map(pos => {
             if (pos.type === 'auditor') {
@@ -1581,12 +1657,13 @@ class MonitoringCommitteeManager {
                     positionId: pos.id,
                     position: existing.position || existing.title || pos.title,
                     title: existing.title || existing.position || pos.title,
-                    type: 'monitoring'
+                    type: 'monitoring',
+                    year
                 };
             }
 
             return {
-                id: `${pos.id}-${ADMIN_CONFIG.defaultYear}`,
+                id: `${pos.id}-${year}`,
                 positionId: pos.id,
                 position: pos.title,
                 title: pos.title,
@@ -1594,7 +1671,7 @@ class MonitoringCommitteeManager {
                 type: 'monitoring',
                 name: '',
                 photo: '/assets/images/committee/placeholder.svg',
-                year: ADMIN_CONFIG.defaultYear,
+                year,
                 visible: true
             };
         });
@@ -1669,6 +1746,7 @@ class MonitoringCommitteeManager {
         }
 
         const monitoring = this.dataStore.get('monitoringCommittee') || [];
+        const year = this.getCurrentYear();
         let member = monitoring.find(m => m.id === id) || monitoring.find(m => m.positionId === positionId);
 
         if (!member) {
@@ -1676,7 +1754,7 @@ class MonitoringCommitteeManager {
             const pos = this.fixedPositions.find(p => p.id === positionId);
             if (!pos) return;
             member = {
-                id: `${pos.id}-${ADMIN_CONFIG.defaultYear}`,
+                id: `${pos.id}-${year}`,
                 positionId: pos.id,
                 position: pos.title,
                 title: pos.title,
@@ -1684,13 +1762,15 @@ class MonitoringCommitteeManager {
                 type: 'monitoring',
                 name,
                 photo: '/assets/images/committee/placeholder.svg',
-                year: ADMIN_CONFIG.defaultYear,
+                year,
                 visible: true
             };
             monitoring.push(member);
         } else {
-            if ((member.name || '') === name) return;
+            if ((member.name || '') === name && String(member.year) === year) return;
             member.name = name;
+            // The monitoring committee always follows the current executive year.
+            member.year = year;
             if (!member.position) member.position = member.title;
             if (!member.title) member.title = member.position;
         }
@@ -1808,8 +1888,8 @@ class EventsManager {
                 <td>${AdminUtils.formatDate(event.date)}</td>
                 <td>
                     <div class="table-actions">
-                        <button class="btn-icon" data-edit="${event.id}" aria-label="Edit"><svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/></svg></button>
-                        <button class="btn-icon delete" data-delete="${event.id}" aria-label="Delete"><svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12z"/></svg></button>
+                        <button class="btn-icon" data-edit="${event.id}" aria-label="Edit"><svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a.996.996 0 0 0 0-1.41l-2.34-2.34a.996.996 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg></button>
+                        <button class="btn-icon delete" data-delete="${event.id}" aria-label="Delete"><svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg></button>
                     </div>
                 </td>
             </tr>
@@ -1842,8 +1922,8 @@ class EventsManager {
                 <td>${AdminUtils.sanitizeHTML(item.caption)}</td>
                 <td>
                     <div class="table-actions">
-                        <button class="btn-icon" data-edit="${item.id}" aria-label="Edit"><svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/></svg></button>
-                        <button class="btn-icon delete" data-delete="${item.id}" aria-label="Delete"><svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12z"/></svg></button>
+                        <button class="btn-icon" data-edit="${item.id}" aria-label="Edit"><svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a.996.996 0 0 0 0-1.41l-2.34-2.34a.996.996 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg></button>
+                        <button class="btn-icon delete" data-delete="${item.id}" aria-label="Delete"><svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg></button>
                     </div>
                 </td>
             </tr>
@@ -2068,7 +2148,12 @@ class PilotExamManager {
             ADMIN_CONFIG.defaultYear
         );
 
-        const years = new Set(['2025', '2024', '2026', '2027', '2028', savedYear]);
+        const currentYear = parseInt(ADMIN_CONFIG.defaultYear, 10);
+        const years = new Set([savedYear]);
+        const maxYear = Math.max(ADMIN_CONFIG.maxYear, parseInt(savedYear, 10) || 0);
+        for (let y = currentYear; y <= maxYear; y++) years.add(String(y));
+        years.add(String(currentYear - 1));
+        years.add(String(currentYear - 2));
         const sortedYears = [...years].sort((a, b) => Number(b) - Number(a));
 
         selector.innerHTML = '';
@@ -2376,7 +2461,7 @@ class PilotExamManager {
                 <td>${AdminUtils.sanitizeHTML(data.examYear || ADMIN_CONFIG.defaultYear)}</td>
                 <td>
                     <div class="table-actions">
-                        <button class="btn-icon delete" data-delete="${AdminUtils.sanitizeHTML(indexNumber)}" aria-label="Delete"><svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12z"/></svg></button>
+                        <button class="btn-icon delete" data-delete="${AdminUtils.sanitizeHTML(indexNumber)}" aria-label="Delete"><svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg></button>
                     </div>
                 </td>
             </tr>
@@ -2693,7 +2778,7 @@ class PatronsManagerAdmin {
                 </div>
                 <div class="item-actions">
                     <button class="btn-icon edit-btn" data-id="${patron.id}" aria-label="Edit ${AdminUtils.sanitizeHTML(patron.name)}"><svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a.996.996 0 0 0 0-1.41l-2.34-2.34a.996.996 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg></button>
-                    <button class="btn-icon delete-btn" data-id="${patron.id}" aria-label="Delete ${AdminUtils.sanitizeHTML(patron.name)}"><svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12z"/></svg></button>
+                    <button class="btn-icon delete-btn" data-id="${patron.id}" aria-label="Delete ${AdminUtils.sanitizeHTML(patron.name)}"><svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg></button>
                 </div>
             </div>
         `).join('');

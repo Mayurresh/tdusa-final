@@ -3429,9 +3429,14 @@ address { font-style: normal; }
 .toast.warning .toast-icon { color: var(--color-warning); }
 .toast.info .toast-icon { color: var(--color-primary); }
 
-.toast-message { flex: 1; font-size: 0.9375rem; color: var(--color-text); }
+.toast-message,
+.toast-content { flex: 1; font-size: 0.9375rem; color: var(--color-text); }
+
+.toast-title { font-weight: 600; color: var(--color-text); }
 
 .toast-close {
+    padding: 0;
+    cursor: pointer;
     flex-shrink: 0;
     display: flex;
     align-items: center;

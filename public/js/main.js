@@ -39,7 +39,7 @@ const CONFIG = {
         vizhuthuhal: 'tdusa-vizhuthuhal',
         eventSlide: 'tdusa-event-slide'
     },
-    defaultYear: '2025',
+    defaultYear: String(new Date().getFullYear()),
     defaultData: {
     "content": {
         "hero": {
@@ -748,24 +748,42 @@ const Utils = {
 
         const toast = document.createElement('div');
         toast.className = `toast ${type}`;
+        toast.setAttribute('role', type === 'error' ? 'alert' : 'status');
         toast.innerHTML = `
             <span class="toast-icon" aria-hidden="true">${icons[type]}</span>
             <div class="toast-content"><strong class="toast-title">${Utils.sanitizeHTML(message)}</strong></div>
-            <button class="toast-close" aria-label="Dismiss notification">
-                <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+            <button type="button" class="toast-close" aria-label="Dismiss notification">
+                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
             </button>
         `;
 
         container.appendChild(toast);
 
-        // Auto remove
+        let removed = false;
+        let autoTimer = null;
         const removeToast = () => {
-            toast.classList.add('exiting');
-            toast.addEventListener('animationend', () => toast.remove());
+            if (removed) return;
+            removed = true;
+            if (autoTimer) clearTimeout(autoTimer);
+            // The CSS uses the `.removing` class for the exit animation.
+            toast.classList.add('removing');
+            let finished = false;
+            const finish = () => {
+                if (finished) return;
+                finished = true;
+                toast.remove();
+            };
+            toast.addEventListener('animationend', finish, { once: true });
+            // Fallback in case animations are disabled or never fire.
+            setTimeout(finish, 350);
         };
 
-        toast.querySelector('.toast-close').addEventListener('click', removeToast);
-        setTimeout(removeToast, duration);
+        toast.querySelector('.toast-close').addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            removeToast();
+        });
+        autoTimer = setTimeout(removeToast, duration);
     },
 
     // Validate email
@@ -905,8 +923,16 @@ class NavigationManager {
             if (this.isOpen && window.innerWidth > 960) this.close();
         });
 
-        // Scroll handling
-        window.addEventListener('scroll', Utils.throttle(() => this.handleScroll(), 16), { passive: true });
+        // Scroll handling: schedule one update per animation frame and stay passive.
+        this._scrollTicking = false;
+        window.addEventListener('scroll', () => {
+            if (this._scrollTicking) return;
+            this._scrollTicking = true;
+            requestAnimationFrame(() => {
+                this._scrollTicking = false;
+                this.handleScroll();
+            });
+        }, { passive: true });
     }
 
     toggle() {
@@ -937,19 +963,24 @@ class NavigationManager {
 
         // Keep header visible while the mobile menu is open
         if (this.isOpen) {
-            if (this.header) this.header.style.transform = 'translateY(0)';
+            this._setHeaderHidden(false);
             this.lastScrollY = scrollY;
             return;
         }
 
-        // Hide/show header on scroll
-        if (scrollY > this.lastScrollY && scrollY > 100) {
-            this.header.style.transform = 'translateY(-100%)';
-        } else {
-            this.header.style.transform = 'translateY(0)';
-        }
+        // Hide/show header on scroll (only touch the DOM when the state changes)
+        const shouldHide = scrollY > this.lastScrollY + 4 && scrollY > 120;
+        const shouldShow = scrollY < this.lastScrollY - 4 || scrollY <= 120;
+        if (shouldHide) this._setHeaderHidden(true);
+        else if (shouldShow) this._setHeaderHidden(false);
 
         this.lastScrollY = scrollY;
+    }
+
+    _setHeaderHidden(hidden) {
+        if (!this.header || this._headerHidden === hidden) return;
+        this._headerHidden = hidden;
+        this.header.style.transform = hidden ? 'translateY(-100%)' : 'translateY(0)';
     }
 
     setActiveLink() {
@@ -999,13 +1030,14 @@ class SmoothScroll {
         const headerHeight = document.querySelector(CONFIG.selectors.header)?.offsetHeight || 72;
         const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - headerHeight;
 
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         window.scrollTo({
             top: targetPosition,
-            behavior: 'smooth'
+            behavior: prefersReducedMotion ? 'auto' : 'smooth'
         });
 
         // Update URL without scrolling
-        history.pushState(null, null, href);
+        try { history.pushState(null, null, href); } catch (e) { /* ignore */ }
     }
 }
 
@@ -1037,21 +1069,30 @@ class ScrollAnimations {
             this.observer.observe(el);
         });
 
-        // Watch for dynamically added elements (e.g., committee members rendered after data load)
+        // Watch for dynamically added elements (e.g., committee members rendered after data load).
+        // Added nodes are batched into one animation frame so large renders don't thrash the observer.
+        let pending = [];
+        let scheduled = false;
+        const flush = () => {
+            scheduled = false;
+            const nodes = pending;
+            pending = [];
+            nodes.forEach(node => {
+                if (!node.isConnected) return;
+                if (node.matches && node.matches('[data-animate]')) this.observer.observe(node);
+                node.querySelectorAll?.('[data-animate]').forEach(el => this.observer.observe(el));
+            });
+        };
         this.mutationObserver = new MutationObserver((mutations) => {
             mutations.forEach(mutation => {
                 mutation.addedNodes.forEach(node => {
-                    if (node.nodeType === Node.ELEMENT_NODE) {
-                        if (node.matches('[data-animate]')) {
-                            this.observer.observe(node);
-                        }
-                        // Also check descendants
-                        node.querySelectorAll('[data-animate]').forEach(el => {
-                            this.observer.observe(el);
-                        });
-                    }
+                    if (node.nodeType === Node.ELEMENT_NODE) pending.push(node);
                 });
             });
+            if (pending.length && !scheduled) {
+                scheduled = true;
+                requestAnimationFrame(flush);
+            }
         });
 
         this.mutationObserver.observe(document.body, {
@@ -1063,11 +1104,16 @@ class ScrollAnimations {
 
 // ============================================================================
 // Committee Manager
+// Shows the current executive year plus the two previous years.
+// The default / initially selected year is always the current executive year.
 // ============================================================================
 class CommitteeManager {
     constructor() {
-        this.containers = document.querySelectorAll('[data-committee-container], [data-committee-container-2025], [data-committee-container-2024]');
+        this.tabsContainer = document.querySelector('[data-committee-tabs]');
+        this.panelsContainer = document.querySelector('[data-committee-panels]');
         this.currentYear = this.getCurrentYear();
+        this.selectedYear = this.currentYear;
+        this.hasUserSelection = false;
         this.data = null;
         this.init();
     }
@@ -1076,21 +1122,95 @@ class CommitteeManager {
         return SiteData.getYear('committeeYear', CONFIG.storage.committeeYear, CONFIG.defaultYear);
     }
 
+    getYearWindow(currentYear = this.currentYear) {
+        const year = parseInt(currentYear, 10);
+        if (isNaN(year)) return [];
+        return [year - 2, year - 1, year].map(String);
+    }
+
+    getEmbeddedData() {
+        return CONFIG.defaultData.committee;
+    }
+
     async init() {
+        this.ensureMarkup();
+        this.bindTabs();
         await this.loadData();
-        this.renderCurrentYear();
-        this.bindYearTabs();
+        this.renderAll();
         // Listen for storage changes from admin panel (cross-tab sync)
         window.addEventListener('storage', (e) => {
             if (e.key === CONFIG.storage.committee || e.key === CONFIG.storage.committeeYear) {
-                this.loadData().then(() => this.renderCurrentYear());
+                this.reload();
             }
             if (e.key && e.key.startsWith('tdusa-visibility-')) {
-                this.renderCurrentYear();
+                this.renderAll();
             }
         });
-        // Listen for BroadcastChannel messages from admin panel (same-tab sync)
+        // Listen for BroadcastChannel messages from admin panel
         this.setupBroadcastListener();
+    }
+
+    ensureMarkup() {
+        if (this.tabsContainer && this.panelsContainer) return;
+        // Fallback for cached/older HTML: build the dynamic tab + panel structure in place.
+        const section = document.querySelector('#structure .structure-section:not(.monitoring-committee-section)')
+            || document.querySelector('#structure .structure-section');
+        if (!section) return;
+        section.querySelectorAll('.committee-tabs, .committee-grid, .committee-panels').forEach(el => el.remove());
+        const tabs = document.createElement('div');
+        tabs.className = 'committee-tabs';
+        tabs.setAttribute('role', 'tablist');
+        tabs.setAttribute('aria-label', 'Committee years');
+        tabs.style.marginBottom = '1.5rem';
+        tabs.setAttribute('data-committee-tabs', '');
+        const panels = document.createElement('div');
+        panels.className = 'committee-panels';
+        panels.setAttribute('data-committee-panels', '');
+        const header = section.querySelector('.structure-header');
+        if (header) {
+            header.insertAdjacentElement('afterend', tabs);
+            tabs.insertAdjacentElement('afterend', panels);
+        } else {
+            section.append(tabs, panels);
+        }
+        this.tabsContainer = tabs;
+        this.panelsContainer = panels;
+    }
+
+    bindTabs() {
+        if (!this.tabsContainer || this.tabsContainer.dataset.bound === 'true') return;
+        this.tabsContainer.dataset.bound = 'true';
+        this.tabsContainer.addEventListener('click', (e) => {
+            const tab = e.target.closest('.committee-tab[data-year]');
+            if (!tab) return;
+            this.selectYear(tab.dataset.year);
+        });
+        this.tabsContainer.addEventListener('keydown', (e) => {
+            if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) return;
+            const tabs = Array.from(this.tabsContainer.querySelectorAll('.committee-tab[data-year]'));
+            if (!tabs.length) return;
+            const currentIndex = tabs.indexOf(document.activeElement);
+            let nextIndex = currentIndex;
+            if (e.key === 'Home') nextIndex = 0;
+            else if (e.key === 'End') nextIndex = tabs.length - 1;
+            else if (e.key === 'ArrowRight') nextIndex = (currentIndex + 1 + tabs.length) % tabs.length;
+            else nextIndex = (currentIndex - 1 + tabs.length) % tabs.length;
+            e.preventDefault();
+            tabs[nextIndex].focus();
+            this.selectYear(tabs[nextIndex].dataset.year);
+        });
+    }
+
+    async reload() {
+        const previousYear = this.currentYear;
+        this.currentYear = this.getCurrentYear();
+        // A changed committee year always resets the default panel to the new current year.
+        if (previousYear !== this.currentYear || !this.getYearWindow().includes(this.selectedYear)) {
+            this.hasUserSelection = false;
+            this.selectedYear = this.currentYear;
+        }
+        await this.loadData();
+        this.renderAll();
     }
 
     setupBroadcastListener() {
@@ -1102,45 +1222,15 @@ class CommitteeManager {
                     const { key } = msg;
                     SiteData.applyBroadcast(msg);
                     if (key === 'committee' || key === 'committeeYear') {
-                        this.loadData().then(() => this.renderCurrentYear());
-                    }
-                    if (key && key.startsWith('visibility-')) {
-                        this.renderCurrentYear();
+                        this.reload();
+                    } else if (key && (key.startsWith('visibility') || key === 'tdusa-visibility-committee')) {
+                        this.renderAll();
                     }
                 };
             }
         } catch (e) {
             console.warn('BroadcastChannel not available:', e);
         }
-    }
-
-    bindYearTabs() {
-        const tabs = document.querySelectorAll('.committee-tab[data-year]:not([data-committee-type="monitoring"])');
-        tabs.forEach(tab => {
-            tab.addEventListener('click', () => {
-                this.switchYear(tab.dataset.year);
-            });
-        });
-    }
-
-    syncTabs(year) {
-        const tabs = document.querySelectorAll('.committee-tab[data-year]:not([data-committee-type="monitoring"])');
-        tabs.forEach(tab => {
-            const isActive = tab.dataset.year === year;
-            tab.classList.toggle('active', isActive);
-            tab.setAttribute('aria-selected', String(isActive));
-            const members = (this.data && this.data[tab.dataset.year]) || [];
-            tab.hidden = !(Array.isArray(members) && members.length > 0) && tab.dataset.year !== year;
-        });
-        document.querySelectorAll('[role="tabpanel"][id^="panel-exec-"]').forEach(panel => {
-            panel.hidden = panel.id !== `panel-exec-${year}`;
-        });
-    }
-
-    switchYear(year) {
-        this.currentYear = year;
-        this.syncTabs(year);
-        this.render(year);
     }
 
     async loadData() {
@@ -1156,7 +1246,7 @@ class CommitteeManager {
         // Handle both formats: flat array or already grouped
         if (!Array.isArray(members)) return members || {};
 
-        const grouped = { [CONFIG.defaultYear]: [] };
+        const grouped = {};
         members.forEach(member => {
             const year = String(member.year || CONFIG.defaultYear);
             const normalizedMember = {
@@ -1170,66 +1260,110 @@ class CommitteeManager {
         return grouped;
     }
 
-    getEmbeddedData() {
-        return CONFIG.defaultData.committee;
+    getVisibleMembers(year) {
+        const members = (this.data && this.data[year]) || [];
+        const visibility = this.getVisibility('committee', {});
+        return members.filter(member => visibility[member.id] !== false);
     }
 
-    renderCurrentYear() {
-        const year = this.getCurrentYear();
-        this.currentYear = year;
+    getDisplayYears() {
+        // Always show the rolling window: current year + previous two years.
+        // The current year is selected by default; older years drop off automatically.
+        return this.getYearWindow();
+    }
+
+    selectYear(year) {
+        if (!this.getDisplayYears().includes(year)) return;
+        this.selectedYear = year;
+        this.hasUserSelection = true;
+        this.syncTabs();
+        this.syncPanels();
+    }
+
+    renderAll() {
+        this.currentYear = this.getCurrentYear();
+        const displayYears = this.getDisplayYears();
+        // Default to the current year until the visitor explicitly opens another year.
+        if (!this.hasUserSelection || !displayYears.includes(this.selectedYear)) {
+            this.selectedYear = displayYears.includes(this.currentYear)
+                ? this.currentYear
+                : (displayYears[displayYears.length - 1] || this.currentYear);
+        }
 
         // Update year display elements if they exist
-        const yearDisplays = document.querySelectorAll('[data-committee-year], [data-committee-year-nav], [data-committee-year-footer]');
-        yearDisplays.forEach(el => {
-            el.textContent = year;
+        document.querySelectorAll('[data-committee-year], [data-committee-year-nav], [data-committee-year-footer]')
+            .forEach(el => { el.textContent = this.currentYear; });
+
+        this.renderTabs(displayYears);
+        this.renderPanels(displayYears);
+    }
+
+    renderTabs(years) {
+        if (!this.tabsContainer) return;
+        this.tabsContainer.innerHTML = years.map(year => {
+            const isActive = year === this.selectedYear;
+            return `<button class="committee-tab${isActive ? ' active' : ''}" type="button" role="tab"
+                id="tab-exec-${year}" aria-selected="${isActive}" aria-controls="panel-exec-${year}"
+                data-year="${year}" tabindex="${isActive ? '0' : '-1'}">${Utils.sanitizeHTML(year)}</button>`;
+        }).join('');
+    }
+
+    renderPanels(years) {
+        if (!this.panelsContainer) return;
+        this.panelsContainer.innerHTML = years.map(year => {
+            const isActive = year === this.selectedYear;
+            return `<div class="committee-grid" role="tabpanel" id="panel-exec-${year}"
+                aria-labelledby="tab-exec-${year}" data-committee-year-panel="${year}"${isActive ? '' : ' hidden'}></div>`;
+        }).join('');
+        years.forEach(year => {
+            const panel = this.panelsContainer.querySelector(`[data-committee-year-panel="${year}"]`);
+            this.renderMembers(panel, this.getVisibleMembers(year), year);
         });
-
-        this.syncTabs(year);
-        this.render(year);
     }
 
-    getContainerForYear(year) {
-        const selector = year === '2026' ? '[data-committee-container]'
-            : year === '2025' ? '[data-committee-container-2025]'
-            : year === '2024' ? '[data-committee-container-2024]'
-            : null;
-        return (selector && document.querySelector(selector)) || this.containers[0] || null;
+    syncTabs() {
+        if (!this.tabsContainer) return;
+        this.tabsContainer.querySelectorAll('.committee-tab[data-year]').forEach(tab => {
+            const isActive = tab.dataset.year === this.selectedYear;
+            tab.classList.toggle('active', isActive);
+            tab.setAttribute('aria-selected', String(isActive));
+            tab.tabIndex = isActive ? 0 : -1;
+        });
     }
 
-    render(year, container = null) {
-        const targetContainer = container || this.getContainerForYear(year);
+    syncPanels() {
+        if (!this.panelsContainer) return;
+        this.panelsContainer.querySelectorAll('[data-committee-year-panel]').forEach(panel => {
+            panel.hidden = panel.dataset.committeeYearPanel !== this.selectedYear;
+        });
+    }
+
+    renderMembers(targetContainer, members, year) {
         if (!targetContainer) return;
 
-        const members = (this.data && this.data[year]) || [];
-
-        // Get visibility settings from localStorage
-        const visibility = this.getVisibility('committee', {});
-
-        // Filter members based on visibility
-        const visibleMembers = members.filter(member => visibility[member.id] !== false);
-
-        if (visibleMembers.length === 0) {
+        if (!members.length) {
             targetContainer.innerHTML = `
                 <div class="committee-empty" style="grid-column: 1 / -1; text-align: center; padding: 3rem; color: var(--color-text-muted);">
                     <svg viewBox="0 0 24 24" width="64" height="64" style="margin: 0 auto 1rem; opacity: 0.3;" aria-hidden="true"><path fill="currentColor" d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
                     <h3>No committee members for ${Utils.sanitizeHTML(String(year))}</h3>
-                    <p>Data will be available soon</p>
+                    <p>Members for this year will be listed here once added.</p>
                 </div>
             `;
             return;
         }
 
-        targetContainer.innerHTML = visibleMembers.map((member, index) => {
+        targetContainer.innerHTML = members.map((member, index) => {
             const photoUrl = Utils.sanitizeHTML(member.photo || '/assets/images/committee/placeholder.svg');
             const isPlaceholder = photoUrl.includes('placeholder');
             const initial = member.name ? member.name.charAt(0).toUpperCase() : '?';
 
             return `
-            <article class="committee-member" style="animation-delay: ${index * 100}ms" data-animate="fade-up">
+            <article class="committee-member" data-animate="fade-up" style="--reveal-delay: ${Math.min(index, 10) * 60}ms">
                 <div class="member-avatar avatar avatar-lg avatar-ring">
                     <img src="${photoUrl}"
                          alt="${Utils.sanitizeHTML(member.name)}"
                          loading="lazy"
+                         decoding="async"
                          onerror="this.onerror=null; this.src='/assets/images/committee/placeholder.svg'; this.nextElementSibling?.style.setProperty('display', 'flex');"
                          style="${isPlaceholder ? 'display: none;' : ''}">
                     <span class="avatar-initial" style="${!isPlaceholder ? 'display: none;' : 'display: flex;'}">${initial}</span>
@@ -1256,10 +1390,12 @@ class CommitteeManager {
 
 // ============================================================================
 // Monitoring Committee Manager
+// The monitoring committee follows the current executive year only.
+// There is a single panel with no year tabs.
 // ============================================================================
 class MonitoringCommitteeManager {
     constructor() {
-        this.containers = document.querySelectorAll('[data-monitoring-container], [data-monitoring-container-2025], [data-monitoring-container-2024]');
+        this.container = this.findContainer();
         this.currentYear = this.getCurrentYear();
         this.data = null;
         this.init();
@@ -1269,17 +1405,39 @@ class MonitoringCommitteeManager {
         return SiteData.getYear('committeeYear', CONFIG.storage.committeeYear, CONFIG.defaultYear);
     }
 
+    findContainer() {
+        return document.querySelector('[data-monitoring-container]')
+            || document.querySelector('.monitoring-committee-section .committee-grid');
+    }
+
+    ensureContainer() {
+        if (this.container) return this.container;
+        const section = document.querySelector('.monitoring-committee-section');
+        if (!section) return null;
+        section.querySelectorAll('.committee-tabs, .committee-grid').forEach(el => el.remove());
+        const container = document.createElement('div');
+        container.className = 'committee-grid';
+        container.setAttribute('role', 'tabpanel');
+        container.setAttribute('data-monitoring-container', '');
+        container.setAttribute('aria-label', 'Monitoring Committee');
+        const header = section.querySelector('.structure-header');
+        if (header) header.insertAdjacentElement('afterend', container);
+        else section.appendChild(container);
+        this.container = container;
+        return container;
+    }
+
     async init() {
+        this.ensureContainer();
         await this.loadData();
-        this.renderCurrentYear();
-        this.bindYearTabs();
+        this.render();
         // Listen for storage changes from admin panel (cross-tab sync)
         window.addEventListener('storage', (e) => {
             if (e.key === CONFIG.storage.monitoringCommittee || e.key === CONFIG.storage.committeeYear) {
-                this.loadData().then(() => this.renderCurrentYear());
+                this.reload();
             }
         });
-        // Listen for BroadcastChannel messages from admin panel (same-tab sync)
+        // Listen for BroadcastChannel messages from admin panel
         this.setupBroadcastListener();
     }
 
@@ -1292,7 +1450,7 @@ class MonitoringCommitteeManager {
                     const { key } = msg;
                     SiteData.applyBroadcast(msg);
                     if (key === 'monitoringCommittee' || key === 'committeeYear') {
-                        this.loadData().then(() => this.renderCurrentYear());
+                        this.reload();
                     }
                 };
             }
@@ -1301,47 +1459,10 @@ class MonitoringCommitteeManager {
         }
     }
 
-    bindYearTabs() {
-        const tabs = document.querySelectorAll('.committee-tab[data-committee-type="monitoring"]');
-        tabs.forEach(tab => {
-            tab.addEventListener('click', () => {
-                this.switchYear(tab.dataset.year);
-            });
-        });
-    }
-
-    syncTabs(year) {
-        const tabs = document.querySelectorAll('.committee-tab[data-committee-type="monitoring"]');
-        tabs.forEach(tab => {
-            const isActive = tab.dataset.year === year;
-            tab.classList.toggle('active', isActive);
-            tab.setAttribute('aria-selected', String(isActive));
-            const members = (this.data && this.data[tab.dataset.year]) || [];
-            tab.hidden = !(Array.isArray(members) && members.length > 0) && tab.dataset.year !== year;
-        });
-        document.querySelectorAll('[role="tabpanel"][id^="panel-mc-"]').forEach(panel => {
-            panel.hidden = panel.id !== `panel-mc-${year}`;
-        });
-    }
-
-    switchYear(year) {
-        this.currentYear = year;
-        this.syncTabs(year);
-        this.render(year);
-    }
-
-    renderCurrentYear() {
-        const year = this.getCurrentYear();
-        this.currentYear = year;
-
-        // Update year display elements if they exist
-        const yearDisplays = document.querySelectorAll('[data-committee-year], [data-committee-year-nav], [data-committee-year-footer]');
-        yearDisplays.forEach(el => {
-            el.textContent = year;
-        });
-
-        this.syncTabs(year);
-        this.render(year);
+    async reload() {
+        this.currentYear = this.getCurrentYear();
+        await this.loadData();
+        this.render();
     }
 
     async loadData() {
@@ -1350,29 +1471,88 @@ class MonitoringCommitteeManager {
             storageKey: CONFIG.storage.monitoringCommittee,
             fallback: this.getEmbeddedData()
         });
-        this.data = this.groupMonitoringCommitteeByYear(rawData);
-    }
-
-    groupMonitoringCommitteeByYear(members) {
-        if (!Array.isArray(members)) return members || {};
-
-        const grouped = { [CONFIG.defaultYear]: [] };
-        members.forEach(member => {
-            const year = String(member.year || CONFIG.defaultYear);
-            const normalizedMember = {
-                ...member,
-                position: member.position || member.title || member.positionId || 'Member',
-                type: member.type || (member.positionId === 'auditor' ? 'auditor' : 'monitoring'),
-                id: member.id || `${(member.positionId || member.position || 'member').toLowerCase().replace(/\s+/g, '-')}-${year}`
-            };
-            if (!grouped[year]) grouped[year] = [];
-            grouped[year].push(normalizedMember);
-        });
-        return grouped;
+        this.currentYear = this.getCurrentYear();
+        this.data = this.normalizeMembers(rawData);
     }
 
     getEmbeddedData() {
         return CONFIG.defaultData.monitoringCommittee;
+    }
+
+    normalizeMembers(members) {
+        if (!Array.isArray(members)) return [];
+        // Legacy data may contain duplicate rows for multiple years. Keep one row per position
+        // and always treat it as belonging to the current executive year.
+        const byPosition = new Map();
+        members.forEach((member, index) => {
+            if (!member || typeof member !== 'object') return;
+            const positionId = member.positionId || member.id || `member-${index}`;
+            const isAuditor = member.type === 'auditor' || member.positionId === 'auditor';
+            byPosition.set(positionId, {
+                ...member,
+                position: member.position || member.title || member.positionId || 'Member',
+                type: isAuditor ? 'auditor' : 'monitoring',
+                id: member.id || `${(member.positionId || member.position || 'member').toLowerCase().replace(/\s+/g, '-')}`,
+                year: String(this.currentYear)
+            });
+        });
+        return Array.from(byPosition.values());
+    }
+
+    render() {
+        this.currentYear = this.getCurrentYear();
+        const container = this.container || this.ensureContainer();
+        if (!container) return;
+
+        document.querySelectorAll('[data-monitoring-year]').forEach(el => {
+            el.textContent = this.currentYear;
+        });
+        document.querySelectorAll('[data-committee-year], [data-committee-year-nav], [data-committee-year-footer]').forEach(el => {
+            el.textContent = this.currentYear;
+        });
+        container.setAttribute('aria-label', `${this.currentYear} Monitoring Committee`);
+
+        const members = this.data || [];
+        const visibility = this.getVisibility('monitoringCommittee', {});
+        const visibleMembers = members.filter(member => visibility[member.id] !== false);
+        const displayMembers = visibleMembers.length > 0 ? visibleMembers : members;
+
+        if (displayMembers.length === 0) {
+            container.innerHTML = `
+                <div class="committee-empty" style="grid-column: 1 / -1; text-align: center; padding: 3rem; color: var(--color-text-muted);">
+                    <svg viewBox="0 0 24 24" width="64" height="64" style="margin: 0 auto 1rem; opacity: 0.3;" aria-hidden="true"><path fill="currentColor" d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+                    <h3>No monitoring committee members for ${Utils.sanitizeHTML(String(this.currentYear))}</h3>
+                    <p>Members will be listed here once added.</p>
+                </div>
+            `;
+            return;
+        }
+
+        container.innerHTML = displayMembers.map((member, index) => {
+            const isAuditor = member.type === 'auditor';
+            const typeClass = isAuditor ? 'type-auditor' : 'type-monitoring';
+            const typeLabel = isAuditor ? 'Auditor' : 'Monitoring Committee';
+            const photoUrl = Utils.sanitizeHTML(member.photo || '/assets/images/committee/placeholder.svg');
+            const isPlaceholder = photoUrl.includes('placeholder');
+            const initial = member.name ? member.name.charAt(0).toUpperCase() : '?';
+
+            return `
+                <article class="committee-member" data-animate="fade-up" style="--reveal-delay: ${Math.min(index, 10) * 60}ms">
+                    <div class="member-avatar avatar avatar-lg avatar-ring">
+                        <img src="${photoUrl}"
+                             alt="${Utils.sanitizeHTML(member.name || 'Vacant')}"
+                             loading="lazy"
+                             decoding="async"
+                             onerror="this.onerror=null; this.src='/assets/images/committee/placeholder.svg'; this.nextElementSibling?.style.setProperty('display', 'flex');"
+                             style="${isPlaceholder ? 'display: none;' : ''}">
+                        <span class="avatar-initial" style="${!isPlaceholder ? 'display: none;' : 'display: flex;'}">${initial}</span>
+                    </div>
+                    <h4 class="member-name">${Utils.sanitizeHTML(member.name || 'Vacant')}</h4>
+                    <p class="member-role">${Utils.sanitizeHTML(member.position || member.title || 'Member')}</p>
+                    <span class="type-badge ${typeClass}">${typeLabel}</span>
+                </article>
+            `;
+        }).join('');
     }
 
     getVisibility(key, defaultValue = {}) {
@@ -1386,67 +1566,8 @@ class MonitoringCommitteeManager {
         }
         return defaultValue;
     }
-
-    getContainerForYear(year) {
-        const selector = year === '2026' ? '[data-monitoring-container]'
-            : year === '2025' ? '[data-monitoring-container-2025]'
-            : year === '2024' ? '[data-monitoring-container-2024]'
-            : null;
-        return (selector && document.querySelector(selector)) || this.containers[0] || null;
-    }
-
-    render(year, container = null) {
-        const targetContainer = container || this.getContainerForYear(year);
-        if (!targetContainer) return;
-
-        const members = (this.data && this.data[year]) || [];
-
-        // Show all members (visibility controls removed per user request)
-        const visibility = this.getVisibility('monitoringCommittee', {});
-        const visibleMembers = members.filter(member => visibility[member.id] !== false);
-        const displayMembers = visibleMembers.length > 0 ? visibleMembers : members;
-
-        if (displayMembers.length === 0) {
-            targetContainer.innerHTML = `
-                <div class="committee-empty" style="grid-column: 1 / -1; text-align: center; padding: 3rem; color: var(--color-text-muted);">
-                    <svg viewBox="0 0 24 24" width="64" height="64" style="margin: 0 auto 1rem; opacity: 0.3;" aria-hidden="true"><path fill="currentColor" d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
-                    <h3>No monitoring committee members for ${Utils.sanitizeHTML(String(year))}</h3>
-                    <p>Data will be available soon</p>
-                </div>
-            `;
-            return;
-        }
-
-        targetContainer.innerHTML = displayMembers.map((member, index) => {
-            const isAuditor = member.type === 'auditor';
-            const typeClass = isAuditor ? 'type-auditor' : 'type-monitoring';
-            const typeLabel = isAuditor ? 'Auditor' : 'Monitoring Committee';
-            const photoUrl = Utils.sanitizeHTML(member.photo || '/assets/images/committee/placeholder.svg');
-            const isPlaceholder = photoUrl.includes('placeholder');
-            const initial = member.name ? member.name.charAt(0).toUpperCase() : '?';
-
-            return `
-                <article class="committee-member" style="animation-delay: ${index * 100}ms" data-animate="fade-up">
-                    <div class="member-avatar avatar avatar-lg avatar-ring">
-                        <img src="${photoUrl}"
-                             alt="${Utils.sanitizeHTML(member.name || 'Vacant')}"
-                             loading="lazy"
-                             onerror="this.onerror=null; this.src='/assets/images/committee/placeholder.svg'; this.nextElementSibling?.style.setProperty('display', 'flex');"
-                             style="${isPlaceholder ? 'display: none;' : ''}">
-                        <span class="avatar-initial" style="${!isPlaceholder ? 'display: none;' : 'display: flex;'}">${initial}</span>
-                    </div>
-                    <h4 class="member-name">${Utils.sanitizeHTML(member.name || 'Vacant')}</h4>
-                    <p class="member-role">${Utils.sanitizeHTML(member.position || member.title || 'Member')}</p>
-                    <span class="type-badge ${typeClass}">${typeLabel}</span>
-                </article>
-            `;
-        }).join('');
-    }
 }
 
-// ============================================================================
-// Events Manager - Vertical Timeline/Roadmap
-// Shows 1995 founding at top, then real TDUSA events with photos
 // ============================================================================
 class EventsManager {
     constructor() {
@@ -3816,8 +3937,18 @@ class TestimonialsManager {
         this.startAutoSlide();
         this.setupBroadcastListener();
 
-        // Force re-render after a short delay to ensure DOM is ready
-        setTimeout(() => this.render(), 200);
+        this.prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const section = this.track?.closest('section') || this.track;
+        if (section) {
+            section.addEventListener('mouseenter', () => this.stopAutoSlide());
+            section.addEventListener('mouseleave', () => this.startAutoSlide());
+            section.addEventListener('focusin', () => this.stopAutoSlide());
+            section.addEventListener('focusout', () => this.startAutoSlide());
+        }
+        document.addEventListener('visibilitychange', () => {
+            if (document.hidden) this.stopAutoSlide();
+            else this.startAutoSlide();
+        });
     }
 
     setupBroadcastListener() {
@@ -3997,6 +4128,7 @@ class TestimonialsManager {
 
     startAutoSlide() {
         this.stopAutoSlide();
+        if (this.prefersReducedMotion || document.hidden) return;
         this.autoSlideInterval = setInterval(() => {
             this.nextSlide();
         }, this.autoSlideDelay);
@@ -4029,12 +4161,12 @@ class TDUSAApp {
     }
 
     async boot() {
-        // Load server-side content (Cloudflare KV) and refresh local cache before rendering
-        try {
-            await SiteData.hydrate();
-        } catch (e) {
+        // Start loading server-side content (Cloudflare KV) immediately, but don't block
+        // the interactive UI (theme, navigation, scrolling) on the network request.
+        // Every data module awaits the same hydration promise inside SiteData.load().
+        SiteData.hydrate().catch((e) => {
             console.warn('Site data hydration failed, using local fallbacks.', e);
-        }
+        });
 
         // Core modules
         this.modules.theme = new ThemeManager();
