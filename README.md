@@ -25,7 +25,8 @@ Built as a **static site with no build step**, hosted on **Cloudflare Pages**, w
 - **Legal pages** — `/privacy`, `/terms`, `/accessibility`
 
 ### Admin panel (`public/admin.html`)
-- **Real login** backed by the server (signed, HTTP-only session cookie) — no passwords are stored in the browser
+- **Google Sign-In login** — "Continue login" detects the Google account signed in on the device and signs you in automatically; sessions expire after **1 hour** (signed, HTTP-only session cookie, no passwords stored in the browser)
+- **Admin Access** (Settings) — the fixed owner `smayurresh@gmail.com` plus up to **4 additional Google emails** managed in the panel; removing an email revokes access immediately
 - **Dashboard** with stats and recent activity
 - **Content** — hero, about, contact details, statistics
 - **Executive Committee** (13 positions, 2025) and **Monitoring Committee** (9 positions)
@@ -43,14 +44,13 @@ Built as a **static site with no build step**, hosted on **Cloudflare Pages**, w
 tdusa-final/
 ├── functions/
 │   └── api/
-│       ├── _auth.js        # Shared auth helpers (HMAC sessions, PBKDF2, cookies)
-│       ├── login.js        # POST /api/login
+│       ├── _auth.js        # Shared auth helpers (Google token check, HMAC 1-hour sessions, KV admin list)
+│       ├── login.js        # POST /api/login  (Google ID token → session cookie)
 │       ├── logout.js       # POST /api/logout
-│       ├── session.js      # GET  /api/session
+│       ├── session.js      # GET  /api/session (session + Google client ID config)
+│       ├── admins.js       # GET/PUT /api/admins (owner + up to 4 extra admin emails)
 │       └── content.js      # GET  /api/content  (public content)
 │                           # PUT/POST /api/content (admin-only, saves one key)
-├── scripts/
-│   └── hash-password.mjs   # Generates a PBKDF2 hash for ADMIN_PASSWORD_HASH
 ├── public/
 │   ├── index.html          # Main website (self-contained styles)
 │   ├── admin.html          # Admin panel
@@ -107,11 +107,13 @@ You need Node.js 18+ (no `npm install` is required in the repo).
 1. Copy `.dev.vars.example` to `.dev.vars` and fill in your local values:
 
    ```ini
-   ADMIN_EMAIL=admin@example.com
-   ADMIN_PASSWORD=change-me-to-a-strong-password
-   ADMIN_NAME=TDUSA Admin
+   GOOGLE_CLIENT_ID=your-google-oauth-client-id.apps.googleusercontent.com
+   OWNER_EMAIL=smayurresh@gmail.com
    SESSION_SECRET=some-long-random-string
+   ALLOW_DEV_LOGIN=true
    ```
+
+   `ALLOW_DEV_LOGIN=true` lets you sign in on `localhost`/`127.0.0.1` by entering an authorized email without Google (leave it out in production). To test real Google sign-in locally, add `http://localhost:8788` as an authorized JavaScript origin for your OAuth client.
 
 2. Start the local Cloudflare Pages runtime (serves `public/` and `functions/`, with a local KV namespace):
 
@@ -123,14 +125,17 @@ You need Node.js 18+ (no `npm install` is required in the repo).
 
 > Without `functions/` (for example a plain static server), the public site still works using the static JSON files in `public/data/`. Admin login and saving require the Pages Functions runtime (or Cloudflare Pages deployment).
 
-### Using a hashed admin password (recommended)
+### Setting up Google Sign-In
 
-Instead of a plain `ADMIN_PASSWORD`, generate a PBKDF2 hash and set it as `ADMIN_PASSWORD_HASH`:
+Admin login uses **Google Identity Services** (no passwords, no client secret needed):
 
-```bash
-node scripts/hash-password.mjs "your-strong-password"
-# pbkdf2_sha256$100000$<saltHex>$<hashHex>
-```
+1. Open [Google Cloud Console](https://console.cloud.google.com/) → create or select a project.
+2. **APIs & Services → OAuth consent screen**: choose **External**, fill in the app name and support email, and add the owner + admin emails as **Test users** while the app is in *Testing* mode (or publish the app).
+3. **APIs & Services → Credentials → Create credentials → OAuth client ID → Web application**.
+4. Under **Authorized JavaScript origins**, add:
+   - `https://tdusa-test.pages.dev` (and your custom domain, e.g. `https://tdusasl.com`, if you use one)
+   - `http://localhost:8788` (for local development)
+5. Copy the **Client ID** (ends in `.apps.googleusercontent.com`). No client secret is required.
 
 ---
 
@@ -147,10 +152,10 @@ node scripts/hash-password.mjs "your-strong-password"
    - Variable name: **`TDUSA_KV`** (must match exactly)
    - Select the namespace you created
 5. Add **environment variables** (Settings → Environment variables, for Production and Preview):
-   - `ADMIN_EMAIL` — the admin login email
-   - `ADMIN_PASSWORD_HASH` *(recommended)* **or** `ADMIN_PASSWORD` — admin password / PBKDF2 hash from `scripts/hash-password.mjs`
+   - `GOOGLE_CLIENT_ID` — the OAuth **Web application** client ID from Google Cloud Console (ends in `.apps.googleusercontent.com`)
    - `SESSION_SECRET` — long random string used to sign session cookies (e.g. output of `openssl rand -base64 48`)
-   - `ADMIN_NAME` *(optional)* — display name shown in the admin panel (default `TDUSA Admin`)
+   - `OWNER_EMAIL` *(optional)* — fixed owner email (defaults to `smayurresh@gmail.com`; cannot be removed in the admin panel)
+   - Do **not** set `ALLOW_DEV_LOGIN` in production.
 6. Deploy. Cloudflare automatically serves `functions/api/*` as `/api/*`, and clean URLs (`/admin`, `/privacy`, `/terms`, `/accessibility`).
 
 > **Note:** Never commit `.dev.vars` or real secrets. They are listed in `.gitignore`.
@@ -164,8 +169,9 @@ To use a custom domain (e.g. `tdusasl.com`), add it under **Pages project → Cu
 
 ## Admin panel guide
 
-1. Go to `/admin` and sign in with `ADMIN_EMAIL` + your password.
+1. Go to `/admin` and click **Continue with Google** (if you're already signed in to Google on the device, the panel tries to detect that account and sign you in automatically). Only `smayurresh@gmail.com` and the extra emails added in **Settings → Admin Access** are allowed. Sessions expire after 1 hour.
 2. Edit content in any section and click **Save** — it is written to KV and appears on the public site.
+   - **Settings → Admin Access**: add or remove up to 4 additional admin Google emails. The owner email `smayurresh@gmail.com` is fixed and cannot be removed. Removing an email revokes access immediately (including active sessions).
 3. **Pilot Exam Results → Upload Excel** expects these columns:
 
    | Index Number | Name | Stream | Subject columns… | Z-Score | Rank | Exam Year |
@@ -183,9 +189,11 @@ To use a custom domain (e.g. `tdusasl.com`), add it under **Pages project → Cu
 
 | Method | Endpoint | Auth | Description |
 |--------|----------|------|-------------|
-| `POST` | `/api/login` | — | `{ email, password, remember }` → sets `tdusa_session` cookie |
+| `POST` | `/api/login` | — | `{ credential }` (Google ID token) → sets 1-hour `tdusa_session` cookie; local dev also accepts `{ email }` when `ALLOW_DEV_LOGIN=true` |
 | `POST` | `/api/logout` | — | Clears the session cookie |
-| `GET` | `/api/session` | cookie | `{ authenticated, user }` |
+| `GET` | `/api/session` | cookie | `{ authenticated, user, expiresAt, googleClientId, devLogin, configured }` |
+| `GET` | `/api/admins` | cookie | `{ owner, admins, max, canEdit }` — owner + up to 4 extra admin emails |
+| `PUT`/`POST` | `/api/admins` | cookie | `{ admins: [email, …] }` → replaces the extra admin list in KV (`auth:admins`) |
 | `GET` | `/api/content` | — | `{ data: { key: value, … }, kv: boolean }` |
 | `PUT`/`POST` | `/api/content` | cookie | `{ key, value }` → saves one allowed key to KV |
 

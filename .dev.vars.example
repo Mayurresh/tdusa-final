@@ -1,10 +1,16 @@
 # Local development secrets for `npx wrangler pages dev public --kv TDUSA_KV`
 # Copy this file to `.dev.vars` (which is gitignored) and fill in real values.
 
-ADMIN_EMAIL=admin@example.com
-# Either set a plain password (simple) OR a PBKDF2 hash (recommended):
-ADMIN_PASSWORD=change-me-to-a-strong-password
-# ADMIN_PASSWORD_HASH=pbkdf2_sha256$100000$<saltHex>$<hashHex>
-ADMIN_NAME=TDUSA Admin
+# Google OAuth "Web application" client ID (Google Cloud Console > APIs & Services > Credentials).
+# Add http://localhost:8788 to "Authorized JavaScript origins" for local Google sign-in.
+GOOGLE_CLIENT_ID=your-google-oauth-client-id.apps.googleusercontent.com
+
+# Fixed owner email (always has admin access; cannot be removed in the admin panel).
+OWNER_EMAIL=smayurresh@gmail.com
+
 # Long random string used to sign session cookies, e.g. output of `openssl rand -base64 48`
 SESSION_SECRET=replace-with-a-long-random-secret
+
+# LOCAL ONLY: lets you sign in with just an email on localhost/127.0.0.1 (no Google needed).
+# Leave this unset on Cloudflare Pages — never enable it in production.
+ALLOW_DEV_LOGIN=true

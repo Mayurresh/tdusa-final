@@ -1,6 +1,6 @@
 /**
  * TDUSA - Admin Panel JavaScript
- * Complete admin functionality with Credentials Authentication
+ * Complete admin functionality with Google Sign-In authentication
  */
 
 // ============================================================================
@@ -42,17 +42,17 @@ const ADMIN_CONFIG = {
         eventSlide: '/data/event-slide.json'
     },
     defaultYear: '2025',
-    // Selectors for credentials-based login
+    // Selectors for Google Sign-In login
     selectors: {
         loginScreen: '#login-screen',
         adminApp: '#admin-app',
-        loginForm: '#login-form',
-        loginEmail: '#login-email',
-        loginPassword: '#login-password',
-        loginBtn: '#login-btn',
         loginError: '#login-error',
-        togglePassword: '#toggle-password',
-        rememberMe: '#remember-me',
+        googleButton: '#google-signin-button',
+        loginStatus: '#login-status',
+        loginConfigWarning: '#login-config-warning',
+        devLoginForm: '#dev-login-form',
+        devLoginEmail: '#dev-login-email',
+        devLoginBtn: '#dev-login-btn',
         sidebar: '.admin-sidebar',
         sidebarToggle: '#sidebar-toggle',
         sidebarBackdrop: '#sidebar-backdrop',
@@ -240,6 +240,7 @@ const AdminUtils = {
         const modal = document.getElementById(modalId);
         if (modal) {
             modal.hidden = false;
+            modal.classList.add('visible');
             document.body.style.overflow = 'hidden';
             modal.querySelector('[autofocus]')?.focus();
         }
@@ -249,6 +250,7 @@ const AdminUtils = {
         const modal = document.getElementById(modalId);
         if (modal) {
             modal.hidden = true;
+            modal.classList.remove('visible');
             document.body.style.overflow = '';
         }
     },
@@ -261,10 +263,12 @@ const AdminUtils = {
 
             messageEl.textContent = message;
             modal.hidden = false;
+            modal.classList.add('visible');
             document.body.style.overflow = 'hidden';
 
             const cleanup = (result) => {
                 modal.hidden = true;
+                modal.classList.remove('visible');
                 document.body.style.overflow = '';
                 confirmBtn.removeEventListener('click', onConfirm);
                 modal.querySelector('[data-close]').removeEventListener('click', onCancel);
@@ -379,10 +383,20 @@ class DataStore {
             console.warn('⚠️ DataStore: Server content API unavailable, using static files:', e);
         }
 
-        for (const [key, storageKey] of Object.entries(ADMIN_CONFIG.storage)) {
-            // Skip keys handled separately
-            if (key === 'auth' || key === 'theme' || key === 'activity') continue;
+        const storageEntries = Object.entries(ADMIN_CONFIG.storage).filter(
+            ([key]) => key !== 'auth' && key !== 'theme' && key !== 'activity'
+        );
 
+        // Fetch static fallbacks in parallel for keys that are not in KV yet.
+        const staticKeys = storageEntries
+            .map(([key]) => key)
+            .filter(key => !ADMIN_CONFIG.yearKeys.includes(key) && !Object.prototype.hasOwnProperty.call(serverData, key));
+        const staticResults = {};
+        await Promise.all(staticKeys.map(async key => {
+            staticResults[key] = await this._fetchStatic(key);
+        }));
+
+        for (const [key, storageKey] of storageEntries) {
             if (ADMIN_CONFIG.yearKeys.includes(key)) {
                 const value = this._pickYear(key, serverData, storageKey);
                 this.data[key] = value;
@@ -392,19 +406,12 @@ class DataStore {
 
             let data;
             let source = 'default';
-            try {
-                if (Object.prototype.hasOwnProperty.call(serverData, key)) {
-                    data = serverData[key];
-                    source = 'server';
-                } else {
-                    const staticData = await this._fetchStatic(key);
-                    if (staticData !== null && staticData !== undefined) {
-                        data = staticData;
-                        source = 'static';
-                    }
-                }
-            } catch (e) {
-                console.warn(`⚠️ DataStore: Failed to load ${key}:`, e);
+            if (Object.prototype.hasOwnProperty.call(serverData, key)) {
+                data = serverData[key];
+                source = 'server';
+            } else if (staticResults[key] !== null && staticResults[key] !== undefined) {
+                data = staticResults[key];
+                source = 'static';
             }
 
             if (data === undefined || data === null) {
@@ -429,9 +436,9 @@ class DataStore {
             } catch (e) {
                 console.warn(`localStorage cache failed for ${key}:`, e);
             }
-            console.log(`✅ DataStore: Loaded ${key} (${source})`);
+            console.log(`DataStore: Loaded ${key} (${source})`);
         }
-        console.log(`✅ DataStore initialization complete (KV ${this.kvEnabled ? 'enabled' : 'not configured'})`);
+        console.log(`DataStore initialization complete (KV ${this.kvEnabled ? 'enabled' : 'not configured'})`);
     }
 
     get(key) {
@@ -532,7 +539,7 @@ class DataStore {
 }
 
 // ============================================================================
-// Auth Manager - Server-side sessions (Cloudflare Pages Functions)
+// Auth Manager - Google Sign-In + server sessions (1 hour)
 // ============================================================================
 class AuthManager {
     constructor(dataStore) {
@@ -540,177 +547,97 @@ class AuthManager {
         this.isAuthenticated = false;
         this.currentUserEmail = null;
         this.currentUserName = null;
+        this.googleClientId = '';
+        this.devLogin = false;
+        this.configured = false;
+        this.loginInProgress = false;
+        this.sessionTimer = null;
+        this.googleScriptPromise = null;
+        this.googleInitializedFor = null;
+        this.hasAutoPrompted = false;
         this.init();
     }
 
     async init() {
-        // Bind login form events
-        this.bindLoginEvents();
-
         // Bind logout
         document.querySelector(ADMIN_CONFIG.selectors.logoutBtn)?.addEventListener('click', () => this.logout());
 
-        // Bind password toggle
-        document.querySelector(ADMIN_CONFIG.selectors.togglePassword)?.addEventListener('click', (e) => this.togglePasswordVisibility(e));
+        // Local development form (only shown when /api/session reports devLogin)
+        this.bindDevLogin();
 
-        // React to expired sessions reported by the data store
+        // React to expired sessions / revoked access reported by the data store
         window.addEventListener('tdusa:unauthorized', () => {
             if (!this.isAuthenticated) return;
-            this.isAuthenticated = false;
-            this.currentUserEmail = null;
-            this.currentUserName = null;
-            this.showLoginScreen();
-            AdminUtils.showToast('Your session has expired. Please sign in again.', 'warning', 6000);
+            this.expireSession('Your session has expired or your access was removed. Please sign in again.');
         });
 
         await this.checkSession();
-        console.log('✅ AuthManager initialized (server sessions)');
+        console.log('AuthManager initialized (Google Sign-In sessions)');
     }
 
     async checkSession() {
+        let data = null;
         try {
             const res = await fetch('/api/session', {
                 cache: 'no-store',
                 credentials: 'same-origin'
             });
-            if (res.ok) {
-                const data = await res.json();
-                if (data && data.authenticated && data.user) {
-                    this.isAuthenticated = true;
-                    this.currentUserEmail = data.user.email || null;
-                    this.currentUserName = data.user.name || null;
-                    this.showAdminApp();
-                    this.updateUserDisplay();
-                    return;
-                }
-            }
+            if (res.ok) data = await res.json();
         } catch (e) {
             console.warn('Session check failed:', e);
         }
+
+        if (data) {
+            this.googleClientId = data.googleClientId || '';
+            this.devLogin = !!data.devLogin;
+            this.configured = !!data.configured;
+            if (data.authenticated && data.user) {
+                this.applySession(data.user, data.expiresAt);
+                return;
+            }
+        }
+
         // No valid session - show login screen
         this.showLoginScreen();
+        this.setupLoginScreen({ autoPrompt: true });
     }
 
-    bindLoginEvents() {
-        // Login form submission
-        const loginForm = document.querySelector(ADMIN_CONFIG.selectors.loginForm);
-        loginForm?.addEventListener('submit', (e) => this.handleLogin(e));
+    applySession(user, expiresAt) {
+        this.isAuthenticated = true;
+        this.currentUserEmail = (user && user.email) || null;
+        this.currentUserName = (user && user.name) || this.currentUserEmail;
+        this.showAdminApp();
+        this.updateUserDisplay();
+        this.scheduleSessionExpiry(expiresAt);
+        window.dispatchEvent(new CustomEvent('tdusa:auth-changed', {
+            detail: { authenticated: true, email: this.currentUserEmail }
+        }));
     }
 
-    // Toggle password visibility
-    togglePasswordVisibility(e) {
-        const btn = e.currentTarget;
-        const input = document.querySelector(ADMIN_CONFIG.selectors.loginPassword);
-        const isVisible = btn.getAttribute('aria-pressed') === 'true';
+    scheduleSessionExpiry(expiresAt) {
+        this.clearSessionTimer();
+        if (!expiresAt) return;
+        const delay = Math.max(1000, Number(expiresAt) - Date.now() + 500);
+        this.sessionTimer = setTimeout(() => {
+            this.expireSession('Your session expired after 1 hour. Please sign in again.');
+        }, delay);
+    }
 
-        if (isVisible) {
-            input.type = 'password';
-            btn.setAttribute('aria-pressed', 'false');
-            btn.querySelector('.icon-eye').style.display = 'block';
-            btn.querySelector('.icon-eye-off').style.display = 'none';
-        } else {
-            input.type = 'text';
-            btn.setAttribute('aria-pressed', 'true');
-            btn.querySelector('.icon-eye').style.display = 'none';
-            btn.querySelector('.icon-eye-off').style.display = 'block';
+    clearSessionTimer() {
+        if (this.sessionTimer) {
+            clearTimeout(this.sessionTimer);
+            this.sessionTimer = null;
         }
     }
 
-    async handleLogin(e) {
-        e.preventDefault();
-
-        const emailInput = document.querySelector(ADMIN_CONFIG.selectors.loginEmail);
-        const passwordInput = document.querySelector(ADMIN_CONFIG.selectors.loginPassword);
-        const loginBtn = document.querySelector(ADMIN_CONFIG.selectors.loginBtn);
-        const errorEl = document.querySelector(ADMIN_CONFIG.selectors.loginError);
-
-        const email = emailInput.value.trim().toLowerCase();
-        const password = passwordInput.value;
-        const remember = !!document.querySelector(ADMIN_CONFIG.selectors.rememberMe)?.checked;
-
-        // Clear previous errors
-        this.hideError(errorEl);
-
-        // Validate inputs
-        if (!email || !password) {
-            this.showError(errorEl, 'Please enter both email and password');
-            return;
-        }
-
-        if (!this.isValidEmail(email)) {
-            this.showError(errorEl, 'Please enter a valid email address');
-            return;
-        }
-
-        // Show loading state
-        this.setButtonLoading(loginBtn, true);
-
-        try {
-            const res = await fetch('/api/login', {
-                method: 'POST',
-                credentials: 'same-origin',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ email, password, remember })
-            });
-
-            let data = {};
-            try { data = await res.json(); } catch (e) { /* ignore */ }
-
-            if (!res.ok) {
-                throw new Error(data.error || (res.status === 503
-                    ? 'Admin login is not configured on the server yet.'
-                    : 'Invalid email or password.'));
-            }
-
-            this.setButtonLoading(loginBtn, false);
-
-            this.isAuthenticated = true;
-            this.currentUserEmail = (data.user && data.user.email) || email;
-            this.currentUserName = (data.user && data.user.name) || 'TDUSA Admin';
-
-            // Show admin app
-            this.showAdminApp();
-            this.updateUserDisplay();
-            passwordInput.value = '';
-
-            AdminUtils.showToast('Welcome to TDUSA Admin Panel!', 'success');
-
-        } catch (error) {
-            console.error('Login error:', error);
-            this.setButtonLoading(loginBtn, false);
-            const message = (error && error.message === 'Failed to fetch')
-                ? 'Could not reach the server. Please try again.'
-                : (error.message || 'Login failed. Please try again.');
-            this.showError(errorEl, message);
-
-            // Clear password field on error
-            passwordInput.value = '';
-            passwordInput.focus();
-        }
-    }
-
-    // Email validation helper
-    isValidEmail(email) {
-        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        return emailRegex.test(email);
-    }
-
-    destroySession() {
-        this.isAuthenticated = false;
-        this.currentUserEmail = null;
-        this.currentUserName = null;
-    }
-
-    async logout() {
-        try {
-            await fetch('/api/logout', { method: 'POST', credentials: 'same-origin' });
-        } catch (e) {
-            console.warn('Logout request failed:', e);
-        }
+    expireSession(message) {
+        if (!this.isAuthenticated && !message) return;
+        this.clearSessionTimer();
         this.destroySession();
-        AdminUtils.showToast('Logged out successfully', 'info');
         this.showLoginScreen();
-        this.resetLoginForm();
+        this.setupLoginScreen({ autoPrompt: false });
+        if (message) AdminUtils.showToast(message, 'warning', 6000);
+        window.dispatchEvent(new CustomEvent('tdusa:auth-changed', { detail: { authenticated: false } }));
     }
 
     showLoginScreen() {
@@ -743,39 +670,206 @@ class AuthManager {
         }
     }
 
-    resetLoginForm() {
-        const loginForm = document.querySelector(ADMIN_CONFIG.selectors.loginForm);
-        loginForm?.reset();
-        this.hideError(document.querySelector(ADMIN_CONFIG.selectors.loginError));
-
-        // Reset password toggle
-        const toggleBtn = document.querySelector(ADMIN_CONFIG.selectors.togglePassword);
-        const passwordInput = document.querySelector(ADMIN_CONFIG.selectors.loginPassword);
-        if (toggleBtn && passwordInput) {
-            passwordInput.type = 'password';
-            toggleBtn.setAttribute('aria-pressed', 'false');
-            toggleBtn.querySelector('.icon-eye').style.display = 'block';
-            toggleBtn.querySelector('.icon-eye-off').style.display = 'none';
-        }
-
-        document.querySelector(ADMIN_CONFIG.selectors.loginEmail)?.focus();
+    setStatus(message) {
+        const el = document.querySelector(ADMIN_CONFIG.selectors.loginStatus);
+        if (el) el.textContent = message || '';
     }
 
-    updateUserDisplay() {
-        const nameEl = document.querySelector(ADMIN_CONFIG.selectors.userName);
-        const avatarEl = document.querySelector(ADMIN_CONFIG.selectors.userAvatar);
-        const displayName = this.currentUserName || this.currentUserEmail;
-
-        if (nameEl && displayName) {
-            nameEl.textContent = displayName;
-        }
-
-        if (avatarEl && displayName) {
-            avatarEl.textContent = AdminUtils.getInitials(displayName);
+    showError(message) {
+        const el = document.querySelector(ADMIN_CONFIG.selectors.loginError);
+        if (el) {
+            el.textContent = message;
+            el.classList.add('visible');
         }
     }
 
-    setButtonLoading(btn, loading) {
+    hideError() {
+        document.querySelector(ADMIN_CONFIG.selectors.loginError)?.classList.remove('visible');
+    }
+
+    loadGoogleScript() {
+        if (window.google && window.google.accounts && window.google.accounts.id) {
+            return Promise.resolve();
+        }
+        if (this.googleScriptPromise) return this.googleScriptPromise;
+
+        this.googleScriptPromise = new Promise((resolve, reject) => {
+            const existing = document.querySelector('script[data-google-gis]');
+            if (existing) {
+                existing.addEventListener('load', () => resolve());
+                existing.addEventListener('error', () => reject(new Error('Could not load Google Sign-In.')));
+                return;
+            }
+            const script = document.createElement('script');
+            // hl=en forces the Google button and One Tap prompt to always appear in English
+            script.src = 'https://accounts.google.com/gsi/client?hl=en';
+            script.async = true;
+            script.defer = true;
+            script.dataset.googleGis = 'true';
+            script.onload = () => resolve();
+            script.onerror = () => {
+                this.googleScriptPromise = null;
+                reject(new Error('Could not load Google Sign-In. Check your internet connection and try again.'));
+            };
+            document.head.appendChild(script);
+        });
+        return this.googleScriptPromise;
+    }
+
+    async setupLoginScreen({ autoPrompt = false } = {}) {
+        this.hideError();
+        this.setStatus('');
+
+        const buttonEl = document.querySelector(ADMIN_CONFIG.selectors.googleButton);
+        const warningEl = document.querySelector(ADMIN_CONFIG.selectors.loginConfigWarning);
+        const devForm = document.querySelector(ADMIN_CONFIG.selectors.devLoginForm);
+        if (buttonEl) {
+            buttonEl.innerHTML = '';
+            buttonEl.hidden = false;
+        }
+        if (devForm) devForm.hidden = !this.devLogin;
+
+        const canUseGoogle = !!this.googleClientId && !!window.isSecureContext;
+        if (!canUseGoogle) {
+            if (buttonEl) buttonEl.hidden = true;
+            if (!this.devLogin) {
+                if (warningEl) {
+                    warningEl.hidden = false;
+                    if (this.googleClientId) {
+                        warningEl.innerHTML = '<strong>Google Sign-In needs HTTPS.</strong> Open the admin panel over https:// (or use local development sign-in on localhost).';
+                    }
+                }
+                this.setStatus('');
+                return;
+            }
+            if (warningEl) warningEl.hidden = true;
+            this.setStatus('Using local development sign-in.');
+            return;
+        }
+
+        if (warningEl) warningEl.hidden = true;
+
+        try {
+            await this.loadGoogleScript();
+        } catch (err) {
+            this.showError(err.message || 'Could not load Google Sign-In.');
+            return;
+        }
+
+        const googleId = window.google.accounts.id;
+        if (this.googleInitializedFor !== this.googleClientId) {
+            googleId.initialize({
+                client_id: this.googleClientId,
+                callback: (response) => this.handleGoogleCredential(response),
+                auto_select: true,
+                cancel_on_tap_outside: true,
+                ux_mode: 'popup',
+                context: 'signin'
+            });
+            this.googleInitializedFor = this.googleClientId;
+        }
+
+        const theme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'filled_black' : 'outline';
+        try {
+            googleId.renderButton(buttonEl, {
+                type: 'standard',
+                theme,
+                size: 'large',
+                text: 'continue_with',
+                shape: 'pill',
+                logo_alignment: 'center',
+                width: Math.min(320, Math.max(220, buttonEl?.clientWidth || 320))
+            });
+        } catch (err) {
+            console.warn('Google button render failed:', err);
+        }
+
+        if (autoPrompt && !this.hasAutoPrompted) {
+            this.hasAutoPrompted = true;
+            this.setStatus('Checking for a signed-in Google account…');
+            try {
+                googleId.prompt((notification) => {
+                    if (!notification) return;
+                    const notDisplayed = notification.isNotDisplayed && notification.isNotDisplayed();
+                    const skipped = notification.isSkippedMoment && notification.isSkippedMoment();
+                    const dismissed = notification.isDismissedMoment && notification.isDismissedMoment();
+                    if (notDisplayed || skipped || dismissed) {
+                        this.setStatus('Click "Continue with Google" to sign in.');
+                    }
+                });
+            } catch (err) {
+                this.setStatus('Click "Continue with Google" to sign in.');
+            }
+        } else {
+            this.setStatus('Click "Continue with Google" to sign in.');
+        }
+    }
+
+    async handleGoogleCredential(response) {
+        if (!response || !response.credential) {
+            this.showError('Google sign-in did not return a credential. Please try again.');
+            return;
+        }
+        await this.submitLogin({ credential: response.credential }, 'Verifying your Google account…');
+    }
+
+    bindDevLogin() {
+        const form = document.querySelector(ADMIN_CONFIG.selectors.devLoginForm);
+        form?.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const input = document.querySelector(ADMIN_CONFIG.selectors.devLoginEmail);
+            const email = (input?.value || '').trim().toLowerCase();
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                this.showError('Please enter a valid email address.');
+                return;
+            }
+            await this.submitLogin({ email }, 'Signing you in…');
+        });
+    }
+
+    async submitLogin(payload, statusMessage) {
+        if (this.loginInProgress) return;
+        this.loginInProgress = true;
+        this.hideError();
+        this.setStatus(statusMessage || 'Signing you in…');
+        const devBtn = document.querySelector(ADMIN_CONFIG.selectors.devLoginBtn);
+        this.setDevButtonLoading(devBtn, true);
+
+        try {
+            const res = await fetch('/api/login', {
+                method: 'POST',
+                credentials: 'same-origin',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+
+            let data = {};
+            try { data = await res.json(); } catch (e) { /* ignore */ }
+
+            if (!res.ok) {
+                throw new Error(data.error || (res.status === 503
+                    ? 'Admin login is not configured on the server yet.'
+                    : 'Sign-in failed. Please try again.'));
+            }
+
+            this.setStatus('');
+            const expiresAt = data.expiresIn ? Date.now() + data.expiresIn * 1000 : undefined;
+            this.applySession(data.user || {}, expiresAt);
+            AdminUtils.showToast('Welcome to TDUSA Admin Panel!', 'success');
+        } catch (error) {
+            console.error('Login error:', error);
+            const message = (error && error.message === 'Failed to fetch')
+                ? 'Could not reach the server. Please try again.'
+                : (error.message || 'Sign-in failed. Please try again.');
+            this.showError(message);
+            this.setStatus('');
+        } finally {
+            this.loginInProgress = false;
+            this.setDevButtonLoading(devBtn, false);
+        }
+    }
+
+    setDevButtonLoading(btn, loading) {
         if (!btn) return;
         const text = btn.querySelector('.btn-text');
         const loadingEl = btn.querySelector('.btn-loading');
@@ -790,16 +884,40 @@ class AuthManager {
         }
     }
 
-    showError(el, message) {
-        if (el) {
-            el.textContent = message;
-            el.classList.add('visible');
-        }
+    destroySession() {
+        this.isAuthenticated = false;
+        this.currentUserEmail = null;
+        this.currentUserName = null;
     }
 
-    hideError(el) {
-        if (el) {
-            el.classList.remove('visible');
+    async logout() {
+        try {
+            await fetch('/api/logout', { method: 'POST', credentials: 'same-origin' });
+        } catch (e) {
+            console.warn('Logout request failed:', e);
+        }
+        try {
+            window.google?.accounts?.id?.disableAutoSelect?.();
+        } catch (e) { /* ignore */ }
+        this.clearSessionTimer();
+        this.destroySession();
+        AdminUtils.showToast('Logged out successfully', 'info');
+        this.showLoginScreen();
+        this.hasAutoPrompted = true; // don't auto re-login right after an explicit logout
+        await this.setupLoginScreen({ autoPrompt: false });
+        window.dispatchEvent(new CustomEvent('tdusa:auth-changed', { detail: { authenticated: false } }));
+    }
+
+    updateUserDisplay() {
+        const nameEl = document.querySelector(ADMIN_CONFIG.selectors.userName);
+        const avatarEl = document.querySelector(ADMIN_CONFIG.selectors.userAvatar);
+        const displayName = this.currentUserName || this.currentUserEmail;
+
+        if (nameEl && displayName) {
+            nameEl.textContent = displayName;
+        }
+        if (avatarEl && displayName) {
+            avatarEl.textContent = AdminUtils.getInitials(displayName);
         }
     }
 }
@@ -2826,6 +2944,197 @@ class EventSlideManagerAdmin {
 }
 
 // ============================================================================
+// Admin Access Manager - owner + up to 4 extra Google accounts (KV backed)
+// ============================================================================
+class AdminAccessManager {
+    constructor(authManager) {
+        this.authManager = authManager;
+        this.owner = 'smayurresh@gmail.com';
+        this.admins = [];
+        this.max = 4;
+        this.saving = false;
+        this.init();
+    }
+
+    init() {
+        document.getElementById('admin-email-add-form')?.addEventListener('submit', (e) => this.handleAdd(e));
+        window.addEventListener('tdusa:auth-changed', (e) => {
+            if (e.detail && e.detail.authenticated) this.load();
+        });
+        if (this.authManager && this.authManager.isAuthenticated) this.load();
+    }
+
+    async load() {
+        try {
+            const res = await fetch('/api/admins', { cache: 'no-store', credentials: 'same-origin' });
+            if (res.status === 401) return;
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok) throw new Error(data.error || 'Failed to load admin access list.');
+            this.owner = data.owner || this.owner;
+            this.admins = Array.isArray(data.admins) ? data.admins : [];
+            this.max = Number(data.max) || 4;
+            this.render();
+        } catch (err) {
+            console.warn('Admin access load failed:', err);
+            const countEl = document.getElementById('admin-emails-count');
+            if (countEl) countEl.textContent = err.message || 'Could not load admin access list.';
+        }
+    }
+
+    render() {
+        const ownerEl = document.getElementById('owner-email-display');
+        if (ownerEl) ownerEl.textContent = this.owner;
+
+        const list = document.getElementById('admin-emails-list');
+        const countEl = document.getElementById('admin-emails-count');
+        const input = document.getElementById('new-admin-email');
+        const addBtn = document.getElementById('add-admin-email-btn');
+        const me = (this.authManager && this.authManager.currentUserEmail || '').toLowerCase();
+        const full = this.admins.length >= this.max;
+
+        if (list) {
+            const rows = [];
+
+            rows.push(`
+                <div class="admin-email-item" role="listitem">
+                    <div class="admin-email-info">
+                        <div class="admin-email-avatar">${AdminUtils.sanitizeHTML(AdminUtils.getInitials(this.owner))}</div>
+                        <div class="admin-email-details">
+                            <span class="admin-email-address">${AdminUtils.sanitizeHTML(this.owner)}</span>
+                            <div>
+                                <span class="admin-email-badge owner">Owner</span>
+                                ${me === this.owner ? '<span class="admin-email-badge you">You</span>' : ''}
+                                <span class="admin-email-badge locked">Fixed</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="admin-email-actions">
+                        <button type="button" class="btn-icon" disabled aria-label="Owner email cannot be removed" title="The owner email cannot be removed">
+                            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zM9 6c0-1.66 1.34-3 3-3s3 1.34 3 3v2H9V6z"/></svg>
+                        </button>
+                    </div>
+                </div>
+            `);
+
+            if (this.admins.length === 0) {
+                rows.push('<p class="admin-email-empty">No extra admin emails yet. Add up to ' + this.max + ' Google accounts below.</p>');
+            } else {
+                this.admins.forEach(email => {
+                    rows.push(`
+                        <div class="admin-email-item" role="listitem">
+                            <div class="admin-email-info">
+                                <div class="admin-email-avatar">${AdminUtils.sanitizeHTML(AdminUtils.getInitials(email))}</div>
+                                <div class="admin-email-details">
+                                    <span class="admin-email-address">${AdminUtils.sanitizeHTML(email)}</span>
+                                    <div>
+                                        ${me === email ? '<span class="admin-email-badge you">You</span>' : ''}
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="admin-email-actions">
+                                <button type="button" class="btn-icon remove-admin-btn" data-email="${AdminUtils.sanitizeHTML(email)}" aria-label="Remove ${AdminUtils.sanitizeHTML(email)}" title="Remove access">
+                                    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
+                                </button>
+                            </div>
+                        </div>
+                    `);
+                });
+            }
+
+            list.innerHTML = rows.join('');
+            list.querySelectorAll('.remove-admin-btn').forEach(btn => {
+                btn.addEventListener('click', () => this.removeAdmin(btn.dataset.email));
+            });
+        }
+
+        if (countEl) {
+            countEl.textContent = `${this.admins.length} of ${this.max} additional admin emails used`;
+        }
+        if (input) {
+            input.disabled = full || this.saving;
+            input.placeholder = full ? 'Maximum number of admin emails reached' : 'Add admin email (e.g. name@gmail.com)';
+        }
+        if (addBtn) addBtn.disabled = full || this.saving;
+    }
+
+    isValidEmail(email) {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    }
+
+    async handleAdd(e) {
+        e.preventDefault();
+        const input = document.getElementById('new-admin-email');
+        const email = (input?.value || '').trim().toLowerCase();
+
+        if (!email || !this.isValidEmail(email)) {
+            AdminUtils.showToast('Please enter a valid email address.', 'error');
+            return;
+        }
+        if (email === this.owner) {
+            AdminUtils.showToast('The owner email always has access.', 'info');
+            return;
+        }
+        if (this.admins.includes(email)) {
+            AdminUtils.showToast('That email is already an admin.', 'info');
+            return;
+        }
+        if (this.admins.length >= this.max) {
+            AdminUtils.showToast(`You can add at most ${this.max} additional admin emails.`, 'error');
+            return;
+        }
+
+        await this.saveAdmins([...this.admins, email], input);
+    }
+
+    async removeAdmin(email) {
+        const confirmed = await AdminUtils.confirmAction(`Remove ${email}? They will lose access immediately.`);
+        if (!confirmed) return;
+        await this.saveAdmins(this.admins.filter(item => item !== email));
+    }
+
+    async saveAdmins(nextAdmins, input) {
+        if (this.saving) return;
+        this.saving = true;
+        this.render();
+        try {
+            const res = await fetch('/api/admins', {
+                method: 'PUT',
+                credentials: 'same-origin',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ admins: nextAdmins })
+            });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok) throw new Error(data.error || 'Failed to update admin access.');
+
+            this.owner = data.owner || this.owner;
+            this.admins = Array.isArray(data.admins) ? data.admins : nextAdmins;
+            this.max = Number(data.max) || this.max;
+            if (input) input.value = '';
+            AdminUtils.showToast('Admin access updated', 'success');
+
+            const me = (this.authManager && this.authManager.currentUserEmail || '').toLowerCase();
+            if (me && me !== this.owner && !this.admins.includes(me)) {
+                this.saving = false;
+                AdminUtils.showToast('Your admin access was removed.', 'warning', 6000);
+                await this.authManager.logout();
+                return;
+            }
+        } catch (err) {
+            console.error('Admin access save failed:', err);
+            AdminUtils.showToast(err.message || 'Failed to update admin access.', 'error');
+            // Reload the authoritative list so the UI matches the server.
+            this.saving = false;
+            await this.load();
+            return;
+        } finally {
+            this.saving = false;
+        }
+        this.render();
+    }
+}
+
+
+// ============================================================================
 // Main Admin App
 // ============================================================================
 class AdminApp {
@@ -2836,10 +3145,11 @@ class AdminApp {
     }
 
     async init() {
-        await this.dataStore.init();
-
-        // Initialize AuthManager first (session is validated against the server)
+        // Initialize AuthManager first so the login screen is interactive immediately,
+        // while content data loads in the background.
         this.modules.auth = new AuthManager(this.dataStore);
+
+        await this.dataStore.init();
 
         // Initialize other modules
         this.modules.theme = new ThemeManager();
@@ -2854,13 +3164,14 @@ class AdminApp {
         this.modules.events = new EventsManager(this.dataStore);
         this.modules.pilotExam = new PilotExamManager(this.dataStore);
         this.modules.settings = new SettingsManager(this.dataStore, this.modules.auth);
+        this.modules.adminAccess = new AdminAccessManager(this.modules.auth);
         this.modules.dashboard = new DashboardStats(this.dataStore);
         this.modules.activity = new ActivityFeed();
 
         // Update dashboard stats with new data sources
         this.modules.dashboard.dataStore.subscribe('patrons', () => this.modules.dashboard.updateStats());
 
-        console.log('✅ TDUSA Admin Panel initialized with Credentials Auth');
+        console.log('TDUSA Admin Panel initialized with Google Sign-In');
     }
 }
 
