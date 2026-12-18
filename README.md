@@ -29,7 +29,7 @@ Built as a **static site with no build step**, hosted on **Cloudflare Pages**, w
 - **Admin Access** (Settings) — the fixed owner `smayurresh@gmail.com` plus up to **4 additional Google emails** managed in the panel; removing an email revokes access immediately
 - **Dashboard** with stats and recent activity
 - **Content** — hero, about, contact details, statistics
-- **Executive Committee** (13 positions; names, photos, and phone numbers for the current year) and **Monitoring Committee** (9 positions). Current-year committee phone numbers are shown in the Contact section.
+- **Executive Committee** (14 positions; names, photos, and phone numbers for the current year) and **Monitoring Committee** (9 positions). Current-year committee phone numbers are shown in the Contact section.
 - **Events**, **Gallery**, **Patrons**, **Auditor**, **Vizhuthuhal**, **Event Slide**
 - **Pilot Exam Results** — upload Excel (`.xlsx`/`.xls`) with preview, or manage records manually
 - **Past Papers** — edit Drive folder links
