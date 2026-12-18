@@ -3,7 +3,7 @@
  * Offline caching and performance optimization
  */
 
-const VERSION = 'v2.0.0';
+const VERSION = 'v2.1.0';
 const STATIC_CACHE = `tdusa-static-${VERSION}`;
 const DYNAMIC_CACHE = `tdusa-dynamic-${VERSION}`;
 const IMAGE_CACHE = `tdusa-images-${VERSION}`;
@@ -15,6 +15,11 @@ const STATIC_ASSETS = [
     '/css/styles.css',
     '/js/main.js',
     '/manifest.json',
+    '/favicon.ico',
+    '/assets/favicon-32x32.png',
+    '/assets/apple-touch-icon.png',
+    '/assets/icon-192.png',
+    '/assets/icon-512.png',
     '/assets/logo-icon.svg',
     '/data/content.json',
     '/data/committee.json',

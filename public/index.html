@@ -6,10 +6,12 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <title>TDUSA | Trincomalee District University Students' Association</title>
     <meta name="description" content="TDUSA - Studies Determine Future. Empowering Trincomalee district university students through education, leadership, community engagement, and pilot exam preparation.">
-    <link rel="icon" type="image/svg+xml" href="/assets/logo-icon.svg">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
     <link rel="manifest" href="/manifest.json">
     <meta name="theme-color" content="#0553f1">
-    <link rel="apple-touch-icon" href="/assets/icon-192.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
@@ -449,8 +451,23 @@
         /* Footer */
         .footer { background: var(--color-bg-elevated); border-top: 1px solid var(--color-border); padding: clamp(3rem, 6vw, 4rem) 0 2rem; }
         .footer-grid { display: grid; grid-template-columns: 2fr repeat(3, 1fr); gap: 3rem; margin-bottom: 3rem; }
-        @media (max-width: 1024px) { .footer-grid { grid-template-columns: 1fr 1fr; } .footer-brand { grid-column: 1 / -1; } }
-        @media (max-width: 600px) { .footer-grid { grid-template-columns: 1fr; } .footer-nav-col { text-align: center; } .footer-nav-col ul { align-items: center; } .footer-brand { text-align: center; } .footer-brand .logo { justify-content: center; } .social-links { justify-content: center; } }
+        .footer-nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; grid-column: span 3; align-items: start; }
+        @media (max-width: 1024px) { .footer-grid { grid-template-columns: 1fr 1fr; } .footer-brand { grid-column: 1 / -1; } .footer-nav { grid-column: 1 / -1; } }
+        @media (max-width: 600px) {
+            .footer-grid { grid-template-columns: 1fr; gap: 1.75rem; }
+            .footer-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 1rem; }
+            .footer-nav-col { text-align: left; }
+            .footer-nav-col:first-child { grid-column: 1 / -1; }
+            .footer-nav-col:first-child ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.55rem 1rem; }
+            .footer-nav-col h4 { font-size: 0.95rem; margin-bottom: 0.65rem; }
+            .footer-nav-col ul { align-items: flex-start; gap: 0.5rem; }
+            .footer-brand { text-align: center; }
+            .footer-brand p { margin-left: auto; margin-right: auto; }
+            .footer-brand .logo { justify-content: center; }
+            .social-links { justify-content: center; }
+            .footer-bottom { flex-direction: column; text-align: center; gap: 0.75rem; padding-top: 1.5rem; }
+            .footer-bottom-left p { font-size: 0.8125rem; }
+        }
         .footer-brand p { margin-top: 1rem; max-width: 300px; }
         .social-links { display: flex; gap: 0.75rem; margin-top: 1.5rem; }
         .social-link { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; color: var(--color-text-muted); background: var(--color-bg); border: 1px solid var(--color-border); border-radius: var(--radius-md); transition: all var(--transition-fast); }
@@ -492,7 +509,7 @@
         @media (min-width: 1400px) { :root { --container-max: 1400px; } .hero-content { gap: 5rem; } .hero-illustration { max-width: 580px; } .benefits-grid { gap: 2rem; } .benefit-card { padding: 2.5rem; } .events-grid { grid-template-columns: repeat(4, 1fr); } .gallery-grid { grid-template-columns: repeat(4, 1fr); } .committee-grid { grid-template-columns: repeat(4, 1fr); } .about-grid { gap: 5rem; } .about-values { grid-template-columns: repeat(4, 1fr); } }
 
         /* Print */
-        @media print { .header, .hero-scroll, .theme-toggle, .admin-link, .btn, .modal, .toast-container, .nav-toggle { display: none !important; } .hero { min-height: auto; padding-top: 0; } .section { page-break-inside: avoid; } body { background: white !important; color: black !important; } a { text-decoration: underline; } .hero-orbs, .illustration-shape, .illustration-accent { display: none; } }
+        @media print { .header, .hero-scroll, .theme-toggle, .admin-link, .btn, .modal, .toast-container, .nav-toggle, .mobile-quick-nav { display: none !important; } .hero { min-height: auto; padding-top: 0; } .section { page-break-inside: avoid; } body { background: white !important; color: black !important; } a { text-decoration: underline; } .hero-orbs, .illustration-shape, .illustration-accent { display: none; } }
 
         /* Loading States */
         .loading { position: relative; overflow: hidden; }
@@ -1681,34 +1698,60 @@
 
         /* --- Phone refinements (mobile only; tablet and desktop unchanged) --- */
         @media (max-width: 600px) {
-            /* Mobile quick access */
+            /* Mobile fixed bottom quick bar (stays in place while scrolling) */
+            :root { --mobile-quick-bar-height: 64px; }
+            body { padding-bottom: calc(var(--mobile-quick-bar-height) + env(safe-area-inset-bottom, 0px)); }
             .mobile-quick-nav {
+                position: fixed;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                z-index: 350;
                 display: grid;
                 grid-template-columns: repeat(4, minmax(0, 1fr));
-                gap: 0.5rem;
-                max-width: var(--container-max);
-                margin: 0 auto;
-                padding: 0.85rem var(--container-padding) 0.25rem;
+                gap: 0.25rem;
+                max-width: none;
+                margin: 0;
+                padding: 0.4rem 0.5rem calc(0.4rem + env(safe-area-inset-bottom, 0px));
+                background: rgba(250, 250, 250, 0.94);
+                -webkit-backdrop-filter: blur(18px);
+                backdrop-filter: blur(18px);
+                border-top: 1px solid var(--color-border);
+                box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.08);
+            }
+            [data-theme="dark"] .mobile-quick-nav {
+                background: rgba(10, 10, 20, 0.94);
+                box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.35);
             }
             .mobile-quick-link {
                 display: flex;
                 flex-direction: column;
                 align-items: center;
                 justify-content: center;
-                gap: 0.3rem;
-                padding: 0.6rem 0.2rem;
-                font-size: 0.7rem;
+                gap: 0.15rem;
+                min-height: 50px;
+                padding: 0.35rem 0.15rem;
+                font-size: 0.64rem;
                 font-weight: 600;
-                line-height: 1.15;
+                line-height: 1.1;
                 text-align: center;
-                color: var(--color-text);
-                background: var(--color-bg-card);
-                border: 1px solid var(--color-border);
-                border-radius: var(--radius-lg);
+                color: var(--color-text-muted);
+                background: transparent;
+                border: 0;
+                border-radius: var(--radius-md);
                 transition: all var(--transition-fast);
             }
-            .mobile-quick-link svg { flex-shrink: 0; color: var(--color-primary); }
-            .mobile-quick-link:active { transform: scale(0.97); border-color: var(--color-primary); }
+            .mobile-quick-link svg { flex-shrink: 0; width: 21px; height: 21px; color: currentColor; }
+            .mobile-quick-link:active { transform: scale(0.96); }
+            .mobile-quick-link.is-primary {
+                color: #fff;
+                background: linear-gradient(135deg, var(--color-primary), #2f7bff);
+                box-shadow: 0 4px 12px rgba(5, 83, 241, 0.28);
+            }
+            /* Keep floating UI above the fixed bottom bar */
+            body .toast-container { bottom: calc(var(--mobile-quick-bar-height) + 0.75rem + env(safe-area-inset-bottom, 0px)) !important; }
+            body .cookie-banner { bottom: calc(var(--mobile-quick-bar-height) + env(safe-area-inset-bottom, 0px)) !important; }
+            #pilot-exam, #past-papers, #events, #structure { scroll-margin-top: calc(var(--header-height) + 0.75rem); }
 
             /* Results: compact card */
             .pilot-exam .section-header { margin-bottom: 1.25rem; }
@@ -1989,7 +2032,7 @@
 
         <!-- Mobile Quick Access (shown on phones only) -->
         <nav class="mobile-quick-nav" aria-label="Quick access">
-            <a href="#pilot-exam" class="mobile-quick-link">
+            <a href="#pilot-exam" class="mobile-quick-link is-primary" aria-label="TDUSA Pilot Exam Results">
                 <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline fill="none" stroke="currentColor" stroke-width="2" points="14 2 14 8 20 8"/><path fill="none" stroke="currentColor" stroke-width="2" d="M9 14l2 2 4-4"/></svg>
                 <span>Results</span>
             </a>
@@ -2002,7 +2045,7 @@
                 <span>Events</span>
             </a>
             <a href="#structure" class="mobile-quick-link">
-                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path fill="none" stroke="currentColor" stroke-width="2" d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4" fill="currentColor"/><path fill="none" stroke="currentColor" stroke-width="2" d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
                 <span>Committee</span>
             </a>
         </nav>
@@ -2010,7 +2053,7 @@
         <!-- About Section -->
         <section id="about" class="section about" aria-labelledby="about-title">
             <div class="container"><div class="section-header" data-animate="fade-up"><span class="section-tag">Who We Are</span><h2 id="about-title" class="section-title">Empowering Trincomalee's<br>University Students</h2><p class="section-description">TDUSA is a non-profit organization dedicated to uniting and empowering university students from Trincomalee District, Sri Lanka. Since our establishment, we have been bridging gaps and creating opportunities for students across the district.</p></div>
-                <div class="about-grid"><div class="about-content" data-animate="fade-up" data-delay="100"><div class="about-text"><h3>Our Mission</h3><p>To create a vibrant community where every university student from Trincomalee District can access quality education resources, leadership opportunities, and a supportive network that extends beyond graduation.</p><p>We believe that <strong>education is the catalyst for transformation</strong>. By fostering collaboration between students, alumni, and institutions, we're building pathways to success for the next generation of leaders from our district.</p><h3 style="margin-top: 2rem;">What We Do</h3><ul style="margin-top: 1rem;"><li><strong>Pilot Exam Support:</strong> Conduct pilot exams and publish results for A/L students</li><li><strong>O/L Seminar Series:</strong> Weekend seminars for rural schools before the O/L examination</li><li><strong>Vizhithiru:</strong> Teaching sessions for Grade 10 and 11 students in rural schools</li><li><strong>Community Service:</strong> Blood donation camps, environmental drives, and social services</li><li><strong>Cultural Events:</strong> Pongal Vizha, Kurunahai Ula, and annual get-togethers</li><li><strong>Vizhuthugal:</strong> Financial support for students facing hardship</li></ul></div><div class="about-values" role="list" aria-label="Core values"><article class="value-card" role="listitem" data-animate="fade-up" data-delay="200"><div class="value-icon"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></div><h4>Compassion</h4><p>We care deeply about every student's journey and well-being</p></article><article class="value-card" role="listitem" data-animate="fade-up" data-delay="300"><div class="value-icon"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div><h4>Excellence</h4><p>Striving for the highest standards in everything we do</p></article><article class="value-card" role="listitem" data-animate="fade-up" data-delay="400"><div class="value-icon"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><h4>Community</h4><p>Building lasting connections that span generations</p></article><article class="value-card" role="listitem" data-animate="fade-up" data-delay="500"><div class="value-icon"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div><h4>Innovation</h4><p>Embracing new ideas to solve old challenges</p></article></div></div><div class="about-visual" data-animate="fade-up" data-delay="200" aria-hidden="true"><div class="about-image-wrapper"><div class="about-image-bg"></div><img src="/assets/about-illustration.svg" alt="TDUSA community illustration" class="about-image" loading="lazy"><div class="about-float-card float-card-1"><span class="float-number">800+</span><span class="float-text">Active Members</span></div><div class="about-float-card float-card-2"><span class="float-number">15</span><span class="float-text">Universities</span></div><div class="about-float-card float-card-3"><span class="float-number">30+</span><span class="float-text">Years of Service</span></div></div></div></div></div>
+                <div class="about-grid"><div class="about-content" data-animate="fade-up" data-delay="100"><div class="about-text"><h3>Our Mission</h3><p>To create a vibrant community where every university student from Trincomalee District can access quality education resources, leadership opportunities, and a supportive network that extends beyond graduation.</p><p>We believe that <strong>education is the catalyst for transformation</strong>. By fostering collaboration between students, alumni, and institutions, we're building pathways to success for the next generation of leaders from our district.</p><h3 style="margin-top: 2rem;">What We Do</h3><ul style="margin-top: 1rem;"><li><strong>Pilot Exam Support:</strong> Conduct pilot exams and publish results for A/L students</li><li><strong>O/L Seminar Series:</strong> Weekend seminars for rural schools before the O/L examination</li><li><strong>Vizhithiru:</strong> Teaching sessions for Grade 10 and 11 students in rural schools</li><li><strong>Community Service:</strong> Blood donation camps, environmental drives, and social services</li><li><strong>Cultural Events:</strong> Pongal Vizha, Kurunahai Ula, and annual get-togethers</li><li><strong>Vizhuthugal:</strong> Financial support for students facing hardship</li></ul></div><div class="about-values" role="list" aria-label="Core values"><article class="value-card" role="listitem" data-animate="fade-up" data-delay="200"><div class="value-icon"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></div><h4>Compassion</h4><p>We care deeply about every student's journey and well-being</p></article><article class="value-card" role="listitem" data-animate="fade-up" data-delay="300"><div class="value-icon"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div><h4>Excellence</h4><p>Striving for the highest standards in everything we do</p></article><article class="value-card" role="listitem" data-animate="fade-up" data-delay="400"><div class="value-icon"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4" fill="currentColor"/><path fill="none" stroke="currentColor" stroke-width="2" d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><h4>Community</h4><p>Building lasting connections that span generations</p></article><article class="value-card" role="listitem" data-animate="fade-up" data-delay="500"><div class="value-icon"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div><h4>Innovation</h4><p>Embracing new ideas to solve old challenges</p></article></div></div><div class="about-visual" data-animate="fade-up" data-delay="200" aria-hidden="true"><div class="about-image-wrapper"><div class="about-image-bg"></div><img src="/assets/about-illustration.svg" alt="TDUSA community illustration" class="about-image" loading="lazy"><div class="about-float-card float-card-1"><span class="float-number">800+</span><span class="float-text">Active Members</span></div><div class="about-float-card float-card-2"><span class="float-number">15</span><span class="float-text">Universities</span></div><div class="about-float-card float-card-3"><span class="float-number">30+</span><span class="float-text">Years of Service</span></div></div></div></div></div>
         </section>
 
         <!-- Pilot Exam Results Section -->
@@ -2086,7 +2129,7 @@
                     <article class="structure-stat-card" role="listitem">
                         <div class="structure-stat-inner">
                             <div class="stat-icon-wrapper">
-                                <svg viewBox="0 0 24 24" width="32" height="32" aria-hidden="true"><path fill="currentColor" d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+                                <svg viewBox="0 0 24 24" width="32" height="32" aria-hidden="true"><path fill="currentColor" d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4" fill="currentColor"/></svg>
                             </div>
                             <div class="stat-content">
                                 <span class="stat-value" data-count="800" data-suffix="+">0</span>
@@ -2244,6 +2287,6 @@
     <footer class="footer" role="contentinfo"><div class="container"><div class="footer-grid"><div class="footer-brand" data-animate="fade-up"><a href="/" class="logo" aria-label="TDUSA - Home"><svg class="logo-icon" viewBox="0 0 244 307" aria-hidden="true" width="48" height="60"><path fill="currentColor" d="M20,15 a15,15 0 0 0 -13,8 h13 v0 a7,7 0 0 1 6,4 h9 a15,15 0 0 0 -14,-12 z m -14,10 a15,15 0 0 0 -1,4 15,15 0 0 0 1,4 h9 a7,7 0 0 1 -2,-4 7,7 0 0 1 2,-4 z m 20,6 a7,7 0 0 1 -6,4 7,7 0 0 1 0,0 h -13 a15,15 0 0 0 13,8 15,15 0 0 0 14,-12 z"/><path fill="currentColor" d="M65,15 a15,15 0 0 0 -13,8 h13 v0 a7,7 0 0 1 6,4 h9 a15,15 0 0 0 -14,-12 z m -14,10 a15,15 0 0 0 -1,4 15,15 0 0 0 1,4 h9 a7,7 0 0 1 -2,-4 7,7 0 0 1 2,-4 z m 20,6 a7,7 0 0 1 -6,4 7,7 0 0 1 0,0 h -13 a15,15 0 0 0 13,8 15,15 0 0 0 14,-12 z"/><path fill="currentColor" d="M110,15 a15,15 0 0 0 -13,8 h13 v0 a7,7 0 0 1 6,4 h9 a15,15 0 0 0 -14,-12 z m -14,10 a15,15 0 0 0 -1,4 15,15 0 0 0 1,4 h9 a7,7 0 0 1 -2,-4 7,7 0 0 1 2,-4 z m 20,6 a7,7 0 0 1 -6,4 7,7 0 0 1 0,0 h -13 a15,15 0 0 0 13,8 15,15 0 0 0 14,-12 z"/></svg><span class="logo-text"><span class="logo-main">TDUSA</span><span class="logo-tagline">Studies Determine Future</span></span></a><p>Empowering university students from Trincomalee District since 1995. Building leaders, creating opportunities, fostering community.</p><div class="social-links" role="list" aria-label="Social media links"><a href="https://www.facebook.com/tdusa" class="social-link" role="listitem" aria-label="Facebook" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a><a href="https://www.youtube.com/@learnthroughtdusa4758" class="social-link" role="listitem" aria-label="YouTube" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.33 29 29 0 0 0-.46-5.33z"/><polygon fill="currentColor" points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></svg></a></div></div><nav class="footer-nav" aria-label="Footer navigation"><div class="footer-nav-col" data-animate="fade-up" data-delay="100"><h4>Quick Links</h4><ul><li><a href="#about">About Us</a></li><li><a href="#structure">Committee</a></li><li><a href="#events">Events</a></li><li><a href="#past-papers">Past Papers</a></li><li><a href="#vizhuthuhal">Magazine</a></li><li><a href="#pilot-exam">Pilot Exam Results</a></li></ul></div><div class="footer-nav-col" data-animate="fade-up" data-delay="200"><h4>Resources</h4><ul><li><a href="#pilot-exam">Check Results</a></li><li><a href="#contact">Contact Us</a></li><li><a href="/admin.html">Admin Panel</a></li></ul></div><div class="footer-nav-col" data-animate="fade-up" data-delay="300"><h4>Legal</h4><ul><li><a href="/privacy">Privacy Policy</a></li><li><a href="/terms">Terms of Service</a></li><li><a href="/accessibility">Accessibility</a></li></ul></div></nav></div><div class="footer-bottom"><div class="footer-bottom-left" data-animate="fade-up"><p>&copy; <span data-footer-year>2025</span> TDUSA. All rights reserved. | Est. 1995 — 31 Years of Excellence</p><p class="footer-credit">Made with <span aria-hidden="true">♥</span> for Trincomalee students</p></div></div></footer>
     <div class="toast-container" role="region" aria-label="Notifications" aria-live="polite" data-toast-container></div>
     <script type="module" src="/js/main.js"></script>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"NonprofitOrganization","name":"Trincomalee District University Students' Association","alternateName":"TDUSA","url":"https://tdusasl.com","logo":"https://tdusasl.com/assets/logo-icon.svg","description":"Non-profit organization empowering university students from Trincomalee District, Sri Lanka through education, leadership, community engagement, and pilot exam preparation.","foundingDate":"1995","address":{"@type":"PostalAddress","streetAddress":"Town Hall Premises, Dockyard Road","addressLocality":"Trincomalee","addressCountry":"LK"},"contactPoint":[{"@type":"ContactPoint","telephone":"+94-76-007-5370","contactType":"customer service","email":"tdusa.sl@gmail.com","availableLanguage":["English","Tamil","Sinhala"]}],"email":"tdusa.sl@gmail.com","sameAs":["https://www.facebook.com/tdusa","https://www.youtube.com/@learnthroughtdusa4758"],"areaServed":"Trincomalee District, Sri Lanka","slogan":"Studies Determine Future"}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"NonprofitOrganization","name":"Trincomalee District University Students' Association","alternateName":"TDUSA","url":"https://tdusasl.com","logo":"https://tdusasl.com/assets/icon-512.png","description":"Non-profit organization empowering university students from Trincomalee District, Sri Lanka through education, leadership, community engagement, and pilot exam preparation.","foundingDate":"1995","address":{"@type":"PostalAddress","streetAddress":"Town Hall Premises, Dockyard Road","addressLocality":"Trincomalee","addressCountry":"LK"},"contactPoint":[{"@type":"ContactPoint","telephone":"+94-76-007-5370","contactType":"customer service","email":"tdusa.sl@gmail.com","availableLanguage":["English","Tamil","Sinhala"]}],"email":"tdusa.sl@gmail.com","sameAs":["https://www.facebook.com/tdusa","https://www.youtube.com/@learnthroughtdusa4758"],"areaServed":"Trincomalee District, Sri Lanka","slogan":"Studies Determine Future"}</script>
 </body>
 </html>
