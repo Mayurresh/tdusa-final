@@ -122,7 +122,21 @@ const ADMIN_CONFIG = {
             { id: 'member-3-2025', positionId: 'member-3', name: 'P.Lenin', position: 'Member', title: 'Member', photo: '/assets/images/committee/lenin.png', year: '2025' },
             { id: 'member-4-2025', positionId: 'member-4', name: 'G.Gohethan', position: 'Member', title: 'Member', photo: '/assets/images/committee/gohethan.png', year: '2025' },
             { id: 'mutur-east-2025', positionId: 'mutur-east', name: 'S.Umsuthan', position: 'Mutur East', title: 'Mutur East', photo: '/assets/images/committee/umasuthan.png', year: '2025' },
-            { id: 'mutur-west-2025', positionId: 'mutur-west', name: 'S.Vaikunthan', position: 'Mutur West', title: 'Mutur West', photo: '/assets/images/committee/vaikunthan.png', year: '2025' }
+            { id: 'mutur-west-2025', positionId: 'mutur-west', name: 'S.Vaikunthan', position: 'Mutur West', title: 'Mutur West', photo: '/assets/images/committee/vaikunthan.png', year: '2025' },
+            { id: 'president-2026', positionId: 'president', name: 'J. Ratheeshan', position: 'President', title: 'President', photo: '/assets/images/committee/2026/ratheeshan.webp', year: '2026', phone: '', visible: true, category: 'executive', rosterVersion: 'tdusasl-2026-v1' },
+            { id: 'secretary-2026', positionId: 'secretary', name: 'R. Shathurshmah', position: 'Secretary', title: 'Secretary', photo: '/assets/images/committee/2026/shathurshmah.webp', year: '2026', phone: '', visible: true, category: 'executive', rosterVersion: 'tdusasl-2026-v1' },
+            { id: 'treasurer-2026', positionId: 'treasurer', name: 'V. Abishake', position: 'Treasurer', title: 'Treasurer', photo: '/assets/images/committee/2026/abishake.webp', year: '2026', phone: '', visible: true, category: 'executive', rosterVersion: 'tdusasl-2026-v1' },
+            { id: 'vice-president-2026', positionId: 'vice-president', name: 'R. Nipunraj', position: 'Vice President', title: 'Vice President', photo: '/assets/images/committee/2026/nipunraj.webp', year: '2026', phone: '', visible: true, category: 'executive', rosterVersion: 'tdusasl-2026-v1' },
+            { id: 'joint-secretary-2026', positionId: 'joint-secretary', name: 'T. Sathusan', position: 'Joint Secretary', title: 'Joint Secretary', photo: '/assets/images/committee/2026/sathusan.webp', year: '2026', phone: '', visible: true, category: 'executive', rosterVersion: 'tdusasl-2026-v1' },
+            { id: 'editor-2026', positionId: 'editor', name: 'S. Haranee', position: 'Editor', title: 'Editor', photo: '/assets/images/committee/2026/haranee.webp', year: '2026', phone: '', visible: true, category: 'executive', rosterVersion: 'tdusasl-2026-v1' },
+            { id: 'editor-2-2026', positionId: 'editor-2', name: 'S. Ramsaran', position: 'Editor', title: 'Editor', photo: '/assets/images/committee/2026/ramsaran.webp', year: '2026', phone: '', visible: true, category: 'executive', rosterVersion: 'tdusasl-2026-v1' },
+            { id: 'member-2026', positionId: 'member', name: 'R. Rishivan', position: 'Member', title: 'Member', photo: '/assets/images/committee/2026/rishivan.webp', year: '2026', phone: '', visible: true, category: 'executive', rosterVersion: 'tdusasl-2026-v1' },
+            { id: 'member-2-2026', positionId: 'member-2', name: 'S. Shakeeban', position: 'Member', title: 'Member', photo: '/assets/images/committee/2026/shakeeban.webp', year: '2026', phone: '', visible: true, category: 'executive', rosterVersion: 'tdusasl-2026-v1' },
+            { id: 'member-3-2026', positionId: 'member-3', name: 'J. Sanjai', position: 'Member', title: 'Member', photo: '/assets/images/committee/2026/sanjai.webp', year: '2026', phone: '', visible: true, category: 'executive', rosterVersion: 'tdusasl-2026-v1' },
+            { id: 'member-4-2026', positionId: 'member-4', name: 'C. Darshan', position: 'Member', title: 'Member', photo: '/assets/images/committee/2026/darshan.webp', year: '2026', phone: '', visible: true, category: 'executive', rosterVersion: 'tdusasl-2026-v1' },
+            { id: 'member-5-2026', positionId: 'member-5', name: 'M. Monika', position: 'Member', title: 'Member', photo: '/assets/images/committee/2026/monika.webp', year: '2026', phone: '', visible: true, category: 'executive', rosterVersion: 'tdusasl-2026-v1' },
+            { id: 'mutur-east-2026', positionId: 'mutur-east', name: 'M. Abhivarun', position: 'Mutur East', title: 'Mutur East', photo: '/assets/images/committee/2026/abhivarun.webp', year: '2026', phone: '', visible: true, category: 'executive', rosterVersion: 'tdusasl-2026-v1' },
+            { id: 'mutur-west-2026', positionId: 'mutur-west', name: 'R. Soorya', position: 'Mutur West', title: 'Mutur West', photo: '/assets/images/committee/2026/soorya.webp', year: '2026', phone: '', visible: true, category: 'executive', rosterVersion: 'tdusasl-2026-v1' }
         ],
         monitoringCommittee: [
             { id: 'mc-1-2025', positionId: 'mc-1', position: 'Monitoring Committee Member 1', title: 'Monitoring Committee Member 1', category: 'monitoring', type: 'monitoring', name: 'Dr.A.Saravanabavan', photo: '/assets/images/patron/mon1.jpg', year: '2025', visible: true },
@@ -409,6 +423,7 @@ class DataStore {
         this.kvEnabled = false;
         this.serverReachable = false;
         this._unauthorizedNotified = false;
+        this._committeeRosterNeedsSync = false;
     }
 
     /**
@@ -450,6 +465,56 @@ class DataStore {
         } catch (e) {
             return null;
         }
+    }
+
+    async _loadCanonicalCommittee2026() {
+        try {
+            const res = await fetch(ADMIN_CONFIG.staticUrls.committee, { cache: 'no-store' });
+            if (!res.ok) return [];
+            const list = await res.json();
+            if (!Array.isArray(list)) return [];
+            return list.filter(member => String(member.year) === '2026' && member.rosterVersion === 'tdusasl-2026-v1');
+        } catch (e) {
+            return [];
+        }
+    }
+
+    /**
+     * Seed the 2026 executive committee from the bundled tdusasl.com roster when
+     * Cloudflare KV still holds older/partial 2026 entries. Existing phone numbers
+     * and intentionally hidden/custom-photo entries are preserved.
+     */
+    async _mergeCommittee2026Roster(committee) {
+        if (!Array.isArray(committee)) return committee;
+        const hasRosterMarker = committee.some(member =>
+            String(member.year) === '2026' && member.rosterVersion === 'tdusasl-2026-v1'
+        );
+        if (hasRosterMarker) return committee;
+
+        const canonical = await this._loadCanonicalCommittee2026();
+        if (!canonical.length) return committee;
+
+        const merged = committee.map(member => ({ ...member }));
+        canonical.forEach(entry => {
+            const index = merged.findIndex(member =>
+                String(member.year) === '2026' &&
+                (member.positionId === entry.positionId || member.id === entry.id)
+            );
+            if (index === -1) {
+                merged.push({ ...entry });
+                return;
+            }
+            const existing = merged[index];
+            const sameName = String(existing.name || '').trim() === String(entry.name || '').trim();
+            const hasCustomPhoto = existing.photo && !String(existing.photo).includes('placeholder');
+            merged[index] = {
+                ...entry,
+                phone: existing.phone || entry.phone || '',
+                ...(existing.visible === false ? { visible: false } : {}),
+                ...(sameName && hasCustomPhoto ? { photo: existing.photo } : {})
+            };
+        });
+        return merged;
     }
 
     async init() {
@@ -521,6 +586,19 @@ class DataStore {
             }
             console.log(`DataStore: Loaded ${key} (${source})`);
         }
+
+        if (Array.isArray(this.data.committee)) {
+            const mergedCommittee = await this._mergeCommittee2026Roster(this.data.committee);
+            if (mergedCommittee !== this.data.committee) {
+                this.data.committee = mergedCommittee;
+                try {
+                    localStorage.setItem(ADMIN_CONFIG.storage.committee, JSON.stringify(mergedCommittee));
+                } catch (e) { /* ignore quota errors */ }
+                // Persist automatically once the admin session is confirmed.
+                this._committeeRosterNeedsSync = this.kvEnabled;
+            }
+        }
+
         console.log(`DataStore initialization complete (KV ${this.kvEnabled ? 'enabled' : 'not configured'})`);
     }
 
@@ -1489,12 +1567,12 @@ class ContentManager {
     }
 }
 // ============================================================================
-// Committee Manager (Fixed 13 Positions - matching the real committee structure)
+// Committee Manager (Fixed 14 Positions - matching the real committee structure)
 // ============================================================================
 class CommitteeManager {
     constructor(dataStore) {
         this.dataStore = dataStore;
-        // Fixed positions for the Executive Committee (13 positions)
+        // Fixed positions for the Executive Committee (14 positions)
         this.fixedPositions = [
             { id: 'president', title: 'President', category: 'executive' },
             { id: 'secretary', title: 'Secretary', category: 'executive' },
@@ -1507,6 +1585,7 @@ class CommitteeManager {
             { id: 'member-2', title: 'Member', category: 'executive' },
             { id: 'member-3', title: 'Member', category: 'executive' },
             { id: 'member-4', title: 'Member', category: 'executive' },
+            { id: 'member-5', title: 'Member', category: 'executive' },
             { id: 'mutur-east', title: 'Mutur East', category: 'executive' },
             { id: 'mutur-west', title: 'Mutur West', category: 'executive' }
         ];
@@ -3593,6 +3672,10 @@ class AdminApp {
         // while content data loads in the background.
         this.modules.auth = new AuthManager(this.dataStore);
 
+        window.addEventListener('tdusa:auth-changed', (event) => {
+            if (event.detail && event.detail.authenticated) this.syncCommitteeRoster();
+        });
+
         await this.dataStore.init();
 
         // Initialize other modules
@@ -3615,7 +3698,25 @@ class AdminApp {
         // Update dashboard stats with new data sources
         this.modules.dashboard.dataStore.subscribe('patrons', () => this.modules.dashboard.updateStats());
 
+        // If the session was already restored before DataStore finished loading,
+        // push the seeded 2026 committee roster to KV now.
+        if (this.modules.auth && this.modules.auth.isAuthenticated) {
+            this.syncCommitteeRoster();
+        }
+
         console.log('TDUSA Admin Panel initialized with Google Sign-In');
+    }
+
+    async syncCommitteeRoster() {
+        if (!this.dataStore._committeeRosterNeedsSync) return;
+        this.dataStore._committeeRosterNeedsSync = false;
+        const committee = this.dataStore.get('committee');
+        const result = await this.dataStore.save('committee', committee);
+        if (result && result.ok) {
+            console.log('Committee 2026 roster synced to Cloudflare KV');
+        } else {
+            this.dataStore._committeeRosterNeedsSync = true;
+        }
     }
 }
 
