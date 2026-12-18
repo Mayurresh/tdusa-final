@@ -251,18 +251,6 @@ const CONFIG = {
             "visible": true
         },
         {
-            "id": "mc-2-2025",
-            "positionId": "mc-2",
-            "position": "Monitoring Committee Member 2",
-            "title": "Monitoring Committee Member 2",
-            "category": "monitoring",
-            "type": "monitoring",
-            "name": "Mr.Sivarooban",
-            "photo": "/assets/images/patron/mon2.jpg",
-            "year": "2025",
-            "visible": true
-        },
-        {
             "id": "mc-3-2025",
             "positionId": "mc-3",
             "position": "Monitoring Committee Member 3",
