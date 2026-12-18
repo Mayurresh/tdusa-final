@@ -1606,39 +1606,26 @@ class CommitteeManager {
     }
 
     bindEvents() {
-        const yearSelector = document.getElementById('current-committee-year');
-        yearSelector?.addEventListener('change', (e) => this.onYearChange(e.target.value));
+        // Committee year is automatic (current year); no year selector to bind.
     }
 
     loadCurrentYear(preferredYear) {
-        const savedYear = String(
-            preferredYear ||
-            this.dataStore.get('committeeYear') ||
-            localStorage.getItem(ADMIN_CONFIG.storage.committeeYear) ||
-            ADMIN_CONFIG.defaultYear
-        );
-        this.currentYear = savedYear;
+        // Committee year is always the current year, auto-detected from the system date.
+        // Admins cannot edit it.
+        this.currentYear = String(new Date().getFullYear());
         const yearSelector = document.getElementById('current-committee-year');
         if (yearSelector) {
-            // Selectable range: two years before the default year through 2040
-            const startYear = Math.min(parseInt(ADMIN_CONFIG.defaultYear, 10) - 2, parseInt(savedYear, 10) || ADMIN_CONFIG.defaultYear);
-            const endYear = Math.max(ADMIN_CONFIG.maxYear, parseInt(savedYear, 10) || 0);
-            const years = [];
-            for (let y = endYear; y >= startYear; y--) years.push(String(y));
-            yearSelector.innerHTML = years.map(y => `<option value="${y}">${y}</option>`).join('');
+            yearSelector.hidden = true;
             yearSelector.value = this.currentYear;
         }
         const label = document.getElementById('committee-year-label');
         if (label) label.textContent = this.currentYear;
+        // Persist to KV/storage so the public site and other modules stay in sync.
+        this.dataStore.set('committeeYear', this.currentYear);
     }
 
     async onYearChange(year) {
-        this.currentYear = String(year);
-        // Rebuild the selector for the chosen year without reading the previous saved value.
-        this.loadCurrentYear(this.currentYear);
-        this.renderTable();
-        AdminUtils.showToast(`Committee year changed to ${this.currentYear}`, 'success');
-        await this.dataStore.set('committeeYear', this.currentYear);
+        // No-op: committee year cannot be edited; it is always the current year.
     }
 
     /**
@@ -2561,7 +2548,8 @@ class PilotExamManager {
     constructor(dataStore) {
         this.dataStore = dataStore;
         this.previewData = null;
-        this.currentPilotExamYear = ADMIN_CONFIG.defaultYear;
+        // Pilot exam year is automatic (current year); admins cannot edit it.
+        this.currentPilotExamYear = String(new Date().getFullYear());
         this.init();
     }
 
@@ -2577,43 +2565,14 @@ class PilotExamManager {
     }
 
     initPilotExamYearSelector() {
-        const selector = document.getElementById('pilot-exam-year-select');
-        if (!selector) return;
-
-        const savedYear = String(
-            this.dataStore.get('pilotExamYear') ||
-            localStorage.getItem(ADMIN_CONFIG.storage.pilotExamYear) ||
-            ADMIN_CONFIG.defaultYear
-        );
-
-        const currentYear = parseInt(ADMIN_CONFIG.defaultYear, 10);
-        const years = new Set([savedYear]);
-        const maxYear = Math.max(ADMIN_CONFIG.maxYear, parseInt(savedYear, 10) || 0);
-        for (let y = currentYear; y <= maxYear; y++) years.add(String(y));
-        years.add(String(currentYear - 1));
-        years.add(String(currentYear - 2));
-        const sortedYears = [...years].sort((a, b) => Number(b) - Number(a));
-
-        selector.innerHTML = '';
-        sortedYears.forEach(year => {
-            const option = document.createElement('option');
-            option.value = year;
-            option.textContent = year;
-            selector.appendChild(option);
-        });
-
-        selector.value = savedYear;
-        this.currentPilotExamYear = savedYear;
-
-        selector.addEventListener('change', (e) => this.onPilotExamYearChange(e.target.value));
+        // Pilot exam year is automatic (current year); no editing allowed.
+        // The year selector was removed from the UI; display the current year instead.
+        const display = document.getElementById('pilot-exam-year-display');
+        if (display) display.textContent = this.currentPilotExamYear;
     }
 
     onPilotExamYearChange(year) {
-        this.currentPilotExamYear = String(year);
-        this.dataStore.set('pilotExamYear', this.currentPilotExamYear);
-        this.renderResultsTable();
-        this.updateCount();
-        AdminUtils.showToast(`Pilot exam year changed to ${this.currentPilotExamYear}`, 'success');
+        // No-op: pilot exam year cannot be edited; it is always the current year.
     }
 
     bindEvents() {

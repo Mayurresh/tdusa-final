@@ -640,8 +640,8 @@ const SiteData = {
     },
 
     getCommitteeYear() {
-        const year = parseInt(this.getYear('committeeYear', this._storageKeys.committeeYear, CONFIG.defaultYear), 10);
-        return Number.isFinite(year) ? year : new Date().getFullYear();
+        // Committee year is automatic: always the current year, detected from the system date.
+        return new Date().getFullYear();
     },
 
     // TDUSA was founded in 1994; count inclusively (2026 = 33 years of service).
@@ -1151,7 +1151,7 @@ class CommitteeManager {
     }
 
     getCurrentYear() {
-        return SiteData.getYear('committeeYear', CONFIG.storage.committeeYear, CONFIG.defaultYear);
+        return String(SiteData.getCommitteeYear());
     }
 
     getYearWindow(currentYear = this.currentYear) {
@@ -1436,7 +1436,7 @@ class MonitoringCommitteeManager {
     }
 
     getCurrentYear() {
-        return SiteData.getYear('committeeYear', CONFIG.storage.committeeYear, CONFIG.defaultYear);
+        return String(SiteData.getCommitteeYear());
     }
 
     findContainer() {
@@ -2453,7 +2453,8 @@ class PilotExamManager {
     }
 
     getExamYear() {
-        return SiteData.getYear('pilotExamYear', CONFIG.storage.pilotExamYear, CONFIG.defaultYear);
+        // Pilot exam year is automatic: always the current year, detected from the system date.
+        return new Date().getFullYear();
     }
 
     updateExamYearDisplay() {
