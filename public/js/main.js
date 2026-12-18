@@ -251,6 +251,18 @@ const CONFIG = {
             "visible": true
         },
         {
+            "id": "mc-2-2025",
+            "positionId": "mc-2",
+            "position": "Monitoring Committee Member 2",
+            "title": "Monitoring Committee Member 2",
+            "category": "monitoring",
+            "type": "monitoring",
+            "name": "Mr.Sivarooban",
+            "photo": "/assets/images/patron/mon2.jpg",
+            "year": "2025",
+            "visible": true
+        },
+        {
             "id": "mc-3-2025",
             "positionId": "mc-3",
             "position": "Monitoring Committee Member 3",
@@ -1570,7 +1582,6 @@ class MonitoringCommitteeManager {
                         <span class="avatar-initial" style="${!isPlaceholder ? 'display: none;' : 'display: flex;'}">${initial}</span>
                     </div>
                     <h4 class="member-name">${Utils.sanitizeHTML(member.name || 'Vacant')}</h4>
-                    <p class="member-role">${Utils.sanitizeHTML(member.position || member.title || 'Member')}</p>
                     <span class="type-badge ${typeClass}">${typeLabel}</span>
                 </article>
             `;
