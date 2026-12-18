@@ -42,6 +42,7 @@ const ADMIN_CONFIG = {
         eventSlide: '/data/event-slide.json'
     },
     defaultYear: String(new Date().getFullYear()),
+    foundingYear: 1994,
     maxYear: 2040,
     // Selectors for Google Sign-In login
     selectors: {
@@ -68,7 +69,7 @@ const ADMIN_CONFIG = {
     defaultData: {
         content: {
             hero: {
-                badge: 'Non-Profit Organization · Est. 1995 · Trincomalee District',
+                badge: 'Non-Profit Organization · Est. 1994 · Trincomalee District',
                 title: 'Trincomalee District<br>University Students\'<br>Association',
                 subtitle: 'Empowering youth from Trincomalee through education, leadership development, community engagement, and pilot exam preparation. Building bridges between university students and opportunities.',
                 btnPrimary: 'Check Pilot Exam Results',
@@ -77,7 +78,7 @@ const ADMIN_CONFIG = {
                     { label: 'Active Members', value: '800+' },
                     { label: 'Annual Events', value: '25+' },
                     { label: 'Universities', value: '15+' },
-                    { label: 'Years of Service', value: '30+' }
+                    { label: 'Years of Service', value: '33+' }
                 ]
             },
             about: {
@@ -103,7 +104,8 @@ const ADMIN_CONFIG = {
                 address: 'Town Hall Premises\nDockyard Road\nTrincomalee\nSri Lanka',
                 phones: ['+94 76 007 5370'],
                 emails: ['tdusa.sl@gmail.com'],
-                mapUrl: 'https://www.google.com/maps?q=Town+Hall+Premises,+Dockyard+Road,+Trincomalee,+Sri+Lanka&output=embed'
+                mapUrl: 'https://www.google.com/maps?q=8.5712288,81.2377209&z=17&output=embed',
+                mapLink: 'https://maps.app.goo.gl/nvcgFwdAEyVY4iTo8'
             },
             pilotExam: { year: '2025' }
         },
@@ -1160,6 +1162,18 @@ class ContentManager {
         this.bindTabs();
         this.bindForms();
         this.loadData();
+        this.dataStore.subscribe('committeeYear', () => this.refreshServiceYearsStat());
+    }
+
+    refreshServiceYearsStat() {
+        const editor = document.getElementById('hero-stats-editor');
+        if (!editor) return;
+        editor.querySelectorAll('.stat-editor-item').forEach(item => {
+            const label = item.querySelector('.stat-label')?.value || '';
+            if (!/years?\s+of\s+service/i.test(label)) return;
+            const valueInput = item.querySelector('.stat-value');
+            if (valueInput) valueInput.value = `${this.getServiceYears()}+`;
+        });
     }
 
     bindTabs() {
@@ -1215,12 +1229,22 @@ class ContentManager {
 
     // Hero
     populateHero(hero) {
-        document.getElementById('hero-badge').value = hero.badge;
+        document.getElementById('hero-badge').value = String(hero.badge || '').replace(/\b1995\b/g, String(ADMIN_CONFIG.foundingYear));
         document.getElementById('hero-title').value = hero.title;
         document.getElementById('hero-subtitle').value = hero.subtitle;
         document.getElementById('hero-btn-primary').value = hero.btnPrimary;
         document.getElementById('hero-btn-secondary').value = hero.btnSecondary;
         this.renderStatsEditor(hero.stats);
+    }
+
+    getServiceYears() {
+        const year = parseInt(
+            this.dataStore.get('committeeYear') ||
+            localStorage.getItem(ADMIN_CONFIG.storage.committeeYear) ||
+            ADMIN_CONFIG.defaultYear,
+            10
+        );
+        return Math.max(0, (Number.isFinite(year) ? year : new Date().getFullYear()) - ADMIN_CONFIG.foundingYear + 1);
     }
 
     renderStatsEditor(stats = null) {
@@ -1229,17 +1253,21 @@ class ContentManager {
             { label: 'Active Members', value: '800+' },
             { label: 'Annual Events', value: '25+' },
             { label: 'Universities', value: '15+' },
-            { label: 'Years of Service', value: '30+' }
+            { label: 'Years of Service', value: `${this.getServiceYears()}+` }
         ];
         const data = stats || defaultStats;
 
-        container.innerHTML = data.map((stat, index) => `
+        container.innerHTML = data.map((stat, index) => {
+            const isServiceYears = /years?\s+of\s+service/i.test(stat.label || '');
+            const value = isServiceYears ? `${this.getServiceYears()}+` : stat.value;
+            return `
             <div class="stat-editor-item" data-index="${index}">
                 <input type="text" class="stat-label" placeholder="Label" value="${AdminUtils.sanitizeHTML(stat.label)}">
-                <input type="text" class="stat-value" placeholder="Value" value="${AdminUtils.sanitizeHTML(stat.value)}">
+                <input type="text" class="stat-value" placeholder="Value" value="${AdminUtils.sanitizeHTML(value)}"${isServiceYears ? ' readonly title="Calculated automatically from the current committee year"' : ''}>
                 <button type="button" class="btn-icon" data-delete="${index}" aria-label="Delete stat"><svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg></button>
             </div>
-        `).join('');
+        `;
+        }).join('');
 
         container.querySelectorAll('[data-delete]').forEach(btn => {
             btn.addEventListener('click', () => this.deleteStat(parseInt(btn.dataset.delete)));
@@ -1248,10 +1276,14 @@ class ContentManager {
 
     getStatsFromEditor() {
         const items = document.querySelectorAll('#hero-stats-editor .stat-editor-item');
-        return Array.from(items).map(item => ({
-            label: item.querySelector('.stat-label').value || 'Label',
-            value: item.querySelector('.stat-value').value || 'Value'
-        }));
+        return Array.from(items).map(item => {
+            const label = item.querySelector('.stat-label').value || 'Label';
+            const isServiceYears = /years?\s+of\s+service/i.test(label);
+            return {
+                label,
+                value: isServiceYears ? `${this.getServiceYears()}+` : (item.querySelector('.stat-value').value || 'Value')
+            };
+        });
     }
 
     addStat() {
@@ -1416,10 +1448,15 @@ class ContentManager {
 
     // Contact
     populateContact(contact) {
-        document.getElementById('contact-address').value = contact.address;
-        document.getElementById('contact-phones').value = contact.phones.join('\n');
-        document.getElementById('contact-emails').value = contact.emails.join('\n');
-        document.getElementById('contact-map-url').value = contact.mapUrl;
+        const defaults = ADMIN_CONFIG.defaultData.content.contact;
+        const legacyMapUrl = 'https://www.google.com/maps?q=Town+Hall+Premises,+Dockyard+Road,+Trincomalee,+Sri+Lanka&output=embed';
+        const mapUrl = !contact.mapUrl || contact.mapUrl === legacyMapUrl ? defaults.mapUrl : contact.mapUrl;
+        document.getElementById('contact-address').value = contact.address || defaults.address;
+        document.getElementById('contact-phones').value = (contact.phones || defaults.phones).join('\n');
+        document.getElementById('contact-emails').value = (contact.emails || defaults.emails).join('\n');
+        document.getElementById('contact-map-url').value = mapUrl;
+        const mapLink = document.getElementById('contact-map-link');
+        if (mapLink) mapLink.value = contact.mapLink || defaults.mapLink;
     }
 
     saveContact(e) {
@@ -1429,7 +1466,8 @@ class ContentManager {
             address: document.getElementById('contact-address').value,
             phones: document.getElementById('contact-phones').value.split('\n').filter(p => p.trim()),
             emails: document.getElementById('contact-emails').value.split('\n').filter(e => e.trim()),
-            mapUrl: document.getElementById('contact-map-url').value
+            mapUrl: document.getElementById('contact-map-url').value,
+            mapLink: document.getElementById('contact-map-link')?.value || ''
         };
         this.dataStore.set('content', content);
         this.addActivity('Contact information updated');
@@ -1479,7 +1517,13 @@ class CommitteeManager {
         this.bindEvents();
         this.loadCurrentYear();
         this.renderTable();
-        this.dataStore.subscribe('committee', () => this.renderTable());
+        this.dataStore.subscribe('committee', () => {
+            if (this._skipNextRender) {
+                this._skipNextRender = false;
+                return;
+            }
+            this.renderTable();
+        });
     }
 
     bindEvents() {
@@ -1546,6 +1590,7 @@ class CommitteeManager {
                     title: pos.title,
                     category: pos.category,
                     name: '',
+                    phone: '',
                     photo: '/assets/images/committee/placeholder.svg',
                     year: this.currentYear,
                     visible: true
@@ -1572,7 +1617,7 @@ class CommitteeManager {
         if (rows.length === 0) {
             tbody.innerHTML = `
                 <tr>
-                    <td colspan="3" style="text-align: center; padding: 3rem; color: var(--color-text-muted);">
+                    <td colspan="4" style="text-align: center; padding: 3rem; color: var(--color-text-muted);">
                         No committee members for ${AdminUtils.sanitizeHTML(this.currentYear)}
                     </td>
                 </tr>
@@ -1606,6 +1651,9 @@ class CommitteeManager {
                 <td>
                     <input type="text" class="inline-edit-name" value="${AdminUtils.sanitizeHTML(member.name || '')}" placeholder="Enter name" data-id="${AdminUtils.sanitizeHTML(member.id)}" data-position-id="${AdminUtils.sanitizeHTML(member.positionId || '')}" aria-label="Edit name for ${AdminUtils.sanitizeHTML(positionLabel)}">
                 </td>
+                <td>
+                    <input type="tel" class="inline-edit-phone" value="${AdminUtils.sanitizeHTML(member.phone || '')}" placeholder="+94 XX XXX XXXX" data-id="${AdminUtils.sanitizeHTML(member.id)}" data-position-id="${AdminUtils.sanitizeHTML(member.positionId || '')}" aria-label="Edit phone for ${AdminUtils.sanitizeHTML(positionLabel)}">
+                </td>
             </tr>
         `}).join('');
 
@@ -1614,7 +1662,7 @@ class CommitteeManager {
     }
 
     bindInlineEdits() {
-        document.querySelectorAll('#committee-tbody .inline-edit-name').forEach(input => {
+        document.querySelectorAll('#committee-tbody .inline-edit-name, #committee-tbody .inline-edit-phone').forEach(input => {
             input.addEventListener('blur', (e) => this.saveInlineEdit(e.target));
             input.addEventListener('keydown', (e) => {
                 if (e.key === 'Enter') {
@@ -1674,6 +1722,7 @@ class CommitteeManager {
                     title: pos.title,
                     category: pos.category,
                     name: '',
+                    phone: '',
                     photo,
                     visible: true,
                     year: this.currentYear
@@ -1716,15 +1765,19 @@ class CommitteeManager {
     }
 
     saveInlineEdit(input) {
+        const row = input.closest('tr');
         const id = input.dataset.id;
         const positionId = input.dataset.positionId;
-        const name = input.value.trim();
+        const nameInput = row?.querySelector('.inline-edit-name');
+        const phoneInput = row?.querySelector('.inline-edit-phone');
+        const name = (nameInput ? nameInput.value : '').trim();
+        const phone = (phoneInput ? phoneInput.value : '').trim();
 
         const committee = this.dataStore.get('committee') || [];
         let member = committee.find(m => m.id === id) || committee.find(m => m.positionId === positionId && String(m.year) === this.currentYear);
 
         if (!member) {
-            if (!name) return;
+            if (!name && !phone) return;
             const pos = this.fixedPositions.find(p => p.id === positionId);
             if (!pos) return;
             member = {
@@ -1734,18 +1787,21 @@ class CommitteeManager {
                 title: pos.title,
                 category: pos.category,
                 name,
+                phone,
                 photo: '/assets/images/committee/placeholder.svg',
                 visible: true,
                 year: this.currentYear
             };
             committee.push(member);
         } else {
-            if ((member.name || '') === name) return;
+            if ((member.name || '') === name && (member.phone || '') === phone) return;
             member.name = name;
+            member.phone = phone;
             if (!member.position) member.position = member.title;
             if (!member.title) member.title = member.position;
         }
 
+        this._skipNextRender = true;
         this.dataStore.set('committee', committee);
         AdminUtils.showToast(`Updated ${member.position || member.title}`, 'success');
     }

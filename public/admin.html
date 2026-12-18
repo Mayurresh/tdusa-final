@@ -904,7 +904,8 @@
         [data-theme="dark"] .photo-upload-btn:hover { background: rgba(122, 167, 255, 0.12); }
         [data-theme="dark"] .photo-reset-btn:hover { background: rgba(220, 38, 38, 0.12); }
         .event-thumb { width: 60px; height: 40px; border-radius: 9px; object-fit: cover; border: 1px solid var(--color-border); }
-        .inline-edit-name {
+        .inline-edit-name,
+        .inline-edit-phone {
             width: 100%;
             min-width: 140px;
             padding: 0.55rem 0.75rem;
@@ -915,13 +916,17 @@
             border-radius: 10px;
             transition: border-color var(--transition-fast), background var(--transition-fast), box-shadow var(--transition-fast);
         }
-        .inline-edit-name:hover { border-color: var(--color-border); background: var(--color-bg-elevated); }
-        .inline-edit-name:focus {
+        .inline-edit-phone { min-width: 150px; }
+        .inline-edit-name:hover,
+        .inline-edit-phone:hover { border-color: var(--color-border); background: var(--color-bg-elevated); }
+        .inline-edit-name:focus,
+        .inline-edit-phone:focus {
             outline: none;
             border-color: var(--color-primary);
             background: var(--color-bg-elevated);
             box-shadow: 0 0 0 4px rgba(5, 83, 241, 0.14);
         }
+        .stat-value[readonly] { opacity: 0.75; cursor: not-allowed; }
         .table-actions { gap: 0.3rem; }
         .btn-icon {
             width: 34px;
@@ -1423,6 +1428,7 @@
                         <div class="form-group">
                             <fieldset>
                                 <legend class="form-label">Statistics</legend>
+                                <p class="card-subtitle" style="margin-bottom: 0.75rem;">Years of Service is calculated automatically from the current committee year (TDUSA was founded in 1994).</p>
                                 <div class="stats-editor" id="hero-stats-editor"></div>
                                 <button type="button" class="btn btn-secondary btn-sm" id="add-stat-btn" style="margin-top: 0.5rem;">
                                     <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
@@ -1488,17 +1494,24 @@
                         </div>
                         <div class="form-row">
                             <div class="form-group">
-                                <label for="contact-phones" class="form-label">Phone Numbers (one per line)</label>
+                                <label for="contact-phones" class="form-label">Fallback Phone Numbers (one per line)</label>
                                 <textarea id="contact-phones" name="phones" class="form-input" rows="3" required></textarea>
+                                <p class="form-hint">Used only when no current Executive Committee member has a phone number. Committee phone numbers are edited in the Committee section.</p>
                             </div>
                             <div class="form-group">
                                 <label for="contact-emails" class="form-label">Emails (one per line)</label>
                                 <textarea id="contact-emails" name="emails" class="form-input" rows="3" required></textarea>
                             </div>
                         </div>
-                        <div class="form-group">
-                            <label for="contact-map-url" class="form-label">Google Maps Embed URL</label>
-                            <input type="url" id="contact-map-url" name="mapUrl" class="form-input" placeholder="https://www.google.com/maps/embed?...">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="contact-map-url" class="form-label">Google Maps Embed URL</label>
+                                <input type="url" id="contact-map-url" name="mapUrl" class="form-input" placeholder="https://www.google.com/maps/embed?...">
+                            </div>
+                            <div class="form-group">
+                                <label for="contact-map-link" class="form-label">Google Maps Link</label>
+                                <input type="url" id="contact-map-link" name="mapLink" class="form-input" placeholder="https://maps.app.goo.gl/...">
+                            </div>
                         </div>
                         <div class="form-actions">
                             <button type="submit" class="btn btn-primary">Save Contact Content</button>
@@ -1513,7 +1526,7 @@
                 <header class="section-header">
                     <div>
                         <h2 id="committee-title">Executive Committee (13 Positions)</h2>
-                        <p>Editing the <strong id="committee-year-label">current</strong> committee year. The website shows this year plus the two previous years. Edit a name and click outside to save, or use <strong>Add photo</strong> / <strong>Change</strong> to upload a member picture.</p>
+                        <p>Editing the <strong id="committee-year-label">current</strong> committee year. The website shows this year plus the two previous years. Edit a name or phone number and click outside to save, or use <strong>Add photo</strong> / <strong>Change</strong> to upload a member picture. Current-year committee phone numbers appear in the website's Contact section.</p>
                     </div>
                     <div class="section-header-actions">
                         <label class="current-year-selector">
@@ -1530,6 +1543,7 @@
                                 <th>Position</th>
                                 <th>Photo</th>
                                 <th>Name</th>
+                                <th>Phone</th>
                             </tr>
                         </thead>
                         <tbody id="committee-tbody">

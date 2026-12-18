@@ -1,6 +1,6 @@
 {
   "hero": {
-    "badge": "Non-Profit Organization · Est. 1995 · Trincomalee District",
+    "badge": "Non-Profit Organization · Est. 1994 · Trincomalee District",
     "title": "Trincomalee District<br>University Students'<br>Association",
     "subtitle": "Empowering youth from Trincomalee through education, leadership development, community engagement, and pilot exam preparation. Building bridges between university students and opportunities.",
     "btnPrimary": "Check Pilot Exam Results",
@@ -20,7 +20,7 @@
       },
       {
         "label": "Years of Service",
-        "value": "30+"
+        "value": "33+"
       }
     ]
   },
@@ -67,7 +67,8 @@
     "emails": [
       "tdusa.sl@gmail.com"
     ],
-    "mapUrl": "https://www.google.com/maps?q=Town+Hall+Premises,+Dockyard+Road,+Trincomalee,+Sri+Lanka&output=embed"
+    "mapUrl": "https://www.google.com/maps?q=8.5712288,81.2377209&z=17&output=embed",
+    "mapLink": "https://maps.app.goo.gl/nvcgFwdAEyVY4iTo8"
   },
   "pilotExam": {
     "year": "2025"

@@ -1,6 +1,6 @@
 # TDUSA Website — Trincomalee District University Students' Association
 
-Official website and admin panel for **TDUSA** (Est. 1995), a non-profit organization empowering university students from Trincomalee District, Sri Lanka.
+Official website and admin panel for **TDUSA** (Est. 1994), a non-profit organization empowering university students from Trincomalee District, Sri Lanka.
 
 Built as a **static site with no build step**, hosted on **Cloudflare Pages**, with a small serverless backend (`functions/api/*`) for secure admin login and content storage in **Cloudflare KV**.
 
@@ -12,10 +12,10 @@ Built as a **static site with no build step**, hosted on **Cloudflare Pages**, w
 ## Features
 
 ### Public website (`public/index.html`)
-- **Hero** with animated statistics (`800+` members, `25+` annual events, `15+` universities, `30+` years of service)
+- **Hero** with animated statistics (`800+` members, `25+` annual events, `15+` universities, and years of service calculated automatically from the current committee year since 1994)
 - **About TDUSA** — mission, activities, values
 - **Structure** — Patrons, Executive Committee (2025), Monitoring Committee, Auditor
-- **Events** — real TDUSA events in a vertical timeline (founding year 1995)
+- **Events** — real TDUSA events in a vertical timeline (founding year 1994)
 - **Gallery** — event photo gallery
 - **Pilot Exam Results** — look up results by stream + index number (subject grades, Z-Score, district rank)
 - **Past Papers** — Google Drive folders for Maths & Bio, Commerce, Arts, Technology
@@ -29,7 +29,7 @@ Built as a **static site with no build step**, hosted on **Cloudflare Pages**, w
 - **Admin Access** (Settings) — the fixed owner `smayurresh@gmail.com` plus up to **4 additional Google emails** managed in the panel; removing an email revokes access immediately
 - **Dashboard** with stats and recent activity
 - **Content** — hero, about, contact details, statistics
-- **Executive Committee** (13 positions, 2025) and **Monitoring Committee** (9 positions)
+- **Executive Committee** (13 positions; names, photos, and phone numbers for the current year) and **Monitoring Committee** (9 positions). Current-year committee phone numbers are shown in the Contact section.
 - **Events**, **Gallery**, **Patrons**, **Auditor**, **Vizhuthuhal**, **Event Slide**
 - **Pilot Exam Results** — upload Excel (`.xlsx`/`.xls`) with preview, or manage records manually
 - **Past Papers** — edit Drive folder links

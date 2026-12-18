@@ -3,7 +3,7 @@
  * Offline caching and performance optimization
  */
 
-const VERSION = 'v2.1.0';
+const VERSION = 'v2.2.0';
 const STATIC_CACHE = `tdusa-static-${VERSION}`;
 const DYNAMIC_CACHE = `tdusa-dynamic-${VERSION}`;
 const IMAGE_CACHE = `tdusa-images-${VERSION}`;

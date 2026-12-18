@@ -40,10 +40,11 @@ const CONFIG = {
         eventSlide: 'tdusa-event-slide'
     },
     defaultYear: String(new Date().getFullYear()),
+    foundingYear: 1994,
     defaultData: {
     "content": {
         "hero": {
-            "badge": "Non-Profit Organization · Est. 1995 · Trincomalee District",
+            "badge": "Non-Profit Organization · Est. 1994 · Trincomalee District",
             "title": "Trincomalee District<br>University Students'<br>Association",
             "subtitle": "Empowering youth from Trincomalee through education, leadership development, community engagement, and pilot exam preparation. Building bridges between university students and opportunities.",
             "btnPrimary": "Check Pilot Exam Results",
@@ -63,7 +64,7 @@ const CONFIG = {
                 },
                 {
                     "label": "Years of Service",
-                    "value": "30+"
+                    "value": "33+"
                 }
             ]
         },
@@ -110,7 +111,8 @@ const CONFIG = {
             "emails": [
                 "tdusa.sl@gmail.com"
             ],
-            "mapUrl": "https://www.google.com/maps?q=Town+Hall+Premises,+Dockyard+Road,+Trincomalee,+Sri+Lanka&output=embed"
+            "mapUrl": "https://www.google.com/maps?q=8.5712288,81.2377209&z=17&output=embed",
+            "mapLink": "https://maps.app.goo.gl/nvcgFwdAEyVY4iTo8"
         },
         "pilotExam": {
             "year": "2025"
@@ -602,6 +604,7 @@ const SiteData = {
                     this._server[key] = this._yearKeys.includes(key) ? e.newValue : JSON.parse(e.newValue);
                 }
             } catch (e2) { /* ignore malformed cache values */ }
+            this.applyServiceYears();
         });
     },
 
@@ -617,6 +620,7 @@ const SiteData = {
                 );
             } catch (e) { /* ignore quota errors */ }
         }
+        this.applyServiceYears();
     },
 
     hasServerKey(key) {
@@ -633,6 +637,34 @@ const SiteData = {
             if (/^\d{4}$/.test(cached)) return cached;
         } catch (e) { /* ignore */ }
         return fallback;
+    },
+
+    getCommitteeYear() {
+        const year = parseInt(this.getYear('committeeYear', this._storageKeys.committeeYear, CONFIG.defaultYear), 10);
+        return Number.isFinite(year) ? year : new Date().getFullYear();
+    },
+
+    // TDUSA was founded in 1994; count inclusively (2026 = 33 years of service).
+    getServiceYears(year = this.getCommitteeYear()) {
+        const y = parseInt(year, 10);
+        if (!Number.isFinite(y)) return Math.max(0, new Date().getFullYear() - CONFIG.foundingYear + 1);
+        return Math.max(0, y - CONFIG.foundingYear + 1);
+    },
+
+    applyServiceYears() {
+        if (typeof document === 'undefined') return;
+        const years = this.getServiceYears();
+        document.querySelectorAll('[data-service-years]').forEach(el => {
+            el.textContent = String(years);
+        });
+        document.querySelectorAll('[data-service-years-plus]').forEach(el => {
+            el.textContent = `${years}+`;
+        });
+        document.querySelectorAll('[data-service-years-stat]').forEach(el => {
+            el.dataset.count = String(years);
+            el.dataset.suffix = el.dataset.suffix || '+';
+            el.textContent = `${years}${el.dataset.suffix}`;
+        });
     },
 
     async load(key, { url, storageKey, fallback } = {}) {
@@ -1294,6 +1326,7 @@ class CommitteeManager {
         // Update year display elements if they exist
         document.querySelectorAll('[data-committee-year], [data-committee-year-nav], [data-committee-year-footer]')
             .forEach(el => { el.textContent = this.currentYear; });
+        SiteData.applyServiceYears();
 
         this.renderTabs(displayYears);
         this.renderPanels(displayYears);
@@ -1649,13 +1682,13 @@ class EventsManager {
         const sortedEvents = [...visibleEvents].sort((a, b) => new Date(b.date) - new Date(a.date));
 
         // Build timeline HTML
-        // Start with founding entry (1995)
+        // Start with founding entry (1994)
         let html = `
             <div class="timeline-founding" data-animate="fade-up">
                 <div class="timeline-founding-icon">
                     <svg viewBox="0 0 24 24" width="36" height="36" aria-hidden="true"><path fill="currentColor" d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
                 </div>
-                <div class="timeline-founding-year">1995</div>
+                <div class="timeline-founding-year">${CONFIG.foundingYear}</div>
                 <h2 class="timeline-founding-title">TDUSA Founded</h2>
                 <p class="timeline-founding-description">Trincomalee District University Students' Association was established with a vision to empower students and uplift educational standards across the district.</p>
             </div>
@@ -1991,6 +2024,8 @@ class ContentManager {
         window.addEventListener('storage', (e) => {
             if (e.key === CONFIG.storage.content) {
                 this.loadContent().then(() => this.applyContent());
+            } else if (e.key === CONFIG.storage.committee || e.key === CONFIG.storage.committeeYear) {
+                this.updateContactPhones(this.content && this.content.contact);
             }
         });
         // Listen for BroadcastChannel messages from admin panel (same-tab sync)
@@ -2007,6 +2042,8 @@ class ContentManager {
                     SiteData.applyBroadcast(msg);
                     if (key === 'content') {
                         this.loadContent().then(() => this.applyContent());
+                    } else if (key === 'committee' || key === 'committeeYear') {
+                        this.updateContactPhones(this.content && this.content.contact);
                     }
                 };
             }
@@ -2030,6 +2067,7 @@ class ContentManager {
         if (content.about) this.updateAbout(content.about);
         if (content.contact) this.updateContact(content.contact);
         if (content.pilotExam && content.pilotExam.year) this.updatePilotExamYear(content.pilotExam.year);
+        SiteData.applyServiceYears();
     }
 
     // Render text that may contain <br> or newlines into safe HTML line breaks
@@ -2045,7 +2083,8 @@ class ContentManager {
     updateHero(hero) {
         const badge = document.querySelector('.hero-badge');
         if (badge && hero.badge) {
-            badge.innerHTML = `<span class="badge-dot" aria-hidden="true"></span>${Utils.sanitizeHTML(hero.badge)}`;
+            const badgeText = String(hero.badge).replace(/\b1995\b/g, String(CONFIG.foundingYear));
+            badge.innerHTML = `<span class="badge-dot" aria-hidden="true"></span>${Utils.sanitizeHTML(badgeText)}`;
         }
 
         const title = document.getElementById('hero-title');
@@ -2078,12 +2117,18 @@ class ContentManager {
         if (!container) return;
 
         container.innerHTML = stats.map(stat => {
-            const raw = String(stat.value ?? '0').trim();
+            const label = stat.label || '';
+            const isServiceYears = /years?\s+of\s+service/i.test(label);
+            const raw = isServiceYears
+                ? `${SiteData.getServiceYears()}+`
+                : String(stat.value ?? '0').trim();
             const match = raw.match(/^(\d+)(.*)$/);
             const count = match ? match[1] : '0';
             const suffix = match ? match[2] : raw;
-            return `<div class="stat" role="listitem"><span class="stat-value" data-count="${Utils.sanitizeHTML(count)}" data-suffix="${Utils.sanitizeHTML(suffix)}">${Utils.sanitizeHTML(raw)}</span><span class="stat-label">${Utils.sanitizeHTML(stat.label || '')}</span></div>`;
+            return `<div class="stat" role="listitem"><span class="stat-value" data-count="${Utils.sanitizeHTML(count)}" data-suffix="${Utils.sanitizeHTML(suffix)}"${isServiceYears ? ' data-service-years-stat' : ''}>${Utils.sanitizeHTML(raw)}</span><span class="stat-label">${Utils.sanitizeHTML(label)}</span></div>`;
         }).join('');
+
+        SiteData.applyServiceYears();
 
         // Re-observe the newly rendered counters
         if (window.TDUSA && window.TDUSA.modules && window.TDUSA.modules.heroStats) {
@@ -2141,6 +2186,57 @@ class ContentManager {
         }
     }
 
+    renderPhoneLinks(container, phoneList) {
+        if (!container) return;
+        const phones = (Array.isArray(phoneList) ? phoneList : [])
+            .map(phone => String(phone || '').trim())
+            .filter(Boolean);
+        container.innerHTML = phones.map(phone => {
+            const clean = String(phone).replace(/[^\d+]/g, '');
+            return `<a href="tel:${Utils.sanitizeHTML(clean)}">${Utils.sanitizeHTML(phone)}</a>`;
+        }).join('<br>');
+    }
+
+    async updateContactPhones(contact = {}) {
+        contact = contact || {};
+        const phonesEl = document.querySelector('[data-contact-phones]');
+        if (!phonesEl) return;
+
+        const fallbackPhones = Array.isArray(contact.phones)
+            ? contact.phones
+            : CONFIG.defaultData.content.contact.phones;
+        let committee = [];
+        try {
+            committee = await SiteData.load('committee', {
+                url: CONFIG.api.committeeEndpoint,
+                storageKey: CONFIG.storage.committee,
+                fallback: CONFIG.defaultData.committee
+            });
+        } catch (e) { /* fall back to default contact numbers */ }
+
+        const currentYear = String(SiteData.getCommitteeYear());
+        const positionOrder = ['president', 'vice-president', 'secretary', 'joint-secretary', 'treasurer', 'editor', 'editor-2'];
+        const rank = (member) => {
+            const index = positionOrder.indexOf(String(member.positionId || ''));
+            return index === -1 ? positionOrder.length : index;
+        };
+        const members = (Array.isArray(committee) ? committee : [])
+            .filter(member => member && String(member.year) === currentYear && String(member.phone || '').trim())
+            .sort((a, b) => rank(a) - rank(b));
+
+        if (!members.length) {
+            this.renderPhoneLinks(phonesEl, fallbackPhones);
+            return;
+        }
+
+        phonesEl.innerHTML = members.map(member => {
+            const phone = String(member.phone).trim();
+            const clean = phone.replace(/[^\d+]/g, '');
+            const role = [member.position || member.title, member.name].filter(Boolean).join(' – ');
+            return `<a href="tel:${Utils.sanitizeHTML(clean)}" class="contact-phone-item"><span class="contact-phone-number">${Utils.sanitizeHTML(phone)}</span>${role ? `<span class="contact-phone-role">${Utils.sanitizeHTML(role)}</span>` : ''}</a>`;
+        }).join('');
+    }
+
     updateContact(contact) {
         const address = document.querySelector('[data-contact-address]');
         if (address && contact.address) {
@@ -2150,13 +2246,8 @@ class ContentManager {
                 .join('<br>');
         }
 
-        const phones = document.querySelector('[data-contact-phones]');
-        if (phones && Array.isArray(contact.phones) && contact.phones.length > 0) {
-            phones.innerHTML = contact.phones.map(phone => {
-                const clean = String(phone).replace(/[^\d+]/g, '');
-                return `<a href="tel:${Utils.sanitizeHTML(clean)}">${Utils.sanitizeHTML(phone)}</a>`;
-            }).join('<br>');
-        }
+        // Current committee phone numbers take priority; default contact numbers are the fallback.
+        this.updateContactPhones(contact);
 
         const emails = document.querySelector('[data-contact-emails]');
         if (emails && Array.isArray(contact.emails) && contact.emails.length > 0) {
@@ -2165,9 +2256,20 @@ class ContentManager {
             ).join('<br>');
         }
 
+        const defaultContact = CONFIG.defaultData.content.contact;
+        const legacyMapUrls = [
+            'https://www.google.com/maps?q=Town+Hall+Premises,+Dockyard+Road,+Trincomalee,+Sri+Lanka&output=embed'
+        ];
+        let mapUrl = String(contact.mapUrl || '').trim();
+        if (!mapUrl || legacyMapUrls.includes(mapUrl)) mapUrl = defaultContact.mapUrl;
         const map = document.querySelector('[data-contact-map]');
-        if (map && contact.mapUrl) {
-            map.src = contact.mapUrl;
+        if (map && mapUrl) {
+            map.src = mapUrl;
+        }
+
+        const mapLink = document.querySelector('[data-contact-map-link]');
+        if (mapLink) {
+            mapLink.href = String(contact.mapLink || '').trim() || defaultContact.mapLink;
         }
     }
 
@@ -4274,6 +4376,7 @@ class TDUSAApp {
         if (footerYear) {
             footerYear.textContent = new Date().getFullYear();
         }
+        SiteData.applyServiceYears();
     }
 
     addGlobalStyles() {
