@@ -140,7 +140,6 @@ const ADMIN_CONFIG = {
         ],
         monitoringCommittee: [
             { id: 'mc-1-2025', positionId: 'mc-1', position: 'Monitoring Committee Member 1', title: 'Monitoring Committee Member 1', category: 'monitoring', type: 'monitoring', name: 'Dr.A.Saravanabavan', photo: '/assets/images/patron/mon1.jpg', year: '2025', visible: true },
-            { id: 'mc-2-2025', positionId: 'mc-2', position: 'Monitoring Committee Member 2', title: 'Monitoring Committee Member 2', category: 'monitoring', type: 'monitoring', name: 'Mr.Sivarooban', photo: '/assets/images/patron/mon2.jpg', year: '2025', visible: true },
             { id: 'mc-3-2025', positionId: 'mc-3', position: 'Monitoring Committee Member 3', title: 'Monitoring Committee Member 3', category: 'monitoring', type: 'monitoring', name: 'Mr.C.Thuvaragan', photo: '/assets/images/committee/placeholder.svg', year: '2025', visible: true },
             { id: 'mc-4-2025', positionId: 'mc-4', position: 'Monitoring Committee Member 4', title: 'Monitoring Committee Member 4', category: 'monitoring', type: 'monitoring', name: 'Dr.Ganesh Vasantharaja', photo: '/assets/images/patron/mon4.jpg', year: '2025', visible: true },
             { id: 'mc-5-2025', positionId: 'mc-5', position: 'Monitoring Committee Member 5', title: 'Monitoring Committee Member 5', category: 'monitoring', type: 'monitoring', name: 'Mr.Nesatharshan', photo: '/assets/images/patron/mon5.jpg', year: '2025', visible: true },
@@ -1882,7 +1881,6 @@ class MonitoringCommitteeManager {
         // Fixed positions for Monitoring Committee (9 positions) + Auditor (1 position)
         this.fixedPositions = [
             { id: 'mc-1', title: 'Monitoring Committee Member 1', category: 'monitoring', type: 'monitoring' },
-            { id: 'mc-2', title: 'Monitoring Committee Member 2', category: 'monitoring', type: 'monitoring' },
             { id: 'mc-3', title: 'Monitoring Committee Member 3', category: 'monitoring', type: 'monitoring' },
             { id: 'mc-4', title: 'Monitoring Committee Member 4', category: 'monitoring', type: 'monitoring' },
             { id: 'mc-5', title: 'Monitoring Committee Member 5', category: 'monitoring', type: 'monitoring' },
